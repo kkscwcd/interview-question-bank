@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idempotency, Retries &amp; Reliability – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
+<meta name="description" content="10 Idempotency, Retries &amp; Reliability interview questions with answers (Event-Driven &amp; Messaging).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html" class="active" aria-current="page">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Idempotency, Retries &amp; Reliability</nav>
+<div class="page-head">
+  <div><h1>Idempotency, Retries &amp; Reliability</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-an-idempotent-consumer-and-why-do-you-need-one">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is an idempotent consumer and why do you need one?</span><a class="anchor" href="#what-is-an-idempotent-consumer-and-why-do-you-need-one" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An operation is <strong>idempotent</strong> if doing it twice has the same effect as doing it once. Most brokers deliver <strong>at least once</strong>, so the same message can arrive again because of:</p>
+<ul>
+<li>a consumer crash after processing but before acknowledging or committing the offset,</li>
+<li>a Kafka rebalance, or a <code>max.poll.interval.ms</code> timeout,</li>
+<li>producer retries or duplicate publishes,</li>
+<li>broker failover and redelivery, or manual replays.</li>
+</ul>
+<p>An idempotent consumer detects or tolerates duplicates so that, for example, a customer is never charged twice.</p></div>
+</details><details class="qa" id="how-do-you-implement-an-idempotent-consumer-in-spring-boot">
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you implement an idempotent consumer in Spring Boot?</span><a class="anchor" href="#how-do-you-implement-an-idempotent-consumer-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The most reliable way is a <strong>processed-messages table</strong> with a unique key, written in the <strong>same database transaction</strong> as the business change:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> processed_message (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    message_id   <span class="dt">varchar</span>(<span class="dv">100</span>) <span class="kw">primary</span> <span class="kw">key</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    consumer     <span class="dt">varchar</span>(<span class="dv">100</span>) <span class="kw">not</span> <span class="kw">null</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    processed_at <span class="dt">timestamp</span>    <span class="kw">not</span> <span class="kw">null</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PaymentListener <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> PaymentService paymentService<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;payments&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;payment-service&quot;</span><span class="op">)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">onPayment</span><span class="op">(</span>PaymentRequested event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            paymentService<span class="op">.</span><span class="fu">processOnce</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>DuplicateMessageException ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>            log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;Duplicate message {} ignored&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">eventId</span><span class="op">());</span>    <span class="co">// ack and move on</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PaymentService <span class="op">{</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> ProcessedMessageRepository processed<span class="op">;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> PaymentRepository payments<span class="op">;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Transactional</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">processOnce</span><span class="op">(</span>PaymentRequested event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>processed<span class="op">.</span><span class="fu">existsById</span><span class="op">(</span>event<span class="op">.</span><span class="fu">eventId</span><span class="op">()))</span> <span class="op">{</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="fu">DuplicateMessageException</span><span class="op">(</span>event<span class="op">.</span><span class="fu">eventId</span><span class="op">());</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>        payments<span class="op">.</span><span class="fu">save</span><span class="op">(</span>Payment<span class="op">.</span><span class="fu">from</span><span class="op">(</span>event<span class="op">));</span>                  <span class="co">// business change</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>        processed<span class="op">.</span><span class="fu">saveAndFlush</span><span class="op">(</span><span class="kw">new</span> <span class="fu">ProcessedMessage</span><span class="op">(</span>event<span class="op">.</span><span class="fu">eventId</span><span class="op">(),</span> <span class="st">&quot;payment-service&quot;</span><span class="op">));</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>        <span class="co">// A concurrent duplicate fails here on the primary key (DataIntegrityViolationException)</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="co">// and its whole transaction, including the payment, rolls back.</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Key points:</p>
+<ul>
+<li>The <strong>message ID must be stable</strong>: a business event ID set by the producer (<code>eventId</code> field, Kafka header, AMQP <code>messageId</code>, JMS message ID), not something generated on each send.</li>
+<li>The unique constraint, not the <code>existsById</code> check, is what guarantees correctness under concurrency. The check is only a fast path.</li>
+<li>Because the dedupe record and the business change commit together, a crash can never leave one without the other.</li>
+<li>Clean up old rows after the broker's maximum redelivery or replay window.</li>
+</ul></div>
+</details><details class="qa" id="what-other-techniques-make-message-processing-idempotent">
+  <summary><span class="qnum">Q3</span><span class="qtext">What other techniques make message processing idempotent?</span><a class="anchor" href="#what-other-techniques-make-message-processing-idempotent" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Natural idempotency</strong>: design operations so repeats are harmless. Use "set status = SHIPPED" instead of "toggle", and <strong>upserts</strong> (<code>INSERT ... ON CONFLICT DO NOTHING/UPDATE</code>) instead of blind inserts.</li>
+<li><strong>Business unique keys</strong>: a unique constraint on <code>payment(order_id)</code> makes a second payment for the same order fail.</li>
+<li><strong>Version or sequence checks</strong>: apply an event only if <code>event.version == entity.version + 1</code>. Older or duplicate events are ignored, which also protects against reordering.</li>
+<li><strong>Distributed cache dedupe</strong>: Redis <code>SET key value NX EX 86400</code> before processing. It's fast, but not transactional with your database, so it's best for side effects like emails, where an occasional duplicate is acceptable.</li>
+<li><strong>Idempotency keys for external APIs</strong>: pass the event ID as the <code>Idempotency-Key</code> header to payment providers (Stripe, Adyen) so their side de-duplicates too.</li>
+</ul></div>
+</details><details class="qa" id="what-is-the-transactional-outbox-pattern">
+  <summary><span class="qnum">Q4</span><span class="qtext">What is the Transactional Outbox pattern?</span><a class="anchor" href="#what-is-the-transactional-outbox-pattern" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Problem (<strong>dual write</strong>): saving to the database and then publishing to Kafka are two separate operations. If the app crashes in between, the database says "order placed" but no event is ever sent, or vice versa.</p>
+<p>Solution:</p>
+<ol type="1">
+<li>In the <strong>same local transaction</strong>, save the business data <strong>and</strong> an event row in an <code>outbox</code> table.</li>
+<li>A separate <strong>relay</strong> reads new outbox rows and publishes them to the broker, then marks them sent.
+<ul>
+<li><strong>Polling publisher</strong>: a scheduled job selects unsent rows (<code>FOR UPDATE SKIP LOCKED</code>), publishes them and updates them.</li>
+<li><strong>Change data capture</strong>: <strong>Debezium</strong> reads the database transaction log and streams outbox inserts to Kafka, with low latency and no polling.</li>
+</ul></li>
+</ol>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> Order <span class="fu">place</span><span class="op">(</span>CreateOrderRequest req<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    Order order <span class="op">=</span> orders<span class="op">.</span><span class="fu">save</span><span class="op">(</span>Order<span class="op">.</span><span class="fu">from</span><span class="op">(</span>req<span class="op">));</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    outbox<span class="op">.</span><span class="fu">save</span><span class="op">(</span><span class="kw">new</span> <span class="fu">OutboxEvent</span><span class="op">(</span><span class="bu">UUID</span><span class="op">.</span><span class="fu">randomUUID</span><span class="op">().</span><span class="fu">toString</span><span class="op">(),</span> <span class="st">&quot;Order&quot;</span><span class="op">,</span> order<span class="op">.</span><span class="fu">getId</span><span class="op">().</span><span class="fu">toString</span><span class="op">(),</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                                <span class="st">&quot;OrderPlaced&quot;</span><span class="op">,</span> <span class="fu">json</span><span class="op">(</span>order<span class="op">)));</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> order<span class="op">;</span>                <span class="co">// both rows commit together, or neither does</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The relay may publish an event more than once (for example, it crashes after publishing but before marking the row), so consumers must still be idempotent. The outbox guarantees <strong>no lost events</strong>, and idempotency handles <strong>duplicates</strong>.</p></div>
+</details><details class="qa" id="what-is-a-dead-letter-queue-topic-and-how-should-you-use-it">
+  <summary><span class="qnum">Q5</span><span class="qtext">What is a dead letter queue/topic and how should you use it?</span><a class="anchor" href="#what-is-a-dead-letter-queue-topic-and-how-should-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A DLQ (or DLT in Kafka) holds messages that failed after all retries, so one bad message doesn't block or slow the rest.</p>
+<p>Good practice:</p>
+<ul>
+<li>Retry <strong>transient</strong> failures (timeouts, 503s, deadlocks) with exponential back-off and a limit.</li>
+<li>Send <strong>permanent</strong> failures (validation errors, unparseable messages, unknown references) to the DLQ <strong>immediately</strong>.</li>
+<li>Include diagnostic headers: original topic/queue, partition/offset, exception class and message, timestamp, attempt count.</li>
+<li><strong>Alert</strong> when messages land in the DLQ, and have a tool or runbook to inspect, fix and <strong>replay</strong> them.</li>
+<li>Keep the DLQ consumer idempotent too, because replays create duplicates by design.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-design-retries-in-message-consumers">
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you design retries in message consumers?</span><a class="anchor" href="#how-do-you-design-retries-in-message-consumers" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Blocking (in-place) retries</strong> keep ordering but stop the partition or queue while waiting. Use them for short delays (milliseconds to a few seconds).</li>
+<li><strong>Non-blocking retries</strong> (Kafka retry topics, RabbitMQ TTL/delay queues, Solace delayed redelivery) let other messages continue, but retried messages are processed out of order.</li>
+<li>Use <strong>exponential back-off with jitter</strong> so many consumers don't retry at the same moment.</li>
+<li><strong>Classify exceptions</strong> into retryable and non-retryable ones.</li>
+<li>Put a <strong>circuit breaker</strong> around downstream calls. When a dependency is down, <strong>pause the consumer</strong> (Kafka <code>pause()</code>, stop the RabbitMQ container) instead of burning through retries and filling the DLQ.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-handle-out-of-order-events">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do you handle out-of-order events?</span><a class="anchor" href="#how-do-you-handle-out-of-order-events" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Use a <strong>partition key</strong> (Kafka key, Solace partition key, RabbitMQ consistent hashing) so all events for an entity go through one ordered lane.</li>
+<li>Put a <strong>sequence number or version</strong> in each event, and let consumers ignore events older than the current state (or buffer them until the gap is filled).</li>
+<li>Prefer <strong>state-carrying events</strong> ("order is now SHIPPED, version 7") over deltas, so a late event can be detected and discarded safely.</li>
+<li>Use event timestamps from the source, not processing time, when ordering matters for analytics.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-achieve-exactly-once-processing-end-to-end">
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you achieve exactly-once processing end to end?</span><a class="anchor" href="#how-do-you-achieve-exactly-once-processing-end-to-end" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>True exactly-once delivery across systems isn't possible, but you can get <strong>exactly-once effects</strong>:</p>
+<ol type="1">
+<li><strong>Producer</strong>: Kafka idempotent producer (<code>enable.idempotence=true</code>, <code>acks=all</code>), plus the outbox pattern for database-originated events.</li>
+<li><strong>Within Kafka</strong>: transactions for consume-process-produce, with <code>isolation.level=read_committed</code> on consumers.</li>
+<li><strong>Consumer with external side effects</strong>: at-least-once delivery plus <strong>idempotent processing</strong> (dedupe table in the same DB transaction, upserts, or idempotency keys).</li>
+</ol>
+<p>Alternatively, store the consumed <strong>offset in the same database transaction</strong> as the result, and seek to it on startup. Then the offset and the data can never disagree.</p></div>
+</details><details class="qa" id="how-do-you-handle-backpressure-when-consumers-can-t-keep-up">
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you handle backpressure when consumers can&#x27;t keep up?</span><a class="anchor" href="#how-do-you-handle-backpressure-when-consumers-can-t-keep-up" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Pull-based brokers</strong> (Kafka) naturally buffer. Consumers fetch at their own pace, and lag grows instead of the consumer being overwhelmed.</li>
+<li><strong>Push-based brokers</strong> (RabbitMQ, Solace) use <strong>prefetch / window size</strong> to limit unacknowledged messages per consumer.</li>
+<li><strong>Scale out</strong> consumers, up to the partition count in Kafka or the partitions of a Solace partitioned queue.</li>
+<li><strong>Batch</strong> work (bulk database inserts) to raise throughput.</li>
+<li><strong>Pause</strong> consumption when a downstream dependency is saturated, and resume later.</li>
+<li>Monitor <strong>lag / queue depth</strong> and alert before retention limits or disk quotas are reached, otherwise messages can be lost.</li>
+</ul></div>
+</details><details class="qa" id="what-should-you-check-in-an-event-driven-system-before-going-to-produc">
+  <summary><span class="qnum">Q10</span><span class="qtext">What should you check in an event-driven system before going to production?</span><a class="anchor" href="#what-should-you-check-in-an-event-driven-system-before-going-to-produc" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Delivery guarantee chosen per flow (at-least-once by default) and <strong>idempotent consumers</strong> everywhere.</li>
+<li><strong>Outbox</strong> (or CDC) for events produced from database changes.</li>
+<li><strong>Partition keys</strong> chosen for ordering; enough partitions for future scale.</li>
+<li><strong>Retry + DLQ</strong> policy, alerts on DLQ arrivals, and a replay procedure.</li>
+<li><strong>Schema registry</strong> and compatibility rules for event contracts.</li>
+<li>Producer durability settings: <code>acks=all</code>, replication factor 3, <code>min.insync.replicas=2</code> (Kafka); publisher confirms and quorum queues (RabbitMQ); guaranteed messaging (Solace).</li>
+<li><strong>Graceful shutdown</strong> of listeners, so in-flight messages finish and offsets are committed.</li>
+<li><strong>Observability</strong>: lag/queue-depth metrics, tracing headers propagated, correlation IDs in logs.</li>
+<li><strong>Security</strong>: TLS, authentication (SASL/OAuth/certificates) and topic-level ACLs.</li>
+</ul></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="solace.html"><small>Previous</small>Solace PubSub+</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

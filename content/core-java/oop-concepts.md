@@ -5,7 +5,7 @@ order: 2
 
 ## What is polymorphism?
 
-<!-- source: OOPS Concept.docx -->
+<!-- source: OOPS Concept.docx; MyCoreJavaQuestion.doc -->
 
 Polymorphism** gives us the ultimate flexibility in extensibility. The abiltiy to define more than one function with the same name is called Polymorphism. In java,c++ there are two type of polymorphism: compile time polymorphism (overloading) and runtime polymorphism (overriding).
 
@@ -65,6 +65,10 @@ setBook(String title, String publisher,float price){ }  //overloading
 ```java
 }
 ```
+
+**Another way to put it:**
+
+It is the ability of an object to behave differently on different situations for the same message.You can declare a super type variable which is able to refer any subtype at runtime.
 
 ## What is inheritance?
 
@@ -243,7 +247,7 @@ Java Code try{ fIn= new FileInputStream("c:\emp.ser"); in = new ObjectInputStrea
 
 ## What is the purpose of the Runtime class?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 The purpose of the Runtime class is to provide access to the Java runtime system.
 
@@ -255,9 +259,9 @@ The Locale class is used to tailor program output to the conventions of a partic
 
 ## What must a class do to implement an interface?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
-It must provide all of the methods in the interface and identify the interface in its implements clause.
+It must identify the interface in its implements clause. Also it must provide definition for all the methods in the interface otherwise it must be declared abstract.
 
 ## What is an abstract method?
 
@@ -309,7 +313,7 @@ A class does not inherit constructors from any of its superclasses.
 
 ## What is the purpose of the System class?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 The purpose of the System class is to provide access to system resources.
 
@@ -437,9 +441,13 @@ In OOPs programming the unit of program is an object which is nothing but combin
 
 ## What is the difference between constructor and method
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Constructor will be automatically invoked when an object is created whereas method has to be called explicitly.
+
+**Another way to put it:**
+
+A constructor is a member function of a class that is used to create objects of that class. It has the same name as the class itself, has no return type, and is invoked using the new operator. We cannot invoke a constructor directly. A method is an ordinary member function of a class. It has its own name, a return type (which may be void), and is invoked using the dotoperator.
 
 ## What is a cloneable interface and how many methods does it contain
 
@@ -657,3 +665,89 @@ wait(), notify(), notifyAll(), equals(), toString().
 <!-- source: core java interview que...docx -->
 
 Math class is final class and hence cannot be extended
+
+## What are the differences between an abstract class and an interface?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+An abstract class can have concrete method, which is not allowed in an interface. Abstract class can have private or protected methods and variables and only public methods and variables are allowed in interface. We can implement more than one interface , but we can extend only one abstract class. Interfaces provides loose coupling where as abstract class provides tight coupling.
+
+## How can you call a constructor from another constructor?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+By using this() reference.
+
+## How can you call the constructor of super class?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+By using super() syntax.
+
+## What's the difference between normal methods and constructors?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Constructors must have the same name of the class and can not have a return type. They are called only once,  while regular methods can be called whenever required.A constructor for single instance is executed only once.
+
+## How can we call a method or variable of the super class from child class?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+We can use super.method() or super.variable syntax for this purpose.
+
+## If you are overriding equals() method of a class, what other methods you might need to override?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+hashCode
+
+## What is an abstract class?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+An abstract class is an incomplete class. It is declared with the modifier abstract. We cannot create objects of the abstract class. It is used to specify a common behavioral protocol for all its child classes.It can’t be declared final.
+
+## What is constructor chaining?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+When a constructor of a class is executed it will automatically call the default constructor of the super class (if no explicit call to any of the super class constructor) till the root of the hierarchy.
+
+## Why we cannot override static methods?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Static means they are associated with a class. In static methods , the binding mechanism is static binding. So it must be available at the compile time.
+
+## When does a compiler supplies a default constructor for a class?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+If there is no other constructor exist in a class, the compiler will supply a default constructor.
+
+## What are the restrictions placed on overriding a method?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The overridden method have the exact signature of the super class method, including the return type. The access specified cannot be less restrictive than the super class method. We cannot throw any new exceptions in overridden method.
+
+## What are the restrictions placed on overloading a method?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Overloading methods must differ in their parameter list, or number of parameters.
+
+## What is a class, member and local variable?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Variables declared within a method are local variables. Variables declared within the class are member variables.  Variables declared within the class with static modifier are class variables
+
+** **
+
+## What are the drawbacks of inheritance?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Since inheritance inherits everything from the super class and interface, it may make the subclass too clustering and sometimes error-prone when dynamic overriding or dynamic overloading in some situation. In addition, the inheritance may make peers hardly understand your code if they don't know how your super-class acts.

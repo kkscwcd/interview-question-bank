@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inner Classes – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="32 Inner Classes interview questions with answers (Core Java).">
+<meta name="description" content="34 Inner Classes interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,17 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
-<li><a href="../core-java/inner-classes.html" class="active" aria-current="page">Inner Classes<span class="count">32</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html" class="active" aria-current="page">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,7 +49,26 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
 </ul></details>
 <details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
@@ -62,7 +81,7 @@
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Inner Classes</nav>
 <div class="page-head">
-  <div><h1>Inner Classes</h1><p class="muted">32 questions · Core Java</p></div>
+  <div><h1>Inner Classes</h1><p class="muted">34 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
@@ -86,7 +105,9 @@
 <p><strong>Member Classes</strong> - a member class is also defined as a member of a class. Unlike the static variety, the member class is instance specific and has access to any and all methods and members, even the parent's this reference.</p>
 <p><strong>Local Classes</strong> - Local Classes declared within a block of code and these classes are visible only within the block.</p>
 <p><strong>Anonymous Classes</strong> - These type of classes does not have any name and its like a local class</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Java Anonymous <span class="bu">Class</span> Example <span class="kw">public</span> <span class="kw">class</span> SomeGUI <span class="kw">extends</span> <span class="bu">JFrame</span> <span class="op">{</span> <span class="kw">...</span> button member declarations <span class="kw">...</span> <span class="kw">protected</span> <span class="dt">void</span> <span class="fu">buildGUI</span><span class="op">()</span> <span class="op">{</span> button1 <span class="op">=</span> <span class="kw">new</span> <span class="bu">JButton</span><span class="op">();</span> button2 <span class="op">=</span> <span class="kw">new</span> <span class="bu">JButton</span><span class="op">();</span> <span class="kw">...</span> button1<span class="op">.</span><span class="fu">addActionListener</span><span class="op">(</span> <span class="kw">new</span> java<span class="op">.</span><span class="fu">awt</span><span class="op">.</span><span class="fu">event</span><span class="op">.</span><span class="fu">ActionListener</span><span class="op">()</span> <span class="op">&lt;------</span> Anonymous <span class="bu">Class</span> <span class="op">{</span> <span class="kw">public</span> <span class="dt">void</span> <span class="fu">actionPerformed</span><span class="op">(</span>java<span class="op">.</span><span class="fu">awt</span><span class="op">.</span><span class="fu">event</span><span class="op">.</span><span class="fu">ActionEvent</span> e<span class="op">)</span> <span class="op">{</span> <span class="co">// do something } } );</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Java Anonymous <span class="bu">Class</span> Example <span class="kw">public</span> <span class="kw">class</span> SomeGUI <span class="kw">extends</span> <span class="bu">JFrame</span> <span class="op">{</span> <span class="kw">...</span> button member declarations <span class="kw">...</span> <span class="kw">protected</span> <span class="dt">void</span> <span class="fu">buildGUI</span><span class="op">()</span> <span class="op">{</span> button1 <span class="op">=</span> <span class="kw">new</span> <span class="bu">JButton</span><span class="op">();</span> button2 <span class="op">=</span> <span class="kw">new</span> <span class="bu">JButton</span><span class="op">();</span> <span class="kw">...</span> button1<span class="op">.</span><span class="fu">addActionListener</span><span class="op">(</span> <span class="kw">new</span> java<span class="op">.</span><span class="fu">awt</span><span class="op">.</span><span class="fu">event</span><span class="op">.</span><span class="fu">ActionListener</span><span class="op">()</span> <span class="op">&lt;------</span> Anonymous <span class="bu">Class</span> <span class="op">{</span> <span class="kw">public</span> <span class="dt">void</span> <span class="fu">actionPerformed</span><span class="op">(</span>java<span class="op">.</span><span class="fu">awt</span><span class="op">.</span><span class="fu">event</span><span class="op">.</span><span class="fu">ActionEvent</span> e<span class="op">)</span> <span class="op">{</span> <span class="co">// do something } } );</span></span></code></pre></div>
+<p><strong>Another way to put it:</strong></p>
+<p>There are mainly four types available. They are Member classes, Nested top-level classes, Local classes, Anonymous classes</p></div>
 </details><details class="qa" id="what-is-static-member-class">
   <summary><span class="qnum">Q3</span><span class="qtext">What is static member class?</span><a class="anchor" href="#what-is-static-member-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A static member class behaves much like an ordinary top-level class, except that it can access the static members of the class that contains it. The static nested class can be accessed as the other static members of the enclosing class without having an instance of the outer class. The static class can contain non-static and static members and methods.</p>
@@ -189,11 +210,10 @@ e.g.</li>
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>                               <span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>“Doing something in the Anonymous class”<span class="op">);</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                     <span class="op">}</span></span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>            <span class="op">};</span></span></code></pre></div>
-<p>Here anon is the reference which is of type superClass which is the class extended by the anonymous class i.e. superclass of the anonymous class. The method doSomething() is the super class method overridden by the anonymous class.</p>
-<ol start="2" type="1">
-<li><strong>Plain old anonymous class type two</strong> –</li>
-</ol>
-<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> Eatable<span class="op">{</span></span>
+<p>Here anon is the reference which is of type superClass which is the class extended by the anonymous class i.e. superclass of the anonymous class. The method doSomething() is the super class method overridden by the anonymous class.</p></div>
+</details><details class="qa" id="plain-old-anonymous-class-type-two">
+  <summary><span class="qnum">Q9</span><span class="qtext">Plain old anonymous class type two –</span><a class="anchor" href="#plain-old-anonymous-class-type-two" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> Eatable<span class="op">{</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>       <span class="kw">public</span> <span class="dt">void</span> <span class="fu">prepareSweets</span><span class="op">();</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a> <span class="op">}</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> serveMeal<span class="op">{</span></span>
@@ -223,7 +243,7 @@ e.g.</li>
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a> <span class="op">}</span></span></code></pre></div>
 <p>Anonymous class is defined as the argument of the method getTheBeautifilCar(), this anonymous class is the implementer of the interface Vehicle. The method of class Car getTheBeautifilCar() expects the argument as an object of type Vehicle. So first we create an object of Car referenced by the variable ‘c’. On this object of Car we call the method getTheBeautifilCar() and in the argument we create an anonymous class in place which is the implementer of interface Vehicle hence of type Vehicle.</p></div>
 </details><details class="qa" id="if-you-compile-a-file-containing-inner-class-how-many-class-files-are">
-  <summary><span class="qnum">Q9</span><span class="qtext">If you compile a file containing inner class how many .class files are created and what are all of them accessible in usual way?</span><a class="anchor" href="#if-you-compile-a-file-containing-inner-class-how-many-class-files-are" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q10</span><span class="qtext">If you compile a file containing inner class how many .class files are created and what are all of them accessible in usual way?</span><a class="anchor" href="#if-you-compile-a-file-containing-inner-class-how-many-class-files-are" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If a inner class enclosed with an outer class is compiled then one .class file for each inner class an a .class file for the outer class is created. e.g.</p>
 <div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EnclosingOuter <span class="op">{</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">class</span> Inner<span class="op">{</span> <span class="op">}</span></span>
@@ -236,7 +256,7 @@ EnclosingOuter$Inner.class</strong></em><br />
 will be created. Though a separate inner class file is generated, the inner class file is not accessible in the usual way like,<br />
 % java EnclosingOuter$Inner</p></div>
 </details><details class="qa" id="how-to-access-the-inner-class-from-code-within-the-outer-class">
-  <summary><span class="qnum">Q10</span><span class="qtext">How to access the inner class from code within the outer class?</span><a class="anchor" href="#how-to-access-the-inner-class-from-code-within-the-outer-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q11</span><span class="qtext">How to access the inner class from code within the outer class?</span><a class="anchor" href="#how-to-access-the-inner-class-from-code-within-the-outer-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The inner class is instantiated only through the outer class instance.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EnclosingOuter <span class="op">{</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">int</span> noInnerClass <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
@@ -249,7 +269,7 @@ will be created. Though a separate inner class file is generated, the inner clas
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Here the method getNoOfInnerClasses() is called on the outer class’s instance through this outer class instance the inner class instance in is created.</p></div>
 </details><details class="qa" id="how-to-create-an-inner-class-instance-from-outside-the-outer-class-ins">
-  <summary><span class="qnum">Q11</span><span class="qtext">How to create an inner class instance from outside the outer class instance code?</span><a class="anchor" href="#how-to-create-an-inner-class-instance-from-outside-the-outer-class-ins" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q12</span><span class="qtext">How to create an inner class instance from outside the outer class instance code?</span><a class="anchor" href="#how-to-create-an-inner-class-instance-from-outside-the-outer-class-ins" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>To create an instance of the inner class you must have the instance of its enclosing class**.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>e<span class="op">.</span><span class="fu">g</span><span class="op">.</span> <span class="fu">class</span> EnclosingOuter <span class="op">{</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Inner<span class="op">{</span> <span class="op">}</span></span>
@@ -262,7 +282,7 @@ will be created. Though a separate inner class file is generated, the inner clas
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span>) <span class="kw">class</span> OtherThanOuter<span class="op">{</span></span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>EnclosingOuter<span class="op">.</span><span class="fu">Inner</span> out <span class="op">=</span> <span class="kw">new</span> EnclosingOuter<span class="op">.</span><span class="fu">Inner</span> <span class="op">();</span> <span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="how-to-refer-to-the-outer-this-i-e-outer-class-s-current-instance-from">
-  <summary><span class="qnum">Q12</span><span class="qtext">How to refer to the outer this i.e. outer class’s current instance from inside the inner class?</span><a class="anchor" href="#how-to-refer-to-the-outer-this-i-e-outer-class-s-current-instance-from" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q13</span><span class="qtext">How to refer to the outer this i.e. outer class’s current instance from inside the inner class?</span><a class="anchor" href="#how-to-refer-to-the-outer-this-i-e-outer-class-s-current-instance-from" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The outer this reference i.e. the outer class’ current instance’ reference can be <strong>refered using ‘OuterClassName.this’.</strong> E.g</p>
 <div class="sourceCode" id="cb17"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a> <span class="kw">class</span> EnclosingOuter <span class="op">{</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>           <span class="kw">class</span> Inner<span class="op">{</span></span>
@@ -272,7 +292,7 @@ will be created. Though a separate inner class file is generated, the inner clas
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><em><strong>To refer the inner class reference from within the inner class use this.</strong></em></p></div>
 </details><details class="qa" id="which-modifiers-can-be-applied-to-the-inner-class">
-  <summary><span class="qnum">Q13</span><span class="qtext">Which modifiers can be applied to the inner class?</span><a class="anchor" href="#which-modifiers-can-be-applied-to-the-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q14</span><span class="qtext">Which modifiers can be applied to the inner class?</span><a class="anchor" href="#which-modifiers-can-be-applied-to-the-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Following are modifiers that can be applied to the inner:<br />
 public<br />
 private<br />
@@ -282,20 +302,20 @@ protected<br />
 strictfp<br />
 static – turns the inner class into static nested class.</p></div>
 </details><details class="qa" id="can-the-method-local-inner-class-object-access-method-s-local-variable">
-  <summary><span class="qnum">Q14</span><span class="qtext">Can the method local inner class object access method’s local variables?</span><a class="anchor" href="#can-the-method-local-inner-class-object-access-method-s-local-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q15</span><span class="qtext">Can the method local inner class object access method’s local variables?</span><a class="anchor" href="#can-the-method-local-inner-class-object-access-method-s-local-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No, a method local inner class object can not access the method local variable.<br />
 <strong>Reason</strong>: The local variables are not guaranteed to live as long as the local inner class object. The method local variable live on stack and exist only till the method lives, their scope is limited only code inside the method they are declared in. But the local inner class object created within the method lives on heap and it may exist even after the method ends if in case the reference of this local inner class is passed into some other code and is stored in an instance variable. So we can not be sure that the local variables will live till the method local inner class object lives, therefore the method local inner class object can not access the method local variable. To access the method local variables, the variable has to be declared as final.</p></div>
 </details><details class="qa" id="can-a-method-local-inner-class-access-the-local-final-variables-why">
-  <summary><span class="qnum">Q15</span><span class="qtext">Can a method local inner class access the local final variables?Why?</span><a class="anchor" href="#can-a-method-local-inner-class-access-the-local-final-variables-why" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q16</span><span class="qtext">Can a method local inner class access the local final variables?Why?</span><a class="anchor" href="#can-a-method-local-inner-class-access-the-local-final-variables-why" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes. Because the final variables are stored on heap and they live as long as the method local inner class object may live.</p></div>
 </details><details class="qa" id="which-modifiers-can-be-applied-to-the-method-local-inner-class">
-  <summary><span class="qnum">Q16</span><span class="qtext">Which modifiers can be applied to the method local inner class?</span><a class="anchor" href="#which-modifiers-can-be-applied-to-the-method-local-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q17</span><span class="qtext">Which modifiers can be applied to the method local inner class?</span><a class="anchor" href="#which-modifiers-can-be-applied-to-the-method-local-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Only abstract or final keyword isallowed.</p></div>
 </details><details class="qa" id="can-a-local-class-declared-inside-a-static-method-have-access-to-the-i">
-  <summary><span class="qnum">Q17</span><span class="qtext">Can a local class declared inside a static method have access to the instance members of the outer class?</span><a class="anchor" href="#can-a-local-class-declared-inside-a-static-method-have-access-to-the-i" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q18</span><span class="qtext">Can a local class declared inside a static method have access to the instance members of the outer class?</span><a class="anchor" href="#can-a-local-class-declared-inside-a-static-method-have-access-to-the-i" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No. There is no this reference available in the static method .The static method class can not have access to any members of the outer class other than static members.</p></div>
 </details><details class="qa" id="can-a-method-which-is-not-in-the-definition-of-the-superclass-of-an-an">
-  <summary><span class="qnum">Q18</span><span class="qtext">Can a method which is not in the definition of the superclass of an anonymous class be invoked on that anonymous class reference?</span><a class="anchor" href="#can-a-method-which-is-not-in-the-definition-of-the-superclass-of-an-an" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q19</span><span class="qtext">Can a method which is not in the definition of the superclass of an anonymous class be invoked on that anonymous class reference?</span><a class="anchor" href="#can-a-method-which-is-not-in-the-definition-of-the-superclass-of-an-an" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No. Compilation will fail.As the reference variable type of the anonymous class will be of superclass which will not know of any method defined inside the anonymous class the compilation will fail.</p>
 <div class="sourceCode" id="cb18"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>e<span class="op">.</span><span class="fu">g</span><span class="op">.</span> <span class="fu">class</span> SuperClass<span class="op">{</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>             <span class="dt">void</span> <span class="fu">doSomething</span><span class="op">()</span> <span class="op">{</span></span>
@@ -317,49 +337,52 @@ static – turns the inner class into static nested class.</p></div>
 <span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>The above code does not compile as the superClass does not know about the anonymous class method doStuff().</p></div>
 </details><details class="qa" id="can-an-anonymous-class-define-method-of-its-own">
-  <summary><span class="qnum">Q19</span><span class="qtext">Can an anonymous class define method of its own?</span><a class="anchor" href="#can-an-anonymous-class-define-method-of-its-own" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q20</span><span class="qtext">Can an anonymous class define method of its own?</span><a class="anchor" href="#can-an-anonymous-class-define-method-of-its-own" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes. But there will be no way by which the methods defined in the anonymous class which are not present in its superclass be invoked. As only those methods which are defined in the suprclass which the anonymous class extends be invoked defining the methods in the anonymous class will be of no use.</p></div>
 </details><details class="qa" id="can-an-anonymous-class-implement-multiple-interfaces-directly">
-  <summary><span class="qnum">Q20</span><span class="qtext">Can an anonymous class implement multiple interfaces directly?</span><a class="anchor" href="#can-an-anonymous-class-implement-multiple-interfaces-directly" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q21</span><span class="qtext">Can an anonymous class implement multiple interfaces directly?</span><a class="anchor" href="#can-an-anonymous-class-implement-multiple-interfaces-directly" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No. An anonymous class can implement only one interface. If the anonymous class is extending a class then it becomes the implementer of all the interfaces implemented by its superclass automatically.</p></div>
 </details><details class="qa" id="can-an-anonymous-class-implement-an-interface-and-also-extend-a-class">
-  <summary><span class="qnum">Q21</span><span class="qtext">Can an anonymous class implement an interface and also extend a class at the same time?</span><a class="anchor" href="#can-an-anonymous-class-implement-an-interface-and-also-extend-a-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q22</span><span class="qtext">Can an anonymous class implement an interface and also extend a class at the same time?</span><a class="anchor" href="#can-an-anonymous-class-implement-an-interface-and-also-extend-a-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No. An anonymous class can either extend a class or implement a single interface. If the anonymous class is extending a class then it becomes the implementer of all the interfaces implemented by its superclass automatically.</p></div>
 </details><details class="qa" id="can-an-inner-class-declared-inside-of-a-method-access-local-variables">
-  <summary><span class="qnum">Q22</span><span class="qtext">Can an inner class declared inside of a method access local variables of this method?</span><a class="anchor" href="#can-an-inner-class-declared-inside-of-a-method-access-local-variables" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q23</span><span class="qtext">Can an inner class declared inside of a method access local variables of this method?</span><a class="anchor" href="#can-an-inner-class-declared-inside-of-a-method-access-local-variables" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It's possible if these variables are final.</p></div>
 </details><details class="qa" id="what-modifiers-may-be-used-with-an-inner-class-that-is-a-member-of-an">
-  <summary><span class="qnum">Q23</span><span class="qtext">What modifiers may be used with an inner class that is a member of an outer class?</span><a class="anchor" href="#what-modifiers-may-be-used-with-an-inner-class-that-is-a-member-of-an" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q24</span><span class="qtext">What modifiers may be used with an inner class that is a member of an outer class?</span><a class="anchor" href="#what-modifiers-may-be-used-with-an-inner-class-that-is-a-member-of-an" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A (non-local) inner class may be declared as public, protected, private, static, final, or abstract.</p></div>
 </details><details class="qa" id="can-an-anonymous-class-be-declared-as-implementing-an-interface-and-ex">
-  <summary><span class="qnum">Q24</span><span class="qtext">Can an anonymous class be declared as implementing an interface and extending a class?</span><a class="anchor" href="#can-an-anonymous-class-be-declared-as-implementing-an-interface-and-ex" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q25</span><span class="qtext">Can an anonymous class be declared as implementing an interface and extending a class?</span><a class="anchor" href="#can-an-anonymous-class-be-declared-as-implementing-an-interface-and-ex" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An anonymous class may implement an interface or extend a superclass, but may not be declared to do both.</p></div>
 </details><details class="qa" id="what-is-the-difference-between-a-static-and-a-non-static-inner-class">
-  <summary><span class="qnum">Q25</span><span class="qtext">What is the difference between a static and a non-static inner class?</span><a class="anchor" href="#what-is-the-difference-between-a-static-and-a-non-static-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q26</span><span class="qtext">What is the difference between a static and a non-static inner class?</span><a class="anchor" href="#what-is-the-difference-between-a-static-and-a-non-static-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A non-static inner class may have object instances that are associated with instances of the class's outer class. A static inner class does not have any object instances.</p></div>
 </details><details class="qa" id="what-modifiers-can-be-used-with-a-local-inner-class">
-  <summary><span class="qnum">Q26</span><span class="qtext">What modifiers can be used with a local inner class?</span><a class="anchor" href="#what-modifiers-can-be-used-with-a-local-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q27</span><span class="qtext">What modifiers can be used with a local inner class?</span><a class="anchor" href="#what-modifiers-can-be-used-with-a-local-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A local inner class may be final or abstract.</p></div>
 </details><details class="qa" id="how-will-you-reference-the-inner-class">
-  <summary><span class="qnum">Q27</span><span class="qtext">How will you reference the inner class</span><a class="anchor" href="#how-will-you-reference-the-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q28</span><span class="qtext">How will you reference the inner class</span><a class="anchor" href="#how-will-you-reference-the-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>To reference it you will have to use OuterClass$InnerClass</p></div>
 </details><details class="qa" id="can-objects-that-are-instances-of-inner-class-access-the-members-of-th">
-  <summary><span class="qnum">Q28</span><span class="qtext">Can objects that are instances of inner class access the members of the outer class</span><a class="anchor" href="#can-objects-that-are-instances-of-inner-class-access-the-members-of-th" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q29</span><span class="qtext">Can objects that are instances of inner class access the members of the outer class</span><a class="anchor" href="#can-objects-that-are-instances-of-inner-class-access-the-members-of-th" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes they can access the members of the outer class</p></div>
 </details><details class="qa" id="can-inner-classes-be-static">
-  <summary><span class="qnum">Q29</span><span class="qtext">Can inner classes be static</span><a class="anchor" href="#can-inner-classes-be-static" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q30</span><span class="qtext">Can inner classes be static</span><a class="anchor" href="#can-inner-classes-be-static" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes inner classes can be static, but they cannot access the non static data of the outer classes, though they can access the static data</p></div>
 </details><details class="qa" id="can-an-inner-class-be-defined-inside-a-method">
-  <summary><span class="qnum">Q30</span><span class="qtext">Can an inner class be defined inside a method</span><a class="anchor" href="#can-an-inner-class-be-defined-inside-a-method" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q31</span><span class="qtext">Can an inner class be defined inside a method</span><a class="anchor" href="#can-an-inner-class-be-defined-inside-a-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes it can be defined inside a method and it can access data of the enclosing methods or a formal parameter if it is final</p></div>
 </details><details class="qa" id="what-is-an-anonymous-class">
-  <summary><span class="qnum">Q31</span><span class="qtext">What is an anonymous class</span><a class="anchor" href="#what-is-an-anonymous-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q32</span><span class="qtext">What is an anonymous class</span><a class="anchor" href="#what-is-an-anonymous-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Some classes defined inside a method do not need a name, such classes are called anonymous classes</p></div>
 </details><details class="qa" id="what-are-the-rules-of-anonymous-class">
-  <summary><span class="qnum">Q32</span><span class="qtext">What are the rules of anonymous class</span><a class="anchor" href="#what-are-the-rules-of-anonymous-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <summary><span class="qnum">Q33</span><span class="qtext">What are the rules of anonymous class</span><a class="anchor" href="#what-are-the-rules-of-anonymous-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb19"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>The <span class="kw">class</span> is instantiated and declared in the same place The declaration and instantiation takes the form <span class="kw">new</span> <span class="fu">Xxxx</span> <span class="op">()</span> <span class="op">{</span><span class="co">// body}</span></span></code></pre></div>
 <p>Where Xxxx is an interface name. An anonymous class cannot have a constructor. Since you do not specify a name for the class, you cannot use that name to specify a constructor</p>
 <h3 id="threads">Threads</h3></div>
+</details><details class="qa" id="what-is-the-difference-between-static-and-non-static-inner-class">
+  <summary><span class="qnum">Q34</span><span class="qtext">What is the difference between static and non static inner class?</span><a class="anchor" href="#what-is-the-difference-between-static-and-non-static-inner-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A non-static inner class can have an object instances that are associated with instances of the class's outer class. A static inner class can not have any object instances.</p></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="serialization.html"><small>Previous</small>Serialization</a><a class="next" href="jvm-memory.html"><small>Next</small>JVM, Class Loading &amp; Memory</a></nav>

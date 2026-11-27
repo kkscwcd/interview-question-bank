@@ -295,7 +295,7 @@ All tasks must implement the run() method, whether they are a subclass ofThread 
 
 ## What are synchronized methods and synchronized statements?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Synchronized methods are methods that are used to control access to an object. A thread only executes a synchronized method after it has acquired the lock for the method's object or class. Synchronized statements are similar to synchronized methods. A synchronized statement can only be executed after a thread has acquired the lock for the object or class referenced in the synchronized statement.
 
@@ -364,7 +364,7 @@ The preferred way will be to use Interface Runnable, because by subclassing the 
 
 ## What are the different states of the thread
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 They are as follows:
 
@@ -373,11 +373,19 @@ Various waiting states : Waiting, Sleeping, Suspended and Bloacked
 Ready : Waiting only for the CPU  
 Dead : All done
 
+**Another way to put it:**
+
+The different thread states are born,runnable,running,wait/block,dead
+
 ## What is Thread priority
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Every thread has a priority, the higher priorit thread gets preference over the lower priority thread by the thread scheduler
+
+**Another way to put it:**
+
+Thread Priority is an integer value that identifies the relative order in which it should be executed with respect to others. The thread priority values ranging from 1- 10 and the default value is 5. But if a thread have higher priority doesn't means that it will execute first. The thread scheduling depends on the OS.
 
 ## What is the default priority of the thread
 
@@ -445,3 +453,63 @@ The thread that was notified ust reacquire the monitors locl before it can proce
 You cannot specify which thread is to be notified, hence it is always better to call notifyAll() method
 
 ### java.lang & java.util Packages
+
+## What is the difference between notify and notifyAll method?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+notify wakes up a single thread that is waiting for object's monitor. If any threads are waiting on this object, one of them is chosen to be awakened. The choice is arbitrary and occurs at the discretion of the implementation. notifyAll Wakes up all threads that are waiting on this object's monitor. A thread waits on an object's monitor by calling one of the wait methods.
+
+## What does wait method do?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+It causes current thread to wait until either another thread invokes notify or notifyAll method of the current object, or a specified amount of time has elapsed.
+
+## What are the different ways in which a thread can enter into waiting state?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+There are three ways for a thread to enter into waiting state. By invoking its sleep() method, by blocking on I/O, by unsuccessfully attempting to acquire an object's lock, or by invoking an object's wait() method.
+
+## How can we create a thread?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A thread can be created by extending Thread class or by implementing Runnable interface. Then we need to override the method public void run().
+
+## What is deadlock?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A Deadlock is a situation when two threads are waiting on each other to release a resource. Each thread waiting for a resource which is held by the other waiting thread.
+
+## What is the difference between creating a thread by extending Thread class and by implementing Runnable interface? Which one should prefer?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+When creating a thread by extending the Thread class, it is not mandatory to override the run method (If we are not overriding the run method , it is useless), because Thread class have already given a default implementation for run method. But if we are implementing Runnable , it is mandatory to override the run method. The preferred way to create a thread is by implementing Runnable interface, because it give loose coupling.
+
+## What is daemon thread?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Theards which are running on the background are called deamon threads. daemon thread is a thread which doesn't give any chance to run other threads once it enters into the run state it doesn't give any chance to run other threads. Normally it will run forever, but when all other non-daemon threads are dead, daemon thread will be killed by JVM
+
+## What is a green thread?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Native threads can switch between threads preemptively. Green threads switch only when control is explicitly given up by a thread ( Thread.yield(), Object.wait(), etc.) or a thread performs a blocking operation (read(), etc.). On multi-CPU machines, native threads can run more than one thread simultaneously by assigning different threads to different CPUs. Green threads run on only one CPU. Native threads create the appearance that many Java processes are running: each thread takes up its own entry in the process table. One clue that these are all threads of the same process is that the memory size is identical for all the threads - they are all using the same memory. The process table is not infinitely large, and processes can only create a limited number of threads before running out of system resources or hitting configured limits.
+
+## What is volatile variable?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A volatile variable is not allowed to have a local copy of a variable that is different from the value currently held in "main" memory. Volatile modifier requests the JVM to always access the shared copy of the variable so the its most current value is always read.
+
+## How would you implement a thread pool?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The ThreadPool class is a generic implementation of a thread pool, which takes the following input   Size of the pool to be constructed and name of the class which implements Runnable (which has a visible default constructor) and constructs a thread pool with active threads that are waiting for activation. once the threads have finished processing they come back and wait once again in the pool.

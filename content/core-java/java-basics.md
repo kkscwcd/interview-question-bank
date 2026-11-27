@@ -5,9 +5,13 @@ order: 1
 
 ## Explain the usage of Java packages.
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 This is a way to organize files when a project consists of multiple modules. It also helps resolve naming conflicts when different packages have classes with the same names. Packages access level also allows you to protect data from being used by the non-authorized classes.
+
+**Another way to put it:**
+
+Packages are a way to organize files in java when a project consists of more than one module. It helps in resolving name conflicts when different modules have classes with the same names.
 
 ## What comes to mind when you hear about a young generation in Java?
 
@@ -310,7 +314,7 @@ Under preemptive scheduling, the highest priority task executes until it enters 
 
 ## What is a native method?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 A native method is a method that is implemented in a language other than Java.
 
@@ -378,7 +382,7 @@ Yes, a double value can be cast to a byte.
 
 ## What is the difference between a break statement and a continue statement?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 A break statement results in the termination of the statement to which it applies (switch, for, do, or while). A continue statement is used to end the current loop iteration and return control to the loop statement.
 
@@ -481,7 +485,7 @@ The non-Unicode letter characters \$ and \_ may appear as the first character of
 
 ## What is casting?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 There are two types of casting, casting between primitive numeric types and casting between object references. Casting between numeric types is used to convert larger values, such as double values, to smaller values, such as byte values. Casting between object references is used to refer to an object by a compatible class, interface, or array type reference.
 
@@ -541,7 +545,7 @@ A compilation unit is a Java source code file.
 
 ## What is numeric promotion?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Numeric promotion is the conversion of a smaller numeric type to a larger numeric type, so that integer and floating-point operations may take place. In numerical promotion, byte, char, and short values are converted to int values. The int values are also converted to long values, if necessary. The long and float values are converted to double values, as required.
 
@@ -559,9 +563,9 @@ A statement block is used to organize a sequence of statements as a single state
 
 ## What is the difference between an if statement and a switch statement?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
-The if statement is used to select among two alternatives. It uses a boolean expression to decide which alternative should be executed. The switch statement is used to select among multiple alternatives. It uses an int expression to determine which alternative should be executed.
+If statement is used to select from two alternatives. It uses a boolean expression to decide which alternative should be executed. The expression in if must be a boolean value.  The switch statement is used to select from multiple alternatives.  The case values must be promoted to an  to int value.
 
 ## Why do we need public static void main(String args[]) method in Java
 
@@ -862,13 +866,95 @@ Object class is the ancestor of all the java classes
 
 ## What is the difference between “= =” and “equals()”
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 “= =” does shallow comparison, It retuns true if the two object points to the same address in the memory, i.e if the same the same reference  
 “equals()” does deep comparison, it checks if the values of the data in the object are same
+
+**Another way to put it:**
+
+The equals method can be considered to perform a deep comparison of the value of an object, whereas the == operator performs a shallow comparison.  If we are not overriding the equals method both will give the same result. == will is used to compare the object references. It is used to check whether two objects are points to the same reference.
 
 ## Tell me something about Arrays
 
 <!-- source: core java interview que...docx -->
 
 Arrays are fast to access, but are inefficient if the number of elements grow and if you have to insert or delete an element
+
+## What is a the difference between System.err and System.out
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+We can redirect System.out to another file but we cannot redirect System.err stream
+
+## What is static?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+static means one per class.  static variables are created when the class loads. They are associated with the class.  In order to access a static we don't need objects. We can directly access static methods and variable by calling classname.variablename.
+
+## What is the difference between static and non static variables?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A static variable is associated with the class as a whole rather than with specific instances of a class. There will be only one value for static variable for all instances of that class.  Non-static variables take on unique values with each object instance.
+
+## What is the difference between the prefix and postfix forms of the ++ operator?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The prefix form first performs the increment operation and then returns the value of the increment operation. The postfix form first returns the current value of the expression and then performs the increment operation on that value.
+
+## What is final?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A final is a keyword in java. If final keyword is applied to a variable, then the variable will become a constant. If it applied to method, sub classes cannot override the method. If final keyword is applied to a class we cannot extend from that class.
+
+## Why java is said to be pass-by-value?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+When assigning an object to a variable, we are actually assigning the memory address of that object to the variable. So the value passed is actually the memory location of the object. This results in object aliasing, meaning you can have many variables referring to the same object on the heap.
+
+## What is JIT?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+JIT stands for Just In Time compiler. It compiles java byte code to native code.
+
+## What is a Dictionary?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Dictionary is a parent class for any class that maps keys to values., In a dictionary every key is associated with at most one value.
+
+## What is static initializer block? What is its use?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A static initializer block is a block of code that declares with the static keyword. It normally contains the block of code that must execute at the time of class loading. The static initializer block will execute only once at the time of loading the class only.
+
+## What is the security mechnaism used in java?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Java uses sand box security model.
+
+## What is sandbox?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A sandbox is a security mechanism for safely running programs. The sandbox typically provides a tightly-controlled set of resources for guest programs to run in, such as scratch space on disk and memory.
+
+## What are the differences between JIT and HotSpot?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The Hotspot VM is a collection of techniques, the most important of which is called adaptive optimization. The original JVMs interpreted byte codes one at a time. Second-generation JVMs added a JIT compiler, which compiles each method to native code upon first execution, then executes the native code. Thereafter, whenever the method is called, the native code is executed. The adaptive optimization technique used by Hotspot is a hybrid approach, one that combines byte code interpretation and run-time compilation to native code. Hotspot, unlike a regular JIT compiling VM, doesn't do "premature optimization"
+
+## What is the use of assert keyword
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Assert keyword validates certain expressions. It replaces the if block effectively and throws an AssertionError on failure. The assert keyword should be used only for critical arguments (means without that the method does nothing).

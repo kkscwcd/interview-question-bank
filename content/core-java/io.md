@@ -45,7 +45,7 @@ The ObjectInputStream class supports the reading of objects from input streams.
 
 ## What an I/O filter?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 An I/O filter is an object that reads from one stream and writes to another, usually altering the data in some way as it is passed from one stream to another.
 
@@ -60,3 +60,29 @@ The File class encapsulates the files and directories of the local file system. 
 <!-- source: core java interview que...docx -->
 
 An object must implement the Serializable or Externalizable interface before it can be written to a stream as an object.
+
+## What is the difference between readers and streams?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Readers are character oriented where streams are byte oriented.  The readers are having full support for Unicode data.
+
+## What is the difference between RandomAccessFile and File?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The File class contains information  the files and directories of the local file system. The RandomAccessFile class contains  the methods needed to directly access data contained in any part of a file.
+
+## What is JAR file?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+JAR stands for Java Archive. This is a file format that enables you to bundle multiple files into a single archive file.  A jar file will contains a manifest.mf file inside META-INF folder that describes the version and other features of jar file.
+
+## What is a stream and what are the types of Streams and classes of the Streams?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A stream is a flow of data from one direction to another. . There are two types of Streams Byte Streams: Provide a convenient means for handling input and output of bytes.  And Character Streams: Provide a convenient means for handling input & output of characters.
+
+KundanKumarSingh founder of www.javagiant.9k.com Page  PAGE   \\ MERGEFORMAT 3

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event-Driven Fundamentals – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
+<meta name="description" content="10 Event-Driven Fundamentals interview questions with answers (Event-Driven &amp; Messaging).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html" class="active" aria-current="page">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Event-Driven Fundamentals</nav>
+<div class="page-head">
+  <div><h1>Event-Driven Fundamentals</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-event-driven-architecture-and-why-use-it">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is event-driven architecture and why use it?</span><a class="anchor" href="#what-is-event-driven-architecture-and-why-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In an event-driven architecture, services communicate by <strong>publishing events</strong> ("OrderPlaced", "PaymentFailed") to a broker instead of calling each other directly. Interested services <strong>subscribe</strong> and react on their own schedule.</p>
+<p>Benefits:</p>
+<ul>
+<li><strong>Loose coupling</strong>: the producer doesn't know who consumes the event, so you can add consumers without changing it.</li>
+<li><strong>Resilience</strong>: if a consumer is down, events wait in the broker and are processed when it comes back.</li>
+<li><strong>Scalability</strong>: consumers scale independently and absorb traffic spikes.</li>
+<li><strong>Audit and replay</strong>: with a log-based broker like Kafka you can replay history.</li>
+</ul>
+<p>Trade-offs: eventual consistency, harder debugging and tracing, duplicate and out-of-order messages, and the need for schema management.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-message-queue-and-a-publish-subscribe">
+  <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between a message queue and a publish/subscribe topic?</span><a class="anchor" href="#what-is-the-difference-between-a-message-queue-and-a-publish-subscribe" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Queue (point-to-point)</strong>: each message is delivered to <strong>one</strong> consumer. Several consumers on the same queue share the work (competing consumers). Example: an <code>email-jobs</code> queue.</li>
+<li><strong>Topic (publish/subscribe)</strong>: each message is delivered to <strong>every</strong> subscriber. Example: <code>order.placed</code> read by billing, shipping and analytics.</li>
+</ul>
+<p>Brokers combine both. In Kafka, each <strong>consumer group</strong> gets every message (pub/sub between groups), while consumers inside one group share partitions (queue-like). In RabbitMQ, an exchange fans messages out to several queues. In Solace, a queue can subscribe to topics, so topic messages are stored in a queue for its consumers.</p></div>
+</details><details class="qa" id="compare-kafka-rabbitmq-and-solace">
+  <summary><span class="qnum">Q3</span><span class="qtext">Compare Kafka, RabbitMQ and Solace.</span><a class="anchor" href="#compare-kafka-rabbitmq-and-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>Apache Kafka</th>
+<th>RabbitMQ</th>
+<th>Solace PubSub+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model</td>
+<td>Distributed, partitioned <strong>log</strong>; consumers track offsets</td>
+<td><strong>Message broker</strong> with exchanges routing to queues</td>
+<td>Event broker with hierarchical <strong>topics</strong> and queues</td>
+</tr>
+<tr>
+<td>Message retention</td>
+<td>Kept for a configured time/size, even after reading; replay possible</td>
+<td>Removed once acknowledged (Streams add a log)</td>
+<td>Removed once acknowledged; replay log optional</td>
+</tr>
+<tr>
+<td>Ordering</td>
+<td>Per partition</td>
+<td>Per queue (single consumer)</td>
+<td>Per queue / per partition of a partitioned queue</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>By topic and partition key</td>
+<td>Flexible: direct, topic, fanout, headers exchanges</td>
+<td>Rich topic wildcards (<code>orders/*/created</code>, <code>orders/&gt;</code>)</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Very high (millions/s), batch-oriented</td>
+<td>High, lower latency per message</td>
+<td>High, low latency; hardware appliances available</td>
+</tr>
+<tr>
+<td>Protocols</td>
+<td>Kafka protocol</td>
+<td>AMQP 0-9-1, MQTT, STOMP, AMQP 1.0</td>
+<td>SMF, JMS, MQTT, AMQP 1.0, REST, WebSocket</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Event streaming, logs, analytics, event sourcing</td>
+<td>Task queues, request/reply, complex routing</td>
+<td>Enterprise/financial event mesh, hybrid cloud, many protocols</td>
+</tr>
+</tbody>
+</table></div>
+</details><details class="qa" id="what-are-delivery-guarantees-at-most-once-at-least-once-and-exactly-on">
+  <summary><span class="qnum">Q4</span><span class="qtext">What are delivery guarantees: at-most-once, at-least-once and exactly-once?</span><a class="anchor" href="#what-are-delivery-guarantees-at-most-once-at-least-once-and-exactly-on" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>At-most-once</strong>: a message is delivered zero or one times. Acknowledge (commit) <strong>before</strong> processing. Fast, but messages can be lost if the consumer crashes.</li>
+<li><strong>At-least-once</strong>: a message is delivered one or more times. Acknowledge <strong>after</strong> processing. Nothing is lost, but a crash after processing and before acknowledging causes a <strong>redelivery</strong>. This is the most common choice.</li>
+<li><strong>Exactly-once</strong>: the effect happens once. Kafka offers exactly-once <strong>within Kafka</strong> (idempotent producer + transactions for read-process-write). Once there are external side effects (database writes, emails, payments), you get exactly-once only by combining at-least-once delivery with an <strong>idempotent consumer</strong>.</li>
+</ul></div>
+</details><details class="qa" id="what-is-an-event-vs-a-command-vs-a-query-message">
+  <summary><span class="qnum">Q5</span><span class="qtext">What is an event vs a command vs a query message?</span><a class="anchor" href="#what-is-an-event-vs-a-command-vs-a-query-message" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Event</strong>: a fact that already happened, named in the past tense: <code>OrderPlaced</code>, <code>PaymentCaptured</code>. The producer doesn't care who reacts. Pub/sub.</li>
+<li><strong>Command</strong>: a request to do something, named in the imperative: <code>ShipOrder</code>, <code>SendInvoice</code>. Sent to one specific handler, which may reject it. Point-to-point.</li>
+<li><strong>Query</strong>: asks for data and expects a reply; usually better as a synchronous API call.</li>
+</ul>
+<p>Mixing them up (e.g. publishing "commands" disguised as events) creates hidden coupling.</p></div>
+</details><details class="qa" id="what-are-common-event-driven-patterns">
+  <summary><span class="qnum">Q6</span><span class="qtext">What are common event-driven patterns?</span><a class="anchor" href="#what-are-common-event-driven-patterns" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Event notification</strong>: a small event ("Order 42 changed"); consumers call back for details.</li>
+<li><strong>Event-carried state transfer</strong>: the event contains the data consumers need, so they don't call back.</li>
+<li><strong>Event sourcing</strong>: store the sequence of events as the source of truth and rebuild state by replaying them.</li>
+<li><strong>CQRS</strong>: separate write models from read models; events update the read models.</li>
+<li><strong>Saga</strong>: a business transaction across services, as a series of local transactions with compensating actions on failure. <strong>Choreography</strong>: services react to each other's events. <strong>Orchestration</strong>: a central orchestrator sends commands.</li>
+<li><strong>Transactional outbox</strong>: write the event to an outbox table in the same DB transaction as the business change, then publish it.</li>
+<li><strong>Dead letter queue (DLQ)</strong>: park messages that keep failing so they don't block the rest.</li>
+</ul></div>
+</details><details class="qa" id="how-do-spring-application-events-work-eventlistener-transactionalevent">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do Spring application events work (@EventListener, @TransactionalEventListener)?</span><a class="anchor" href="#how-do-spring-application-events-work-eventlistener-transactionalevent" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring has an in-process event bus, useful for decoupling modules inside one application:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">OrderPlacedEvent</span><span class="op">(</span><span class="bu">Long</span> orderId<span class="op">,</span> <span class="bu">String</span> customerEmail<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderService <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> ApplicationEventPublisher events<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> OrderRepository orders<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Transactional</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Order <span class="fu">place</span><span class="op">(</span>CreateOrderRequest req<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        Order order <span class="op">=</span> orders<span class="op">.</span><span class="fu">save</span><span class="op">(</span>Order<span class="op">.</span><span class="fu">from</span><span class="op">(</span>req<span class="op">));</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        events<span class="op">.</span><span class="fu">publishEvent</span><span class="op">(</span><span class="kw">new</span> <span class="fu">OrderPlacedEvent</span><span class="op">(</span>order<span class="op">.</span><span class="fu">getId</span><span class="op">(),</span> req<span class="op">.</span><span class="fu">email</span><span class="op">()));</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> order<span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderNotifications <span class="op">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">@EventListener</span>                                   <span class="co">// runs immediately, in the same transaction and thread</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">audit</span><span class="op">(</span>OrderPlacedEvent e<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Async</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">@TransactionalEventListener</span><span class="op">(</span>phase <span class="op">=</span> TransactionPhase<span class="op">.</span><span class="fu">AFTER_COMMIT</span><span class="op">)</span>   <span class="co">// only if the order was committed</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">sendEmail</span><span class="op">(</span>OrderPlacedEvent e<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><code>@EventListener</code> runs synchronously by default; add <code>@Async</code> to run it in another thread.</li>
+<li><code>@TransactionalEventListener</code> waits for the transaction outcome (<code>AFTER_COMMIT</code> by default; also <code>AFTER_ROLLBACK</code>, <code>AFTER_COMPLETION</code>, <code>BEFORE_COMMIT</code>), so you never email about an order that was rolled back.</li>
+<li>These events live in memory: they are lost if the app crashes. For cross-service or must-not-lose events, use a broker plus the outbox pattern. <strong>Spring Modulith</strong> adds an event publication registry that persists them.</li>
+</ul></div>
+</details><details class="qa" id="what-is-spring-cloud-stream">
+  <summary><span class="qnum">Q8</span><span class="qtext">What is Spring Cloud Stream?</span><a class="anchor" href="#what-is-spring-cloud-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Cloud Stream is a framework for message-driven microservices that hides broker details behind <strong>binders</strong> (Kafka, RabbitMQ, Solace, Pulsar, Kinesis, Azure Event Hubs…). You write plain Java functions and bind them to destinations in configuration:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderFunctions <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    Function<span class="op">&lt;</span>OrderPlaced<span class="op">,</span> InvoiceCreated<span class="op">&gt;</span> <span class="fu">createInvoice</span><span class="op">(</span>InvoiceService invoices<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> invoices<span class="op">::</span>createFor<span class="op">;</span>               <span class="co">// consume one topic, produce to another</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    Consumer<span class="op">&lt;</span>PaymentFailed<span class="op">&gt;</span> <span class="fu">handlePaymentFailure</span><span class="op">(</span>OrderService orders<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> event <span class="op">-&gt;</span> orders<span class="op">.</span><span class="fu">cancel</span><span class="op">(</span>event<span class="op">.</span><span class="fu">orderId</span><span class="op">());</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cloud</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">function</span><span class="kw">:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">definition</span><span class="kw">:</span><span class="at"> createInvoice;handlePaymentFailure</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">stream</span><span class="kw">:</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">bindings</span><span class="kw">:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">createInvoice-in-0</span><span class="kw">:</span><span class="at">  </span><span class="kw">{</span><span class="at"> </span><span class="fu">destination</span><span class="kw">:</span><span class="at"> orders.placed</span><span class="kw">,</span><span class="at"> </span><span class="fu">group</span><span class="kw">:</span><span class="at"> billing </span><span class="kw">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">createInvoice-out-0</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">destination</span><span class="kw">:</span><span class="at"> invoices.created </span><span class="kw">}</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">handlePaymentFailure-in-0</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">destination</span><span class="kw">:</span><span class="at"> payments.failed</span><span class="kw">,</span><span class="at"> </span><span class="fu">group</span><span class="kw">:</span><span class="at"> orders </span><span class="kw">}</span></span></code></pre></div>
+<p>Binding names follow <code>&lt;function&gt;-in-&lt;index&gt;</code> / <code>&lt;function&gt;-out-&lt;index&gt;</code>. To send messages from ordinary code, use <code>StreamBridge.send("orders.placed", event)</code>. Switching from Kafka to Solace or RabbitMQ is mostly a dependency and configuration change.</p></div>
+</details><details class="qa" id="how-do-you-handle-schema-changes-in-events">
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you handle schema changes in events?</span><a class="anchor" href="#how-do-you-handle-schema-changes-in-events" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Events are a contract, and consumers may be deployed later than producers:</p>
+<ul>
+<li>Make <strong>backward-compatible</strong> changes only: add optional fields with defaults; never rename or remove fields, or change types, in place.</li>
+<li>Use a schema format with evolution rules (<strong>Avro</strong>, <strong>Protobuf</strong> or JSON Schema) and a <strong>Schema Registry</strong> (Confluent, Apicurio) that rejects incompatible schemas.</li>
+<li>For breaking changes, publish a new event type or version (<code>OrderPlaced.v2</code>) and run both until all consumers move.</li>
+<li>Consumers should ignore unknown fields (<code>spring.jackson.deserialization.fail-on-unknown-properties=false</code>, which is already the default in Spring Boot).</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-trace-a-request-across-services-that-communicate-through-ev">
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you trace a request across services that communicate through events?</span><a class="anchor" href="#how-do-you-trace-a-request-across-services-that-communicate-through-ev" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Propagate a <strong>correlation ID / trace context</strong> in message headers. Micrometer Tracing (with OpenTelemetry or Brave) does this automatically for <code>KafkaTemplate</code>, <code>RabbitTemplate</code> and listeners when observation is enabled (e.g. <code>spring.kafka.template.observation-enabled=true</code> and <code>spring.kafka.listener.observation-enabled=true</code>).</li>
+<li>Put the trace ID in the logging MDC so log lines from all services can be joined.</li>
+<li>Send traces to Zipkin, Jaeger, Tempo or a commercial APM to see the whole flow.</li>
+</ul></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="next" href="kafka.html"><small>Next</small>Apache Kafka with Spring</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

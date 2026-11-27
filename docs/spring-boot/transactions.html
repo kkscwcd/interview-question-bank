@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions &amp; Isolation Levels – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="14 Transactions &amp; Isolation Levels interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html" class="active" aria-current="page">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Transactions &amp; Isolation Levels</nav>
+<div class="page-head">
+  <div><h1>Transactions &amp; Isolation Levels</h1><p class="muted">14 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="how-does-transactional-work-internally">
+  <summary><span class="qnum">Q1</span><span class="qtext">How does @Transactional work internally?</span><a class="anchor" href="#how-does-transactional-work-internally" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring wraps the bean in an <strong>AOP proxy</strong>. When a <code>@Transactional</code> method is called through the proxy:</p>
+<ol type="1">
+<li><code>TransactionInterceptor</code> asks the <code>PlatformTransactionManager</code> (for JPA, <code>JpaTransactionManager</code>) to start or join a transaction, based on the propagation setting.</li>
+<li>The connection/EntityManager is bound to the <strong>current thread</strong>.</li>
+<li>Your method runs.</li>
+<li>On normal return the transaction is <strong>committed</strong>. On a <code>RuntimeException</code> or <code>Error</code> it is <strong>rolled back</strong>.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> TransferService <span class="op">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> AccountRepository accounts<span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Transactional</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">transfer</span><span class="op">(</span><span class="bu">Long</span> from<span class="op">,</span> <span class="bu">Long</span> to<span class="op">,</span> <span class="bu">BigDecimal</span> amount<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        Account a <span class="op">=</span> accounts<span class="op">.</span><span class="fu">findById</span><span class="op">(</span>from<span class="op">).</span><span class="fu">orElseThrow</span><span class="op">();</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        Account b <span class="op">=</span> accounts<span class="op">.</span><span class="fu">findById</span><span class="op">(</span>to<span class="op">).</span><span class="fu">orElseThrow</span><span class="op">();</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        a<span class="op">.</span><span class="fu">withdraw</span><span class="op">(</span>amount<span class="op">);</span>       <span class="co">// both changes commit together</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        b<span class="op">.</span><span class="fu">deposit</span><span class="op">(</span>amount<span class="op">);</span>        <span class="co">// or neither does</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Spring Boot configures the transaction manager automatically; <code>@EnableTransactionManagement</code> isn't needed.</p></div>
+</details><details class="qa" id="why-doesn-t-transactional-work-when-a-method-calls-another-method-in-t">
+  <summary><span class="qnum">Q2</span><span class="qtext">Why doesn&#x27;t @Transactional work when a method calls another method in the same class?</span><a class="anchor" href="#why-doesn-t-transactional-work-when-a-method-calls-another-method-in-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>This is the <strong>self-invocation</strong> problem. <code>this.innerMethod()</code> bypasses the proxy, so the annotation on <code>innerMethod</code> is ignored.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ReportService <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">generateAll</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="bu">Long</span> id <span class="op">:</span> ids<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="fu">generateOne</span><span class="op">(</span>id<span class="op">);</span>              <span class="co">// NOT transactional: called on &#39;this&#39;, not the proxy</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Transactional</span><span class="op">(</span>propagation <span class="op">=</span> Propagation<span class="op">.</span><span class="fu">REQUIRES_NEW</span><span class="op">)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">generateOne</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Fixes: move <code>generateOne</code> to another bean (cleanest), inject the bean into itself lazily (<code>@Lazy ReportService self</code>) and call <code>self.generateOne(id)</code>, or use <code>TransactionTemplate</code>. The same limitation applies to <code>@Async</code>, <code>@Cacheable</code> and method security.</p>
+<p>Also note: <code>@Transactional</code> has no effect on <strong>private</strong> methods. Since Spring 6, protected and package-private methods work with class-based (CGLIB) proxies, but public methods are the safe convention.</p></div>
+</details><details class="qa" id="what-are-the-transaction-propagation-types">
+  <summary><span class="qnum">Q3</span><span class="qtext">What are the transaction propagation types?</span><a class="anchor" href="#what-are-the-transaction-propagation-types" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Propagation decides what happens when a transactional method is called while a transaction may already exist.</p>
+<table>
+<thead>
+<tr>
+<th>Propagation</th>
+<th>Existing transaction</th>
+<th>No transaction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REQUIRED</code> (default)</td>
+<td>Joins it</td>
+<td>Starts a new one</td>
+</tr>
+<tr>
+<td><code>REQUIRES_NEW</code></td>
+<td>Suspends it and starts a new, independent one</td>
+<td>Starts a new one</td>
+</tr>
+<tr>
+<td><code>NESTED</code></td>
+<td>Runs in a savepoint; inner rollback doesn't roll back the outer one</td>
+<td>Starts a new one</td>
+</tr>
+<tr>
+<td><code>SUPPORTS</code></td>
+<td>Joins it</td>
+<td>Runs without a transaction</td>
+</tr>
+<tr>
+<td><code>NOT_SUPPORTED</code></td>
+<td>Suspends it, runs without</td>
+<td>Runs without</td>
+</tr>
+<tr>
+<td><code>MANDATORY</code></td>
+<td>Joins it</td>
+<td>Throws an exception</td>
+</tr>
+<tr>
+<td><code>NEVER</code></td>
+<td>Throws an exception</td>
+<td>Runs without</td>
+</tr>
+</tbody>
+</table>
+<p>Typical use of <code>REQUIRES_NEW</code>: writing an audit log that must be saved even if the main business transaction rolls back.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>propagation <span class="op">=</span> Propagation<span class="op">.</span><span class="fu">REQUIRES_NEW</span><span class="op">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">logAttempt</span><span class="op">(</span><span class="bu">String</span> action<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    auditRepository<span class="op">.</span><span class="fu">save</span><span class="op">(</span><span class="kw">new</span> <span class="fu">AuditEntry</span><span class="op">(</span>action<span class="op">));</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><code>NESTED</code> needs JDBC savepoints (works with <code>DataSourceTransactionManager</code>; JPA has limited support).</p></div>
+</details><details class="qa" id="which-exceptions-cause-a-rollback-how-do-you-change-that">
+  <summary><span class="qnum">Q4</span><span class="qtext">Which exceptions cause a rollback? How do you change that?</span><a class="anchor" href="#which-exceptions-cause-a-rollback-how-do-you-change-that" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>By default:</p>
+<ul>
+<li><strong>Unchecked</strong> exceptions (<code>RuntimeException</code> and subclasses) and <code>Error</code>s → <strong>rollback</strong>.</li>
+<li><strong>Checked</strong> exceptions (<code>Exception</code> but not <code>RuntimeException</code>) → <strong>commit</strong>.</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>rollbackFor <span class="op">=</span> <span class="bu">Exception</span><span class="op">.</span><span class="fu">class</span><span class="op">)</span>                  <span class="co">// roll back on checked exceptions too</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">importFile</span><span class="op">(</span>Path file<span class="op">)</span> <span class="kw">throws</span> <span class="bu">IOException</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>noRollbackFor <span class="op">=</span> DuplicateEntryWarning<span class="op">.</span><span class="fu">class</span><span class="op">)</span>    <span class="co">// keep the work for this one</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">sync</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>If you catch an exception inside the method and don't rethrow it, Spring never sees it and <strong>commits</strong>.</p></div>
+</details><details class="qa" id="what-are-transaction-isolation-levels-and-which-problems-do-they-preve">
+  <summary><span class="qnum">Q5</span><span class="qtext">What are transaction isolation levels and which problems do they prevent?</span><a class="anchor" href="#what-are-transaction-isolation-levels-and-which-problems-do-they-preve" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Isolation controls how much concurrent transactions can see of each other's uncommitted or in-progress changes.</p>
+<p><strong>The read anomalies:</strong></p>
+<ul>
+<li><strong>Dirty read</strong>: reading another transaction's <em>uncommitted</em> change, which may be rolled back later.</li>
+<li><strong>Non-repeatable read</strong>: reading the same row twice in one transaction and getting different values, because someone committed an update in between.</li>
+<li><strong>Phantom read</strong>: running the same query twice and getting <em>new or missing rows</em>, because someone inserted or deleted matching rows in between.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Isolation level</th>
+<th>Dirty read</th>
+<th>Non-repeatable read</th>
+<th>Phantom read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>READ_UNCOMMITTED</code></td>
+<td>Possible</td>
+<td>Possible</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td><code>READ_COMMITTED</code></td>
+<td>Prevented</td>
+<td>Possible</td>
+<td>Possible</td>
+</tr>
+<tr>
+<td><code>REPEATABLE_READ</code></td>
+<td>Prevented</td>
+<td>Prevented</td>
+<td>Possible (per the SQL standard)*</td>
+</tr>
+<tr>
+<td><code>SERIALIZABLE</code></td>
+<td>Prevented</td>
+<td>Prevented</td>
+<td>Prevented</td>
+</tr>
+</tbody>
+</table>
+<p>* MySQL InnoDB and PostgreSQL prevent most phantoms at <code>REPEATABLE_READ</code> too, using MVCC snapshots and gap locks.</p>
+<p><code>Isolation.DEFAULT</code> (Spring's default) means "use the database's default": <strong>READ_COMMITTED</strong> for PostgreSQL, Oracle and SQL Server, and <strong>REPEATABLE_READ</strong> for MySQL InnoDB.</p>
+<p>Higher isolation means fewer anomalies but more locking or serialization failures and lower throughput.</p></div>
+</details><details class="qa" id="how-do-you-set-the-isolation-level-and-when-would-you-change-it">
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you set the isolation level, and when would you change it?</span><a class="anchor" href="#how-do-you-set-the-isolation-level-and-when-would-you-change-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>isolation <span class="op">=</span> Isolation<span class="op">.</span><span class="fu">REPEATABLE_READ</span><span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> MonthlyStatement <span class="fu">buildStatement</span><span class="op">(</span><span class="bu">Long</span> accountId<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// several reads that must all see the same consistent data</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>isolation <span class="op">=</span> Isolation<span class="op">.</span><span class="fu">SERIALIZABLE</span><span class="op">)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">bookLastSeat</span><span class="op">(</span><span class="bu">Long</span> flightId<span class="op">,</span> <span class="bu">Long</span> passengerId<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">// check-then-insert logic that must not run concurrently</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><strong>READ_COMMITTED</strong> (most common): fine for typical CRUD; combine with optimistic locking (<code>@Version</code>) to prevent lost updates.</li>
+<li><strong>REPEATABLE_READ</strong>: reports or calculations that read the same rows several times and need a stable view.</li>
+<li><strong>SERIALIZABLE</strong>: rare check-then-act rules ("only one active subscription per user") when you can't use a unique constraint. Expect serialization errors and retry the transaction.</li>
+<li><strong>READ_UNCOMMITTED</strong>: almost never; only for rough statistics where accuracy doesn't matter.</li>
+</ul>
+<p>Often a <strong>unique constraint</strong>, <code>SELECT ... FOR UPDATE</code> or optimistic locking solves the concurrency problem more cheaply than raising isolation for the whole transaction. The isolation level only applies when a <strong>new</strong> transaction starts; a method that joins an existing transaction uses the outer one's level.</p></div>
+</details><details class="qa" id="what-is-a-lost-update-and-how-do-you-prevent-it">
+  <summary><span class="qnum">Q7</span><span class="qtext">What is a &quot;lost update&quot; and how do you prevent it?</span><a class="anchor" href="#what-is-a-lost-update-and-how-do-you-prevent-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Two users read the same row (stock = 10), each subtracts 1 and saves 9. One update is lost; the stock should be 8. <code>READ_COMMITTED</code> doesn't prevent this. Options:</p>
+<ol type="1">
+<li><strong>Optimistic locking</strong> with <code>@Version</code>: the second save fails and can be retried.</li>
+<li><strong>Pessimistic locking</strong> with <code>@Lock(PESSIMISTIC_WRITE)</code> (<code>SELECT ... FOR UPDATE</code>): the second transaction waits.</li>
+<li><strong>Atomic update</strong> in SQL: <code>UPDATE product SET stock = stock - 1 WHERE id = ? AND stock &gt; 0</code>.</li>
+<li>A higher isolation level, which detects or blocks the conflict on some databases.</li>
+</ol></div>
+</details><details class="qa" id="what-does-readonly-true-do">
+  <summary><span class="qnum">Q8</span><span class="qtext">What does readOnly = true do?</span><a class="anchor" href="#what-does-readonly-true-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>@Transactional(readOnly = true)</code> is a hint for read-only work:</p>
+<ul>
+<li>Hibernate skips dirty checking and doesn't flush, which saves memory and CPU.</li>
+<li>The JDBC connection is marked read-only, so some databases and drivers optimize, and routing data sources can send the query to a read replica.</li>
+</ul>
+<p>A common pattern is <code>@Transactional(readOnly = true)</code> on the service class and plain <code>@Transactional</code> on the methods that write.</p></div>
+</details><details class="qa" id="what-is-unexpectedrollbackexception-and-when-does-it-happen">
+  <summary><span class="qnum">Q9</span><span class="qtext">What is UnexpectedRollbackException and when does it happen?</span><a class="anchor" href="#what-is-unexpectedrollbackexception-and-when-does-it-happen" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The outer method calls an inner <code>@Transactional</code> (REQUIRED) method that throws. The outer method <strong>catches</strong> the exception and carries on. But the inner method already marked the shared transaction <strong>rollback-only</strong>, so when the outer method tries to commit, Spring rolls back and throws <code>UnexpectedRollbackException: Transaction silently rolled back because it has been marked as rollback-only</code>.</p>
+<p>Fixes: don't swallow the exception, run the inner call with <code>REQUIRES_NEW</code> (or <code>NESTED</code>) if its failure should be independent, or avoid making the inner method transactional.</p></div>
+</details><details class="qa" id="how-do-you-manage-transactions-programmatically">
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you manage transactions programmatically?</span><a class="anchor" href="#how-do-you-manage-transactions-programmatically" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use <code>TransactionTemplate</code> when you need fine-grained control, for example committing in batches in a loop:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BatchImporter <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> TransactionTemplate tx<span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> RecordRepository repository<span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">importAll</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>Record<span class="op">&gt;&gt;</span> batches<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> <span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>Record<span class="op">&gt;</span> batch <span class="op">:</span> batches<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            tx<span class="op">.</span><span class="fu">executeWithoutResult</span><span class="op">(</span>status <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                repository<span class="op">.</span><span class="fu">saveAll</span><span class="op">(</span>batch<span class="op">);</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>batch<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> status<span class="op">.</span><span class="fu">setRollbackOnly</span><span class="op">();</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            <span class="op">});</span>                                    <span class="co">// each batch commits separately</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="does-a-transaction-carry-over-to-async-methods-or-new-threads">
+  <summary><span class="qnum">Q11</span><span class="qtext">Does a transaction carry over to @Async methods or new threads?</span><a class="anchor" href="#does-a-transaction-carry-over-to-async-methods-or-new-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. Transactions are bound to the <strong>current thread</strong>. An <code>@Async</code> method or a task in an executor runs in another thread, so it gets its own transaction (if annotated) or none. Changes made in the caller's transaction aren't visible to the async code until the caller commits.</p>
+<p>To start async work only after a successful commit, publish an event and handle it with <code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code>.</p></div>
+</details><details class="qa" id="how-do-you-handle-transactions-that-span-multiple-services-or-database">
+  <summary><span class="qnum">Q12</span><span class="qtext">How do you handle transactions that span multiple services or databases?</span><a class="anchor" href="#how-do-you-handle-transactions-that-span-multiple-services-or-database" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Local <code>@Transactional</code> only covers one resource (one database). Across services:</p>
+<ul>
+<li><strong>Avoid distributed (XA/2PC) transactions</strong> in microservices; they are slow, fragile and poorly supported by message brokers and cloud databases.</li>
+<li>Use the <strong>Saga pattern</strong>: a series of local transactions, each publishing an event. On failure, run <strong>compensating actions</strong> (cancel the order, refund the payment).</li>
+<li>Use the <strong>Transactional Outbox</strong>: save the business change and the outgoing event in the same database transaction, then a relay publishes the event to Kafka/RabbitMQ. This avoids the "DB committed but message lost" problem.</li>
+<li>Make consumers <strong>idempotent</strong>, because messages can be delivered more than once.</li>
+</ul></div>
+</details><details class="qa" id="what-is-the-difference-between-transactional-from-spring-and-from-jaka">
+  <summary><span class="qnum">Q13</span><span class="qtext">What is the difference between @Transactional from Spring and from jakarta.transaction?</span><a class="anchor" href="#what-is-the-difference-between-transactional-from-spring-and-from-jaka" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring supports both, but <code>org.springframework.transaction.annotation.Transactional</code> is richer: it has <code>propagation</code>, <code>isolation</code>, <code>readOnly</code>, <code>timeout</code>, <code>rollbackFor</code> and a transaction manager qualifier. <code>jakarta.transaction.Transactional</code> only has <code>value</code> (TxType) and <code>rollbackOn</code>/<code>dontRollbackOn</code>. Use Spring's annotation in Spring applications.</p></div>
+</details><details class="qa" id="how-do-you-set-a-transaction-timeout">
+  <summary><span class="qnum">Q14</span><span class="qtext">How do you set a transaction timeout?</span><a class="anchor" href="#how-do-you-set-a-transaction-timeout" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>@Transactional(timeout = 5)</code> rolls the transaction back if it runs longer than 5 seconds; Spring passes the remaining time to JDBC statements as a query timeout. Set a default with <code>spring.transaction.default-timeout=30s</code>. Timeouts protect the connection pool from long-running or stuck transactions.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="data-repositories.html"><small>Previous</small>Spring Data Repositories</a><a class="next" href="aop.html"><small>Next</small>AOP: Aspects &amp; Advice</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

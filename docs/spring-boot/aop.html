@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOP: Aspects &amp; Advice – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="9 AOP: Aspects &amp; Advice interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html" class="active" aria-current="page">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>AOP: Aspects &amp; Advice</nav>
+<div class="page-head">
+  <div><h1>AOP: Aspects &amp; Advice</h1><p class="muted">9 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-aop-and-what-are-its-key-terms">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is AOP and what are its key terms?</span><a class="anchor" href="#what-is-aop-and-what-are-its-key-terms" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Aspect-Oriented Programming separates <strong>cross-cutting concerns</strong> (logging, security, transactions, metrics, retries) from business code.</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Aspect</strong></td>
+<td>A class that holds cross-cutting logic (<code>@Aspect</code>)</td>
+</tr>
+<tr>
+<td><strong>Join point</strong></td>
+<td>A point in execution where an aspect can run. In Spring AOP it is always a <strong>method call</strong></td>
+</tr>
+<tr>
+<td><strong>Pointcut</strong></td>
+<td>An expression that selects join points, e.g. "all public methods in <code>..service..</code>"</td>
+</tr>
+<tr>
+<td><strong>Advice</strong></td>
+<td>The code that runs at the selected join points (before, after, around)</td>
+</tr>
+<tr>
+<td><strong>Target</strong></td>
+<td>The original object being advised</td>
+</tr>
+<tr>
+<td><strong>Proxy</strong></td>
+<td>The object Spring creates to wrap the target and apply advice</td>
+</tr>
+<tr>
+<td><strong>Weaving</strong></td>
+<td>Linking aspects with targets. Spring does it at runtime with proxies; AspectJ can do it at compile or load time</td>
+</tr>
+</tbody>
+</table>
+<p><code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code> and <code>@PreAuthorize</code> are all built on Spring AOP.</p></div>
+</details><details class="qa" id="what-types-of-advice-are-there-give-an-example-of-each">
+  <summary><span class="qnum">Q2</span><span class="qtext">What types of advice are there? Give an example of each.</span><a class="anchor" href="#what-types-of-advice-are-there-give-an-example-of-each" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Add <code>spring-boot-starter-aop</code> (it brings in the AspectJ weaver that Spring AOP uses to read <code>@Aspect</code> classes).</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">@Slf4j</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ServiceAuditAspect <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Pointcut</span><span class="op">(</span><span class="st">&quot;execution(public * com.acme.orders.service..*(..))&quot;</span><span class="op">)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">serviceMethods</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Before</span><span class="op">(</span><span class="st">&quot;serviceMethods()&quot;</span><span class="op">)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">before</span><span class="op">(</span>JoinPoint jp<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;Calling {} with {}&quot;</span><span class="op">,</span> jp<span class="op">.</span><span class="fu">getSignature</span><span class="op">().</span><span class="fu">toShortString</span><span class="op">(),</span> <span class="bu">Arrays</span><span class="op">.</span><span class="fu">toString</span><span class="op">(</span>jp<span class="op">.</span><span class="fu">getArgs</span><span class="op">()));</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">@AfterReturning</span><span class="op">(</span>pointcut <span class="op">=</span> <span class="st">&quot;serviceMethods()&quot;</span><span class="op">,</span> returning <span class="op">=</span> <span class="st">&quot;result&quot;</span><span class="op">)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">afterReturning</span><span class="op">(</span>JoinPoint jp<span class="op">,</span> <span class="bu">Object</span> result<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;{} returned {}&quot;</span><span class="op">,</span> jp<span class="op">.</span><span class="fu">getSignature</span><span class="op">().</span><span class="fu">getName</span><span class="op">(),</span> result<span class="op">);</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">@AfterThrowing</span><span class="op">(</span>pointcut <span class="op">=</span> <span class="st">&quot;serviceMethods()&quot;</span><span class="op">,</span> throwing <span class="op">=</span> <span class="st">&quot;ex&quot;</span><span class="op">)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">afterThrowing</span><span class="op">(</span>JoinPoint jp<span class="op">,</span> <span class="bu">Exception</span> ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">warn</span><span class="op">(</span><span class="st">&quot;{} failed: {}&quot;</span><span class="op">,</span> jp<span class="op">.</span><span class="fu">getSignature</span><span class="op">().</span><span class="fu">getName</span><span class="op">(),</span> ex<span class="op">.</span><span class="fu">getMessage</span><span class="op">());</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">@After</span><span class="op">(</span><span class="st">&quot;serviceMethods()&quot;</span><span class="op">)</span>                     <span class="co">// like finally: runs on success or failure</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">after</span><span class="op">(</span>JoinPoint jp<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">debug</span><span class="op">(</span><span class="st">&quot;Finished {}&quot;</span><span class="op">,</span> jp<span class="op">.</span><span class="fu">getSignature</span><span class="op">().</span><span class="fu">getName</span><span class="op">());</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Around</span><span class="op">(</span><span class="st">&quot;serviceMethods()&quot;</span><span class="op">)</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">around</span><span class="op">(</span>ProceedingJoinPoint pjp<span class="op">)</span> <span class="kw">throws</span> <span class="bu">Throwable</span> <span class="op">{</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span> start <span class="op">=</span> <span class="bu">System</span><span class="op">.</span><span class="fu">nanoTime</span><span class="op">();</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> pjp<span class="op">.</span><span class="fu">proceed</span><span class="op">();</span>                  <span class="co">// call the real method</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">finally</span> <span class="op">{</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>            log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;{} took {} ms&quot;</span><span class="op">,</span> pjp<span class="op">.</span><span class="fu">getSignature</span><span class="op">().</span><span class="fu">getName</span><span class="op">(),</span> <span class="op">(</span><span class="bu">System</span><span class="op">.</span><span class="fu">nanoTime</span><span class="op">()</span> <span class="op">-</span> start<span class="op">)</span> <span class="op">/</span> <span class="dv">1_000_000</span><span class="op">);</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Advice</th>
+<th>Runs</th>
+<th>Can change the result or stop the call?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@Before</code></td>
+<td>Before the method</td>
+<td>Only by throwing an exception</td>
+</tr>
+<tr>
+<td><code>@AfterReturning</code></td>
+<td>After a normal return</td>
+<td>Can read the result, not replace it</td>
+</tr>
+<tr>
+<td><code>@AfterThrowing</code></td>
+<td>After an exception</td>
+<td>Can't swallow it (it is still thrown)</td>
+</tr>
+<tr>
+<td><code>@After</code></td>
+<td>After either outcome</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>@Around</code></td>
+<td>Around the call</td>
+<td><strong>Yes</strong>: can skip, retry, change arguments or the return value</td>
+</tr>
+</tbody>
+</table>
+<p><code>@Around</code> is the most powerful. Always call <code>proceed()</code> (unless you mean to skip the method) and return its value.</p></div>
+</details><details class="qa" id="write-an-aspect-driven-by-a-custom-annotation">
+  <summary><span class="qnum">Q3</span><span class="qtext">Write an aspect driven by a custom annotation.</span><a class="anchor" href="#write-an-aspect-driven-by-a-custom-annotation" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Target</span><span class="op">(</span><span class="bu">ElementType</span><span class="op">.</span><span class="fu">METHOD</span><span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Retention</span><span class="op">(</span><span class="bu">RetentionPolicy</span><span class="op">.</span><span class="fu">RUNTIME</span><span class="op">)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="at">@interface</span> LogExecutionTime <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ExecutionTimeAspect <span class="op">{</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Around</span><span class="op">(</span><span class="st">&quot;@annotation(logExecutionTime)&quot;</span><span class="op">)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">time</span><span class="op">(</span>ProceedingJoinPoint pjp<span class="op">,</span> LogExecutionTime logExecutionTime<span class="op">)</span> <span class="kw">throws</span> <span class="bu">Throwable</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="dt">long</span> start <span class="op">=</span> <span class="bu">System</span><span class="op">.</span><span class="fu">currentTimeMillis</span><span class="op">();</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Object</span> result <span class="op">=</span> pjp<span class="op">.</span><span class="fu">proceed</span><span class="op">();</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;{} executed in {} ms&quot;</span><span class="op">,</span> pjp<span class="op">.</span><span class="fu">getSignature</span><span class="op">(),</span> <span class="bu">System</span><span class="op">.</span><span class="fu">currentTimeMillis</span><span class="op">()</span> <span class="op">-</span> start<span class="op">);</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> result<span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PricingService <span class="op">{</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">@LogExecutionTime</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">BigDecimal</span> <span class="fu">quote</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="bu">BigDecimal</span><span class="op">.</span><span class="fu">TEN</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Annotation-driven pointcuts are explicit and easy to understand, which is usually better than broad package-wide expressions.</p></div>
+</details><details class="qa" id="what-pointcut-designators-can-you-use">
+  <summary><span class="qnum">Q4</span><span class="qtext">What pointcut designators can you use?</span><a class="anchor" href="#what-pointcut-designators-can-you-use" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Designator</th>
+<th>Matches</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>execution</code></td>
+<td>Method signatures</td>
+<td><code>execution(* com.acme..*Service.find*(..))</code></td>
+</tr>
+<tr>
+<td><code>within</code></td>
+<td>All methods in types/packages</td>
+<td><code>within(com.acme.orders..*)</code></td>
+</tr>
+<tr>
+<td><code>@annotation</code></td>
+<td>Methods with an annotation</td>
+<td><code>@annotation(com.acme.Audited)</code></td>
+</tr>
+<tr>
+<td><code>@within</code></td>
+<td>Methods in classes with an annotation</td>
+<td><code>@within(org.springframework.stereotype.Service)</code></td>
+</tr>
+<tr>
+<td><code>args</code></td>
+<td>Methods by argument types</td>
+<td><code>args(java.lang.String, ..)</code></td>
+</tr>
+<tr>
+<td><code>bean</code> (Spring only)</td>
+<td>Beans by name</td>
+<td><code>bean(*Controller)</code></td>
+</tr>
+<tr>
+<td><code>this</code> / <code>target</code></td>
+<td>By proxy / target type</td>
+<td><code>target(com.acme.Repository)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Combine them with <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>, e.g. <code>"within(com.acme..*) &amp;&amp; @annotation(Audited)"</code>. In <code>execution(* com.acme..*(..))</code>, the first <code>*</code> is any return type, <code>..</code> in the package means any sub-package, and <code>(..)</code> means any arguments.</p></div>
+</details><details class="qa" id="how-does-spring-aop-create-proxies-jdk-dynamic-proxy-vs-cglib">
+  <summary><span class="qnum">Q5</span><span class="qtext">How does Spring AOP create proxies? JDK dynamic proxy vs CGLIB?</span><a class="anchor" href="#how-does-spring-aop-create-proxies-jdk-dynamic-proxy-vs-cglib" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>JDK dynamic proxy</strong>: implements the target's interfaces. Works only through interfaces.</li>
+<li><strong>CGLIB proxy</strong>: creates a subclass of the target class at runtime. Works without interfaces, but can't advise <code>final</code> classes or <code>final</code>/<code>private</code> methods.</li>
+</ul>
+<p>Spring Boot defaults to <strong>CGLIB</strong> (<code>spring.aop.proxy-target-class=true</code>) so injection by class type always works.</p></div>
+</details><details class="qa" id="what-are-the-limitations-of-spring-aop">
+  <summary><span class="qnum">Q6</span><span class="qtext">What are the limitations of Spring AOP?</span><a class="anchor" href="#what-are-the-limitations-of-spring-aop" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Only <strong>method execution</strong> join points on <strong>Spring beans</strong> (no field access, constructors, or objects created with <code>new</code>).</li>
+<li><strong>Self-invocation</strong> isn't advised: <code>this.method()</code> skips the proxy.</li>
+<li><code>private</code> methods, <code>final</code> methods and <code>final</code> classes can't be advised with CGLIB proxies.</li>
+<li>Slight runtime overhead per proxied call.</li>
+</ul>
+<p>If you need more (field access, constructor join points, non-Spring objects), use full <strong>AspectJ</strong> with compile-time or load-time weaving.</p></div>
+</details><details class="qa" id="how-do-you-control-the-order-of-multiple-aspects">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do you control the order of multiple aspects?</span><a class="anchor" href="#how-do-you-control-the-order-of-multiple-aspects" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Annotate aspects with <code>@Order</code> (or implement <code>Ordered</code>). A <strong>lower value has higher precedence</strong>: it runs first on the way in and last on the way out.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span> <span class="at">@Component</span> <span class="at">@Order</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="kw">class</span> SecurityAspect <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span> <span class="at">@Component</span> <span class="at">@Order</span><span class="op">(</span><span class="dv">2</span><span class="op">)</span> <span class="kw">class</span> LoggingAspect <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>For example, Spring's transaction advice runs at the lowest precedence by default, so an <code>@Order(1)</code> retry aspect wraps the transaction and each retry gets a fresh transaction.</p></div>
+</details><details class="qa" id="what-are-real-world-uses-of-aop-in-spring-boot-applications">
+  <summary><span class="qnum">Q8</span><span class="qtext">What are real-world uses of AOP in Spring Boot applications?</span><a class="anchor" href="#what-are-real-world-uses-of-aop-in-spring-boot-applications" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Logging and auditing of service calls.</li>
+<li>Measuring execution time and publishing metrics (Micrometer's <code>@Timed</code> uses an aspect).</li>
+<li>Retries (<code>@Retryable</code> from Spring Retry) and circuit breakers (<code>@CircuitBreaker</code> from Resilience4j).</li>
+<li>Security checks (<code>@PreAuthorize</code>), transactions (<code>@Transactional</code>), caching (<code>@Cacheable</code>).</li>
+<li>Multi-tenancy (setting a tenant filter before repository calls) and masking sensitive data in logs.</li>
+</ul></div>
+</details><details class="qa" id="what-is-the-difference-between-spring-aop-and-aspectj">
+  <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between Spring AOP and AspectJ?</span><a class="anchor" href="#what-is-the-difference-between-spring-aop-and-aspectj" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Spring AOP</th>
+<th>AspectJ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proxy-based, weaves at runtime</td>
+<td>Weaves bytecode at compile, post-compile or load time</td>
+</tr>
+<tr>
+<td>Method execution join points only</td>
+<td>Methods, constructors, field access, static initializers…</td>
+</tr>
+<tr>
+<td>Spring beans only</td>
+<td>Any Java object</td>
+</tr>
+<tr>
+<td>No special compiler</td>
+<td>Needs the AspectJ compiler or a weaving agent</td>
+</tr>
+<tr>
+<td>Simpler, enough for most apps</td>
+<td>More powerful and slightly faster at runtime</td>
+</tr>
+</tbody>
+</table>
+<p>Spring AOP uses AspectJ's annotations (<code>@Aspect</code>, <code>@Before</code>) and pointcut language, but not its weaver.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="transactions.html"><small>Previous</small>Transactions &amp; Isolation Levels</a><a class="next" href="rest-clients.html"><small>Next</small>RestTemplate, WebClient &amp; RestClient</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

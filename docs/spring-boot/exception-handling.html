@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exception Handling – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="8 Exception Handling interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html" class="active" aria-current="page">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Exception Handling</nav>
+<div class="page-head">
+  <div><h1>Exception Handling</h1><p class="muted">8 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="how-do-you-handle-exceptions-globally-in-a-spring-boot-rest-api">
+  <summary><span class="qnum">Q1</span><span class="qtext">How do you handle exceptions globally in a Spring Boot REST API?</span><a class="anchor" href="#how-do-you-handle-exceptions-globally-in-a-spring-boot-rest-api" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Create a class annotated with <code>@RestControllerAdvice</code> and add <code>@ExceptionHandler</code> methods. They apply to all controllers.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestControllerAdvice</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> GlobalExceptionHandler <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ExceptionHandler</span><span class="op">(</span>OrderNotFoundException<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ResponseStatus</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">NOT_FOUND</span><span class="op">)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ProblemDetail <span class="fu">handleNotFound</span><span class="op">(</span>OrderNotFoundException ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        ProblemDetail pd <span class="op">=</span> ProblemDetail<span class="op">.</span><span class="fu">forStatusAndDetail</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">NOT_FOUND</span><span class="op">,</span> ex<span class="op">.</span><span class="fu">getMessage</span><span class="op">());</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        pd<span class="op">.</span><span class="fu">setTitle</span><span class="op">(</span><span class="st">&quot;Order not found&quot;</span><span class="op">);</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        pd<span class="op">.</span><span class="fu">setProperty</span><span class="op">(</span><span class="st">&quot;orderId&quot;</span><span class="op">,</span> ex<span class="op">.</span><span class="fu">getOrderId</span><span class="op">());</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> pd<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ExceptionHandler</span><span class="op">(</span>MethodArgumentNotValidException<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ResponseEntity<span class="op">&lt;</span>ProblemDetail<span class="op">&gt;</span> <span class="fu">handleValidation</span><span class="op">(</span>MethodArgumentNotValidException ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">String</span><span class="op">&gt;</span> errors <span class="op">=</span> <span class="kw">new</span> <span class="bu">LinkedHashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        ex<span class="op">.</span><span class="fu">getBindingResult</span><span class="op">().</span><span class="fu">getFieldErrors</span><span class="op">()</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>          <span class="op">.</span><span class="fu">forEach</span><span class="op">(</span>fe <span class="op">-&gt;</span> errors<span class="op">.</span><span class="fu">put</span><span class="op">(</span>fe<span class="op">.</span><span class="fu">getField</span><span class="op">(),</span> fe<span class="op">.</span><span class="fu">getDefaultMessage</span><span class="op">()));</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        ProblemDetail pd <span class="op">=</span> ProblemDetail<span class="op">.</span><span class="fu">forStatusAndDetail</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">BAD_REQUEST</span><span class="op">,</span> <span class="st">&quot;Validation failed&quot;</span><span class="op">);</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        pd<span class="op">.</span><span class="fu">setProperty</span><span class="op">(</span><span class="st">&quot;errors&quot;</span><span class="op">,</span> errors<span class="op">);</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ResponseEntity<span class="op">.</span><span class="fu">badRequest</span><span class="op">().</span><span class="fu">body</span><span class="op">(</span>pd<span class="op">);</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ExceptionHandler</span><span class="op">(</span><span class="bu">Exception</span><span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ProblemDetail <span class="fu">handleUnexpected</span><span class="op">(</span><span class="bu">Exception</span> ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">error</span><span class="op">(</span><span class="st">&quot;Unexpected error&quot;</span><span class="op">,</span> ex<span class="op">);</span>            <span class="co">// log the details, don&#39;t leak them</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ProblemDetail<span class="op">.</span><span class="fu">forStatusAndDetail</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">INTERNAL_SERVER_ERROR</span><span class="op">,</span> <span class="st">&quot;Something went wrong&quot;</span><span class="op">);</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The most specific handler wins: <code>OrderNotFoundException</code> is handled by its own method, and anything else falls through to <code>Exception</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-controlleradvice-and-restcontrolleradvi">
+  <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between @ControllerAdvice and @RestControllerAdvice?</span><a class="anchor" href="#what-is-the-difference-between-controlleradvice-and-restcontrolleradvi" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>@RestControllerAdvice</code> = <code>@ControllerAdvice</code> + <code>@ResponseBody</code>, so handler return values are written as the response body (JSON). Use <code>@ControllerAdvice</code> in MVC apps that return views. Both can be limited to some controllers with <code>basePackages</code>, <code>assignableTypes</code> or <code>annotations</code>, e.g. <code>@RestControllerAdvice(basePackages = "com.acme.api")</code>.</p></div>
+</details><details class="qa" id="what-is-problemdetail-rfc-9457-and-how-do-you-enable-it">
+  <summary><span class="qnum">Q3</span><span class="qtext">What is ProblemDetail (RFC 9457) and how do you enable it?</span><a class="anchor" href="#what-is-problemdetail-rfc-9457-and-how-do-you-enable-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>ProblemDetail</code> is Spring 6's standard error body, following RFC 9457 (formerly RFC 7807):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;type&quot;</span><span class="fu">:</span> <span class="st">&quot;about:blank&quot;</span><span class="fu">,</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;title&quot;</span><span class="fu">:</span> <span class="st">&quot;Order not found&quot;</span><span class="fu">,</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;status&quot;</span><span class="fu">:</span> <span class="dv">404</span><span class="fu">,</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;detail&quot;</span><span class="fu">:</span> <span class="st">&quot;Order 42 does not exist&quot;</span><span class="fu">,</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;instance&quot;</span><span class="fu">:</span> <span class="st">&quot;/api/orders/42&quot;</span><span class="fu">,</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;orderId&quot;</span><span class="fu">:</span> <span class="dv">42</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<ul>
+<li>Return <code>ProblemDetail</code> from an <code>@ExceptionHandler</code>, or throw <code>ErrorResponseException</code> (or a subclass).</li>
+<li>Set <code>spring.mvc.problemdetails.enabled=true</code> to make Spring's built-in exceptions (validation, 404, 405, unsupported media type…) return ProblemDetail too.</li>
+<li>Or extend <code>ResponseEntityExceptionHandler</code> in your advice class; it already handles all standard Spring MVC exceptions in ProblemDetail format and you override only what you need.</li>
+</ul></div>
+</details><details class="qa" id="what-are-the-ways-to-return-an-http-error-status-from-a-controller">
+  <summary><span class="qnum">Q4</span><span class="qtext">What are the ways to return an HTTP error status from a controller?</span><a class="anchor" href="#what-are-the-ways-to-return-an-http-error-status-from-a-controller" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ol type="1">
+<li><strong>Throw a custom exception</strong> and map it in <code>@RestControllerAdvice</code> (recommended for business errors).</li>
+<li>Annotate the exception class with <strong><code>@ResponseStatus(HttpStatus.NOT_FOUND)</code></strong>: simple, but you can't customize the body much.</li>
+<li>Throw <strong><code>ResponseStatusException</code></strong>: quick for one-off cases, e.g. <code>throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already used");</code>.</li>
+<li>Return <strong><code>ResponseEntity</code></strong> with the status explicitly: <code>return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);</code>.</li>
+</ol></div>
+</details><details class="qa" id="what-does-spring-boot-do-with-an-exception-that-no-handler-catches">
+  <summary><span class="qnum">Q5</span><span class="qtext">What does Spring Boot do with an exception that no handler catches?</span><a class="anchor" href="#what-does-spring-boot-do-with-an-exception-that-no-handler-catches" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The request is forwarded to <code>/error</code>, handled by <code>BasicErrorController</code>. It returns a JSON error (timestamp, status, error, path) for API clients, or the "Whitelabel Error Page" for browsers.</p>
+<p>You can tune it with:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">server</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">error</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-message</span><span class="kw">:</span><span class="at"> always</span><span class="co">        # default: never</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-binding-errors</span><span class="kw">:</span><span class="at"> always</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-stacktrace</span><span class="kw">:</span><span class="at"> never</span><span class="co">      # never expose stack traces in production</span></span></code></pre></div>
+<p>To customize it fully, add an <code>ErrorController</code> bean or error pages such as <code>src/main/resources/templates/error/404.html</code>.</p></div>
+</details><details class="qa" id="why-doesn-t-controlleradvice-catch-exceptions-thrown-in-a-filter">
+  <summary><span class="qnum">Q6</span><span class="qtext">Why doesn&#x27;t @ControllerAdvice catch exceptions thrown in a Filter?</span><a class="anchor" href="#why-doesn-t-controlleradvice-catch-exceptions-thrown-in-a-filter" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Filters run <strong>before</strong> the <code>DispatcherServlet</code>, and <code>@ControllerAdvice</code> only covers exceptions thrown inside Spring MVC (controllers, interceptors, argument resolution). For filters:</p>
+<ul>
+<li>Catch the exception in the filter and write the error response yourself, or</li>
+<li>Inject the <code>HandlerExceptionResolver</code> and delegate, so your advice handles it:</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ApiKeyFilter <span class="kw">extends</span> OncePerRequestFilter <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> HandlerExceptionResolver resolver<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ApiKeyFilter</span><span class="op">(</span><span class="at">@Qualifier</span><span class="op">(</span><span class="st">&quot;handlerExceptionResolver&quot;</span><span class="op">)</span> HandlerExceptionResolver resolver<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">resolver</span> <span class="op">=</span> resolver<span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="dt">void</span> <span class="fu">doFilterInternal</span><span class="op">(</span>HttpServletRequest req<span class="op">,</span> HttpServletResponse res<span class="op">,</span> FilterChain chain<span class="op">)</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="kw">throws</span> ServletException<span class="op">,</span> <span class="bu">IOException</span> <span class="op">{</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>            <span class="fu">validateApiKey</span><span class="op">(</span>req<span class="op">);</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>            chain<span class="op">.</span><span class="fu">doFilter</span><span class="op">(</span>req<span class="op">,</span> res<span class="op">);</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>InvalidApiKeyException ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            resolver<span class="op">.</span><span class="fu">resolveException</span><span class="op">(</span>req<span class="op">,</span> res<span class="op">,</span> <span class="kw">null</span><span class="op">,</span> ex<span class="op">);</span>    <span class="co">// handled by @RestControllerAdvice</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Spring Security exceptions are handled by its own <code>AuthenticationEntryPoint</code> (401) and <code>AccessDeniedHandler</code> (403).</p></div>
+</details><details class="qa" id="should-custom-exceptions-be-checked-or-unchecked-in-spring-application">
+  <summary><span class="qnum">Q7</span><span class="qtext">Should custom exceptions be checked or unchecked in Spring applications?</span><a class="anchor" href="#should-custom-exceptions-be-checked-or-unchecked-in-spring-application" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Prefer <strong>unchecked</strong> exceptions (extend <code>RuntimeException</code>):</p>
+<ul>
+<li>They don't pollute method signatures through every layer.</li>
+<li><code>@Transactional</code> rolls back automatically only for unchecked exceptions (and <code>Error</code>s).</li>
+<li><code>@RestControllerAdvice</code> can map them to HTTP responses centrally.</li>
+</ul>
+<p>A common pattern is a base <code>BusinessException</code> with an error code, and subclasses such as <code>OrderNotFoundException</code> and <code>InsufficientStockException</code>.</p></div>
+</details><details class="qa" id="how-do-you-handle-exceptions-in-async-methods-and-scheduled-tasks">
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you handle exceptions in @Async methods and scheduled tasks?</span><a class="anchor" href="#how-do-you-handle-exceptions-in-async-methods-and-scheduled-tasks" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Exceptions in <code>@Async void</code> methods are not returned to the caller. Implement <code>AsyncUncaughtExceptionHandler</code> to log or alert:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableAsync</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AsyncConfig <span class="kw">implements</span> AsyncConfigurer <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> AsyncUncaughtExceptionHandler <span class="fu">getAsyncUncaughtExceptionHandler</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">(</span>ex<span class="op">,</span> method<span class="op">,</span> params<span class="op">)</span> <span class="op">-&gt;</span> log<span class="op">.</span><span class="fu">error</span><span class="op">(</span><span class="st">&quot;Async failure in {}&quot;</span><span class="op">,</span> method<span class="op">.</span><span class="fu">getName</span><span class="op">(),</span> ex<span class="op">);</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>For <code>@Async</code> methods returning <code>CompletableFuture</code>, the caller handles errors with <code>exceptionally()</code> or <code>handle()</code>. For <code>@Scheduled</code> methods, wrap the body in try/catch or set an <code>ErrorHandler</code> on the <code>TaskScheduler</code>; otherwise the error is only logged.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="rest-controllers.html"><small>Previous</small>REST APIs &amp; Validation</a><a class="next" href="security.html"><small>Next</small>Security</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

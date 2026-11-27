@@ -6,7 +6,8 @@ A static website of Java interview questions and answers, organised by category 
 |---|---|
 | **Core Java** | Java Basics, OOP Concepts, Strings & Immutability, Collections, Multithreading, Exception Handling, Serialization, Inner Classes, JVM/Class Loading & Memory, Java I/O, JDBC, AWT/Swing & Applets |
 | **Spring** | Spring Basics & Modules, IoC Container & Beans, AOP, Data Access & JDBC Template |
-| **Spring Boot** | *(empty, ready for questions)* |
+| **Spring Boot** | Auto-configuration & Starters, Configuration & Profiles, Bean Loading & Lifecycle, REST APIs & Validation, Exception Handling, Security, Spring Data Repositories, Transactions & Isolation Levels, AOP (Aspects & Advice), RestTemplate/WebClient/RestClient, Actuator/Caching/Async & Production, Testing |
+| **Event-Driven & Messaging** | Fundamentals, Apache Kafka, RabbitMQ, Solace PubSub+, Idempotency/Retries & Reliability |
 | **Hibernate** | Hibernate Basics, Configuration & Mapping, Session/Transactions & Object States, HQL & Criteria, Caching & Performance |
 
 The site has full-text search (press `/`), a filter on each topic page, show/hide answers for self-testing, a random-question button, links to individual questions, dark mode and a phone layout. There is no framework and nothing to install for visitors: it's plain HTML, CSS and JS.
@@ -19,7 +20,7 @@ content/                 ← the questions (edit these)
     _index.md            ← category title, order, description
     collections.md       ← one file per topic
     ...
-  spring/  spring-boot/  hibernate/
+  spring/  spring-boot/  event-driven/  hibernate/
 site/                    ← stylesheet and browser script
 build.py                 ← turns content/ into the website
 docs/                    ← the generated website (what gets hosted)
@@ -97,10 +98,12 @@ All of these hosts support custom domains. Add the domain in the host's settings
 
 ## Re-importing from the Word documents
 
-The content was imported once from the original `.doc`/`.docx` files:
+The Core Java, Spring and Hibernate questions were imported from the original `.doc`/`.docx` files (the `Collections` folder plus `My solution/javagiant/MyCoreJavaQuestion.doc`):
 
 ```bash
-python3 tools/import_word.py "/path/to/Interview question/Collections"
+python3 tools/import_word.py "/path/to/Interview question"
 ```
 
-The importer splits each document into questions, puts code samples in code blocks, merges duplicate questions (see `tools/merge-log.txt`) and files each question under a topic. **Re-running it overwrites `content/`**, so only do that before you start editing questions by hand.
+The importer splits each document into questions, puts code samples in code blocks, merges duplicate questions (see `tools/merge-log.txt`) and files each question under a topic. To import another document, add it to `SOURCES` in the script.
+
+**Re-running it overwrites the imported topic files** in `content/core-java`, `content/spring` and `content/hibernate`, so only do that before you edit those by hand. The hand-written `content/spring-boot` and `content/event-driven` folders are never touched by the importer.

@@ -2,7 +2,7 @@
 """Import interview Q&A from Word documents into content/ Markdown files.
 
 Usage:
-    python3 tools/import_word.py "/path/to/Interview question/Collections"
+    python3 tools/import_word.py "/path/to/Interview question"
 
 Requires pandoc. .doc files are converted with macOS `textutil` first.
 Each document is split into individual questions, code samples are put in
@@ -23,8 +23,7 @@ CONTENT = ROOT / "content"
 CATEGORIES = {
     "core-java": ("Core Java", 1, "Language fundamentals, OOP, collections, multithreading, exceptions, JVM and more."),
     "spring": ("Spring", 2, "Spring Framework: IoC container, beans, AOP, data access and web."),
-    "spring-boot": ("Spring Boot", 3, "Auto-configuration, starters, Actuator and production-ready Spring apps."),
-    "hibernate": ("Hibernate", 4, "ORM with Hibernate: mapping, sessions, HQL and caching."),
+    "hibernate": ("Hibernate", 5, "ORM with Hibernate: mapping, sessions, HQL and caching."),
 }
 
 SUBCATEGORIES = {
@@ -89,22 +88,24 @@ RULES = {
 
 # Source document -> (category, fixed subcategory or None to classify by RULES)
 SOURCES = {
-    "Collections .docx": ("core-java", "collections"),
-    "Collections 2.docx": ("core-java", "collections"),
-    "Thread.docx": ("core-java", "multithreading"),
-    "Exception.docx": ("core-java", "exception-handling"),
-    "Serialization.docx": ("core-java", "serialization"),
-    "Immutable.docx": ("core-java", "strings-immutability"),
-    "Inner Class.docx": ("core-java", "inner-classes"),
-    "OOPS Concept.docx": ("core-java", "oop-concepts"),
-    "core java interview que...docx": ("core-java", None),
-    "Miscellaneous  Java Questions.doc": ("core-java", None),
-    "Spring Framework Interview Questions.doc": ("spring", None),
-    "Hibernate.docx": ("hibernate", None),
+    "Collections/Collections .docx": ("core-java", "collections"),
+    "Collections/Collections 2.docx": ("core-java", "collections"),
+    "Collections/Thread.docx": ("core-java", "multithreading"),
+    "Collections/Exception.docx": ("core-java", "exception-handling"),
+    "Collections/Serialization.docx": ("core-java", "serialization"),
+    "Collections/Immutable.docx": ("core-java", "strings-immutability"),
+    "Collections/Inner Class.docx": ("core-java", "inner-classes"),
+    "Collections/OOPS Concept.docx": ("core-java", "oop-concepts"),
+    "Collections/core java interview que...docx": ("core-java", None),
+    "Collections/Miscellaneous  Java Questions.doc": ("core-java", None),
+    "Collections/Spring Framework Interview Questions.doc": ("spring", None),
+    "Collections/Hibernate.docx": ("hibernate", None),
+    "My solution/javagiant/MyCoreJavaQuestion.doc": ("core-java", None),
 }
 
 # Small fixes for question titles that were damaged in the original documents.
 TITLE_FIXES = {
+    r"java\.lang\s*\.\s*": "java.lang.",
     r"^hat does ORM": "What does ORM",
     r"^what is the advantage of Hibernate over jdbc": "What is the advantage of Hibernate over JDBC",
 }
@@ -157,8 +158,8 @@ def blocks_of(md: str):
 
 # ---------------------------------------------------------------- questions
 
-Q_PREFIX = re.compile(r"^\s*(?:Q\s*\.?\s*\d+\s*[\)\.:\-]*|Question\s*:|\.?\s*\d+\s*[\.\)]+)\s*", re.I)
-ANS_PREFIX = re.compile(r"^\s*(?:\*\*)?\s*(?:Ans(?:wer)?\s*[:\)]*\s*[:\)]?|A\s*[:.](?=\s))\s*(?:\*\*)?\s*", re.I)
+Q_PREFIX = re.compile(r"^\s*(?:Q\s*\.?\s*\d+\s*[\)\.:\-]*|Q\s+(?=[A-Za-z])|Question\s*:|\.?\s*\d+\s*[\.\)]+)\s*", re.I)
+ANS_PREFIX = re.compile(r"^\s*(?:\*\*)?\s*(?:Ans(?:wer)?\s*[:\)]*\s*[:\)]?|A\s*[:.](?=\s)|A\s*-)\s*(?:\*\*)?\s*", re.I)
 
 
 def plain(s: str) -> str:
@@ -185,10 +186,18 @@ def split_question(block: str):
     else:
         body = block
     end = body.find("**")
+    line_end = body.find("\n") if "\n" in body else len(body)
+    last = body.rfind("**", 0, line_end)
     if end == -1:
         q, rest = body, ""
+    elif last > end and len(body[last + 2:line_end].strip()) <= 3:
+        # question split into several bold pieces (old hyperlinks): take the whole line
+        q, rest = body[:line_end], body[line_end:]
     else:
         q, rest = body[:end], body[end + 2:]
+        head, nl, tail = rest.partition("\n")
+        if head.strip() and len(head.replace("**", "").strip()) <= 3:   # stray "?" after the bold text
+            q, rest = q + head.replace("**", ""), tail
     q = Q_PREFIX.sub("", plain(q)).strip(" :-")
     if len(q) < 5:
         return None
@@ -291,7 +300,7 @@ def split_embedded(blocks):
         cur = []
         for line in b.split("\n"):
             if cur and "**" in line and Q_PREFIX.match(line.replace("**", "").strip()) \
-                    and re.match(r"^\s*\**\s*(Q\s*\.?\s*\d|Question\s*:|\d+\s*[.)])", line, re.I):
+                    and re.match(r"^\s*\**\s*(Q\s*\.?\s*\d|Q\s+[A-Za-z]|Question\s*:|\d+\s*[.)])", line, re.I):
                 out.append("\n".join(cur)); cur = []
             cur.append(line)
         out.append("\n".join(cur))
@@ -473,12 +482,12 @@ def main():
             report.append(f"MISSING  {name}")
             continue
         md = clean(to_markdown(path))
-        qas = parse_misc(md) if name.startswith("Miscellaneous") else parse(md)
+        qas = parse_misc(md) if "Miscellaneous" in name else parse(md)
         for q, a in qas:
             if not a.strip():
                 report.append(f"     skipped (no answer): {q}")
                 continue
-            entries.append({"q": q, "a": a, "src": name, "cat": cat, "sub": fixed or classify(cat, q)})
+            entries.append({"q": q, "a": a, "src": Path(name).name, "cat": cat, "sub": fixed or classify(cat, q)})
         report.append(f"{len(qas):4d} parsed  {name}")
     merged, log = merge_duplicates(entries)
     buckets = {}

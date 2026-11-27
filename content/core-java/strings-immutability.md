@@ -66,3 +66,9 @@ Str = “core java”; then value in the address of memory will get replaced, a 
 <!-- source: core java interview que...docx -->
 
 It will return false as you cannot compare String with StringBuffer
+
+## What is the difference between String and StringBuffer class?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Strings are immutable (constant), their values cannot be changed after they are created. StringBuffer supports mutable objects.

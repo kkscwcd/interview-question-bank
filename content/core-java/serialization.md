@@ -297,3 +297,9 @@ This interface defines 2 methods: readExternal() and writeExternal() and you hav
 1\. Static fileds are not serialized because they are not part of any one particular object  
 2. Fileds from the base class are handled only if hose are serializable  
 3. Transient fileds are not serialized
+
+## What is de-serialization?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+De-serialization is the process of restoring the state of an object.

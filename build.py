@@ -20,7 +20,7 @@ OUT = ROOT / "docs"
 ASSETS = ROOT / "site"            # css/js sources copied to docs/assets
 
 SITE_TITLE = "Java Interview Question Bank"
-SITE_TAGLINE = "Core Java, Spring, Spring Boot and Hibernate interview questions with answers."
+SITE_TAGLINE = "Core Java, Spring, Spring Boot, Kafka/RabbitMQ/Solace messaging and Hibernate interview questions with answers."
 SEP = "QBSEPARATOR"
 
 

@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RestTemplate, WebClient &amp; RestClient – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="9 RestTemplate, WebClient &amp; RestClient interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html" class="active" aria-current="page">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>RestTemplate, WebClient &amp; RestClient</nav>
+<div class="page-head">
+  <div><h1>RestTemplate, WebClient &amp; RestClient</h1><p class="muted">9 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-are-the-options-for-calling-rest-apis-from-spring-boot">
+  <summary><span class="qnum">Q1</span><span class="qtext">What are the options for calling REST APIs from Spring Boot?</span><a class="anchor" href="#what-are-the-options-for-calling-rest-apis-from-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Client</th>
+<th>Style</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RestTemplate</code></td>
+<td>Synchronous, template methods</td>
+<td>In maintenance mode: works, but no new features</td>
+</tr>
+<tr>
+<td><code>WebClient</code></td>
+<td>Reactive, non-blocking, fluent (WebFlux)</td>
+<td>Recommended for reactive apps and high concurrency</td>
+</tr>
+<tr>
+<td><code>RestClient</code> (Spring 6.1 / Boot 3.2)</td>
+<td>Synchronous, fluent API like WebClient</td>
+<td>Recommended replacement for RestTemplate</td>
+</tr>
+<tr>
+<td>HTTP interfaces (<code>@HttpExchange</code>)</td>
+<td>Declarative Java interface</td>
+<td>Built on RestClient or WebClient</td>
+</tr>
+<tr>
+<td>OpenFeign (Spring Cloud)</td>
+<td>Declarative interface</td>
+<td>Popular in Spring Cloud projects</td>
+</tr>
+</tbody>
+</table>
+<p>For a new blocking (Spring MVC) app, use <code>RestClient</code>. For a WebFlux app, or when making many calls in parallel, use <code>WebClient</code>.</p></div>
+</details><details class="qa" id="how-do-you-use-resttemplate-show-get-post-and-exchange">
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you use RestTemplate? Show GET, POST and exchange.</span><a class="anchor" href="#how-do-you-use-resttemplate-show-get-post-and-exchange" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Build it from the auto-configured <code>RestTemplateBuilder</code> so message converters and metrics are applied:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ClientConfig <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    RestTemplate <span class="fu">inventoryRestTemplate</span><span class="op">(</span>RestTemplateBuilder builder<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> builder</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">rootUri</span><span class="op">(</span><span class="st">&quot;https://inventory.example.com&quot;</span><span class="op">)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">connectTimeout</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">2</span><span class="op">))</span>     <span class="co">// setConnectTimeout(...) before Boot 3.4</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">readTimeout</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">5</span><span class="op">))</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">defaultHeader</span><span class="op">(</span><span class="st">&quot;X-Client&quot;</span><span class="op">,</span> <span class="st">&quot;order-service&quot;</span><span class="op">)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> InventoryClient <span class="op">{</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> RestTemplate restTemplate<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    StockDto <span class="fu">getStock</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> restTemplate<span class="op">.</span><span class="fu">getForObject</span><span class="op">(</span><span class="st">&quot;/api/stock/{sku}&quot;</span><span class="op">,</span> StockDto<span class="op">.</span><span class="fu">class</span><span class="op">,</span> sku<span class="op">);</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    ReservationDto <span class="fu">reserve</span><span class="op">(</span>ReserveRequest request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        ResponseEntity<span class="op">&lt;</span>ReservationDto<span class="op">&gt;</span> response <span class="op">=</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>                restTemplate<span class="op">.</span><span class="fu">postForEntity</span><span class="op">(</span><span class="st">&quot;/api/reservations&quot;</span><span class="op">,</span> request<span class="op">,</span> ReservationDto<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response<span class="op">.</span><span class="fu">getBody</span><span class="op">();</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>StockDto<span class="op">&gt;</span> <span class="fu">getAll</span><span class="op">(</span><span class="bu">String</span> token<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        HttpHeaders headers <span class="op">=</span> <span class="kw">new</span> <span class="fu">HttpHeaders</span><span class="op">();</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        headers<span class="op">.</span><span class="fu">setBearerAuth</span><span class="op">(</span>token<span class="op">);</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        ResponseEntity<span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>StockDto<span class="op">&gt;&gt;</span> response <span class="op">=</span> restTemplate<span class="op">.</span><span class="fu">exchange</span><span class="op">(</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>                <span class="st">&quot;/api/stock&quot;</span><span class="op">,</span> HttpMethod<span class="op">.</span><span class="fu">GET</span><span class="op">,</span> <span class="kw">new</span> HttpEntity<span class="op">&lt;&gt;(</span>headers<span class="op">),</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>                <span class="kw">new</span> ParameterizedTypeReference<span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>StockDto<span class="op">&gt;&gt;()</span> <span class="op">{</span> <span class="op">});</span>   <span class="co">// generic types need this</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> response<span class="op">.</span><span class="fu">getBody</span><span class="op">();</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>By default RestTemplate throws <code>HttpClientErrorException</code> for 4xx and <code>HttpServerErrorException</code> for 5xx. Catch them, or register a custom <code>ResponseErrorHandler</code>.</p></div>
+</details><details class="qa" id="how-do-you-use-webclient-show-get-post-error-handling-and-timeouts">
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you use WebClient? Show GET, POST, error handling and timeouts.</span><a class="anchor" href="#how-do-you-use-webclient-show-get-post-error-handling-and-timeouts" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Add <code>spring-boot-starter-webflux</code>, then build clients from the auto-configured <code>WebClient.Builder</code>:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> WebClientConfig <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    WebClient <span class="fu">inventoryWebClient</span><span class="op">(</span>WebClient<span class="op">.</span><span class="fu">Builder</span> builder<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        HttpClient httpClient <span class="op">=</span> HttpClient<span class="op">.</span><span class="fu">create</span><span class="op">()</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">option</span><span class="op">(</span>ChannelOption<span class="op">.</span><span class="fu">CONNECT_TIMEOUT_MILLIS</span><span class="op">,</span> <span class="dv">2000</span><span class="op">)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">responseTimeout</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> builder</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">baseUrl</span><span class="op">(</span><span class="st">&quot;https://inventory.example.com&quot;</span><span class="op">)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">clientConnector</span><span class="op">(</span><span class="kw">new</span> <span class="fu">ReactorClientHttpConnector</span><span class="op">(</span>httpClient<span class="op">))</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">defaultHeader</span><span class="op">(</span>HttpHeaders<span class="op">.</span><span class="fu">ACCEPT</span><span class="op">,</span> MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON_VALUE</span><span class="op">)</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> InventoryClient <span class="op">{</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> WebClient webClient<span class="op">;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    Mono<span class="op">&lt;</span>StockDto<span class="op">&gt;</span> <span class="fu">getStock</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> webClient<span class="op">.</span><span class="fu">get</span><span class="op">()</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/stock/{sku}&quot;</span><span class="op">,</span> sku<span class="op">)</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">retrieve</span><span class="op">()</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">onStatus</span><span class="op">(</span>status <span class="op">-&gt;</span> status<span class="op">.</span><span class="fu">value</span><span class="op">()</span> <span class="op">==</span> <span class="dv">404</span><span class="op">,</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>                          resp <span class="op">-&gt;</span> Mono<span class="op">.</span><span class="fu">error</span><span class="op">(</span><span class="kw">new</span> <span class="fu">ProductNotFoundException</span><span class="op">(</span>sku<span class="op">)))</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">onStatus</span><span class="op">(</span>HttpStatusCode<span class="op">::</span>is5xxServerError<span class="op">,</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>                          resp <span class="op">-&gt;</span> resp<span class="op">.</span><span class="fu">bodyToMono</span><span class="op">(</span><span class="bu">String</span><span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>                                      <span class="op">.</span><span class="fu">map</span><span class="op">(</span>body <span class="op">-&gt;</span> <span class="kw">new</span> <span class="fu">InventoryUnavailableException</span><span class="op">(</span>body<span class="op">)))</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">bodyToMono</span><span class="op">(</span>StockDto<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">retryWhen</span><span class="op">(</span>Retry<span class="op">.</span><span class="fu">backoff</span><span class="op">(</span><span class="dv">3</span><span class="op">,</span> <span class="bu">Duration</span><span class="op">.</span><span class="fu">ofMillis</span><span class="op">(</span><span class="dv">300</span><span class="op">))</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>                                <span class="op">.</span><span class="fu">filter</span><span class="op">(</span>ex <span class="op">-&gt;</span> ex <span class="kw">instanceof</span> InventoryUnavailableException<span class="op">))</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">timeout</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">6</span><span class="op">));</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    Mono<span class="op">&lt;</span>ReservationDto<span class="op">&gt;</span> <span class="fu">reserve</span><span class="op">(</span>ReserveRequest request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> webClient<span class="op">.</span><span class="fu">post</span><span class="op">()</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/reservations&quot;</span><span class="op">)</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">bodyValue</span><span class="op">(</span>request<span class="op">)</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">retrieve</span><span class="op">()</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">bodyToMono</span><span class="op">(</span>ReservationDto<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    Flux<span class="op">&lt;</span>StockDto<span class="op">&gt;</span> <span class="fu">getAll</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> webClient<span class="op">.</span><span class="fu">get</span><span class="op">().</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/stock&quot;</span><span class="op">).</span><span class="fu">retrieve</span><span class="op">().</span><span class="fu">bodyToFlux</span><span class="op">(</span>StockDto<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><code>retrieve()</code> is the simple path; <code>exchangeToMono()</code> gives full access to the response (status, headers) when you need it.</li>
+<li><code>bodyToMono</code> is for one object and <code>bodyToFlux</code> for a stream or list.</li>
+<li>Nothing happens until something <strong>subscribes</strong> (returned from a WebFlux controller, or <code>.subscribe()</code>/<code>.block()</code>).</li>
+</ul></div>
+</details><details class="qa" id="can-you-use-webclient-in-a-spring-mvc-blocking-application">
+  <summary><span class="qnum">Q4</span><span class="qtext">Can you use WebClient in a Spring MVC (blocking) application?</span><a class="anchor" href="#can-you-use-webclient-in-a-spring-mvc-blocking-application" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. You can call <code>.block()</code> to wait for the result:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>StockDto stock <span class="op">=</span> inventoryClient<span class="op">.</span><span class="fu">getStock</span><span class="op">(</span><span class="st">&quot;SKU-1&quot;</span><span class="op">).</span><span class="fu">block</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span></span></code></pre></div>
+<p>A real advantage in MVC apps is running calls <strong>in parallel</strong> and blocking once:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Mono<span class="op">&lt;</span>StockDto<span class="op">&gt;</span> stock <span class="op">=</span> inventoryClient<span class="op">.</span><span class="fu">getStock</span><span class="op">(</span>sku<span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Mono<span class="op">&lt;</span>PriceDto<span class="op">&gt;</span> price <span class="op">=</span> pricingClient<span class="op">.</span><span class="fu">getPrice</span><span class="op">(</span>sku<span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Mono<span class="op">&lt;</span>ReviewSummary<span class="op">&gt;</span> reviews <span class="op">=</span> reviewClient<span class="op">.</span><span class="fu">getSummary</span><span class="op">(</span>sku<span class="op">);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ProductPage page <span class="op">=</span> Mono<span class="op">.</span><span class="fu">zip</span><span class="op">(</span>stock<span class="op">,</span> price<span class="op">,</span> reviews<span class="op">)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">map</span><span class="op">(</span>t <span class="op">-&gt;</span> <span class="kw">new</span> <span class="fu">ProductPage</span><span class="op">(</span>t<span class="op">.</span><span class="fu">getT1</span><span class="op">(),</span> t<span class="op">.</span><span class="fu">getT2</span><span class="op">(),</span> t<span class="op">.</span><span class="fu">getT3</span><span class="op">()))</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">block</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span>     <span class="co">// total time ≈ the slowest call, not the sum</span></span></code></pre></div>
+<p>Never call <code>.block()</code> inside a WebFlux (reactive) application; it blocks the event-loop threads.</p></div>
+</details><details class="qa" id="what-is-restclient-and-how-is-it-different-from-resttemplate-and-webcl">
+  <summary><span class="qnum">Q5</span><span class="qtext">What is RestClient and how is it different from RestTemplate and WebClient?</span><a class="anchor" href="#what-is-restclient-and-how-is-it-different-from-resttemplate-and-webcl" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>RestClient</code> (Spring Framework 6.1, Spring Boot 3.2) is a <strong>synchronous</strong> client with WebClient's fluent API, without needing the reactive stack:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>RestClient <span class="fu">inventoryRestClient</span><span class="op">(</span>RestClient<span class="op">.</span><span class="fu">Builder</span> builder<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> builder<span class="op">.</span><span class="fu">baseUrl</span><span class="op">(</span><span class="st">&quot;https://inventory.example.com&quot;</span><span class="op">).</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>StockDto stock <span class="op">=</span> restClient<span class="op">.</span><span class="fu">get</span><span class="op">()</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/stock/{sku}&quot;</span><span class="op">,</span> sku<span class="op">)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">retrieve</span><span class="op">()</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">onStatus</span><span class="op">(</span>HttpStatusCode<span class="op">::</span>is4xxClientError<span class="op">,</span> <span class="op">(</span>req<span class="op">,</span> resp<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="fu">ProductNotFoundException</span><span class="op">(</span>sku<span class="op">);</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">})</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">body</span><span class="op">(</span>StockDto<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>ResponseEntity<span class="op">&lt;</span><span class="bu">Void</span><span class="op">&gt;</span> created <span class="op">=</span> restClient<span class="op">.</span><span class="fu">post</span><span class="op">()</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/reservations&quot;</span><span class="op">)</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">contentType</span><span class="op">(</span>MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON</span><span class="op">)</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">body</span><span class="op">(</span><span class="kw">new</span> <span class="fu">ReserveRequest</span><span class="op">(</span>sku<span class="op">,</span> <span class="dv">2</span><span class="op">))</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">retrieve</span><span class="op">()</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">toBodilessEntity</span><span class="op">();</span></span></code></pre></div>
+<ul>
+<li>vs <strong>RestTemplate</strong>: same blocking model, but a modern fluent API; RestTemplate gets no new features.</li>
+<li>vs <strong>WebClient</strong>: RestClient blocks the calling thread. Combined with virtual threads (Java 21, <code>spring.threads.virtual.enabled=true</code>) that is cheap, and you get simple, readable code.</li>
+</ul></div>
+</details><details class="qa" id="what-are-http-interface-clients-httpexchange">
+  <summary><span class="qnum">Q6</span><span class="qtext">What are HTTP interface clients (@HttpExchange)?</span><a class="anchor" href="#what-are-http-interface-clients-httpexchange" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>You declare a Java interface and Spring generates the client, similar to Feign:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@HttpExchange</span><span class="op">(</span><span class="st">&quot;/api/stock&quot;</span><span class="op">)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> InventoryApi <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GetExchange</span><span class="op">(</span><span class="st">&quot;/{sku}&quot;</span><span class="op">)</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    StockDto <span class="fu">getStock</span><span class="op">(</span><span class="at">@PathVariable</span> <span class="bu">String</span> sku<span class="op">);</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PostExchange</span><span class="op">(</span><span class="st">&quot;/reservations&quot;</span><span class="op">)</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    ReservationDto <span class="fu">reserve</span><span class="op">(</span><span class="at">@RequestBody</span> ReserveRequest request<span class="op">);</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> InventoryApiConfig <span class="op">{</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    InventoryApi <span class="fu">inventoryApi</span><span class="op">(</span>RestClient<span class="op">.</span><span class="fu">Builder</span> builder<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        RestClient client <span class="op">=</span> builder<span class="op">.</span><span class="fu">baseUrl</span><span class="op">(</span><span class="st">&quot;https://inventory.example.com&quot;</span><span class="op">).</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> HttpServiceProxyFactory<span class="op">.</span><span class="fu">builderFor</span><span class="op">(</span>RestClientAdapter<span class="op">.</span><span class="fu">create</span><span class="op">(</span>client<span class="op">))</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">build</span><span class="op">()</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">createClient</span><span class="op">(</span>InventoryApi<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Use <code>WebClientAdapter</code> instead to get reactive return types like <code>Mono&lt;StockDto&gt;</code>.</p></div>
+</details><details class="qa" id="how-do-you-add-resilience-retry-circuit-breaker-timeout-to-rest-calls">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do you add resilience (retry, circuit breaker, timeout) to REST calls?</span><a class="anchor" href="#how-do-you-add-resilience-retry-circuit-breaker-timeout-to-rest-calls" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ol type="1">
+<li><strong>Always set timeouts</strong> (connect and read). Without them, one slow dependency can tie up all your threads.</li>
+<li><strong>Retry</strong> only safe, idempotent calls (GET, or POST with an idempotency key), with exponential backoff and a limit: <code>retryWhen(Retry.backoff(...))</code> in WebClient, or Spring Retry's <code>@Retryable</code>.</li>
+<li><strong>Circuit breaker</strong> with Resilience4j stops calling a failing service for a while and returns a fallback:</li>
+</ol>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@CircuitBreaker</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;inventory&quot;</span><span class="op">,</span> fallbackMethod <span class="op">=</span> <span class="st">&quot;stockFallback&quot;</span><span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Retry</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;inventory&quot;</span><span class="op">)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> StockDto <span class="fu">getStock</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> restClient<span class="op">.</span><span class="fu">get</span><span class="op">().</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/stock/{sku}&quot;</span><span class="op">,</span> sku<span class="op">).</span><span class="fu">retrieve</span><span class="op">().</span><span class="fu">body</span><span class="op">(</span>StockDto<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> StockDto <span class="fu">stockFallback</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">,</span> <span class="bu">Throwable</span> ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> StockDto<span class="op">.</span><span class="fu">unknown</span><span class="op">(</span>sku<span class="op">);</span>           <span class="co">// degrade gracefully</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">resilience4j</span><span class="kw">:</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">circuitbreaker</span><span class="kw">:</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">instances</span><span class="kw">:</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">inventory</span><span class="kw">:</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">sliding-window-size</span><span class="kw">:</span><span class="at"> </span><span class="dv">20</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">failure-rate-threshold</span><span class="kw">:</span><span class="at"> </span><span class="dv">50</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">wait-duration-in-open-state</span><span class="kw">:</span><span class="at"> 30s</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">retry</span><span class="kw">:</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">instances</span><span class="kw">:</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">inventory</span><span class="kw">:</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">max-attempts</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">wait-duration</span><span class="kw">:</span><span class="at"> 500ms</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-log-or-modify-every-outgoing-request-for-example-to-add-a-c">
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you log or modify every outgoing request (for example to add a correlation ID)?</span><a class="anchor" href="#how-do-you-log-or-modify-every-outgoing-request-for-example-to-add-a-c" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>RestTemplate / RestClient</strong>: add a <code>ClientHttpRequestInterceptor</code>.</li>
+<li><strong>WebClient</strong>: add an <code>ExchangeFilterFunction</code>.</li>
+</ul>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>RestClient <span class="fu">restClient</span><span class="op">(</span>RestClient<span class="op">.</span><span class="fu">Builder</span> builder<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> builder<span class="op">.</span><span class="fu">requestInterceptor</span><span class="op">((</span>request<span class="op">,</span> body<span class="op">,</span> execution<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        request<span class="op">.</span><span class="fu">getHeaders</span><span class="op">().</span><span class="fu">add</span><span class="op">(</span><span class="st">&quot;X-Correlation-Id&quot;</span><span class="op">,</span> MDC<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;correlationId&quot;</span><span class="op">));</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> execution<span class="op">.</span><span class="fu">execute</span><span class="op">(</span>request<span class="op">,</span> body<span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}).</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>WebClient <span class="fu">webClient</span><span class="op">(</span>WebClient<span class="op">.</span><span class="fu">Builder</span> builder<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> builder<span class="op">.</span><span class="fu">filter</span><span class="op">((</span>request<span class="op">,</span> next<span class="op">)</span> <span class="op">-&gt;</span> next<span class="op">.</span><span class="fu">exchange</span><span class="op">(</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>            ClientRequest<span class="op">.</span><span class="fu">from</span><span class="op">(</span>request<span class="op">).</span><span class="fu">header</span><span class="op">(</span><span class="st">&quot;X-Correlation-Id&quot;</span><span class="op">,</span> MDC<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="st">&quot;correlationId&quot;</span><span class="op">)).</span><span class="fu">build</span><span class="op">()))</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>With Micrometer Tracing on the classpath, Spring Boot propagates trace headers (<code>traceparent</code>) automatically for clients built from the auto-configured builders.</p></div>
+</details><details class="qa" id="how-do-you-test-code-that-calls-rest-apis">
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you test code that calls REST APIs?</span><a class="anchor" href="#how-do-you-test-code-that-calls-rest-apis" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><code>@RestClientTest(InventoryClient.class)</code> with <strong><code>MockRestServiceServer</code></strong> for RestTemplate and RestClient:</li>
+</ul>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestClientTest</span><span class="op">(</span>InventoryClient<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> InventoryClientTest <span class="op">{</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Autowired</span> InventoryClient client<span class="op">;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Autowired</span> MockRestServiceServer server<span class="op">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Test</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">returnsStock</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        server<span class="op">.</span><span class="fu">expect</span><span class="op">(</span><span class="fu">requestTo</span><span class="op">(</span><span class="st">&quot;/api/stock/SKU-1&quot;</span><span class="op">))</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>              <span class="op">.</span><span class="fu">andRespond</span><span class="op">(</span><span class="fu">withSuccess</span><span class="op">(</span><span class="st">&quot;{</span><span class="sc">\&quot;</span><span class="st">sku</span><span class="sc">\&quot;</span><span class="st">:</span><span class="sc">\&quot;</span><span class="st">SKU-1</span><span class="sc">\&quot;</span><span class="st">,</span><span class="sc">\&quot;</span><span class="st">available</span><span class="sc">\&quot;</span><span class="st">:5}&quot;</span><span class="op">,</span> MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON</span><span class="op">));</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="fu">assertThat</span><span class="op">(</span>client<span class="op">.</span><span class="fu">getStock</span><span class="op">(</span><span class="st">&quot;SKU-1&quot;</span><span class="op">).</span><span class="fu">available</span><span class="op">()).</span><span class="fu">isEqualTo</span><span class="op">(</span><span class="dv">5</span><span class="op">);</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><strong>WireMock</strong> or <strong>MockWebServer</strong> (OkHttp) to simulate a real HTTP server for WebClient and integration tests.</li>
+</ul></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="aop.html"><small>Previous</small>AOP: Aspects &amp; Advice</a><a class="next" href="actuator-production.html"><small>Next</small>Actuator, Caching, Async &amp; Production</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

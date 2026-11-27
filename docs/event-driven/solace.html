@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solace PubSub+ – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
+<meta name="description" content="10 Solace PubSub+ interview questions with answers (Event-Driven &amp; Messaging).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html" class="active" aria-current="page">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Solace PubSub+</nav>
+<div class="page-head">
+  <div><h1>Solace PubSub+</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-solace-pubsub-and-what-are-its-key-concepts">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is Solace PubSub+ and what are its key concepts?</span><a class="anchor" href="#what-is-solace-pubsub-and-what-are-its-key-concepts" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Solace PubSub+ is an event broker, available as software, cloud service or hardware appliance, widely used in banking and enterprise integration. Several brokers can be linked into an <strong>event mesh</strong> across data centres and clouds.</p>
+<ul>
+<li><strong>Message VPN</strong>: a virtual broker inside a broker, with its own clients, queues and security (like a vhost).</li>
+<li><strong>Topic</strong>: a hierarchical string with <code>/</code> levels, e.g. <code>acme/orders/created/eu/42</code>. Topics don't have to be created in advance.</li>
+<li><strong>Queue</strong>: a durable endpoint that stores <strong>guaranteed</strong> messages until consumers acknowledge them. Queues <strong>subscribe to topics</strong>, so publishers send to topics and consumers read from queues.</li>
+<li><strong>Direct messaging</strong>: topic messages that are not persisted (at-most-once). Very low latency, used for market data or telemetry.</li>
+<li><strong>Guaranteed (persistent) messaging</strong>: messages are spooled to queues and acknowledged (at-least-once).</li>
+<li><strong>DMQ (dead message queue)</strong>: where messages go after too many redeliveries or when they expire.</li>
+<li><strong>Protocols</strong>: Solace's SMF API (JCSMP for Java), JMS, MQTT, AMQP 1.0, REST and WebSocket, all interoperable on the same topics.</li>
+</ul></div>
+</details><details class="qa" id="how-do-solace-topic-wildcards-work">
+  <summary><span class="qnum">Q2</span><span class="qtext">How do Solace topic wildcards work?</span><a class="anchor" href="#how-do-solace-topic-wildcards-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><code>*</code> matches <strong>one level</strong> (and can be used as a prefix within a level, e.g. <code>ord*</code>).</li>
+<li><code>&gt;</code> matches <strong>one or more levels</strong>, and only at the end.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Subscription</th>
+<th>Matches</th>
+<th>Doesn't match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acme/orders/*/eu</code></td>
+<td><code>acme/orders/created/eu</code></td>
+<td><code>acme/orders/created/us</code></td>
+</tr>
+<tr>
+<td><code>acme/orders/&gt;</code></td>
+<td><code>acme/orders/created/eu/42</code>, <code>acme/orders/cancelled</code></td>
+<td><code>acme/payments/x</code></td>
+</tr>
+<tr>
+<td><code>acme/*/created/&gt;</code></td>
+<td><code>acme/orders/created/eu</code>, <code>acme/invoices/created/uk/1</code></td>
+<td><code>acme/orders/cancelled/eu</code></td>
+</tr>
+</tbody>
+</table>
+<p>A good topic taxonomy (<code>&lt;domain&gt;/&lt;entity&gt;/&lt;verb&gt;/&lt;region&gt;/&lt;id&gt;</code>) lets consumers subscribe exactly to what they need, and lets the broker filter instead of your code.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-exclusive-and-non-exclusive-queues">
+  <summary><span class="qnum">Q3</span><span class="qtext">What is the difference between exclusive and non-exclusive queues?</span><a class="anchor" href="#what-is-the-difference-between-exclusive-and-non-exclusive-queues" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Exclusive queue</strong>: many consumers can bind, but only <strong>one is active</strong> and receives all messages; the others are on standby and take over if it fails. This gives <strong>strict ordering plus failover</strong>.</li>
+<li><strong>Non-exclusive queue</strong>: messages are <strong>load-balanced</strong> round-robin across all bound consumers. This gives higher throughput, but <strong>no ordering</strong> across messages.</li>
+<li><strong>Partitioned queue</strong>: a non-exclusive queue split into partitions. Messages with the same key stay in order, while different keys are processed in parallel (next question).</li>
+</ul></div>
+</details><details class="qa" id="what-is-a-solace-partitioned-queue-and-how-do-you-consume-from-it">
+  <summary><span class="qnum">Q4</span><span class="qtext">What is a Solace partitioned queue and how do you consume from it?</span><a class="anchor" href="#what-is-a-solace-partitioned-queue-and-how-do-you-consume-from-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A partitioned queue (PubSub+ broker 10.4 and later) is a non-exclusive queue with a configured <strong>partition count</strong>. It gives Kafka-like <strong>per-key ordering with horizontal scaling</strong>:</p>
+<ol type="1">
+<li>The <strong>publisher sets a partition key</strong> on each message, using the <code>JMSXGroupID</code> message property (JMS) or the equivalent user property in other APIs.</li>
+<li>The broker <strong>hashes the key</strong> to pick a partition, so all messages for <code>order-42</code> go to the same partition in order.</li>
+<li>Each partition is delivered to <strong>only one consumer flow at a time</strong>, so per-key ordering is preserved.</li>
+<li>When consumers join or leave, the broker <strong>rebalances</strong> partitions among them automatically (after a configurable rebalance delay). There's no client-side coordination code.</li>
+</ol>
+<p>Publishing with a partition key over JMS:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>jmsTemplate<span class="op">.</span><span class="fu">convertAndSend</span><span class="op">(</span><span class="st">&quot;acme/orders/created/eu&quot;</span><span class="op">,</span> event<span class="op">,</span> message <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    message<span class="op">.</span><span class="fu">setStringProperty</span><span class="op">(</span><span class="st">&quot;JMSXGroupID&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">orderId</span><span class="op">());</span>     <span class="co">// partition key</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> message<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">});</span></span></code></pre></div>
+<p>With Spring Cloud Stream and the Solace binder, set the binder's partition-key header (<code>SolaceBinderHeaders.PARTITION_KEY</code>) on the outgoing message.</p>
+<p>On the consumer side there is nothing special: bind several consumers (instances or threads) to the queue as usual, and the broker assigns partitions. Scale consumers up to the partition count; extra consumers stay idle. Pick enough partitions for future growth, because changing the count re-maps keys to partitions.</p>
+<p>Compared with Kafka: in Kafka the <strong>producer</strong> picks the partition and the <strong>consumer group</strong> coordinates assignment. In Solace, publishers only provide a key and the <strong>broker</strong> does both partitioning and assignment.</p></div>
+</details><details class="qa" id="how-do-you-connect-spring-boot-to-solace">
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you connect Spring Boot to Solace?</span><a class="anchor" href="#how-do-you-connect-spring-boot-to-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>There are three common options:</p>
+<ol type="1">
+<li><strong>Solace JMS starter</strong> (<code>com.solace.spring.boot:solace-jms-spring-boot-starter</code>): standard Spring JMS with <code>JmsTemplate</code> and <code>@JmsListener</code>.</li>
+<li><strong>Solace Java (JCSMP) starter</strong> (<code>solace-java-spring-boot-starter</code>): the native API through a <code>SpringJCSMPFactory</code> bean. Most features, more code.</li>
+<li><strong>Spring Cloud Stream Solace binder</strong> (<code>com.solace.spring.cloud:spring-cloud-starter-stream-solace</code>): functional <code>Consumer</code>/<code>Function</code> beans, and the binder provisions queues and subscriptions for you.</li>
+</ol>
+<p>JMS configuration:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">solace</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">jms</span><span class="kw">:</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">host</span><span class="kw">:</span><span class="at"> tcps://mr-broker.messaging.solace.cloud:55443</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">msgVpn</span><span class="kw">:</span><span class="at"> acme-prod</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">clientUsername</span><span class="kw">:</span><span class="at"> order-service</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">clientPassword</span><span class="kw">:</span><span class="at"> ${SOLACE_PASSWORD}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableJms</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SolaceJmsConfig <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    DefaultJmsListenerContainerFactory <span class="fu">queueListenerFactory</span><span class="op">(</span>ConnectionFactory connectionFactory<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="dt">var</span> factory <span class="op">=</span> <span class="kw">new</span> <span class="fu">DefaultJmsListenerContainerFactory</span><span class="op">();</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        factory<span class="op">.</span><span class="fu">setConnectionFactory</span><span class="op">(</span>connectionFactory<span class="op">);</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        factory<span class="op">.</span><span class="fu">setSessionTransacted</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>          <span class="co">// redeliver if the listener throws</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        factory<span class="op">.</span><span class="fu">setConcurrency</span><span class="op">(</span><span class="st">&quot;3-10&quot;</span><span class="op">);</span>              <span class="co">// consumers on a non-exclusive/partitioned queue</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> factory<span class="op">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="at">@Slf4j</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderJmsListener <span class="op">{</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;q.billing.orders&quot;</span><span class="op">,</span> containerFactory <span class="op">=</span> <span class="st">&quot;queueListenerFactory&quot;</span><span class="op">)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">onOrder</span><span class="op">(</span>OrderCreated event<span class="op">,</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>JmsHeaders<span class="op">.</span><span class="fu">MESSAGE_ID</span><span class="op">)</span> <span class="bu">String</span> messageId<span class="op">,</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>name <span class="op">=</span> <span class="st">&quot;JMSXGroupID&quot;</span><span class="op">,</span> required <span class="op">=</span> <span class="kw">false</span><span class="op">)</span> <span class="bu">String</span> partitionKey<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;Order {} (key {})&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">orderId</span><span class="op">(),</span> partitionKey<span class="op">);</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        billing<span class="op">.</span><span class="fu">createInvoice</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Publish to a topic with <code>jmsTemplate.setPubSubDomain(true)</code> and <code>jmsTemplate.convertAndSend("acme/orders/created/eu", event)</code>. The queue <code>q.billing.orders</code> would subscribe to <code>acme/orders/created/&gt;</code> on the broker.</p></div>
+</details><details class="qa" id="how-do-you-consume-solace-messages-with-spring-cloud-stream">
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you consume Solace messages with Spring Cloud Stream?</span><a class="anchor" href="#how-do-you-consume-solace-messages-with-spring-cloud-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BillingFunctions <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    Consumer<span class="op">&lt;</span>Message<span class="op">&lt;</span>OrderCreated<span class="op">&gt;&gt;</span> <span class="fu">billOrder</span><span class="op">(</span>BillingService billing<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> message <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="bu">Destination</span> topic <span class="op">=</span> message<span class="op">.</span><span class="fu">getHeaders</span><span class="op">().</span><span class="fu">get</span><span class="op">(</span>SolaceHeaders<span class="op">.</span><span class="fu">DESTINATION</span><span class="op">,</span> <span class="bu">Destination</span><span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            log<span class="op">.</span><span class="fu">debug</span><span class="op">(</span><span class="st">&quot;Received on {}&quot;</span><span class="op">,</span> topic<span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            billing<span class="op">.</span><span class="fu">createInvoice</span><span class="op">(</span>message<span class="op">.</span><span class="fu">getPayload</span><span class="op">());</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">};</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">cloud</span><span class="kw">:</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">function</span><span class="kw">:</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">definition</span><span class="kw">:</span><span class="at"> billOrder</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">stream</span><span class="kw">:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">bindings</span><span class="kw">:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">billOrder-in-0</span><span class="kw">:</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">          destination</span><span class="kw">: </span><span class="at">acme/orders/created/</span><span class="ch">&gt;</span><span class="co">     # topic subscription added to the queue</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">group</span><span class="kw">:</span><span class="at"> billing</span><span class="co">                          # durable queue: scst/wk/billing/plain/&lt;destination&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">consumer</span><span class="kw">:</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">max-attempts</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="co">                       # local retries before rejecting</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">concurrency</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">solace</span><span class="kw">:</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">bindings</span><span class="kw">:</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">billOrder-in-0</span><span class="kw">:</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">consumer</span><span class="kw">:</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="at">              </span><span class="fu">queue-name-expression</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&#39;q.billing.orders&#39;&quot;</span><span class="co">   # use your own queue name</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="at">              </span><span class="fu">auto-bind-error-queue</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                    # failed messages go to an error queue</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="at">              </span><span class="fu">error-queue-max-delivery-attempts</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">binders</span><span class="kw">:</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">solace-broker</span><span class="kw">:</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">type</span><span class="kw">:</span><span class="at"> solace</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">environment</span><span class="kw">:</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">solace</span><span class="kw">:</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="at">              </span><span class="fu">java</span><span class="kw">:</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="at">                </span><span class="fu">host</span><span class="kw">:</span><span class="at"> tcps://mr-broker.messaging.solace.cloud:55443</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="at">                </span><span class="fu">msgVpn</span><span class="kw">:</span><span class="at"> acme-prod</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="at">                </span><span class="fu">clientUsername</span><span class="kw">:</span><span class="at"> order-service</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="at">                </span><span class="fu">clientPassword</span><span class="kw">:</span><span class="at"> ${SOLACE_PASSWORD}</span></span></code></pre></div>
+<ul>
+<li>With a <strong><code>group</code></strong>, the binder creates a <strong>durable queue</strong> (shared by all instances, so they load-balance) and subscribes it to the destination topic.</li>
+<li><strong>Without a group</strong>, each instance gets a temporary anonymous queue that disappears when it disconnects (pub/sub, no durability).</li>
+<li>Publish with <code>StreamBridge.send("acme/orders/created/eu", event)</code>, or set the <code>BinderHeaders.TARGET_DESTINATION</code> header to pick the topic per message.</li>
+</ul></div>
+</details><details class="qa" id="how-do-acknowledgments-redelivery-and-dmqs-work-in-solace">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do acknowledgments, redelivery and DMQs work in Solace?</span><a class="anchor" href="#how-do-acknowledgments-redelivery-and-dmqs-work-in-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Guaranteed messages stay on the queue until the consumer <strong>acknowledges</strong> them. JCSMP uses client-ack mode with <code>message.ackMessage()</code>; Spring JMS acks after the listener returns (or commits the transacted session); the Spring Cloud Stream binder acks after the function returns.</li>
+<li>If the consumer fails (exception, <code>NACK</code>, disconnect), the broker <strong>redelivers</strong> the message, setting the redelivered flag.</li>
+<li>Each queue has a <strong>max redelivery count</strong> and an optional <strong>message TTL</strong>. When exceeded, messages that are <strong>DMQ-eligible</strong> move to the queue's <strong>dead message queue</strong> (the default is <code>#DEAD_MSG_QUEUE</code>); others are discarded.</li>
+<li>In Spring Cloud Stream, you can take control of the ack manually:</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Consumer<span class="op">&lt;</span>Message<span class="op">&lt;</span>PaymentRequested<span class="op">&gt;&gt;</span> <span class="fu">charge</span><span class="op">(</span>PaymentGateway gateway<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> message <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        AcknowledgmentCallback ack <span class="op">=</span> StaticMessageHeaderAccessor<span class="op">.</span><span class="fu">getAcknowledgmentCallback</span><span class="op">(</span>message<span class="op">);</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        ack<span class="op">.</span><span class="fu">noAutoAck</span><span class="op">();</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            gateway<span class="op">.</span><span class="fu">charge</span><span class="op">(</span>message<span class="op">.</span><span class="fu">getPayload</span><span class="op">());</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            AckUtils<span class="op">.</span><span class="fu">accept</span><span class="op">(</span>ack<span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>TemporaryFailure ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            AckUtils<span class="op">.</span><span class="fu">requeue</span><span class="op">(</span>ack<span class="op">);</span>          <span class="co">// redeliver later</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">Exception</span> ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            AckUtils<span class="op">.</span><span class="fu">reject</span><span class="op">(</span>ack<span class="op">);</span>           <span class="co">// to the error queue / DMQ</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-is-ordering-guaranteed-with-solace">
+  <summary><span class="qnum">Q8</span><span class="qtext">How is ordering guaranteed with Solace?</span><a class="anchor" href="#how-is-ordering-guaranteed-with-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Messages on one queue are delivered in the order they were spooled.</li>
+<li>With an <strong>exclusive queue</strong>, a single active consumer receives everything in order.</li>
+<li>With a <strong>partitioned queue</strong>, order is kept <strong>per partition key</strong> while scaling out.</li>
+<li>A <strong>non-exclusive</strong> queue with several consumers doesn't preserve order.</li>
+<li>Redelivery can reorder messages relative to newer ones in the same flow. Keep consumers idempotent and use version numbers if strict state ordering matters.</li>
+</ul></div>
+</details><details class="qa" id="what-is-the-difference-between-solace-queues-and-topic-endpoints">
+  <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between Solace queues and topic endpoints?</span><a class="anchor" href="#what-is-the-difference-between-solace-queues-and-topic-endpoints" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both store guaranteed messages. A <strong>queue</strong> can have <strong>many topic subscriptions</strong> and many consumers, and is the usual choice. A <strong>topic endpoint</strong> has a single subscription, set by the consumer when it binds, and exists mainly to implement <strong>JMS durable topic subscribers</strong>. Prefer queues with topic subscriptions in new designs.</p></div>
+</details><details class="qa" id="what-features-does-solace-provide-for-reliability-and-operations">
+  <summary><span class="qnum">Q10</span><span class="qtext">What features does Solace provide for reliability and operations?</span><a class="anchor" href="#what-features-does-solace-provide-for-reliability-and-operations" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Message replay</strong>: replay messages from a replay log to a queue from a point in time, e.g. after a consumer bug.</li>
+<li><strong>High availability</strong> pairs and <strong>disaster recovery</strong> replication between sites.</li>
+<li><strong>Message VPN bridges</strong> and the <strong>dynamic message routing</strong> event mesh to route events between brokers and clouds.</li>
+<li><strong>Delayed redelivery</strong> with back-off on queues.</li>
+<li><strong>Event Portal</strong> to design, catalogue and govern topics and schemas.</li>
+<li>Rich access control (client usernames, ACL profiles on topics) and TLS/OAuth authentication.</li>
+</ul></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="rabbitmq.html"><small>Previous</small>RabbitMQ with Spring AMQP</a><a class="next" href="idempotency-reliability.html"><small>Next</small>Idempotency, Retries &amp; Reliability</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

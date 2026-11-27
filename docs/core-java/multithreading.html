@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multithreading – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="46 Multithreading interview questions with answers (Core Java).">
+<meta name="description" content="56 Multithreading interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,17 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
-<li><a href="../core-java/multithreading.html" class="active" aria-current="page">Multithreading<span class="count">46</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
-<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html" class="active" aria-current="page">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,7 +49,26 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
 </ul></details>
 <details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
@@ -62,7 +81,7 @@
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Multithreading</nav>
 <div class="page-head">
-  <div><h1>Multithreading</h1><p class="muted">46 questions · Core Java</p></div>
+  <div><h1>Multithreading</h1><p class="muted">56 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
@@ -273,10 +292,14 @@ For the second method you need to have a class implement the interface runnable.
 <p>Running: The state that all thread aspire to be<br />
 Various waiting states : Waiting, Sleeping, Suspended and Bloacked<br />
 Ready : Waiting only for the CPU<br />
-Dead : All done</p></div>
+Dead : All done</p>
+<p><strong>Another way to put it:</strong></p>
+<p>The different thread states are born,runnable,running,wait/block,dead</p></div>
 </details><details class="qa" id="what-is-thread-priority">
   <summary><span class="qnum">Q36</span><span class="qtext">What is Thread priority</span><a class="anchor" href="#what-is-thread-priority" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>Every thread has a priority, the higher priorit thread gets preference over the lower priority thread by the thread scheduler</p></div>
+  <div class="answer"><p>Every thread has a priority, the higher priorit thread gets preference over the lower priority thread by the thread scheduler</p>
+<p><strong>Another way to put it:</strong></p>
+<p>Thread Priority is an integer value that identifies the relative order in which it should be executed with respect to others. The thread priority values ranging from 1- 10 and the default value is 5. But if a thread have higher priority doesn't means that it will execute first. The thread scheduling depends on the OS.</p></div>
 </details><details class="qa" id="what-is-the-default-priority-of-the-thread">
   <summary><span class="qnum">Q37</span><span class="qtext">What is the default priority of the thread</span><a class="anchor" href="#what-is-the-default-priority-of-the-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The default priority is 5</p></div>
@@ -312,6 +335,36 @@ The thread that was notified ust reacquire the monitors locl before it can proce
   <summary><span class="qnum">Q46</span><span class="qtext">Using notify () method how you can specify which thread should be notified</span><a class="anchor" href="#using-notify-method-how-you-can-specify-which-thread-should-be-notifie" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You cannot specify which thread is to be notified, hence it is always better to call notifyAll() method</p>
 <h3 id="javalang--javautil-packages">java.lang &amp; java.util Packages</h3></div>
+</details><details class="qa" id="what-is-the-difference-between-notify-and-notifyall-method">
+  <summary><span class="qnum">Q47</span><span class="qtext">What is the difference between notify and notifyAll method?</span><a class="anchor" href="#what-is-the-difference-between-notify-and-notifyall-method" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>notify wakes up a single thread that is waiting for object's monitor. If any threads are waiting on this object, one of them is chosen to be awakened. The choice is arbitrary and occurs at the discretion of the implementation. notifyAll Wakes up all threads that are waiting on this object's monitor. A thread waits on an object's monitor by calling one of the wait methods.</p></div>
+</details><details class="qa" id="what-does-wait-method-do">
+  <summary><span class="qnum">Q48</span><span class="qtext">What does wait method do?</span><a class="anchor" href="#what-does-wait-method-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>It causes current thread to wait until either another thread invokes notify or notifyAll method of the current object, or a specified amount of time has elapsed.</p></div>
+</details><details class="qa" id="what-are-the-different-ways-in-which-a-thread-can-enter-into-waiting-s">
+  <summary><span class="qnum">Q49</span><span class="qtext">What are the different ways in which a thread can enter into waiting state?</span><a class="anchor" href="#what-are-the-different-ways-in-which-a-thread-can-enter-into-waiting-s" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>There are three ways for a thread to enter into waiting state. By invoking its sleep() method, by blocking on I/O, by unsuccessfully attempting to acquire an object's lock, or by invoking an object's wait() method.</p></div>
+</details><details class="qa" id="how-can-we-create-a-thread">
+  <summary><span class="qnum">Q50</span><span class="qtext">How can we create a thread?</span><a class="anchor" href="#how-can-we-create-a-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A thread can be created by extending Thread class or by implementing Runnable interface. Then we need to override the method public void run().</p></div>
+</details><details class="qa" id="what-is-deadlock">
+  <summary><span class="qnum">Q51</span><span class="qtext">What is deadlock?</span><a class="anchor" href="#what-is-deadlock" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A Deadlock is a situation when two threads are waiting on each other to release a resource. Each thread waiting for a resource which is held by the other waiting thread.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-creating-a-thread-by-extending-thread-c">
+  <summary><span class="qnum">Q52</span><span class="qtext">What is the difference between creating a thread by extending Thread class and by implementing Runnable interface? Which one should prefer?</span><a class="anchor" href="#what-is-the-difference-between-creating-a-thread-by-extending-thread-c" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When creating a thread by extending the Thread class, it is not mandatory to override the run method (If we are not overriding the run method , it is useless), because Thread class have already given a default implementation for run method. But if we are implementing Runnable , it is mandatory to override the run method. The preferred way to create a thread is by implementing Runnable interface, because it give loose coupling.</p></div>
+</details><details class="qa" id="what-is-daemon-thread">
+  <summary><span class="qnum">Q53</span><span class="qtext">What is daemon thread?</span><a class="anchor" href="#what-is-daemon-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Theards which are running on the background are called deamon threads. daemon thread is a thread which doesn't give any chance to run other threads once it enters into the run state it doesn't give any chance to run other threads. Normally it will run forever, but when all other non-daemon threads are dead, daemon thread will be killed by JVM</p></div>
+</details><details class="qa" id="what-is-a-green-thread">
+  <summary><span class="qnum">Q54</span><span class="qtext">What is a green thread?</span><a class="anchor" href="#what-is-a-green-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Native threads can switch between threads preemptively. Green threads switch only when control is explicitly given up by a thread ( Thread.yield(), Object.wait(), etc.) or a thread performs a blocking operation (read(), etc.). On multi-CPU machines, native threads can run more than one thread simultaneously by assigning different threads to different CPUs. Green threads run on only one CPU. Native threads create the appearance that many Java processes are running: each thread takes up its own entry in the process table. One clue that these are all threads of the same process is that the memory size is identical for all the threads - they are all using the same memory. The process table is not infinitely large, and processes can only create a limited number of threads before running out of system resources or hitting configured limits.</p></div>
+</details><details class="qa" id="what-is-volatile-variable">
+  <summary><span class="qnum">Q55</span><span class="qtext">What is volatile variable?</span><a class="anchor" href="#what-is-volatile-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A volatile variable is not allowed to have a local copy of a variable that is different from the value currently held in "main" memory. Volatile modifier requests the JVM to always access the shared copy of the variable so the its most current value is always read.</p></div>
+</details><details class="qa" id="how-would-you-implement-a-thread-pool">
+  <summary><span class="qnum">Q56</span><span class="qtext">How would you implement a thread pool?</span><a class="anchor" href="#how-would-you-implement-a-thread-pool" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The ThreadPool class is a generic implementation of a thread pool, which takes the following input Size of the pool to be constructed and name of the class which implements Runnable (which has a visible default constructor) and constructs a thread pool with active threads that are waiting for activation. once the threads have finished processing they come back and wait once again in the pool.</p></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="collections.html"><small>Previous</small>Collections</a><a class="next" href="exception-handling.html"><small>Next</small>Exception Handling</a></nav>

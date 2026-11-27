@@ -525,7 +525,7 @@ Try statements may be tested.
 
 ## How does a try statement determine which catch clause should be used to handle an exception?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 When an exception is thrown within the body of a try statement, the catch clauses of the try statement are examined in the order in which they appear. The first catch clause that is capable of handling the exception is executed. The remaining catch clauses are ignored.
 
@@ -623,3 +623,45 @@ class myCustomException extends Exception {
 ```
 
 ### Objects and Classes
+
+## What must be the order of catch blocks when catching more than one exception?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The sub classes must come first then parent class. Otherwise it will give a compile time error.
+
+## How can you create your own exception?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Our class must extend either Exception or its sub class
+
+## What are different type of exceptions in Java?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+There are two types of exceptions in java. Checked exceptions and Unchecked exceptions. Any exception that is is derived from Throwable and Exception is called checked exception except RuntimeException and its sub classes. The compiler will check whether the exception is caught or not at compile time. We need to catch the checked exception or declare in the throws clause.  Any exception that is derived from Error and RuntimeException is called unchecked exception. We don't need to explicitly catch a unchecked exception.
+
+## Can we catch an error in our java program?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Yes. We can . We can catch anything that is derived from Throwable. Since Error is a sub class of Throwable we can catch an error also.
+
+## What will happen if an exception is not caught?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+An uncaught exception results in the uncaughtException() method of the thread's ThreadGroup, which results in the termination of the program.
+
+## What is the difference between throw and throws clause?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+throw is used to throw an exception manually, where as throws is used to pass an exception to calling method.throw is used inside the method to throw an exception if you are using throw you must have catch it or throw it to calling method by using throws.
+
+## Does the code in finally block get executed if there is an exception and a return statement in a catch block?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+If an exception occurs and there is a return statement in catch block, the finally block is still executed. The finally block will not be executed when the System.exit(1) statement is executed earlier or the system shut down earlier or the memory is used up earlier before the thread goes to finally block.

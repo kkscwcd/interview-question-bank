@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Kafka with Spring – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
+<meta name="description" content="19 Apache Kafka with Spring interview questions with answers (Event-Driven &amp; Messaging).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html" class="active" aria-current="page">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Apache Kafka with Spring</nav>
+<div class="page-head">
+  <div><h1>Apache Kafka with Spring</h1><p class="muted">19 questions · Event-Driven &amp; Messaging</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="explain-kafka-s-core-concepts-topic-partition-offset-broker-consumer-g">
+  <summary><span class="qnum">Q1</span><span class="qtext">Explain Kafka&#x27;s core concepts: topic, partition, offset, broker, consumer group.</span><a class="anchor" href="#explain-kafka-s-core-concepts-topic-partition-offset-broker-consumer-g" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Broker</strong>: a Kafka server. A <strong>cluster</strong> has several brokers.</li>
+<li><strong>Topic</strong>: a named stream of records, e.g. <code>orders</code>.</li>
+<li><strong>Partition</strong>: a topic is split into partitions. Each partition is an ordered, append-only log stored on a broker and <strong>replicated</strong> to others (replication factor, usually 3). Partitions are the unit of parallelism.</li>
+<li><strong>Offset</strong>: the position of a record within a partition (0, 1, 2…). Consumers commit offsets to remember where they stopped.</li>
+<li><strong>Record</strong>: key, value, headers and timestamp. The <strong>key</strong> decides the partition.</li>
+<li><strong>Producer</strong>: writes records. <strong>Consumer</strong>: reads records.</li>
+<li><strong>Consumer group</strong>: consumers sharing a <code>group.id</code>. Each partition is assigned to <strong>exactly one</strong> consumer in the group, so the group shares the work. Different groups each get all records.</li>
+<li><strong>Leader / ISR</strong>: each partition has a leader replica handling reads and writes, and in-sync replicas ready to take over.</li>
+</ul>
+<p>Records stay in Kafka for the retention period (e.g. 7 days) whether or not they were read, so consumers can rewind and replay.</p></div>
+</details><details class="qa" id="how-do-you-configure-a-kafka-producer-and-consumer-in-spring-boot">
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you configure a Kafka producer and consumer in Spring Boot?</span><a class="anchor" href="#how-do-you-configure-a-kafka-producer-and-consumer-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Add <code>spring-kafka</code>. Spring Boot auto-configures <code>KafkaTemplate</code>, the consumer factory and the listener container factory from properties:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">kafka</span><span class="kw">:</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">bootstrap-servers</span><span class="kw">:</span><span class="at"> localhost:9092</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">producer</span><span class="kw">:</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">key-serializer</span><span class="kw">:</span><span class="at"> org.apache.kafka.common.serialization.StringSerializer</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">value-serializer</span><span class="kw">:</span><span class="at"> org.springframework.kafka.support.serializer.JsonSerializer</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">acks</span><span class="kw">:</span><span class="at"> all</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">properties</span><span class="kw">:</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">enable.idempotence</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">linger.ms</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">consumer</span><span class="kw">:</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">group-id</span><span class="kw">:</span><span class="at"> billing-service</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">auto-offset-reset</span><span class="kw">:</span><span class="at"> earliest</span><span class="co">          # where to start when the group has no committed offset</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enable-auto-commit</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">            # let Spring commit after processing</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">key-deserializer</span><span class="kw">:</span><span class="at"> org.apache.kafka.common.serialization.StringDeserializer</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">value-deserializer</span><span class="kw">:</span><span class="at"> org.springframework.kafka.support.serializer.ErrorHandlingDeserializer</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">properties</span><span class="kw">:</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">spring.deserializer.value.delegate.class</span><span class="kw">:</span><span class="at"> org.springframework.kafka.support.serializer.JsonDeserializer</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">spring.json.trusted.packages</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;com.acme.events&quot;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">max.poll.records</span><span class="kw">:</span><span class="at"> </span><span class="dv">100</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">listener</span><span class="kw">:</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ack-mode</span><span class="kw">:</span><span class="at"> record</span><span class="co">                     # commit after each record is processed</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">concurrency</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span><span class="co">                       # 3 consumer threads</span></span></code></pre></div>
+<p>Producer:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderEventPublisher <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> KafkaTemplate<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> OrderPlaced<span class="op">&gt;</span> kafkaTemplate<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">publish</span><span class="op">(</span>OrderPlaced event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        kafkaTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">orderId</span><span class="op">(),</span> event<span class="op">)</span>      <span class="co">// key = orderId keeps one order&#39;s events in order</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">whenComplete</span><span class="op">((</span>result<span class="op">,</span> ex<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> <span class="op">(</span>ex <span class="op">!=</span> <span class="kw">null</span><span class="op">)</span> log<span class="op">.</span><span class="fu">error</span><span class="op">(</span><span class="st">&quot;Publish failed for {}&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">orderId</span><span class="op">(),</span> ex<span class="op">);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span> log<span class="op">.</span><span class="fu">debug</span><span class="op">(</span><span class="st">&quot;Sent to partition {} offset {}&quot;</span><span class="op">,</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                        result<span class="op">.</span><span class="fu">getRecordMetadata</span><span class="op">().</span><span class="fu">partition</span><span class="op">(),</span> result<span class="op">.</span><span class="fu">getRecordMetadata</span><span class="op">().</span><span class="fu">offset</span><span class="op">());</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>            <span class="op">});</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>In Spring Kafka 3.x, <code>send()</code> returns a <code>CompletableFuture&lt;SendResult&lt;K, V&gt;&gt;</code> (earlier versions returned a <code>ListenableFuture</code>).</p></div>
+</details><details class="qa" id="write-a-kafkalistener-and-explain-its-main-attributes">
+  <summary><span class="qnum">Q3</span><span class="qtext">Write a @KafkaListener and explain its main attributes.</span><a class="anchor" href="#write-a-kafkalistener-and-explain-its-main-attributes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Slf4j</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderListener <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@KafkaListener</span><span class="op">(</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        id <span class="op">=</span> <span class="st">&quot;order-listener&quot;</span><span class="op">,</span>                 <span class="co">// container id: used to pause/resume or look it up</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        topics <span class="op">=</span> <span class="st">&quot;orders&quot;</span><span class="op">,</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        groupId <span class="op">=</span> <span class="st">&quot;billing-service&quot;</span><span class="op">,</span>           <span class="co">// overrides spring.kafka.consumer.group-id</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        concurrency <span class="op">=</span> <span class="st">&quot;3&quot;</span><span class="op">,</span>                     <span class="co">// consumer threads for this listener</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        containerFactory <span class="op">=</span> <span class="st">&quot;kafkaListenerContainerFactory&quot;</span><span class="op">)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">onOrder</span><span class="op">(</span><span class="at">@Payload</span> OrderPlaced event<span class="op">,</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>KafkaHeaders<span class="op">.</span><span class="fu">RECEIVED_KEY</span><span class="op">)</span> <span class="bu">String</span> key<span class="op">,</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>KafkaHeaders<span class="op">.</span><span class="fu">RECEIVED_PARTITION</span><span class="op">)</span> <span class="dt">int</span> partition<span class="op">,</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>KafkaHeaders<span class="op">.</span><span class="fu">OFFSET</span><span class="op">)</span> <span class="dt">long</span> offset<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;Order {} from partition {} offset {}&quot;</span><span class="op">,</span> key<span class="op">,</span> partition<span class="op">,</span> offset<span class="op">);</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        billing<span class="op">.</span><span class="fu">createInvoice</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Other useful attributes: <code>topicPattern = "orders\\..*"</code> (regex subscription), <code>topicPartitions</code> (manual assignment), <code>properties = {"max.poll.records=50"}</code>, <code>autoStartup = "false"</code>, <code>batch = "true"</code>, <code>errorHandler</code>, and <code>clientIdPrefix</code>. You can also receive the whole <code>ConsumerRecord&lt;String, OrderPlaced&gt;</code>, plus <code>Acknowledgment</code> for manual commits or <code>Consumer&lt;?, ?&gt;</code> for low-level access.</p></div>
+</details><details class="qa" id="how-does-kafka-assign-partitions-to-consumers-and-how-many-consumers-c">
+  <summary><span class="qnum">Q4</span><span class="qtext">How does Kafka assign partitions to consumers, and how many consumers can you run?</span><a class="anchor" href="#how-does-kafka-assign-partitions-to-consumers-and-how-many-consumers-c" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Within a consumer group, each partition goes to <strong>one</strong> consumer, and one consumer can own several partitions. So the useful parallelism equals the <strong>number of partitions</strong>:</p>
+<ul>
+<li>Topic with 6 partitions and 3 consumers (or <code>concurrency = 3</code>): each consumer gets 2 partitions.</li>
+<li>6 partitions and 6 consumers: 1 partition each.</li>
+<li>6 partitions and 8 consumers: 2 consumers sit <strong>idle</strong>.</li>
+</ul>
+<p><code>concurrency</code> in Spring is per application instance. With 2 instances and <code>concurrency = 3</code> you have 6 consumers. When consumers join or leave, the group <strong>rebalances</strong>. Use the <code>CooperativeStickyAssignor</code> (<code>partition.assignment.strategy</code>) so rebalances move only the partitions that need to move instead of stopping everything.</p></div>
+</details><details class="qa" id="how-do-you-consume-from-specific-partitions-or-start-at-a-specific-off">
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you consume from specific partitions or start at a specific offset?</span><a class="anchor" href="#how-do-you-consume-from-specific-partitions-or-start-at-a-specific-off" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use <code>topicPartitions</code> for <strong>manual assignment</strong>. The consumer then isn't part of group rebalancing for those partitions:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>id <span class="op">=</span> <span class="st">&quot;audit-replay&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;audit&quot;</span><span class="op">,</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    topicPartitions <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">@TopicPartition</span><span class="op">(</span>topic <span class="op">=</span> <span class="st">&quot;orders&quot;</span><span class="op">,</span> partitions <span class="op">=</span> <span class="op">{</span><span class="st">&quot;0&quot;</span><span class="op">,</span> <span class="st">&quot;1&quot;</span><span class="op">}),</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">@TopicPartition</span><span class="op">(</span>topic <span class="op">=</span> <span class="st">&quot;payments&quot;</span><span class="op">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            partitionOffsets <span class="op">=</span> <span class="at">@PartitionOffset</span><span class="op">(</span>partition <span class="op">=</span> <span class="st">&quot;0&quot;</span><span class="op">,</span> initialOffset <span class="op">=</span> <span class="st">&quot;100&quot;</span><span class="op">))</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">})</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">replay</span><span class="op">(</span>ConsumerRecord<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">String</span><span class="op">&gt;</span> <span class="kw">record</span><span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>To rewind dynamically (e.g. reprocess from a timestamp), extend <code>AbstractConsumerSeekAware</code> and call <code>seekToBeginning</code>, <code>seekToTimestamp</code> or <code>seek(topic, partition, offset)</code> in <code>onPartitionsAssigned</code>. For operational resets, use the CLI: <code>kafka-consumer-groups.sh --reset-offsets --to-datetime ... --execute</code> while the group is stopped.</p></div>
+</details><details class="qa" id="how-do-you-guarantee-ordering-in-kafka">
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you guarantee ordering in Kafka?</span><a class="anchor" href="#how-do-you-guarantee-ordering-in-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Kafka only guarantees order <strong>within a partition</strong>. To keep related events in order:</p>
+<ol type="1">
+<li>Use a meaningful <strong>key</strong> (e.g. <code>orderId</code>, <code>accountId</code>). The default partitioner hashes the key (murmur2), so the same key always lands on the same partition.</li>
+<li>On the producer, keep <code>enable.idempotence=true</code> (the default since Kafka 3.0). Retries then can't reorder or duplicate records, even with up to 5 in-flight requests.</li>
+<li>On the consumer, process a partition's records <strong>sequentially</strong>. Don't hand them to a thread pool unless you keep per-key ordering yourself.</li>
+<li>Don't change the number of partitions on a keyed topic casually: adding partitions changes which partition a key maps to.</li>
+</ol>
+<p>Records with different keys in different partitions have no ordering relative to each other.</p></div>
+</details><details class="qa" id="what-acknowledgment-commit-modes-are-available-in-spring-kafka">
+  <summary><span class="qnum">Q7</span><span class="qtext">What acknowledgment (commit) modes are available in Spring Kafka?</span><a class="anchor" href="#what-acknowledgment-commit-modes-are-available-in-spring-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>With <code>enable.auto.commit=false</code> (Spring's default), the listener container commits offsets according to <code>AckMode</code>:</p>
+<table>
+<thead>
+<tr>
+<th>AckMode</th>
+<th>Commits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BATCH</code> (default)</td>
+<td>After all records from one <code>poll()</code> are processed</td>
+</tr>
+<tr>
+<td><code>RECORD</code></td>
+<td>After each record is processed</td>
+</tr>
+<tr>
+<td><code>TIME</code> / <code>COUNT</code> / <code>COUNT_TIME</code></td>
+<td>After a time period and/or number of records</td>
+</tr>
+<tr>
+<td><code>MANUAL</code></td>
+<td>When you call <code>Acknowledgment.acknowledge()</code>; committed with the next batch</td>
+</tr>
+<tr>
+<td><code>MANUAL_IMMEDIATE</code></td>
+<td>Immediately when you call <code>acknowledge()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>ConcurrentKafkaListenerContainerFactory<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> OrderPlaced<span class="op">&gt;</span> <span class="fu">manualAckFactory</span><span class="op">(</span>ConsumerFactory<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> OrderPlaced<span class="op">&gt;</span> cf<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> factory <span class="op">=</span> <span class="kw">new</span> ConcurrentKafkaListenerContainerFactory<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> OrderPlaced<span class="op">&gt;();</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setConsumerFactory</span><span class="op">(</span>cf<span class="op">);</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">getContainerProperties</span><span class="op">().</span><span class="fu">setAckMode</span><span class="op">(</span>ContainerProperties<span class="op">.</span><span class="fu">AckMode</span><span class="op">.</span><span class="fu">MANUAL_IMMEDIATE</span><span class="op">);</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> factory<span class="op">;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;orders&quot;</span><span class="op">,</span> containerFactory <span class="op">=</span> <span class="st">&quot;manualAckFactory&quot;</span><span class="op">)</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onOrder</span><span class="op">(</span>OrderPlaced event<span class="op">,</span> Acknowledgment ack<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">process</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    ack<span class="op">.</span><span class="fu">acknowledge</span><span class="op">();</span>             <span class="co">// commit only after successful processing</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Committing after processing gives <strong>at-least-once</strong> delivery, so make the processing idempotent.</p></div>
+</details><details class="qa" id="how-do-you-handle-errors-and-retries-in-a-kafka-consumer">
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you handle errors and retries in a Kafka consumer?</span><a class="anchor" href="#how-do-you-handle-errors-and-retries-in-a-kafka-consumer" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Kafka's <strong><code>DefaultErrorHandler</code></strong> retries a failed record in place (re-seeking it) with a back-off, then calls a recoverer, typically <strong><code>DeadLetterPublishingRecoverer</code></strong>, which sends the record to <code>&lt;topic&gt;.DLT</code>:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>DefaultErrorHandler <span class="fu">errorHandler</span><span class="op">(</span>KafkaTemplate<span class="op">&lt;</span><span class="bu">Object</span><span class="op">,</span> <span class="bu">Object</span><span class="op">&gt;</span> template<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> recoverer <span class="op">=</span> <span class="kw">new</span> <span class="fu">DeadLetterPublishingRecoverer</span><span class="op">(</span>template<span class="op">);</span>       <span class="co">// -&gt; orders.DLT, same partition</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> backOff <span class="op">=</span> <span class="kw">new</span> <span class="fu">ExponentialBackOffWithMaxRetries</span><span class="op">(</span><span class="dv">3</span><span class="op">);</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    backOff<span class="op">.</span><span class="fu">setInitialInterval</span><span class="op">(</span><span class="dv">1_000</span><span class="op">);</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    backOff<span class="op">.</span><span class="fu">setMultiplier</span><span class="op">(</span><span class="fl">2.0</span><span class="op">);</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> handler <span class="op">=</span> <span class="kw">new</span> <span class="fu">DefaultErrorHandler</span><span class="op">(</span>recoverer<span class="op">,</span> backOff<span class="op">);</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    handler<span class="op">.</span><span class="fu">addNotRetryableExceptions</span><span class="op">(</span><span class="bu">ValidationException</span><span class="op">.</span><span class="fu">class</span><span class="op">,</span> DeserializationException<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> handler<span class="op">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Spring Boot automatically sets a single <code>CommonErrorHandler</code> bean on the auto-configured container factory. Don't retry errors that will never succeed (bad data, validation); send them straight to the DLT.</p>
+<p>Note that blocking retries hold up the whole partition while they wait. For long retry delays, use non-blocking retry topics (next question).</p></div>
+</details><details class="qa" id="what-are-non-blocking-retries-retryabletopic">
+  <summary><span class="qnum">Q9</span><span class="qtext">What are non-blocking retries (@RetryableTopic)?</span><a class="anchor" href="#what-are-non-blocking-retries-retryabletopic" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Instead of retrying in place, the failed record is forwarded to retry topics with increasing delays, so the main topic keeps flowing:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RetryableTopic</span><span class="op">(</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    attempts <span class="op">=</span> <span class="st">&quot;4&quot;</span><span class="op">,</span>                                       <span class="co">// 1 try + 3 retries</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    backoff <span class="op">=</span> <span class="at">@Backoff</span><span class="op">(</span>delay <span class="op">=</span> <span class="dv">2_000</span><span class="op">,</span> multiplier <span class="op">=</span> <span class="fl">3.0</span><span class="op">),</span>  <span class="co">// 2 s, 6 s, 18 s</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    exclude <span class="op">=</span> <span class="op">{</span> <span class="bu">ValidationException</span><span class="op">.</span><span class="fu">class</span> <span class="op">},</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    dltStrategy <span class="op">=</span> DltStrategy<span class="op">.</span><span class="fu">FAIL_ON_ERROR</span><span class="op">)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;payments&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;payment-service&quot;</span><span class="op">)</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onPayment</span><span class="op">(</span>PaymentRequested event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    gateway<span class="op">.</span><span class="fu">charge</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="at">@DltHandler</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onDeadLetter</span><span class="op">(</span>PaymentRequested event<span class="op">,</span> <span class="at">@Header</span><span class="op">(</span>KafkaHeaders<span class="op">.</span><span class="fu">DLT_EXCEPTION_MESSAGE</span><span class="op">)</span> <span class="bu">String</span> error<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    alerting<span class="op">.</span><span class="fu">notify</span><span class="op">(</span><span class="st">&quot;Payment &quot;</span> <span class="op">+</span> event<span class="op">.</span><span class="fu">id</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; failed permanently: &quot;</span> <span class="op">+</span> error<span class="op">);</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Spring creates topics such as <code>payments-retry-0</code>, <code>payments-retry-1</code> and <code>payments-dlt</code>. The trade-off: a retried record can be processed <strong>after</strong> newer records with the same key, so <strong>ordering is lost</strong> for retried messages. Use blocking retries when strict per-key order matters.</p></div>
+</details><details class="qa" id="how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized">
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you handle &quot;poison pill&quot; messages that can&#x27;t be deserialized?</span><a class="anchor" href="#how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Without protection, a record that can't be deserialized fails on every <code>poll()</code>, and the consumer is stuck forever. Wrap the real deserializer in <strong><code>ErrorHandlingDeserializer</code></strong> (shown in the configuration above). The failure is then passed to the error handler as a <code>DeserializationException</code>, which is not retryable by default, and the <code>DeadLetterPublishingRecoverer</code> sends the raw bytes to the DLT so the consumer moves on.</p></div>
+</details><details class="qa" id="how-do-you-consume-records-in-batches">
+  <summary><span class="qnum">Q11</span><span class="qtext">How do you consume records in batches?</span><a class="anchor" href="#how-do-you-consume-records-in-batches" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;clicks&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;analytics&quot;</span><span class="op">,</span> batch <span class="op">=</span> <span class="st">&quot;true&quot;</span><span class="op">,</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>               properties <span class="op">=</span> <span class="st">&quot;max.poll.records=500&quot;</span><span class="op">)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onClicks</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>ConsumerRecord<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> ClickEvent<span class="op">&gt;&gt;</span> records<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    clickRepository<span class="op">.</span><span class="fu">saveAll</span><span class="op">(</span>records<span class="op">.</span><span class="fu">stream</span><span class="op">().</span><span class="fu">map</span><span class="op">(</span>ConsumerRecord<span class="op">::</span>value<span class="op">).</span><span class="fu">toList</span><span class="op">());</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Batch listeners suit bulk inserts. For error handling, throw a <strong><code>BatchListenerFailedException(message, index)</code></strong> so Spring commits the records before the failed one and retries from there, instead of reprocessing the whole batch.</p></div>
+</details><details class="qa" id="what-are-the-important-consumer-settings-related-to-rebalancing-and-ti">
+  <summary><span class="qnum">Q12</span><span class="qtext">What are the important consumer settings related to rebalancing and timeouts?</span><a class="anchor" href="#what-are-the-important-consumer-settings-related-to-rebalancing-and-ti" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><code>max.poll.records</code>: records returned per poll. Lower it if processing is slow.</li>
+<li><code>max.poll.interval.ms</code> (default 5 min): maximum time between polls. If processing a batch takes longer, the consumer is kicked out of the group and its partitions are rebalanced, which causes duplicates. Process faster, reduce <code>max.poll.records</code> or increase this value.</li>
+<li><code>session.timeout.ms</code> / <code>heartbeat.interval.ms</code>: how quickly a dead consumer is detected.</li>
+<li><code>group.instance.id</code>: <strong>static membership</strong>. A restarting instance gets its partitions back without a full rebalance.</li>
+<li><code>auto.offset.reset</code>: <code>earliest</code> or <code>latest</code> when the group has no committed offset.</li>
+</ul>
+<p>Implement <code>ConsumerAwareRebalanceListener</code> if you need to flush or commit state when partitions are revoked.</p></div>
+</details><details class="qa" id="how-do-you-make-a-kafka-producer-reliable-and-idempotent">
+  <summary><span class="qnum">Q13</span><span class="qtext">How do you make a Kafka producer reliable and idempotent?</span><a class="anchor" href="#how-do-you-make-a-kafka-producer-reliable-and-idempotent" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><code>acks=all</code>: the leader waits for all in-sync replicas before acknowledging.</li>
+<li><code>enable.idempotence=true</code> (default in Kafka 3.0+): the broker de-duplicates retries using a producer ID and sequence numbers, so a retry never writes a duplicate or reorders records.</li>
+<li>On the topic/broker side: <code>replication.factor=3</code> and <code>min.insync.replicas=2</code>, so a write survives one broker failure.</li>
+<li>Keep <code>retries</code> at its high default and bound total time with <code>delivery.timeout.ms</code>.</li>
+<li>Handle the send result (callback or <code>CompletableFuture</code>). Fire-and-forget hides failures.</li>
+</ul>
+<p>The idempotent producer prevents duplicates caused by <strong>producer retries only</strong>. If your application calls <code>send()</code> twice for the same business event, consumers still need their own idempotency.</p></div>
+</details><details class="qa" id="how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring">
+  <summary><span class="qnum">Q14</span><span class="qtext">How do Kafka transactions and exactly-once semantics work in Spring?</span><a class="anchor" href="#how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Set <code>spring.kafka.producer.transaction-id-prefix=order-tx-</code>. Spring then creates transactional producers, and you can send atomically:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span><span class="st">&quot;kafkaTransactionManager&quot;</span><span class="op">)</span>      <span class="co">// or kafkaTemplate.executeInTransaction(...)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">publishAll</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>OrderPlaced<span class="op">&gt;</span> events<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    events<span class="op">.</span><span class="fu">forEach</span><span class="op">(</span>e <span class="op">-&gt;</span> kafkaTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">,</span> e<span class="op">.</span><span class="fu">orderId</span><span class="op">(),</span> e<span class="op">));</span>   <span class="co">// all or nothing</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>For a <strong>consume → process → produce</strong> flow, the listener container runs each record in a Kafka transaction and sends the consumer offsets in the same transaction, so the output records and the offset commit succeed or fail together. Consumers must use <code>isolation.level=read_committed</code> to skip records from aborted transactions.</p>
+<p>This is exactly-once <strong>inside Kafka</strong>. A database write in the same flow is a separate transaction; use the outbox pattern or idempotent writes to cover it.</p></div>
+</details><details class="qa" id="how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime">
+  <summary><span class="qnum">Q15</span><span class="qtext">How do you pause, resume or stop a Kafka listener at runtime?</span><a class="anchor" href="#how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Look up the container by its <code>id</code> in the <code>KafkaListenerEndpointRegistry</code>:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ListenerControl <span class="op">{</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> KafkaListenerEndpointRegistry registry<span class="op">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">pauseOrders</span><span class="op">()</span>  <span class="op">{</span> registry<span class="op">.</span><span class="fu">getListenerContainer</span><span class="op">(</span><span class="st">&quot;order-listener&quot;</span><span class="op">).</span><span class="fu">pause</span><span class="op">();</span> <span class="op">}</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">resumeOrders</span><span class="op">()</span> <span class="op">{</span> registry<span class="op">.</span><span class="fu">getListenerContainer</span><span class="op">(</span><span class="st">&quot;order-listener&quot;</span><span class="op">).</span><span class="fu">resume</span><span class="op">();</span> <span class="op">}</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><code>pause()</code> keeps the consumer in the group (no rebalance) but stops fetching records. This is useful when a downstream system is down. <code>stop()</code> leaves the group. Use <code>autoStartup = "false"</code> to start a listener only when you choose.</p></div>
+</details><details class="qa" id="what-annotations-classes-and-methods-are-used-most-with-spring-kafka">
+  <summary><span class="qnum">Q16</span><span class="qtext">What annotations, classes and methods are used most with Spring Kafka?</span><a class="anchor" href="#what-annotations-classes-and-methods-are-used-most-with-spring-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@KafkaListener</code></td>
+<td>Declares a consumer method (topics, groupId, concurrency, containerFactory, batch)</td>
+</tr>
+<tr>
+<td><code>@TopicPartition</code>, <code>@PartitionOffset</code></td>
+<td>Manual partition assignment and starting offsets</td>
+</tr>
+<tr>
+<td><code>@Payload</code>, <code>@Header</code>, <code>KafkaHeaders.*</code></td>
+<td>Bind the value and metadata (<code>RECEIVED_KEY</code>, <code>RECEIVED_PARTITION</code>, <code>OFFSET</code>, <code>RECEIVED_TOPIC</code>)</td>
+</tr>
+<tr>
+<td><code>@RetryableTopic</code>, <code>@DltHandler</code></td>
+<td>Non-blocking retries and dead-letter handling</td>
+</tr>
+<tr>
+<td><code>@SendTo("replies")</code></td>
+<td>Forward the listener's return value to another topic</td>
+</tr>
+<tr>
+<td><code>@EnableKafka</code></td>
+<td>Enables listener processing (auto-configured in Spring Boot)</td>
+</tr>
+<tr>
+<td><code>KafkaTemplate.send(topic, key, value)</code></td>
+<td>Produce records; <code>executeInTransaction</code> for transactions</td>
+</tr>
+<tr>
+<td><code>ConcurrentKafkaListenerContainerFactory</code></td>
+<td>Builds listener containers: concurrency, ack mode, error handler, batch</td>
+</tr>
+<tr>
+<td><code>Acknowledgment.acknowledge()</code> / <code>nack(Duration)</code></td>
+<td>Manual commit / re-deliver after a delay</td>
+</tr>
+<tr>
+<td><code>DefaultErrorHandler</code>, <code>DeadLetterPublishingRecoverer</code></td>
+<td>Blocking retries and DLT publishing</td>
+</tr>
+<tr>
+<td><code>ErrorHandlingDeserializer</code>, <code>JsonSerializer</code>/<code>JsonDeserializer</code></td>
+<td>Safe deserialization and JSON support</td>
+</tr>
+<tr>
+<td><code>KafkaListenerEndpointRegistry</code></td>
+<td>Pause, resume, start and stop listeners</td>
+</tr>
+<tr>
+<td><code>NewTopic</code> / <code>TopicBuilder</code> bean</td>
+<td>Create topics at startup (partitions, replicas)</td>
+</tr>
+<tr>
+<td><code>KafkaAdmin</code></td>
+<td>Topic administration</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>NewTopic <span class="fu">ordersTopic</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> TopicBuilder<span class="op">.</span><span class="fu">name</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">).</span><span class="fu">partitions</span><span class="op">(</span><span class="dv">6</span><span class="op">).</span><span class="fu">replicas</span><span class="op">(</span><span class="dv">3</span><span class="op">)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">config</span><span class="op">(</span>TopicConfig<span class="op">.</span><span class="fu">RETENTION_MS_CONFIG</span><span class="op">,</span> <span class="bu">String</span><span class="op">.</span><span class="fu">valueOf</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofDays</span><span class="op">(</span><span class="dv">7</span><span class="op">).</span><span class="fu">toMillis</span><span class="op">()))</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-consumer-lag-and-how-do-you-monitor-it">
+  <summary><span class="qnum">Q17</span><span class="qtext">What is consumer lag and how do you monitor it?</span><a class="anchor" href="#what-is-consumer-lag-and-how-do-you-monitor-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Lag is the difference between the latest offset in a partition and the consumer group's committed offset: how many records are waiting. Rising lag means consumers can't keep up (too slow, too few partitions/consumers, or stuck on errors).</p>
+<p>Monitor it with <code>kafka-consumer-groups.sh --describe --group billing-service</code>, Burrow, Kafka UI tools, or Micrometer metrics (<code>kafka.consumer.fetch.manager.records.lag.max</code>) in Prometheus/Grafana, and alert on sustained growth. Fixes: optimize processing, add partitions and consumers, use batch processing, or scale out instances (up to the partition count).</p></div>
+</details><details class="qa" id="what-is-a-compacted-topic-and-when-would-you-use-it">
+  <summary><span class="qnum">Q18</span><span class="qtext">What is a compacted topic and when would you use it?</span><a class="anchor" href="#what-is-a-compacted-topic-and-when-would-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>With <code>cleanup.policy=compact</code>, Kafka keeps at least the <strong>latest record for each key</strong> instead of deleting by age. Sending a record with a null value (a <strong>tombstone</strong>) eventually removes the key. Compacted topics act like a durable key-value changelog: current customer profiles, product prices, or configuration. New consumers can rebuild the latest state by reading the topic from the beginning. Kafka Streams state stores use them internally.</p></div>
+</details><details class="qa" id="what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer">
+  <summary><span class="qnum">Q19</span><span class="qtext">What is Kafka Streams and how does it differ from a plain consumer?</span><a class="anchor" href="#what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Kafka Streams is a Java library for stateful stream processing on top of Kafka: filtering, mapping, joins, windowed aggregations ("orders per minute") and tables (<code>KTable</code>), with local state stores backed by compacted changelog topics and exactly-once processing. A plain <code>@KafkaListener</code> processes one record at a time with no built-in state or windowing. Spring Boot supports Streams with <code>@EnableKafkaStreams</code> and a <code>StreamsBuilder</code> bean, or the Spring Cloud Stream Kafka Streams binder.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="fundamentals.html"><small>Previous</small>Event-Driven Fundamentals</a><a class="next" href="rabbitmq.html"><small>Next</small>RabbitMQ with Spring AMQP</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

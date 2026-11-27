@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actuator, Caching, Async &amp; Production – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="10 Actuator, Caching, Async &amp; Production interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html" class="active" aria-current="page">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Actuator, Caching, Async &amp; Production</nav>
+<div class="page-head">
+  <div><h1>Actuator, Caching, Async &amp; Production</h1><p class="muted">10 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-spring-boot-actuator-which-endpoints-are-most-useful">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is Spring Boot Actuator? Which endpoints are most useful?</span><a class="anchor" href="#what-is-spring-boot-actuator-which-endpoints-are-most-useful" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Actuator (<code>spring-boot-starter-actuator</code>) adds production-ready endpoints under <code>/actuator</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code></td>
+<td>Up/down status, including database, disk, broker checks. Used by load balancers and Kubernetes probes</td>
+</tr>
+<tr>
+<td><code>/info</code></td>
+<td>App version, git commit, custom info</td>
+</tr>
+<tr>
+<td><code>/metrics</code></td>
+<td>JVM, HTTP, database pool and custom metrics</td>
+</tr>
+<tr>
+<td><code>/prometheus</code></td>
+<td>Metrics in Prometheus format (needs <code>micrometer-registry-prometheus</code>)</td>
+</tr>
+<tr>
+<td><code>/loggers</code></td>
+<td>View and <strong>change log levels at runtime</strong></td>
+</tr>
+<tr>
+<td><code>/env</code>, <code>/configprops</code></td>
+<td>Effective configuration (values are masked by default)</td>
+</tr>
+<tr>
+<td><code>/beans</code>, <code>/conditions</code>, <code>/mappings</code></td>
+<td>Beans, auto-configuration report, request mappings</td>
+</tr>
+<tr>
+<td><code>/threaddump</code>, <code>/heapdump</code></td>
+<td>Diagnostics</td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>health</code> is exposed over HTTP by default. Expose others with <code>management.endpoints.web.exposure.include=health,info,prometheus</code> and protect them (see the Security topic).</p></div>
+</details><details class="qa" id="how-do-you-write-a-custom-health-indicator">
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you write a custom health indicator?</span><a class="anchor" href="#how-do-you-write-a-custom-health-indicator" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PaymentGatewayHealthIndicator <span class="kw">implements</span> HealthIndicator <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> PaymentClient client<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">PaymentGatewayHealthIndicator</span><span class="op">(</span>PaymentClient client<span class="op">)</span> <span class="op">{</span> <span class="kw">this</span><span class="op">.</span><span class="fu">client</span> <span class="op">=</span> client<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Health <span class="fu">health</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>            <span class="dt">long</span> ms <span class="op">=</span> client<span class="op">.</span><span class="fu">ping</span><span class="op">();</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> Health<span class="op">.</span><span class="fu">up</span><span class="op">().</span><span class="fu">withDetail</span><span class="op">(</span><span class="st">&quot;latencyMs&quot;</span><span class="op">,</span> ms<span class="op">).</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">Exception</span> ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> Health<span class="op">.</span><span class="fu">down</span><span class="op">(</span>ex<span class="op">).</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>It appears as <code>paymentGateway</code> under <code>/actuator/health</code>. For Kubernetes, Spring Boot provides <code>/actuator/health/liveness</code> and <code>/actuator/health/readiness</code> probes; keep external dependencies out of the liveness check so a slow downstream service doesn't get your pod restarted.</p></div>
+</details><details class="qa" id="how-do-you-add-custom-metrics-with-micrometer">
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you add custom metrics with Micrometer?</span><a class="anchor" href="#how-do-you-add-custom-metrics-with-micrometer" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderMetrics <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> Counter ordersPlaced<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Timer</span> paymentTimer<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">OrderMetrics</span><span class="op">(</span>MeterRegistry registry<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">ordersPlaced</span> <span class="op">=</span> Counter<span class="op">.</span><span class="fu">builder</span><span class="op">(</span><span class="st">&quot;orders.placed&quot;</span><span class="op">).</span><span class="fu">tag</span><span class="op">(</span><span class="st">&quot;channel&quot;</span><span class="op">,</span> <span class="st">&quot;web&quot;</span><span class="op">).</span><span class="fu">register</span><span class="op">(</span>registry<span class="op">);</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">paymentTimer</span> <span class="op">=</span> <span class="bu">Timer</span><span class="op">.</span><span class="fu">builder</span><span class="op">(</span><span class="st">&quot;payment.duration&quot;</span><span class="op">).</span><span class="fu">register</span><span class="op">(</span>registry<span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">recordOrder</span><span class="op">()</span>              <span class="op">{</span> ordersPlaced<span class="op">.</span><span class="fu">increment</span><span class="op">();</span> <span class="op">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;</span>T<span class="op">&gt;</span> T <span class="fu">timePayment</span><span class="op">(</span>Supplier<span class="op">&lt;</span>T<span class="op">&gt;</span> s<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> paymentTimer<span class="op">.</span><span class="fu">record</span><span class="op">(</span>s<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Micrometer is a facade (like SLF4J for metrics) that exports to Prometheus, Datadog, New Relic, CloudWatch and others. You can also annotate methods with <code>@Timed</code> or <code>@Counted</code> when the <code>TimedAspect</code>/<code>CountedAspect</code> beans are registered.</p></div>
+</details><details class="qa" id="how-does-caching-work-in-spring-boot">
+  <summary><span class="qnum">Q4</span><span class="qtext">How does caching work in Spring Boot?</span><a class="anchor" href="#how-does-caching-work-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Enable it with <code>@EnableCaching</code> and annotate methods:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ProductService <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Cacheable</span><span class="op">(</span>cacheNames <span class="op">=</span> <span class="st">&quot;products&quot;</span><span class="op">,</span> key <span class="op">=</span> <span class="st">&quot;#sku&quot;</span><span class="op">)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ProductDto <span class="fu">find</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="fu">loadFromDb</span><span class="op">(</span>sku<span class="op">);</span> <span class="op">}</span>      <span class="co">// runs only on a cache miss</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CachePut</span><span class="op">(</span>cacheNames <span class="op">=</span> <span class="st">&quot;products&quot;</span><span class="op">,</span> key <span class="op">=</span> <span class="st">&quot;#product.sku&quot;</span><span class="op">)</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> ProductDto <span class="fu">update</span><span class="op">(</span>ProductDto product<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="fu">save</span><span class="op">(</span>product<span class="op">);</span> <span class="op">}</span>   <span class="co">// always runs, refreshes cache</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CacheEvict</span><span class="op">(</span>cacheNames <span class="op">=</span> <span class="st">&quot;products&quot;</span><span class="op">,</span> key <span class="op">=</span> <span class="st">&quot;#sku&quot;</span><span class="op">)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">delete</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span> <span class="fu">remove</span><span class="op">(</span>sku<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Spring Boot picks a provider from the classpath: Caffeine (local, in-memory), Redis (shared across instances), Hazelcast, or a simple <code>ConcurrentHashMap</code> by default. Always set expiry (TTL) and size limits, e.g. <code>spring.cache.caffeine.spec=maximumSize=10000,expireAfterWrite=10m</code>. Caching uses proxies, so self-invocation isn't cached.</p></div>
+</details><details class="qa" id="how-do-you-run-methods-asynchronously-with-async">
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you run methods asynchronously with @Async?</span><a class="anchor" href="#how-do-you-run-methods-asynchronously-with-async" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableAsync</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AsyncConfig <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EmailService <span class="op">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Async</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> CompletableFuture<span class="op">&lt;</span><span class="bu">Void</span><span class="op">&gt;</span> <span class="fu">sendWelcome</span><span class="op">(</span><span class="bu">String</span> email<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        mailSender<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="fu">buildMessage</span><span class="op">(</span>email<span class="op">));</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> CompletableFuture<span class="op">.</span><span class="fu">completedFuture</span><span class="op">(</span><span class="kw">null</span><span class="op">);</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li>The method runs on a separate thread from Spring Boot's auto-configured <code>ThreadPoolTaskExecutor</code> (tune it with <code>spring.task.execution.pool.*</code>).</li>
+<li>Return <code>void</code> or <code>CompletableFuture&lt;T&gt;</code>.</li>
+<li>It must be called through the proxy: no self-invocation, and the method must be public.</li>
+<li>Thread-local context (security context, MDC, transaction) is not copied automatically; use a <code>TaskDecorator</code> to propagate MDC.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-schedule-tasks">
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you schedule tasks?</span><a class="anchor" href="#how-do-you-schedule-tasks" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableScheduling</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SchedulingConfig <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Housekeeping <span class="op">{</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Scheduled</span><span class="op">(</span>fixedRate <span class="op">=</span> <span class="dv">60_000</span><span class="op">)</span>                       <span class="co">// every 60 s from the start of each run</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">refreshRates</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Scheduled</span><span class="op">(</span>fixedDelay <span class="op">=</span> <span class="dv">30_000</span><span class="op">,</span> initialDelay <span class="op">=</span> <span class="dv">10_000</span><span class="op">)</span> <span class="co">// 30 s after the previous run finishes</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">retryFailedEmails</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Scheduled</span><span class="op">(</span>cron <span class="op">=</span> <span class="st">&quot;0 0 2 * * *&quot;</span><span class="op">,</span> zone <span class="op">=</span> <span class="st">&quot;Europe/London&quot;</span><span class="op">)</span> <span class="co">// 02:00 every day</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">nightlyCleanup</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>When several instances of the app run, each one executes the job. Use <strong>ShedLock</strong> (a database lock) or a single scheduler service so the job runs once across the cluster.</p></div>
+</details><details class="qa" id="how-do-you-enable-graceful-shutdown">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do you enable graceful shutdown?</span><a class="anchor" href="#how-do-you-enable-graceful-shutdown" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">server</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">shutdown</span><span class="kw">:</span><span class="at"> graceful</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">lifecycle</span><span class="kw">:</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timeout-per-shutdown-phase</span><span class="kw">:</span><span class="at"> 30s</span></span></code></pre></div>
+<p>On SIGTERM, the server stops accepting new requests and waits up to 30 s for in-flight requests to finish before the context closes. Message listener containers (Kafka, RabbitMQ) also stop consuming and finish the current messages. In Kubernetes, also add a short <code>preStop</code> sleep so the pod is removed from the load balancer before shutdown begins.</p></div>
+</details><details class="qa" id="what-are-virtual-threads-and-how-do-you-enable-them-in-spring-boot">
+  <summary><span class="qnum">Q8</span><span class="qtext">What are virtual threads and how do you enable them in Spring Boot?</span><a class="anchor" href="#what-are-virtual-threads-and-how-do-you-enable-them-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Virtual threads (Java 21, Project Loom) are lightweight threads managed by the JVM. Blocking calls (JDBC, REST, file I/O) park the virtual thread instead of an expensive OS thread, so a simple blocking app can handle many more concurrent requests.</p>
+<p>Set <code>spring.threads.virtual.enabled=true</code> (Spring Boot 3.2+). Tomcat, <code>@Async</code>, scheduling and message listeners then use virtual threads. Watch out for code that holds a lock inside <code>synchronized</code> blocks during blocking I/O (it "pins" the carrier thread on Java 21; fixed in Java 24), and remember that the database connection pool size is still the real limit on concurrent DB work.</p></div>
+</details><details class="qa" id="how-do-you-package-and-deploy-a-spring-boot-application">
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you package and deploy a Spring Boot application?</span><a class="anchor" href="#how-do-you-package-and-deploy-a-spring-boot-application" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Executable JAR</strong>: <code>mvn package</code> builds a fat JAR with an embedded server; run it with <code>java -jar app.jar</code>.</li>
+<li><strong>Docker image</strong> without a Dockerfile: <code>mvn spring-boot:build-image</code> (Cloud Native Buildpacks), or a Dockerfile using the layered JAR (<code>java -Djarmode=tools -jar app.jar extract --layers</code>) so dependency layers are cached between builds.</li>
+<li><strong>GraalVM native image</strong>: <code>mvn -Pnative native:compile</code> gives very fast startup and low memory, at the cost of longer builds and reflection limitations.</li>
+<li><strong>WAR</strong>: extend <code>SpringBootServletInitializer</code> and deploy to an external Tomcat, only if you must.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-configure-logging-in-spring-boot">
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you configure logging in Spring Boot?</span><a class="anchor" href="#how-do-you-configure-logging-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Boot uses SLF4J with Logback by default.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">logging</span><span class="kw">:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">level</span><span class="kw">:</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">root</span><span class="kw">:</span><span class="at"> INFO</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">com.acme.orders</span><span class="kw">:</span><span class="at"> DEBUG</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">org.hibernate.SQL</span><span class="kw">:</span><span class="at"> DEBUG</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">file</span><span class="kw">:</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> logs/order-service.log</span></span></code></pre></div>
+<p>For more control, add <code>logback-spring.xml</code> (use the <code>-spring</code> name to get <code>&lt;springProfile&gt;</code> support). Since Spring Boot 3.4, <code>logging.structured.format.console=ecs</code> (or <code>logstash</code>, <code>gelf</code>) prints JSON logs for log platforms. Put a correlation or trace ID in the MDC so every log line of a request can be linked.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="rest-clients.html"><small>Previous</small>RestTemplate, WebClient &amp; RestClient</a><a class="next" href="testing.html"><small>Next</small>Testing</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

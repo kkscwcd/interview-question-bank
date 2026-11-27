@@ -15,7 +15,7 @@ An inner class is same as any other class, but is declared inside some other cla
 
 ## What are the different types of inner classes?
 
-<!-- source: Inner Class.docx; core java interview que...docx -->
+<!-- source: Inner Class.docx; core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Inner classes nest within other classes. A normal class is a direct member of a package. Inner classes, which became available with Java 1.1, are four types
 
@@ -38,6 +38,10 @@ Inner classes nest within other classes. A normal class is a direct member of a 
 ```java
 Java Anonymous Class Example public class SomeGUI extends JFrame { ... button member declarations ... protected void buildGUI() { button1 = new JButton(); button2 = new JButton(); ... button1.addActionListener( new java.awt.event.ActionListener() <------ Anonymous Class { public void actionPerformed(java.awt.event.ActionEvent e) { // do something } } );
 ```
+
+**Another way to put it:**
+
+There are mainly four types available. They are Member classes, Nested top-level classes,  Local classes,  Anonymous classes
 
 ## What is static member class?
 
@@ -194,7 +198,9 @@ class hasAnonymous{
 
 Here anon is the reference which is of type superClass which is the class extended by the anonymous class i.e. superclass of the anonymous class. The method doSomething() is the super class method overridden by the anonymous class.
 
-2) **Plain old anonymous class type two** –
+## Plain old anonymous class type two –
+
+<!-- source: Inner Class.docx -->
 
 ```java
 interface Eatable{
@@ -468,3 +474,9 @@ The class is instantiated and declared in the same place The declaration and ins
 Where Xxxx is an interface name. An anonymous class cannot have a constructor. Since you do not specify a name for the class, you cannot use that name to specify a constructor
 
 ### Threads
+
+## What is the difference between static and non static inner class?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A non-static inner class can have an object instances that are associated with instances of the class's outer class. A static inner class can not have any object instances.

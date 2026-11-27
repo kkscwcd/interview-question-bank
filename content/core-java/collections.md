@@ -5,11 +5,15 @@ order: 4
 
 ## What is difference between ArrayList and vector?
 
-<!-- source: Collections .docx; Collections 2.docx; core java interview que...docx -->
+<!-- source: Collections .docx; Collections 2.docx; core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 1\) Synchronization - ArrayList is not thread-safe whereas Vector is thread-safe. In Vector class each method like add(), get(int i) is surrounded with a synchronized block and thus making Vector class thread-safe.
 
 2\) Data growth - Internally, both the ArrayList and Vector hold onto their contents using an Array. When an element is inserted into an ArrayList or a Vector, the object will need to expand its internal array if it runs out of room. A Vector defaults to doubling the size of its array, while the ArrayList increases its array size by 50 percent.
+
+**Another way to put it:**
+
+Vector is synchronized, ArrayList is not. Vector is having a constructor to specify the incremental capacity. But ArrayList don't have. By default Vector grows by 100% but ArrayList grows by 50% only.
 
 ## How can Arraylist be synchronized without using Vector?
 
@@ -44,7 +48,7 @@ Collection.synchronizedCollection(Collection c)
 
 ## What is difference between HashMap and HashTable?
 
-<!-- source: Collections .docx; Collections 2.docx; core java interview que...docx -->
+<!-- source: Collections .docx; Collections 2.docx; core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Both collections implements Map. Both collections store value as key-value pairs. The key differences between the two are
 
@@ -163,11 +167,9 @@ It is preferred because:
 2.  The most important one – If a function is declared such that it takes list. E.g void showDetails(List list);  
     When the parameter is declared as List to the function it can be called by passing any subclass of List like ArrayList,Vector,LinkedList making the function more flexible
 
-## What is difference between iterator access and index access
+## What is difference between iterator access and index access?
 
 <!-- source: Collections .docx -->
-
-?
 
 Index based access allow access of the element directly on the basis of index. The cursor of the datastructure can directly goto the 'n' location and get the element. It doesnot traverse through n-1 elements.
 
@@ -354,13 +356,17 @@ Composition is a special type of aggregation relationship with a difference that
 
 ## What is Serialization?
 
-<!-- source: Collections .docx; Serialization.docx; core java interview que...docx -->
+<!-- source: Collections .docx; Serialization.docx; core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Serializable is a marker interface. When an object has to be transferred over a network ( typically through rmi or EJB) or persist the state of an object to a file, the object Class needs to implement Serializable interface. Implementing this interface will allow the object converted into bytestream and transfer over a network.
 
 **Another way to put it:**
 
 Serialization is the process of writing complete state of java object into output stream, that stream can be file or byte array or stream associated with TCP/IP socket.
+
+**Another way to put it:**
+
+Serialization is the process of saving the state of an object in to disk in form of  bytes.So it can be recreated with the same state in later some point of the program
 
 ## What is use of serialVersionUID?
 
@@ -453,7 +459,7 @@ The main() method, that starts the whole ball rolling, runs in one thread, calle
 
 ## What is difference between thread and process?
 
-<!-- source: Collections .docx; Thread.docx; core java interview que...docx -->
+<!-- source: Collections .docx; Thread.docx; core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Differences between threads and processes are:-**  
 1. Threads share the address space of the process that  created it; processes have their own address.
@@ -474,6 +480,10 @@ Differences between threads and processes are:-**
 
 Threads run inside process and they share data.  
 One process can have multiple threads, if the process is killed all the threads inside it are killed, they dont share data
+
+**Another way to put it:**
+
+A process runs in its own address space. No two processes share their address space. Threads will run in the same address space of the process that owns them.
 
 ## What are the advantages or usage of threads?
 
@@ -694,9 +704,13 @@ Yes. Once a thread acquires a lock in some object, it may call any other synchro
 
 ## Can static methods be synchronized?
 
-<!-- source: Collections .docx; Thread.docx -->
+<!-- source: Collections .docx; Thread.docx; MyCoreJavaQuestion.doc -->
 
 Yes. As static methods are class methods and have only one copy of static data for the class, only one lock for the entire class is required. Every class in java is represented by java.lang.Class instance. The lock on this instance is used to synchronize the static methods.
+
+**Another way to put it:**
+
+Both are synchronized methods. One is instance method, the other is class method. Method with static modifier is a class method. That means the method belongs to class itself and can be accessed directly with class name and is also called Singleton design. The method without static modifier is an instance method. That means the instance method belongs to its object. Every instance of the class gets its own copy of its instance method.
 
 ## Can two threads call two different static synchronized methods of the same class?
 
@@ -986,9 +1000,13 @@ Use object pooling and weak object references.
 
 ## How you can force the garbage collection?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Garbage collection automatic process and can't be forced. We can call garbage collector in Java by calling System.gc() and Runtime.gc(), JVM tries to recycle the unused objects, but there is no guarantee when all the objects will garbage collected.
+
+**Another way to put it:**
+
+You cannot force Garbage Collection, but you can request for it by calling the method System.gc().  But it doesn't mean that Garbage Collection will start immediately. The garbage collection is a low priority thread of JVM.
 
 ## What is a collection?
 
@@ -998,9 +1016,13 @@ Collection is a group of objects. java.util package provides important types of 
 
 ## Explain garbage collection?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Garbage collection is an important part of Java's security strategy. Garbage collection is also called automatic memory management as JVM automatically removes the unused variables/objects from the memory. The name "garbage collection" implies that objects that are no longer needed by the program are "garbage" and can be thrown away. A more accurate and up-to-date metaphor might be "memory recycling." When an object is no longer referenced by the program, the heap space it occupies must be recycled so that the space is available for subsequent new objects. The garbage collector must somehow determine which objects are no longer referenced by the program and make available the heap space occupied by such unreferenced objects. In the process of freeing unreferenced objects, the garbage collector must run any finalizers of objects being freed
+
+**Another way to put it:**
+
+Garbage collection is the process of releasing memory used by unreferenced objects. It relieves the programmer from the process of manually releasing the memory used by objects
 
 ## What is the Collections API?
 
@@ -1036,7 +1058,7 @@ setBounds()
 
 ## Does garbage collection guarantee that a program will not run out of memory?
 
-<!-- source: core java interview que...docx -->
+<!-- source: core java interview que...docx; MyCoreJavaQuestion.doc -->
 
 Garbage collection does not guarantee that a program will not run out of memory. It is possible for programs to use up memory resources faster than they are garbage collected. It is also possible for programs to create objects that are not subject to garbage collection
 
@@ -1109,3 +1131,27 @@ A map supports searching on a key field, values of which must be unique
 <!-- source: core java interview que...docx -->
 
 Iterator is an interface which is used to step through the elements of a Collection
+
+## What is hashCode?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+The hashcode of a Java Object is simply a number (32-bit signed int) that allows an object to be managed by a hash-based data structure. A hashcode should be, equal for equal object (this is mandatory!) ,  fast to compute based on all or most of the internal state of an object, use all or most of the space of 32-bit integers in a fairly uniform way , and likely to be different even for objects that are very similar. If you are overriding hashCode you need to override equals method also.
+
+## What is the difference between Iterator and Enumeration?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+Iterator differ from enumeration in two ways Iterator allow the caller to remove elements from the underlying collection during the iteration with well-defined semantics. And , method names have been improved.
+
+## What are the advantages and disadvantages of reference counting in garbage collection?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+An advantage of this scheme is that it can run in small chunks of time closely linked with the execution of the program. These characteristic makes it particularly suitable for real-time environments where the program can't be interrupted for very long time. A disadvantage of reference counting is that it does not detect cycles. A cycle is two or more objects that refer to one another. Another disadvantage is the overhead of incrementing and decrementing the reference count each time. Because of these disadvantages, reference counting currently is out of favor.
+
+## What is the difference between List, Set and Map?
+
+<!-- source: MyCoreJavaQuestion.doc -->
+
+A Set is a collection that has no duplicate elements.  A List is a collection that has an order associated with its elements.   A map is a way of storing key/value pairs. The way of storing a Map is similar to two-column table.

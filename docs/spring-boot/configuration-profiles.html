@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration &amp; Profiles – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="7 Configuration &amp; Profiles interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html" class="active" aria-current="page">Configuration &amp; Profiles<span class="count">7</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Configuration &amp; Profiles</nav>
+<div class="page-head">
+  <div><h1>Configuration &amp; Profiles</h1><p class="muted">7 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-the-order-of-precedence-for-spring-boot-configuration-properti">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is the order of precedence for Spring Boot configuration properties?</span><a class="anchor" href="#what-is-the-order-of-precedence-for-spring-boot-configuration-properti" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Later sources override earlier ones. The most commonly used, from lowest to highest priority:</p>
+<ol type="1">
+<li>Default properties (<code>SpringApplication.setDefaultProperties</code>)</li>
+<li><code>@PropertySource</code> on configuration classes</li>
+<li><code>application.properties</code> / <code>application.yml</code> inside the JAR</li>
+<li>Profile-specific files inside the JAR (<code>application-prod.yml</code>)</li>
+<li><code>application.properties</code> / <code>.yml</code> outside the JAR (next to it, or in a <code>config/</code> folder)</li>
+<li>Profile-specific files outside the JAR</li>
+<li>OS environment variables (<code>SERVER_PORT=9090</code>)</li>
+<li>Java system properties (<code>-Dserver.port=9090</code>)</li>
+<li><code>SPRING_APPLICATION_JSON</code></li>
+<li>Command-line arguments (<code>--server.port=9090</code>)</li>
+</ol>
+<p>So a command-line argument beats an environment variable, which beats the packaged <code>application.yml</code>. Environment variables use <strong>relaxed binding</strong>: <code>SPRING_DATASOURCE_URL</code> maps to <code>spring.datasource.url</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-value-and-configurationproperties">
+  <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between @Value and @ConfigurationProperties?</span><a class="anchor" href="#what-is-the-difference-between-value-and-configurationproperties" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>@Value</code></th>
+<th><code>@ConfigurationProperties</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Binds</td>
+<td>One property at a time</td>
+<td>A whole group of properties under a prefix</td>
+</tr>
+<tr>
+<td>Type safety</td>
+<td>String-based, converted per field</td>
+<td>Strongly typed POJO or record</td>
+</tr>
+<tr>
+<td>Relaxed binding</td>
+<td>Limited</td>
+<td>Full (<code>max-size</code>, <code>maxSize</code>, <code>MAX_SIZE</code>)</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>No</td>
+<td>Yes, with <code>@Validated</code></td>
+</tr>
+<tr>
+<td>SpEL</td>
+<td>Yes (<code>#{...}</code>)</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@ConfigurationProperties</span><span class="op">(</span>prefix <span class="op">=</span> <span class="st">&quot;payment&quot;</span><span class="op">)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Validated</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">PaymentProperties</span><span class="op">(</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">@NotBlank</span> <span class="bu">String</span> gatewayUrl<span class="op">,</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">@Min</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="dt">int</span> retryCount<span class="op">,</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Duration</span> timeout<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">payment</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">gateway-url</span><span class="kw">:</span><span class="at"> https://pay.example.com</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">retry-count</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">timeout</span><span class="kw">:</span><span class="at"> 5s</span></span></code></pre></div>
+<p>Register it with <code>@EnableConfigurationProperties(PaymentProperties.class)</code> or <code>@ConfigurationPropertiesScan</code>. Prefer <code>@ConfigurationProperties</code> for groups of settings and use <code>@Value("${app.name}")</code> for a single value.</p></div>
+</details><details class="qa" id="how-do-spring-profiles-work">
+  <summary><span class="qnum">Q3</span><span class="qtext">How do Spring profiles work?</span><a class="anchor" href="#how-do-spring-profiles-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Profiles let you activate different beans and settings per environment.</p>
+<ul>
+<li>Activate: <code>spring.profiles.active=prod</code>, <code>--spring.profiles.active=prod</code> or <code>SPRING_PROFILES_ACTIVE=prod</code>.</li>
+<li>Profile-specific config: <code>application-dev.yml</code>, <code>application-prod.yml</code> override <code>application.yml</code>.</li>
+<li>Profile-specific beans:</li>
+</ul>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> StorageConfig <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Profile</span><span class="op">(</span><span class="st">&quot;dev&quot;</span><span class="op">)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    FileStorage <span class="fu">localStorage</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> <span class="kw">new</span> <span class="fu">LocalFileStorage</span><span class="op">(</span><span class="st">&quot;/tmp/files&quot;</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Profile</span><span class="op">(</span><span class="st">&quot;!dev&quot;</span><span class="op">)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    FileStorage <span class="fu">s3Storage</span><span class="op">(</span>S3Client s3<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="kw">new</span> <span class="fu">S3FileStorage</span><span class="op">(</span>s3<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>You can also put several profiles in one YAML file, separated by <code>---</code>, using <code>spring.config.activate.on-profile: prod</code> in each section. Profile groups (<code>spring.profiles.group.prod=prod-db,prod-mq</code>) activate several profiles at once.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-commandlinerunner-and-applicationrunner">
+  <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between CommandLineRunner and ApplicationRunner?</span><a class="anchor" href="#what-is-the-difference-between-commandlinerunner-and-applicationrunner" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both run once, right after the application context has started and before the app starts serving. The only difference is the argument type:</p>
+<ul>
+<li><code>CommandLineRunner.run(String... args)</code> gets the raw arguments.</li>
+<li><code>ApplicationRunner.run(ApplicationArguments args)</code> gets parsed arguments, with helpers like <code>getOptionValues("mode")</code> and <code>getNonOptionArgs()</code>.</li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Order</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CacheWarmer <span class="kw">implements</span> ApplicationRunner <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(</span>ApplicationArguments args<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>args<span class="op">.</span><span class="fu">containsOption</span><span class="op">(</span><span class="st">&quot;warm-cache&quot;</span><span class="op">))</span> <span class="op">{</span> <span class="co">/* preload data */</span> <span class="op">}</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Use <code>@Order</code> to control the order when there are several runners.</p></div>
+</details><details class="qa" id="how-do-you-keep-secrets-such-as-passwords-out-of-application-yml">
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you keep secrets such as passwords out of application.yml?</span><a class="anchor" href="#how-do-you-keep-secrets-such-as-passwords-out-of-application-yml" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Use <strong>environment variables</strong> or command-line arguments and reference them: <code>spring.datasource.password=${DB_PASSWORD}</code>.</li>
+<li>Import config from outside the JAR: <code>spring.config.import=optional:file:/etc/app/secrets.properties</code> or a config tree (<code>configtree:/run/secrets/</code>) for Kubernetes/Docker secrets.</li>
+<li>Use a secrets manager: Spring Cloud Vault, AWS Secrets Manager or Azure Key Vault integrations.</li>
+<li>Never commit real secrets. Keep only placeholders in the repository.</li>
+</ul></div>
+</details><details class="qa" id="what-is-the-difference-between-application-properties-and-application">
+  <summary><span class="qnum">Q6</span><span class="qtext">What is the difference between application.properties and application.yml?</span><a class="anchor" href="#what-is-the-difference-between-application-properties-and-application" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both hold the same configuration and you can use either (if both exist, <code>.properties</code> wins for the same key). YAML is hierarchical and easier to read for nested settings and lists. Properties files are flat <code>key=value</code> lines.</p>
+<pre class="properties"><code>spring.datasource.url=jdbc:postgresql://localhost:5432/orders
+spring.datasource.username=app</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">datasource</span><span class="kw">:</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">url</span><span class="kw">:</span><span class="at"> jdbc:postgresql://localhost:5432/orders</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">username</span><span class="kw">:</span><span class="at"> app</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-change-the-server-port-or-context-path">
+  <summary><span class="qnum">Q7</span><span class="qtext">How do you change the server port or context path?</span><a class="anchor" href="#how-do-you-change-the-server-port-or-context-path" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">server</span><span class="kw">:</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="co">               # 0 picks a random free port</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">servlet</span><span class="kw">:</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">context-path</span><span class="kw">:</span><span class="at"> /api</span></span></code></pre></div>
+<p>Or at runtime: <code>java -jar app.jar --server.port=8081</code>.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="auto-configuration.html"><small>Previous</small>Auto-configuration &amp; Starters</a><a class="next" href="bean-loading.html"><small>Next</small>Bean Loading &amp; Lifecycle</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
