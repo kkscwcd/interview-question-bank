@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JDBC – Core Java · Java Interview Question Bank</title>
+<meta name="description" content="1 JDBC interview questions with answers (Core Java).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html" class="active" aria-current="page">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>JDBC</nav>
+<div class="page-head">
+  <div><h1>JDBC</h1><p class="muted">1 questions · Core Java</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-the-difference-between-resultset-and-rowset">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is the difference between ResultSet and RowSet?</span><a class="anchor" href="#what-is-the-difference-between-resultset-and-rowset" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Below are the major points of difference:-</p>
+<p>“ResultSet” is a connected architecture while “RowSet” is a disconnected architecture.</p>
+<p>As “ResultSet” is a connected architecture we cannot serialize the object while “RowSet” can be serialized.</p>
+<p>“RowSet” object is a Java bean while “ResultSet” is not. In the below diagram you can see “RowSet” interface also derives from “BaseRowSet” interface. “BaseRowSet” interface has all the ingredients to make it a Java bean.</p>
+<p>As "RowSet" is a disconnected from database it need to maintain Meta data for columns. "RowSet" can also provide scrollable resultsets or updatable resultsets even if the JDBC driver is not supporting the same. Java client can get a “RowSet” manipulate the same and finally send all the results to the database at one go. Sun has provided three implementation of “RowSet” as below:-</p>
+<p><strong>CachedRowSet: -</strong> Disconnected rowset always keeps the data in memory. It is scrollable and can also be serialized. It’s an ideal choice where we want to pass data between tiers or to do batch updates. "CachedRowSet" are disconnected so can be used for huge number of updates. Get the "CachedRowSet" object manipulate all your data and send the whole bunch of manipulated data in on go to the Database.</p>
+<p><strong>JDBCRowSet: -</strong> It’s opposite to "CachedRowSet". It maintains a connection to the database while the client has reference to it. So it’s a connected architecture as compared to CachedRowSet.</p>
+<p><strong>WebRowSet :-</strong> "WebRowSet" is a extension of "CachedRowSet". But the added feature is it can produce XML presentation of the data cached. If you are thinking of exposing your data through web services or to provide data to thin client which are written in different language other than JAVA. Best bet if you want to pass data in XML format over HTTP protocol.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="io.html"><small>Previous</small>Java I/O</a><a class="next" href="gui-applets.html"><small>Next</small>AWT, Swing &amp; Applets</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

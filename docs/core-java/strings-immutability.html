@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings &amp; Immutability – Core Java · Java Interview Question Bank</title>
+<meta name="description" content="9 Strings &amp; Immutability interview questions with answers (Core Java).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html" class="active" aria-current="page">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Strings &amp; Immutability</nav>
+<div class="page-head">
+  <div><h1>Strings &amp; Immutability</h1><p class="muted">9 questions · Core Java</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-would-you-use-to-compare-two-string-variables-the-operator-or-the">
+  <summary><span class="qnum">Q1</span><span class="qtext">What would you use to compare two String variables - the operator == or the method equals()?</span><a class="anchor" href="#what-would-you-use-to-compare-two-string-variables-the-operator-or-the" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I'd use the method equals() to compare the values of the Strings and the == to check if two variables point at the same instance of a String object.</p></div>
+</details><details class="qa" id="what-can-go-wrong-if-you-replace-with-in-the-following-code-string-a-n">
+  <summary><span class="qnum">Q2</span><span class="qtext">What can go wrong if you replace &amp;&amp; with &amp; in the following code: String a=null; if (a!=null &amp;&amp; a.length()&gt;10) {...}</span><a class="anchor" href="#what-can-go-wrong-if-you-replace-with-in-the-following-code-string-a-n" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A single ampersand here would lead to a NullPointerException.</p></div>
+</details><details class="qa" id="for-concatenation-of-strings-which-method-is-good-stringbuffer-or-stri">
+  <summary><span class="qnum">Q3</span><span class="qtext">For concatenation of strings, which method is good, StringBuffer or String?</span><a class="anchor" href="#for-concatenation-of-strings-which-method-is-good-stringbuffer-or-stri" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>StringBuffer is faster than String for concatenation.</p></div>
+</details><details class="qa" id="to-what-value-is-a-variable-of-the-string-type-automatically-initializ">
+  <summary><span class="qnum">Q4</span><span class="qtext">To what value is a variable of the String type automatically initialized?</span><a class="anchor" href="#to-what-value-is-a-variable-of-the-string-type-automatically-initializ" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The default value of an String type is null.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-the-string-and-stringbuffer-classes">
+  <summary><span class="qnum">Q5</span><span class="qtext">What is the difference between the String and StringBuffer classes?</span><a class="anchor" href="#what-is-the-difference-between-the-string-and-stringbuffer-classes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>String objects are constants. StringBuffer objects are not.</p></div>
+</details><details class="qa" id="how-is-it-possible-for-two-string-objects-with-identical-values-not-to">
+  <summary><span class="qnum">Q6</span><span class="qtext">How is it possible for two String objects with identical values not to be equal under the == operator?</span><a class="anchor" href="#how-is-it-possible-for-two-string-objects-with-identical-values-not-to" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The == operator compares two objects to determine if they are the same object in memory. It is possible for two String objects to have the same value, but located indifferent areas of memory.</p></div>
+</details><details class="qa" id="what-happens-when-you-add-a-double-value-to-a-string">
+  <summary><span class="qnum">Q7</span><span class="qtext">What happens when you add a double value to a String?</span><a class="anchor" href="#what-happens-when-you-add-a-double-value-to-a-string" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The result is a String object.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-string-and-stringbuffer">
+  <summary><span class="qnum">Q8</span><span class="qtext">What is the difference between String and StringBuffer</span><a class="anchor" href="#what-is-the-difference-between-string-and-stringbuffer" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>String is an immutable class, i.e you cannot change the values of that class</p>
+<p>StringBuffer can be modified dynamically<br />
+Example:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">StringBuffer</span> strt <span class="op">=</span>”java” <span class="co">// address in memory is say 12345</span></span></code></pre></div>
+<p>And now if you assign a new value to the variable str then<br />
+Str = “core java”; then value in the address of memory will get replaced, a new memory address is not allocated in this case.</p></div>
+</details><details class="qa" id="what-will-be-the-result-if-you-compare-stringbuffer-with-string-if-bot">
+  <summary><span class="qnum">Q9</span><span class="qtext">What will be the result if you compare StringBuffer with String if both have same values</span><a class="anchor" href="#what-will-be-the-result-if-you-compare-stringbuffer-with-string-if-bot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>It will return false as you cannot compare String with StringBuffer</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="oop-concepts.html"><small>Previous</small>OOP Concepts</a><a class="next" href="collections.html"><small>Next</small>Collections</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

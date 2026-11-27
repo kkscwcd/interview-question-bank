@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session, Transactions &amp; Object States – Hibernate · Java Interview Question Bank</title>
+<meta name="description" content="13 Session, Transactions &amp; Object States interview questions with answers (Hibernate).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html" class="active" aria-current="page">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Hibernate</a><span>/</span>Session, Transactions &amp; Object States</nav>
+<div class="page-head">
+  <div><h1>Session, Transactions &amp; Object States</h1><p class="muted">13 questions · Hibernate</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-role-does-the-session-interface-play-in-hibernate">
+  <summary><span class="qnum">Q1</span><span class="qtext">What role does the Session interface play in Hibernate?</span><a class="anchor" href="#what-role-does-the-session-interface-play-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The main runtime interface between a Java application and Hibernate The Session interface is the primary interface used by Hibernate applications. It is a single-threaded, short-lived object representing a conversation between the application and the persistent store. It allows you to create query objects to retrieve persistent objects.<br />
+The main function of the Session is to offer create, read and delete operations for instances of mapped entity classes. Instances may exist in one of three states:</p>
+<p><em>transient:</em> never persistent, not associated with any Session<br />
+<em>persistent:</em> associated with a unique Session<br />
+<em>detached:</em> previously persistent, not associated with any Session</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Session session <span class="op">=</span> sessionFactory<span class="op">.</span><span class="fu">openSession</span><span class="op">();</span></span></code></pre></div>
+<p><strong>Session interface role</strong>:</p>
+<ul>
+<li><p>Wraps a JDBC connection</p></li>
+<li><p>Factory for Transaction</p></li>
+<li><p>Holds a mandatory (first-level) cache of persistent objects, used when navigating the object graph or looking up objects by identifier</p></li>
+</ul></div>
+</details><details class="qa" id="what-role-does-the-sessionfactory-interface-play-in-hibernate">
+  <summary><span class="qnum">Q2</span><span class="qtext">What role does the SessionFactory interface play in Hibernate?</span><a class="anchor" href="#what-role-does-the-sessionfactory-interface-play-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>SessionFactorys are immutable. The behaviour of a SessionFactory is controlled by properties supplied at configuration time. These properties are defined on Environment.<br />
+The application obtains Session instances from a SessionFactory. There is typically a single SessionFactory for the whole application—created during application initialization. The SessionFactory caches generate SQL statements and other mapping metadata that Hibernate uses at runtime. It also holds cached data that has been read in one unit of work and may be reused in a future unit of work<br />
+Implementors must be threadsafe.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SessionFactory sessionFactory <span class="op">=</span> configuration<span class="op">.</span><span class="fu">buildSessionFactory</span><span class="op">();</span></span></code></pre></div></div>
+</details><details class="qa" id="difference-between-getcurrentsession-and-opensession-in-hibernate">
+  <summary><span class="qnum">Q3</span><span class="qtext">Difference between getCurrentSession() and openSession() in Hibernate?</span><a class="anchor" href="#difference-between-getcurrentsession-and-opensession-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>getCurrentSession() :<br />
+Obtains the current session. The "current session" refers to a Hibernate Session bound by Hibernate behind the scenes, to the transaction scope.<br />
+A Session is opened when getCurrentSession() is called for the first time and closed when the transaction ends. It is also flushed automatically before the transaction commits. You can call getCurrentSession() as often and anywhere you want as long as the transaction runs. Only the Session that you obtained with sf.getCurrentSession() is flushed and closed automatically.</p>
+<p>openSession() :<br />
+If you decide to use manage the Session yourself the go for sf.openSession() , you have to flush() and close() it.<br />
+It does not flush and close() automatically.<br />
+Example :</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Transaction tx <span class="op">=</span>session<span class="op">.</span><span class="fu">berginTransaction</span><span class="op">();</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Session session <span class="op">=</span> factory<span class="op">.</span><span class="fu">openSession</span><span class="op">();</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>tx<span class="op">.</span><span class="fu">begin</span><span class="op">();</span></span></code></pre></div>
+<p>// Do some work</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">createQuery</span><span class="op">(</span><span class="kw">...</span><span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">persist</span><span class="op">(</span><span class="kw">...</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">flush</span><span class="op">();</span> <span class="co">// Extra work you need to do</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>tx<span class="op">.</span><span class="fu">commit</span><span class="op">();</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="cf">catch</span> <span class="op">(</span><span class="bu">RuntimeException</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>tx<span class="op">.</span><span class="fu">rollback</span><span class="op">();</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="cf">throw</span> e<span class="op">;</span> <span class="co">// or display error message</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span> <span class="op">{</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">close</span><span class="op">();</span> <span class="co">// Extra work you need to do</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-are-the-types-of-hibernate-instance-states">
+  <summary><span class="qnum">Q4</span><span class="qtext">What are the types of Hibernate instance states?</span><a class="anchor" href="#what-are-the-types-of-hibernate-instance-states" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Three types of instance states:</p>
+<ul>
+<li><p>Transient -The instance is not associated with any persistence context</p></li>
+<li><p>Persistent -The instance is associated with a persistence context</p></li>
+<li><p>Detached -The instance was associated with a persistence context which has been closed – currently not associated</p></li>
+</ul></div>
+</details><details class="qa" id="transaction-with-plain-jdbc-in-hibernate">
+  <summary><span class="qnum">Q5</span><span class="qtext">Transaction with plain JDBC in Hibernate?</span><a class="anchor" href="#transaction-with-plain-jdbc-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If you don't have JTA and don't want to deploy it along with your application, you will usually have to fall back to JDBC transaction demarcation. Instead of calling the JDBC API you better use Hibernate's Transaction and the built-in session-per-request functionality:</p>
+<p>To enable the thread-bound strategy in your Hibernate configuration:</p>
+<p>set hibernate.transaction.factory_class to org.hibernate.transaction.JDBCTransactionFactory<br />
+set hibernate.current_session_context_class to thread</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Session session <span class="op">=</span> factory<span class="op">.</span><span class="fu">openSession</span><span class="op">();</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Transaction tx <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>tx <span class="op">=</span> session<span class="op">.</span><span class="fu">beginTransaction</span><span class="op">();</span></span></code></pre></div>
+<p>// Do some work</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">load</span><span class="op">(</span><span class="kw">...</span><span class="op">);</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">persist</span><span class="op">(</span><span class="kw">...</span><span class="op">);</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>tx<span class="op">.</span><span class="fu">commit</span><span class="op">();</span> <span class="co">// Flush happens automatically</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="cf">catch</span> <span class="op">(</span><span class="bu">RuntimeException</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>tx<span class="op">.</span><span class="fu">rollback</span><span class="op">();</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">throw</span> e<span class="op">;</span> <span class="co">// or display error message</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span> <span class="op">{</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">close</span><span class="op">();</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-are-the-general-considerations-or-best-practices-for-defining-you">
+  <summary><span class="qnum">Q6</span><span class="qtext">What are the general considerations or best practices for defining your Hibernate persistent classes?</span><a class="anchor" href="#what-are-the-general-considerations-or-best-practices-for-defining-you" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>1.You must have a default no-argument constructor for your persistent classes and there should be getXXX()and setXXX() methods for all your persistable instance variables.</p>
+<p>2.You should implement the equals() and hashCode() methods based on your business key and it is important not to use the id field in your equals() and hashCode() definition if the id field is a surrogate key (i.e. Hibernate managed identifier). This is because the Hibernate only generates and sets the field when saving the object.</p>
+<ol start="3" type="1">
+<li>It is recommended to implement the Serializable interface. This is potentially useful if you want to migrate around a multi-processor cluster.</li>
+</ol>
+<p>4.The persistent class should not be final because if it is final then lazy loading cannot be used by creating proxy objects.</p></div>
+</details><details class="qa" id="difference-between-session-update-and-session-lock-in-hibernate">
+  <summary><span class="qnum">Q7</span><span class="qtext">Difference between session.update() and session.lock() in Hibernate?</span><a class="anchor" href="#difference-between-session-update-and-session-lock-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The session.update method is used to update the persistence object in the in the database.<br />
+The session.lock() method simply reattaches the object to the session without checking or updating the database on the assumption that the database in sync with the detached object. It is the best practice to use either session.update(..) or session.saveOrUpdate(). Use session.lock() only if you are absolutely sure that the detached object is in sync with your detached object or if it does not matter because you will be overwriting all the columns that would have changed later on within the same transaction.</p></div>
+</details><details class="qa" id="what-s-the-difference-between-load-and-get">
+  <summary><span class="qnum">Q8</span><span class="qtext">What’s the difference between load() and get()?</span><a class="anchor" href="#what-s-the-difference-between-load-and-get" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>load()</th>
+<th>get()</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only use the load() method if you are sure that the object exists.</td>
+<td>If you are not sure that the object exists, then use one of the get() methods.</td>
+</tr>
+<tr>
+<td>load() method will throw an exception if the unique id is not found in the database.</td>
+<td>get() method will return null if the unique id is not found in the database.</td>
+</tr>
+<tr>
+<td>load() just returns a proxy by default and database won’t be hit until the proxy is first invoked.</td>
+<td>get() will hit the database immediately.</td>
+</tr>
+</tbody>
+</table></div>
+</details><details class="qa" id="what-is-the-difference-between-and-merge-and-update">
+  <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between and merge and update?</span><a class="anchor" href="#what-is-the-difference-between-and-merge-and-update" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use update() if you are sure that the session does not contain an already persistent instance with the same identifier, and merge() if you want to merge your modifications at any time without consideration of the state of the session.</p></div>
+</details><details class="qa" id="explain-about-transaction-file">
+  <summary><span class="qnum">Q10</span><span class="qtext">Explain about transaction file?</span><a class="anchor" href="#explain-about-transaction-file" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Transactions denote a work file which can save changes made or revert back the changes. A transaction can be started by session.beginTransaction() and it uses JDBC connection, CORBA or JTA. When this session starts several transactions may occur.</p></div>
+</details><details class="qa" id="difference-between-session-save-session-saveorupdate-and-session-persi">
+  <summary><span class="qnum">Q11</span><span class="qtext">Difference between session.save() , session.saveOrUpdate() and session.persist()?</span><a class="anchor" href="#difference-between-session-save-session-saveorupdate-and-session-persi" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All methods are used to store the data in to database<br />
+session.save() : save() method uSave does an insert and will fail if the primary key is already persistent.</p>
+<p>session.saveOrUpdate() : saveOrUpdate() insert the data in the database if that primary key data not available and it update the data if primary key data not availabt<br />
+session.persist() :it is the same like session.save(). But session.save() return Serializable object but session.persist() return void.<br />
+For Example :<br />
+if you do :-</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>session<span class="op">.</span><span class="fu">save</span><span class="op">(</span>question<span class="op">));</span></span></code></pre></div>
+<p>This will print the generated primary key.<br />
+if you do :-</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>session<span class="op">.</span><span class="fu">persist</span><span class="op">(</span>question<span class="op">));</span></span></code></pre></div>
+<p>Compile time error because session.persist() return void.</p></div>
+</details><details class="qa" id="what-is-the-use-of-dynamic-insert-and-dynamic-update-attributes-in-a-c">
+  <summary><span class="qnum">Q12</span><span class="qtext">What is the use of dynamic-insert and dynamic-update attributes in a class mapping?</span><a class="anchor" href="#what-is-the-use-of-dynamic-insert-and-dynamic-update-attributes-in-a-c" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Criteria is a simplified API for retrieving entities by composing Criterion objects. This is a very convenient approach for functionality like "search" screens where there is a variable number of conditions to be placed upon the result set.</p>
+<ul>
+<li><p>dynamic-update (defaults to false): Specifies that UPDATE SQL should be generated at runtime and contain only those columns whose values have changed</p></li>
+<li><p>dynamic-insert (defaults to false): Specifies that INSERT SQL should be generated at runtime and contain only the columns whose values are not null.</p></li>
+</ul></div>
+</details><details class="qa" id="what-is-the-effect-when-a-transient-mapped-object-is-passed-onto-a-ses">
+  <summary><span class="qnum">Q13</span><span class="qtext">What is the effect when a transient mapped object is passed onto a Sessions save?</span><a class="anchor" href="#what-is-the-effect-when-a-transient-mapped-object-is-passed-onto-a-ses" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When a Sessions save () is passed to a transient mapped object it makes the method to become more persistent. Garbage collection and termination of the Java virtual machine stays as long as it is deleted explicitly. It may head back to its transient state.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="configuration-mapping.html"><small>Previous</small>Configuration &amp; Mapping</a><a class="next" href="hql-criteria.html"><small>Next</small>HQL &amp; Criteria Queries</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

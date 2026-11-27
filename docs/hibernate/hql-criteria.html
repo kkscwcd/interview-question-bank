@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HQL &amp; Criteria Queries – Hibernate · Java Interview Question Bank</title>
+<meta name="description" content="5 HQL &amp; Criteria Queries interview questions with answers (Hibernate).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html" class="active" aria-current="page">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Hibernate</a><span>/</span>HQL &amp; Criteria Queries</nav>
+<div class="page-head">
+  <div><h1>HQL &amp; Criteria Queries</h1><p class="muted">5 questions · Hibernate</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-hibernate-query-language-hql">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is Hibernate Query Language (HQL)?</span><a class="anchor" href="#what-is-hibernate-query-language-hql" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Hibernate Query Language is query language which is used to develop the data independent query language in the application. This HQL queries are not related to any database. Hibernate offers a query language that embodies a very powerful and flexible mechanism to query, store, update, and retrieve objects from a database. This language, the Hibernate query Language (HQL), is an object-oriented extension to SQL.</p></div>
+</details><details class="qa" id="what-are-the-ways-to-express-joins-in-hql">
+  <summary><span class="qnum">Q2</span><span class="qtext">What are the ways to express joins in HQL?</span><a class="anchor" href="#what-are-the-ways-to-express-joins-in-hql" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>HQL provides four ways of expressing (inner and outer) joins:-</p>
+<ul>
+<li><p>An <em>implicit</em> association join</p></li>
+<li><p>An ordinary join in the FROM clause</p></li>
+<li><p>A fetch join in the FROM clause.</p></li>
+<li><p>A <em>theta-style</em> join in the WHERE clause.</p></li>
+</ul></div>
+</details><details class="qa" id="what-do-you-mean-by-named-sql-query">
+  <summary><span class="qnum">Q3</span><span class="qtext">What do you mean by Named – SQL query?</span><a class="anchor" href="#what-do-you-mean-by-named-sql-query" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Named SQL queries are defined in the mapping xml document and called wherever required.<br />
+<strong>Example:</strong></p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">sql-query</span> <span class="ot">name</span> <span class="ot">=</span> <span class="st">&quot;empdetails&quot;</span>&gt;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">return</span> <span class="ot">alias=</span><span class="st">&quot;emp&quot;</span> <span class="ot">class=</span><span class="st">&quot;com.durgasoft.Employee&quot;</span>/&gt;</span></code></pre></div>
+<p>SELECT emp.EMP_ID AS {emp.empid},<br />
+emp.EMP_ADDRESS AS {emp.address},</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>emp<span class="op">.</span><span class="fu">EMP_NAME</span> AS <span class="op">{</span>emp<span class="op">.</span><span class="fu">name</span><span class="op">}</span></span></code></pre></div>
+<p>FROM Employee EMP WHERE emp.NAME LIKE :name</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">sql-query</span>&gt;</span></code></pre></div>
+<p>Invoke Named Query :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span> people <span class="op">=</span> session<span class="op">.</span><span class="fu">getNamedQuery</span><span class="op">(</span><span class="st">&quot;empdetails&quot;</span><span class="op">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                     <span class="op">.</span><span class="fu">setString</span><span class="op">(</span><span class="st">&quot;TomBrady&quot;</span><span class="op">,</span> name<span class="op">)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                     <span class="op">.</span><span class="fu">setMaxResults</span><span class="op">(</span><span class="dv">50</span><span class="op">)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                     <span class="op">.</span><span class="fu">list</span><span class="op">();</span></span></code></pre></div>
+<p>31.How do you invoke Stored Procedures?</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">sql-query</span> <span class="ot">name=</span><span class="st">&quot;selectAllEmployees_SP&quot;</span> <span class="ot">callable=</span><span class="st">&quot;true&quot;</span>&gt;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a> &lt;<span class="kw">return</span> <span class="ot">alias=</span><span class="st">&quot;emp&quot;</span> <span class="ot">class=</span><span class="st">&quot;employee&quot;</span>&gt;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">return-property</span> <span class="ot">name=</span><span class="st">&quot;empid&quot;</span> <span class="ot">column=</span><span class="st">&quot;EMP_ID&quot;</span>/&gt;</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">return-property</span> <span class="ot">name=</span><span class="st">&quot;name&quot;</span> <span class="ot">column=</span><span class="st">&quot;EMP_NAME&quot;</span>/&gt;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">return-property</span> <span class="ot">name=</span><span class="st">&quot;address&quot;</span> <span class="ot">column=</span><span class="st">&quot;EMP_ADDRESS&quot;</span>/&gt;</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    { ? = call selectAllEmployees() }</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a> &lt;/<span class="kw">return</span>&gt;</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">sql-query</span>&gt;</span></code></pre></div></div>
+</details><details class="qa" id="explain-criteria-api">
+  <summary><span class="qnum">Q4</span><span class="qtext">Explain Criteria API</span><a class="anchor" href="#explain-criteria-api" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The interface org.hibernate.Criteria represents a query against a particular persistent class. The Session is a factory for Criteria instances. Criteria is a simplified API for retrieving entities by composing Criterion objects. This is a very convenient approach for functionality like "search" screens where there is a variable number of conditions to be placed upon the result set.<br />
+<strong>Example</strong> :</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span> employees <span class="op">=</span> session<span class="op">.</span><span class="fu">createCriteria</span><span class="op">(</span>Employee<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span></code></pre></div>
+<p>.add(Restrictions.like("name", "a%") )<br />
+.add(Restrictions.like("address", "Boston"))<br />
+.addOrder(Order.asc("name") )</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">list</span><span class="op">();</span></span></code></pre></div>
+<hr /></div>
+</details><details class="qa" id="if-you-want-to-see-the-hibernate-generated-sql-statements-on-console-w">
+  <summary><span class="qnum">Q5</span><span class="qtext">If you want to see the Hibernate generated SQL statements on console, what should we do?</span><a class="anchor" href="#if-you-want-to-see-the-hibernate-generated-sql-statements-on-console-w" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>By using “show_sql” property of the hibernate configuration file<br />
+In Hibernate configuration file set as follows:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">property</span> <span class="ot">name=</span><span class="st">&quot;show_sql&quot;</span>&gt;true&lt;/<span class="kw">property</span>&gt;</span></code></pre></div></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="session-states.html"><small>Previous</small>Session, Transactions &amp; Object States</a><a class="next" href="caching-performance.html"><small>Next</small>Caching &amp; Performance</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

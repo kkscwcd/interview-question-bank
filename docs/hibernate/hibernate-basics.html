@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hibernate Basics – Hibernate · Java Interview Question Bank</title>
+<meta name="description" content="21 Hibernate Basics interview questions with answers (Hibernate).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html" class="active" aria-current="page">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Hibernate</a><span>/</span>Hibernate Basics</nav>
+<div class="page-head">
+  <div><h1>Hibernate Basics</h1><p class="muted">21 questions · Hibernate</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-the-advantage-of-hibernate-over-jdbc">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is the advantage of Hibernate over JDBC?</span><a class="anchor" href="#what-is-the-advantage-of-hibernate-over-jdbc" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>There are so many</p>
+<ol type="1">
+<li>Hibernate is data base independent, your code will work for all ORACLE,MySQL ,SQLServer etc.<br />
+In case of JDBC query must be data base specific. So hibernate based persistance logic is database independent persistance logic and JDBC based persistance logic is database dependent logic.</li>
+<li>As Hibernate is set of Objects ,</li>
+<li>No need to learn SQL language.You can treat TABLE as a Object . Only Java knowledge is need.<br />
+In case of JDBC you need to learn SQL.</li>
+<li>Dont need Query tuning in case of Hibernate. If you use Criteria Quires in Hibernate then hibernate automatically tuned your query and return best result with performance.<br />
+In case of JDBC you need to tune your queries.</li>
+<li><pre><code>You will get benefit of Cache. Hibernate support two level of cache. First level and 2nd level. So you can store your data into Cache for better performance.  </code></pre></li>
+</ol>
+<p>In case of JDBC you need to implement your java cache .<br />
+5) Hibernate supports Query cache and It will provide the statistics about your query and database status.<br />
+JDBC Not provides any statistics.<br />
+6) Development fast in case of Hibernate because you dont need to write queries<br />
+7) No need to create any connection pool in case of Hibernate. You can use c3p0.<br />
+In case of JDBC you need to write your own connection pool<br />
+8) In the xml file you can see all the relations between tables in case of Hibernate. Easy readability.<br />
+9) You can load your objects on start up using lazy=false in case of Hibernate.<br />
+JDBC Dont have such support.<br />
+10 ) Hibernate Supports automatic versioning of rows but JDBC Not.</p></div>
+</details><details class="qa" id="what-is-hibernate">
+  <summary><span class="qnum">Q2</span><span class="qtext">What is Hibernate?</span><a class="anchor" href="#what-is-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Hibernate is an open source, light weight Object Relational Mapping tool to develop the database independent persistence login in java and j2ee based applications.<br />
+Hibernate is a pure Java object-relational mapping (ORM) and persistence framework that allows you to map plain old Java objects to relational database tables using (XML) configuration and mapping files. Its purpose is to relieve the developer from a significant amount of relational data persistence-related programming tasks</p></div>
+</details><details class="qa" id="what-is-orm">
+  <summary><span class="qnum">Q3</span><span class="qtext">What is ORM?</span><a class="anchor" href="#what-is-orm" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>ORM stands for object/relational mapping, means providing the mapping between class with table and member variables with columns is called ORM. ORM is the automated persistence of objects in a Java application to the tables in a relational database.</p></div>
+</details><details class="qa" id="what-does-orm-consists-of">
+  <summary><span class="qnum">Q4</span><span class="qtext">What does ORM consists of?</span><a class="anchor" href="#what-does-orm-consists-of" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An ORM solution consists of the following four pieces:</p>
+<ul>
+<li><p>API for performing basic CRUD operations</p></li>
+<li><p>API to express queries referring to classes</p></li>
+<li><p>Facilities to specify metadata</p></li>
+<li><p>Optimization facilities : dirty checking,lazy associations fetching</p></li>
+</ul></div>
+</details><details class="qa" id="what-are-the-orm-levels">
+  <summary><span class="qnum">Q5</span><span class="qtext">What are the ORM levels?</span><a class="anchor" href="#what-are-the-orm-levels" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The ORM levels are:</p>
+<ul>
+<li><p>Pure relational (stored procedure.)</p></li>
+<li><p>Light objects mapping (JDBC)</p></li>
+<li><p>Medium object mapping</p></li>
+<li><p>Full object Mapping (composition,inheritance, polymorphism, persistence by reachability)</p></li>
+</ul>
+<p>.</p></div>
+</details><details class="qa" id="why-do-you-need-orm-tools-like-hibernate">
+  <summary><span class="qnum">Q6</span><span class="qtext">Why do you need ORM tools like hibernate?</span><a class="anchor" href="#why-do-you-need-orm-tools-like-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The main advantage of ORM like hibernate is that it can develop the database independent persistence logic. Apart from this, ORM provides following benefits:</p>
+<ul>
+<li><p><strong>Improved productivity</strong></p>
+<ul>
+<li><p>High-level object-oriented API</p></li>
+<li><p>Less Java code to write</p></li>
+<li><p>No SQL to write</p></li>
+</ul></li>
+<li><p><strong>Improved performance</strong></p>
+<ul>
+<li><p>Sophisticated caching</p></li>
+<li><p>Lazy loading</p></li>
+<li><p>Eager loading</p></li>
+</ul></li>
+<li><p><strong>Improved maintainability</strong></p>
+<ul>
+<li>A lot less code to write</li>
+</ul></li>
+<li><p><strong>Improved portability</strong></p></li>
+<li><p>ORM framework generates database-specific SQL for you</p></li>
+</ul></div>
+</details><details class="qa" id="what-does-hibernate-simplify">
+  <summary><span class="qnum">Q7</span><span class="qtext">What Does Hibernate Simplify?</span><a class="anchor" href="#what-does-hibernate-simplify" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Hibernate simplifies:</p>
+<ul>
+<li><p>Saving and retrieving your domain objects</p></li>
+<li><p>Making database column and table name changes</p></li>
+<li><p>Centralizing pre save and post retrieve logic</p></li>
+<li><p>Complex joins for retrieving related items</p></li>
+<li><p>Schema creation from object model</p></li>
+</ul></div>
+</details><details class="qa" id="what-is-the-main-difference-between-entity-beans-and-hibernate">
+  <summary><span class="qnum">Q8</span><span class="qtext">What is the main difference between Entity Beans and Hibernate?</span><a class="anchor" href="#what-is-the-main-difference-between-entity-beans-and-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>1)In Entity Bean at a time we can interact with only one data Base. Where as in Hibernate we can able to establishes the connections to more than One Data Base. Only thing we need to write one more configuration file.</p>
+<ol start="2" type="1">
+<li><p>EJB need container like Weblogic, WebSphare but hibernate don't nned. It can be run on tomcat.</p></li>
+<li><p>Entity Beans does not support OOPS concepts where as Hibernate does.</p></li>
+<li><p>Hibernate supports multi level cacheing, where as Entity Beans doesn't.</p></li>
+<li><p>In Hibernate C3P0 can be used as a connection pool.</p></li>
+<li><p>Hibernate is container independent. EJB not.</p></li>
+</ol></div>
+</details><details class="qa" id="what-are-the-core-interfaces-and-classes-of-hibernate-framework">
+  <summary><span class="qnum">Q9</span><span class="qtext">What are the Core interfaces and classes of Hibernate framework?</span><a class="anchor" href="#what-are-the-core-interfaces-and-classes-of-hibernate-framework" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The five core interfaces are used in just about every Hibernate application. Using these interfaces, you can store and retrieve persistent objects and control transactions.</p>
+<ul>
+<li><p>Configuration class (org.hibernate.cfg package)</p></li>
+<li><p>Session interface (org.hibernate package)</p></li>
+<li><p>SessionFactory interface (org.hibernate package)</p></li>
+<li><p>Transaction interface (org.hibernate package)</p></li>
+<li><p>Query and Criteria interfaces (org.hibernate package)</p></li>
+</ul></div>
+</details><details class="qa" id="what-is-the-general-flow-of-hibernate-communication-with-rdbms">
+  <summary><span class="qnum">Q10</span><span class="qtext">What is the general flow of Hibernate communication with RDBMS?</span><a class="anchor" href="#what-is-the-general-flow-of-hibernate-communication-with-rdbms" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The general flow of Hibernate communication with RDBMS is :</p>
+<ul>
+<li><p>Load the Hibernate configuration file and create configuration object. It will automatically load all hbm mapping files because mapping file can be configured in configuration file.</p></li>
+<li><p>Create session factory from configuration object</p></li>
+<li><p>Get one session from this session factory</p></li>
+<li><p>Create HQL Query</p></li>
+<li><p>Execute query to get list containing Java objects.</p></li>
+</ul></div>
+</details><details class="qa" id="what-are-the-collection-types-in-hibernate">
+  <summary><span class="qnum">Q11</span><span class="qtext">What are the Collection types in Hibernate?</span><a class="anchor" href="#what-are-the-collection-types-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><p>Set</p></li>
+<li><p>List</p></li>
+<li><p>Array</p></li>
+<li><p>Map</p></li>
+<li><p>Bag</p></li>
+</ul></div>
+</details><details class="qa" id="what-is-the-difference-between-sorted-and-ordered-collection-in-hibern">
+  <summary><span class="qnum">Q12</span><span class="qtext">What is the difference between sorted and ordered collection in hibernate?</span><a class="anchor" href="#what-is-the-difference-between-sorted-and-ordered-collection-in-hibern" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>sorted collection vs. order collection</strong> :-</p>
+<table>
+<thead>
+<tr>
+<th>sorted collection</th>
+<th>order collection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A sorted collection is sorting a collection by utilizing the sorting features provided by the Java collections framework. The sorting occurs in the memory of JVM which running Hibernate, after the data being read from database using java comparator.</td>
+<td>Order collection is sorting a collection by specifying the order-by clause for sorting this collection when retrieval.</td>
+</tr>
+<tr>
+<td>If your collection is not large, it will be more efficient way to sort it.</td>
+<td>If your collection is very large, it will be more efficient way to sort it .</td>
+</tr>
+</tbody>
+</table></div>
+</details><details class="qa" id="define-hibernatetemplate">
+  <summary><span class="qnum">Q13</span><span class="qtext">Define HibernateTemplate?</span><a class="anchor" href="#define-hibernatetemplate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>org.springframework.orm.hibernate.HibernateTemplate is a helper class which provides different methods for querying/retrieving data from the database. It also converts checked HibernateExceptions into unchecked DataAccessExceptions.</p></div>
+</details><details class="qa" id="what-are-the-benefits-does-hibernatetemplate-provide">
+  <summary><span class="qnum">Q14</span><span class="qtext">What are the benefits does HibernateTemplate provide?</span><a class="anchor" href="#what-are-the-benefits-does-hibernatetemplate-provide" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The benefits of HibernateTemplate are :</p>
+<ul>
+<li><p>HibernateTemplate, a Spring Template class simplifies interactions with Hibernate Session.</p></li>
+<li><p>Common functions are simplified to single method calls.</p></li>
+<li><p>Sessions are automatically closed.</p></li>
+<li><p>Exceptions are automatically caught and converted to runtime exceptions.</p></li>
+</ul></div>
+</details><details class="qa" id="how-do-you-switch-between-relational-databases-without-code-changes">
+  <summary><span class="qnum">Q15</span><span class="qtext">How do you switch between relational databases without code changes?</span><a class="anchor" href="#how-do-you-switch-between-relational-databases-without-code-changes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Using Hibernate SQL Dialects , we can switch databases. Hibernate will generate appropriate hql queries based on the dialect defined.</p>
+<hr /></div>
+</details><details class="qa" id="explain-about-the-id-field">
+  <summary><span class="qnum">Q16</span><span class="qtext">Explain about the id field?</span><a class="anchor" href="#explain-about-the-id-field" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>This id field is used to configure the primary key in the mapping file, and also we can configure primary key generation algorithm.</p></div>
+</details><details class="qa" id="what-are-callback-interfaces">
+  <summary><span class="qnum">Q17</span><span class="qtext">What are Callback interfaces?</span><a class="anchor" href="#what-are-callback-interfaces" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Callback interfaces allow the application to receive a notification when something interesting happens to an object—for example, when an object is loaded, saved, or deleted. Hibernate applications don't need to implement these callbacks, but they're useful for implementing certain kinds of generic functionality.</p></div>
+</details><details class="qa" id="what-is-hibernate-proxy">
+  <summary><span class="qnum">Q18</span><span class="qtext">What is Hibernate proxy?</span><a class="anchor" href="#what-is-hibernate-proxy" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The proxy attribute enables lazy initialization of persistent instances of the class. Hibernate will initially return CGLIB proxies which implement the named interface. The actual persistent object will be loaded when a method of the proxy is invoked.</p></div>
+</details><details class="qa" id="how-can-a-whole-class-be-mapped-as-immutable">
+  <summary><span class="qnum">Q19</span><span class="qtext">How can a whole class be mapped as immutable?</span><a class="anchor" href="#how-can-a-whole-class-be-mapped-as-immutable" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Mark the class as mutable="false" (Default is true),. This specifies that instances of the class are (not) mutable. Immutable classes, may not be updated or deleted by the application.</p></div>
+</details><details class="qa" id="explain-about-transparent-persistence-of-hibernate">
+  <summary><span class="qnum">Q20</span><span class="qtext">Explain about transparent persistence of Hibernate?</span><a class="anchor" href="#explain-about-transparent-persistence-of-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Transparent persistence is provided for Plain old Java objects or POJOs. For proper functioning of the applications importance should be given to the methods equals () and hash Code methods (). It has a requirement which should be strictly followed in the applications which is a no-argument constructor.</p></div>
+</details><details class="qa" id="explain-about-addclass-function">
+  <summary><span class="qnum">Q21</span><span class="qtext">Explain about addClass function?</span><a class="anchor" href="#explain-about-addclass-function" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>This function translates a Java class name into file name. This translated file name is then loaded as an input stream from the Java class loader. This addClass function is important if you want efficient usage of classes in your code.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="next" href="configuration-mapping.html"><small>Next</small>Configuration &amp; Mapping</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exception Handling – Core Java · Java Interview Question Bank</title>
+<meta name="description" content="56 Exception Handling interview questions with answers (Core Java).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html" class="active" aria-current="page">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Exception Handling</nav>
+<div class="page-head">
+  <div><h1>Exception Handling</h1><p class="muted">56 questions · Core Java</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-an-exception">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is an Exception?</span><a class="anchor" href="#what-is-an-exception" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The exception is said to be thrown whenever an exceptional event occurs in java which signals that something is not correct with the code written and may give unexpected result. An exceptional event is a occurrence of condition which alters the normal program flow. Exceptional handler is the code that does something about the exception.</p></div>
+</details><details class="qa" id="exceptions-are-defined-in-which-java-package">
+  <summary><span class="qnum">Q2</span><span class="qtext">Exceptions are defined in which java package?</span><a class="anchor" href="#exceptions-are-defined-in-which-java-package" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All the exceptions are subclasses of java.lang.Exception</p></div>
+</details><details class="qa" id="how-are-the-exceptions-handled-in-java">
+  <summary><span class="qnum">Q3</span><span class="qtext">How are the exceptions handled in java?</span><a class="anchor" href="#how-are-the-exceptions-handled-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When an exception occurs the execution of the program is transferred to an appropriate exception handler.The try-catch-finally block is used to handle the exception.<br />
+The code in which the exception may occur is enclosed in a try block, also called as a guarded region.<br />
+The catch clause matches a specific exception to a block of code which handles that exception.<br />
+And the clean up code which needs to be executed no matter the exception occurs or not is put inside the finally block</p></div>
+</details><details class="qa" id="explain-the-exception-hierarchy-in-java">
+  <summary><span class="qnum">Q4</span><span class="qtext">Explain the exception hierarchy in java.</span><a class="anchor" href="#explain-the-exception-hierarchy-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The hierarchy is as follows:</p>
+<p>Throwable is a parent class off all Exception classes. They are two types of Exceptions: Checked exceptions and UncheckedExceptions. Both type of exceptions extends Exception class.</p></div>
+</details><details class="qa" id="what-is-runtime-exception-or-unchecked-exception">
+  <summary><span class="qnum">Q5</span><span class="qtext">What is Runtime Exception or unchecked exception?</span><a class="anchor" href="#what-is-runtime-exception-or-unchecked-exception" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Runtime exceptions represent problems that are the result of a programming problem. Such problems include arithmetic exceptions, such as dividing by zero; pointer exceptions, such as trying to access an object through a null reference; and indexing exceptions, such as attempting to access an array element through an index that is too large or too small. Runtime exceptions need not be explicitly caught in try catch block as it can occur anywhere in a program, and in a typical one they can be very numerous. Having to add runtime exceptions in every method declaration would reduce a program's clarity. Thus, the compiler does not require that you catch or specify runtime exceptions (although you can). The solution to rectify is to correct the programming logic where the exception has occurred or provide a check.</p></div>
+</details><details class="qa" id="what-is-checked-exception">
+  <summary><span class="qnum">Q6</span><span class="qtext">What is checked exception?</span><a class="anchor" href="#what-is-checked-exception" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Checked exception are the exceptions which forces the programmer to catch them explicitly in try-catch block. It is a subClass of Exception. Example: IOException.</p>
+<p><strong>Another way to put it:</strong></p>
+<p>Checked exceptions are exceptions that arise in a correct program, typically due to user mistakes like entering wrong data or I/O problems</p></div>
+</details><details class="qa" id="what-is-difference-between-error-and-exception">
+  <summary><span class="qnum">Q7</span><span class="qtext">What is difference between Error and Exception?</span><a class="anchor" href="#what-is-difference-between-error-and-exception" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An error is an irrecoverable condition occurring at runtime. Such as OutOfMemory error. These JVM errors and you can not repair them at runtime.Though error can be caught in catch block but the execution of application will come to a halt and is not recoverable.</p>
+<p>While exceptions are conditions that occur because of bad input etc. e.g. FileNotFoundException will be thrown if the specified file does not exist. Or a NullPointerException will take place if you try using a null reference. In most of the cases it is possible to recover from an exception (probably by giving user a feedback for entering proper values etc.)</p>
+<p><strong>Another way to put it:</strong></p>
+<p>Error occurs at runtime and cannot be recovered, Outofmemory is one such example. Exceptions on the other hand are due conditions which the application encounters such as FileNotFound exception or IO exceptions</p>
+<p><strong>Another way to put it:</strong></p>
+<p>Errors are usually compile time and exceptions can be runtime or checked</p></div>
+</details><details class="qa" id="what-is-difference-between-classnotfoundexception-and-noclassdeffounde">
+  <summary><span class="qnum">Q8</span><span class="qtext">What is difference between ClassNotFoundException and NoClassDefFoundError?</span><a class="anchor" href="#what-is-difference-between-classnotfoundexception-and-noclassdeffounde" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A ClassNotFoundException is thrown when the reported class is not found by the ClassLoader in the CLASSPATH. It could also mean that the class in question is trying to be loaded from another class which was loaded in a parent classloader and hence the class from the child classloader is not visible.</p>
+<p>Consider if NoClassDefFoundError occurs which is something like</p>
+<p>java.lang.NoClassDefFoundError</p>
+<p>src/com/TestClass</p>
+<p>does not mean that the TestClass class is not in the CLASSPATH. It means that the class TestClass was found by the ClassLoader however when trying to load the class, it ran into an error reading the class definition. This typically happens when the class in question has static blocks or members which use a Class that's not found by the ClassLoader. So to find the culprit, view the source of the class in question (TestClass in this case) and look for code using static blocks or static members.</p></div>
+</details><details class="qa" id="what-is-throw-keyword">
+  <summary><span class="qnum">Q9</span><span class="qtext">What is throw keyword?</span><a class="anchor" href="#what-is-throw-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Throw keyword is used to throw the exception manually. It is mainly used when the program fails to satisfy the given condition and it wants to warn the application.The exception thrown should be subclass of Throwable.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">parent</span><span class="op">(){</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span><span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a> <span class="fu">child</span><span class="op">();</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span><span class="op">(</span>MyCustomException e<span class="op">){</span> <span class="op">}</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> child<span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> iAmMandatory<span class="op">=</span><span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span><span class="op">(</span>iAmMandatory <span class="op">==</span> <span class="kw">null</span><span class="op">){</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">throw</span> <span class="op">(</span><span class="kw">new</span> <span class="fu">MyCustomException</span><span class="op">(</span><span class="st">&quot;Throwing exception using throw keyword&quot;</span><span class="op">);</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a> <span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-use-of-throws-keyword">
+  <summary><span class="qnum">Q10</span><span class="qtext">What is use of throws keyword?</span><a class="anchor" href="#what-is-use-of-throws-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If the function is not capable of handling the exception then it can ask the calling method to handle it by simply putting the <strong>throws clause</strong> at the function declaration.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">parent</span><span class="op">(){</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span><span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a> <span class="fu">child</span><span class="op">();</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span><span class="op">(</span>MyCustomException e<span class="op">){</span> <span class="op">}</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> child <span class="kw">throws</span> MyCustomException<span class="op">{</span></span></code></pre></div>
+<p>//put some logic so that the exception occurs.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-are-the-possible-combination-to-write-try-catch-finally-block">
+  <summary><span class="qnum">Q11</span><span class="qtext">What are the possible combination to write try, catch finally block?</span><a class="anchor" href="#what-are-the-possible-combination-to-write-try-catch-finally-block" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span>) <span class="cf">try</span><span class="op">{</span></span></code></pre></div>
+<p>//lines of code that may throw an exception</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span><span class="op">(</span><span class="bu">Exception</span> e<span class="op">){</span></span></code></pre></div>
+<p>//lines of code to handle the exception thrown in try block</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">finally</span><span class="op">{</span></span></code></pre></div>
+<p>//the clean code which is executed always no matter the exception occurs or not.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="cf">try</span><span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">finally</span><span class="op">{}</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="dv">3</span> <span class="cf">try</span><span class="op">{</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span><span class="op">(</span><span class="bu">Exception</span> e<span class="op">){</span></span></code></pre></div>
+<p>//lines of code to handle the exception thrown in try block</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The catch blocks must always follow the try block. If there are more than one catch blocks they all must follow each other without any block in between. The finally block must follow the catch block if one is present or if the catch block is absent the finally block must follow the try block.</p></div>
+</details><details class="qa" id="how-to-create-custom-exception">
+  <summary><span class="qnum">Q12</span><span class="qtext">How to create custom Exception?</span><a class="anchor" href="#how-to-create-custom-exception" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>To create you own exception extend the Exception class or any of its subclasses.</p>
+<p>e.g.</p>
+<p>1 class New1Exception extends Exception { } // this will create Checked Exception</p>
+<p>2 class NewException extends IOExcpetion { } // this will create Checked exception</p>
+<p>3 class NewException extends NullPonterExcpetion { } // this will create UnChecked exception</p></div>
+</details><details class="qa" id="when-to-make-a-custom-checked-exception-or-custom-unchecked-exception">
+  <summary><span class="qnum">Q13</span><span class="qtext">When to make a custom checked Exception or custom unchecked Exception?</span><a class="anchor" href="#when-to-make-a-custom-checked-exception-or-custom-unchecked-exception" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If an application can reasonably be expected to recover from an exception, make it a checked exception. If an application cannot do anything to recover from the exception, make it an unchecked exception.</p></div>
+</details><details class="qa" id="what-is-stackoverflowerror">
+  <summary><span class="qnum">Q14</span><span class="qtext">What is StackOverflowError?</span><a class="anchor" href="#what-is-stackoverflowerror" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The StackOverFlowError is an Error Object thorwn by the Runtime System when it Encounters that your application/code has ran out of the memory. It may occur in case of recursive methods or a large amount of data is fetched from the server and stored in some object. This error is generated by JVM.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>e<span class="op">.</span><span class="fu">g</span><span class="op">.</span> <span class="fu">void</span> <span class="fu">swap</span><span class="op">(){</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">swap</span><span class="op">();</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="why-did-the-designers-decide-to-force-a-method-to-specify-all-uncaught">
+  <summary><span class="qnum">Q15</span><span class="qtext">Why did the designers decide to force a method to specify all uncaught checked exceptions that can be thrown within its scope?</span><a class="anchor" href="#why-did-the-designers-decide-to-force-a-method-to-specify-all-uncaught" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Any Exception that can be thrown by a method is part of the method's public programming interface. Those who call a method must know about the exceptions that a method can throw so that they can decide what to do about them. These exceptions are as much a part of that method's programming interface as its parameters and return value.</p></div>
+</details><details class="qa" id="once-the-control-switches-to-the-catch-block-does-it-return-back-to-th">
+  <summary><span class="qnum">Q16</span><span class="qtext">Once the control switches to the catch block does it return back to the try block to execute the balance code?</span><a class="anchor" href="#once-the-control-switches-to-the-catch-block-does-it-return-back-to-th" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. Once the control jumps to the catch block it never returns to the try block but it goes to finally block(if present).</p></div>
+</details><details class="qa" id="where-is-the-clean-up-code-like-release-of-resources-is-put-in-try-cat">
+  <summary><span class="qnum">Q17</span><span class="qtext">Where is the clean-up code like release of resources is put in try-catch-finally block and why?</span><a class="anchor" href="#where-is-the-clean-up-code-like-release-of-resources-is-put-in-try-cat" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The code is put in a finally block because irrespective of try or catch block execution the control will flow to finally block. Typically finally block contains release of connections, closing of result set etc.</p></div>
+</details><details class="qa" id="is-it-valid-to-have-a-try-block-without-catch-or-finally">
+  <summary><span class="qnum">Q18</span><span class="qtext">Is it valid to have a try block without catch or finally?</span><a class="anchor" href="#is-it-valid-to-have-a-try-block-without-catch-or-finally" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>NO. This will result in a compilation error. The try block must be followed by a catch or a finally block. It is legal to omit the either catch or the finally block but not both.</p>
+<p>e.g. The following code is illegal.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span><span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> i <span class="op">=</span><span class="dv">0</span><span class="op">;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> a <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>“a <span class="op">=</span> “<span class="op">+</span>a<span class="op">);</span></span></code></pre></div></div>
+</details><details class="qa" id="is-it-valid-to-place-some-code-in-between-try-the-catch-finally-block">
+  <summary><span class="qnum">Q19</span><span class="qtext">Is it valid to place some code in between try the catch/finally block that follows it?</span><a class="anchor" href="#is-it-valid-to-place-some-code-in-between-try-the-catch-finally-block" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. There should not be any line of code present between the try and the catch/finally block. e.g. The following code is wrong.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span><span class="op">{}</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> str <span class="op">=</span> “ABC”<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>“str <span class="op">=</span> “<span class="op">+</span>str<span class="op">);</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">catch</span><span class="op">(</span><span class="bu">Exception</span> e<span class="op">){}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-happens-if-the-exception-is-never-caught-and-throws-down-the-meth">
+  <summary><span class="qnum">Q20</span><span class="qtext">What happens if the exception is never caught and throws down the method stack?</span><a class="anchor" href="#what-happens-if-the-exception-is-never-caught-and-throws-down-the-meth" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If the exception is not caught by any of the method in the method’s stack till you get to the main() method, the main method throws that exception and the JVM halts its execution.</p></div>
+</details><details class="qa" id="how-do-you-get-the-descriptive-information-about-the-exception-occurre">
+  <summary><span class="qnum">Q21</span><span class="qtext">How do you get the descriptive information about the Exception occurred during the program execution?</span><a class="anchor" href="#how-do-you-get-the-descriptive-information-about-the-exception-occurre" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All the exceptions inherit a method printStackTrace() from the Throwable class. This method prints the stack trace from where the exception occurred. It prints the most recently entered method first and continues down, printing the name of each method as it works its way down the call stack from the top.</p></div>
+</details><details class="qa" id="can-you-catch-more-than-one-exceptions-in-a-single-catch-block">
+  <summary><span class="qnum">Q22</span><span class="qtext">Can you catch more than one exceptions in a single catch block?</span><a class="anchor" href="#can-you-catch-more-than-one-exceptions-in-a-single-catch-block" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. If the exception class specified in the catch clause has subclasses, any exception object that is a subclass of the specified Exception class will be caught by that single catch block.</p>
+<p>E.g..</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span></code></pre></div>
+<p>// Some code here that can throw an IOException</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">catch</span> <span class="op">(</span><span class="bu">IOException</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>e<span class="op">.</span><span class="fu">printStackTrace</span><span class="op">();</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The catch block above will catch IOException and all its subclasses e.g. FileNotFoundException etc.</p></div>
+</details><details class="qa" id="why-is-not-considered-as-a-good-practice-to-write-a-single-catchall-ha">
+  <summary><span class="qnum">Q23</span><span class="qtext">Why is not considered as a good practice to write a single catchall handler to catch all the exceptions?</span><a class="anchor" href="#why-is-not-considered-as-a-good-practice-to-write-a-single-catchall-ha" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>You can write a single catch block to handle all the exceptions thrown during the program execution as follows :</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span></code></pre></div>
+<p>// code that can throw exception of any possible type</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span> <span class="op">(</span><span class="bu">Exception</span> e<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>e<span class="op">.</span><span class="fu">printStackTrace</span><span class="op">();</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>If you use the Superclass Exception in the catch block then you will not get the valuable information about each of the exception thrown during the execution, though you can find out the class of the exception occurred. Also it will reduce the readability of the code as the programmer will not understand what is the exact reason for putting the try-catch block.</p></div>
+</details><details class="qa" id="what-is-exception-matching">
+  <summary><span class="qnum">Q24</span><span class="qtext">What is exception matching?</span><a class="anchor" href="#what-is-exception-matching" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Exception matching is the process by which the the jvm finds out the matching catch block for the exception thrown from the list of catch blocks. When an exception is thrown, Java will try to find by looking at the available catch clauses in the top down manner. If it doesn't find one, it will search for a handler for a supertype of the exception. If it does not find a catch clause that matches a supertype for the exception, then the exception is propagated down the call stack. This process is called exception matching.</p></div>
+</details><details class="qa" id="what-happens-if-the-handlers-for-the-most-specific-exceptions-is-place">
+  <summary><span class="qnum">Q25</span><span class="qtext">What happens if the handlers for the most specific exceptions is placed above the more general exceptions handler?</span><a class="anchor" href="#what-happens-if-the-handlers-for-the-most-specific-exceptions-is-place" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Compilation fails. The catch block for handling the most specific exceptions must always be placed above the catch block written to handle the more general exceptions.</p>
+<p>e.g. The code below will not compile.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="cf">try</span> <span class="op">{</span></span></code></pre></div>
+<p>// code that can throw IOException or its subtypes</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">IOException</span> e<span class="op">)</span> <span class="op">{</span></span></code></pre></div>
+<p>// handles IOExceptions and its subtypes</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">FileNotFoundException</span> ex<span class="op">)</span> <span class="op">{</span></span></code></pre></div>
+<p>// handle FileNotFoundException only</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The code below will compile successfully :-</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span></code></pre></div>
+<p>// code that can throw IOException or its subtypes</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">FileNotFoundException</span> ex<span class="op">)</span> <span class="op">{</span></span></code></pre></div>
+<p>// handles IOExceptions and its subtypes</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">IOException</span> e<span class="op">){</span></span></code></pre></div>
+<p>// handle FileNotFoundException only</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="does-the-order-of-the-catch-blocks-matter-if-the-exceptions-caught-by">
+  <summary><span class="qnum">Q26</span><span class="qtext">Does the order of the catch blocks matter if the Exceptions caught by them are not subtype or supertype of each other?</span><a class="anchor" href="#does-the-order-of-the-catch-blocks-matter-if-the-exceptions-caught-by" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. If the exceptions are siblings in the Exception class’s hierarchy i.e. If one Exception class is not a subtype or supertype of the other, then the order in which their handlers(catch clauses) are placed does not matter.</p></div>
+</details><details class="qa" id="what-happens-if-a-method-does-not-throw-an-checked-exception-directly">
+  <summary><span class="qnum">Q27</span><span class="qtext">What happens if a method does not throw an checked Exception directly but calls a method that does? What does &#x27;Ducking&#x27; the exception mean?</span><a class="anchor" href="#what-happens-if-a-method-does-not-throw-an-checked-exception-directly" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If a method does not throw an checked Exception directly but calls a method that throws an exception then the calling method must handle the throw exception or declare the exception in its throws clause. If the calling method does not handle and declares the exception, the exceptions is passed to the next method in the method stack. This is called as ducking the exception down the method stack.</p>
+<p>e.g. The code below will not compile as the getCar() method has not declared the CarNotFoundException which is thrown by the getColor () method.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">getCar</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getColor</span><span class="op">();</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">getColor</span> <span class="op">()</span> <span class="op">{</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="cf">throw</span> <span class="kw">new</span> <span class="fu">CarNotFoundException</span><span class="op">();</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Fix for the above code is</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">getCar</span><span class="op">()</span> <span class="kw">throws</span> CarNotFoundException <span class="op">{</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getColor</span><span class="op">();</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">getColor</span> <span class="op">()</span> <span class="op">{</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="cf">throw</span> <span class="kw">new</span> <span class="fu">CarNotFoundException</span><span class="op">();</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="is-an-empty-catch-block-legal">
+  <summary><span class="qnum">Q28</span><span class="qtext">Is an empty catch block legal?</span><a class="anchor" href="#is-an-empty-catch-block-legal" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes you can leave the catch block without writing any actual code to handle the exception caught.</p>
+<p>e.g. The code below is legal but not appropriate, as in this case you will nt get any information about the exception thrown.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span><span class="op">{</span></span></code></pre></div>
+<p>//code that may throw the FileNotFoundException</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span><span class="op">(</span>FileNotFound eFnf<span class="op">){</span></span></code></pre></div>
+<p>//no code to handle the FileNotFound exception</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="can-a-catch-block-throw-the-exception-caught-by-itself">
+  <summary><span class="qnum">Q29</span><span class="qtext">Can a catch block throw the exception caught by itself?</span><a class="anchor" href="#can-a-catch-block-throw-the-exception-caught-by-itself" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. This is called rethrowing of the exception by catch block.</p>
+<p>e.g. the catch block below catches the FileNotFound exception and rethrows it again.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">checkEx</span><span class="op">()</span> <span class="kw">throws</span> <span class="bu">FileNotFoundException</span> <span class="op">{</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span><span class="op">{</span></span></code></pre></div>
+<p>//code that may throw the FileNotFoundException</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span><span class="cf">catch</span><span class="op">(</span>FileNotFound eFnf<span class="op">){</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="cf">throw</span> <span class="fu">FileNotFound</span><span class="op">();</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="does-it-matter-in-what-order-catch-statements-for-filenotfoundexceptio">
+  <summary><span class="qnum">Q30</span><span class="qtext">Does it matter in what order catch statements for FileNotFoundException and IOExceptipon are written?</span><a class="anchor" href="#does-it-matter-in-what-order-catch-statements-for-filenotfoundexceptio" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes, it does. The FileNoFoundException is inherited from the IOException. Exception's subclasses have to be caught first.</p></div>
+</details><details class="qa" id="what-is-user-defined-exception-in-java">
+  <summary><span class="qnum">Q31</span><span class="qtext">What is user-defined exception in java?</span><a class="anchor" href="#what-is-user-defined-exception-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>User-defined expections are the exceptions defined by the application developer which are errors related to specific application. Application Developer can define the user defined exception by inherite the Exception class.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-checked-and-unchecked-exceptions-in-jav">
+  <summary><span class="qnum">Q32</span><span class="qtext">What is the difference between checked and Unchecked Exceptions in Java?</span><a class="anchor" href="#what-is-the-difference-between-checked-and-unchecked-exceptions-in-jav" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All predefined exceptions in Java are either a checked exception or an unchecked exception. Checked exceptions must be caught using try .. catch() block or we should throw the exception using throws clause. If you dont, compilation of program will fail.</p>
+<p><em><strong>Java Exception Hierarchy</strong></em> +--------+ | Object | +--------+ | | +-----------+ | Throwable | +-----------+ / \ / \ +-------+ +-----------+ | Error | | Exception | +-------+ +-----------+ / | \ / | \ \_______/ \_____/ \ +------------------+ unchecked checked | RuntimeException | +------------------+ / | | \ \________________/ unchecked</p></div>
+</details><details class="qa" id="what-is-the-catch-or-declare-rule-for-method-declarations">
+  <summary><span class="qnum">Q33</span><span class="qtext">What is the catch or declare rule for method declarations?</span><a class="anchor" href="#what-is-the-catch-or-declare-rule-for-method-declarations" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If a checked exception may be thrown within the body of a method, the method must either catch the exception or declare it in its throws clause.</p></div>
+</details><details class="qa" id="what-is-the-purpose-of-the-finally-clause-of-a-try-catch-finally-state">
+  <summary><span class="qnum">Q34</span><span class="qtext">What is the purpose of the finally clause of a try-catch-finally statement?</span><a class="anchor" href="#what-is-the-purpose-of-the-finally-clause-of-a-try-catch-finally-state" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The finally clause is used to provide the capability to execute code no matter whether or not an exception is thrown or caught.</p></div>
+</details><details class="qa" id="what-classes-of-exceptions-may-be-caught-by-a-catch-clause">
+  <summary><span class="qnum">Q35</span><span class="qtext">What classes of exceptions may be caught by a catch clause?</span><a class="anchor" href="#what-classes-of-exceptions-may-be-caught-by-a-catch-clause" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A catch clause can catch any exception that may be assigned to the Throwable type. This includes the Error and Exception types.</p></div>
+</details><details class="qa" id="can-an-exception-be-rethrown">
+  <summary><span class="qnum">Q36</span><span class="qtext">Can an exception be rethrown?</span><a class="anchor" href="#can-an-exception-be-rethrown" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes, an exception can be rethrown.</p></div>
+</details><details class="qa" id="when-is-the-finally-clause-of-a-try-catch-finally-statement-executed">
+  <summary><span class="qnum">Q37</span><span class="qtext">When is the finally clause of a try-catch-finally statement executed?</span><a class="anchor" href="#when-is-the-finally-clause-of-a-try-catch-finally-statement-executed" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The finally clause of the try-catch-finally statement is always executed unless the thread of execution terminates or an exception occurs within the execution of the finally clause.</p></div>
+</details><details class="qa" id="what-class-of-exceptions-are-generated-by-the-java-run-time-system">
+  <summary><span class="qnum">Q38</span><span class="qtext">What class of exceptions are generated by the Java run-time system?</span><a class="anchor" href="#what-class-of-exceptions-are-generated-by-the-java-run-time-system" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Java runtime system generates Runtime Exception and Error exceptions.</p></div>
+</details><details class="qa" id="what-is-the-relationship-between-a-method-s-throws-clause-and-the-exce">
+  <summary><span class="qnum">Q39</span><span class="qtext">What is the relationship between a method&#x27;s throws clause and the exceptions that can be thrown during the method&#x27;s execution?</span><a class="anchor" href="#what-is-the-relationship-between-a-method-s-throws-clause-and-the-exce" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A method's throws clause must declare any checked exceptions that are not caught within the body of the method.</p></div>
+</details><details class="qa" id="what-classes-of-exceptions-may-be-thrown-by-a-throw-statement">
+  <summary><span class="qnum">Q40</span><span class="qtext">What classes of exceptions may be thrown by a throw statement?</span><a class="anchor" href="#what-classes-of-exceptions-may-be-thrown-by-a-throw-statement" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A throw statement may throw any expression that may be assigned to the Throwable type.</p></div>
+</details><details class="qa" id="what-happens-if-an-exception-is-not-caught">
+  <summary><span class="qnum">Q41</span><span class="qtext">What happens if an exception is not caught?</span><a class="anchor" href="#what-happens-if-an-exception-is-not-caught" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An uncaught exception results in the uncaughtException() method of the thread's ThreadGroup being invoked, which eventually results in the termination of the program in which it is thrown.</p></div>
+</details><details class="qa" id="which-arithmetic-operations-can-result-in-the-throwing-of-an-arithmeti">
+  <summary><span class="qnum">Q42</span><span class="qtext">Which arithmetic operations can result in the throwing of an ArithmeticException?</span><a class="anchor" href="#which-arithmetic-operations-can-result-in-the-throwing-of-an-arithmeti" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Integer / and % can result in the throwing of an ArithmeticException.</p></div>
+</details><details class="qa" id="what-happens-if-a-try-catch-finally-statement-does-not-have-a-catch-cl">
+  <summary><span class="qnum">Q43</span><span class="qtext">What happens if a try-catch-finally statement does not have a catch clause to handle an exception that is thrown within the body of the try statement?</span><a class="anchor" href="#what-happens-if-a-try-catch-finally-statement-does-not-have-a-catch-cl" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The exception propagates up to the next higher level try-catch statement (if any) or results in the program's termination.</p></div>
+</details><details class="qa" id="can-try-statements-be-nested">
+  <summary><span class="qnum">Q44</span><span class="qtext">Can try statements be nested?</span><a class="anchor" href="#can-try-statements-be-nested" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Try statements may be tested.</p></div>
+</details><details class="qa" id="how-does-a-try-statement-determine-which-catch-clause-should-be-used-t">
+  <summary><span class="qnum">Q45</span><span class="qtext">How does a try statement determine which catch clause should be used to handle an exception?</span><a class="anchor" href="#how-does-a-try-statement-determine-which-catch-clause-should-be-used-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When an exception is thrown within the body of a try statement, the catch clauses of the try statement are examined in the order in which they appear. The first catch clause that is capable of handling the exception is executed. The remaining catch clauses are ignored.</p></div>
+</details><details class="qa" id="what-is-the-base-class-from-which-all-exceptions-are-subclasses">
+  <summary><span class="qnum">Q46</span><span class="qtext">What is the base class from which all exceptions are subclasses</span><a class="anchor" href="#what-is-the-base-class-from-which-all-exceptions-are-subclasses" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All exceptions are subclasses of a class called java.lang.Throwable</p></div>
+</details><details class="qa" id="how-do-you-intercept-and-thereby-control-exceptions">
+  <summary><span class="qnum">Q47</span><span class="qtext">How do you intercept and thereby control exceptions</span><a class="anchor" href="#how-do-you-intercept-and-thereby-control-exceptions" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>We can do this by using try/catch/finally blocks<br />
+You place the normal processing code in try block<br />
+You put the code to deal with exceptions that might arise in try block in catch block<br />
+Code that must be executed no matter what happens must be place in finally block</p></div>
+</details><details class="qa" id="when-do-we-say-an-exception-is-handled">
+  <summary><span class="qnum">Q48</span><span class="qtext">When do we say an exception is handled</span><a class="anchor" href="#when-do-we-say-an-exception-is-handled" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When an exception is thrown in a try block and is caught by a matching catch block, the exception is considered to have been handled</p></div>
+</details><details class="qa" id="when-do-we-say-an-exception-is-not-handled">
+  <summary><span class="qnum">Q49</span><span class="qtext">When do we say an exception is not handled</span><a class="anchor" href="#when-do-we-say-an-exception-is-not-handled" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>There is no catch block that names either the class of exception that has been thrown or a class of exception that is a parent class of the one that has been thrown, then the exception is considered to be unhandled, in such condition the execution leaves the method directly as if no try has been executed</p></div>
+</details><details class="qa" id="in-what-sequence-does-the-finally-block-gets-executed">
+  <summary><span class="qnum">Q50</span><span class="qtext">In what sequence does the finally block gets executed</span><a class="anchor" href="#in-what-sequence-does-the-finally-block-gets-executed" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If you put finally after a try block without a matching catch block then it will be executed after the try block<br />
+If it is placed after the catch block and there is no exception then also it will be executed after the try block<br />
+If there is an exception and it is handled by the catch block then it will be executed after the catch block</p></div>
+</details><details class="qa" id="what-can-prevent-the-execution-of-the-code-in-finally-block">
+  <summary><span class="qnum">Q51</span><span class="qtext">What can prevent the execution of the code in finally block</span><a class="anchor" href="#what-can-prevent-the-execution-of-the-code-in-finally-block" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><p>The death of thread</p></li>
+<li><p>Use of system.exit()</p></li>
+<li><p>Turning off the power to CPU</p></li>
+<li><p>An exception arising in the finally block itself</p></li>
+</ul>
+<p>What are the rules for catching multiple exceptions<br />
+A more specific catch block must precede a more general one in the source, else it gives compilation error<br />
+Only one catch block, that is first applicable one, will be executed</p></div>
+</details><details class="qa" id="what-does-throws-statement-declaration-in-a-method-indicate">
+  <summary><span class="qnum">Q52</span><span class="qtext">What does throws statement declaration in a method indicate</span><a class="anchor" href="#what-does-throws-statement-declaration-in-a-method-indicate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>This indicates that the method throws some exception and the caller method should take care of handling it</p></div>
+</details><details class="qa" id="what-are-runtime-exceptions">
+  <summary><span class="qnum">Q53</span><span class="qtext">What are runtime exceptions</span><a class="anchor" href="#what-are-runtime-exceptions" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Runtime exceptions are due to programming bugs like out of bond arrays or null pointer exceptions.</p></div>
+</details><details class="qa" id="how-will-you-handle-the-checked-exceptions">
+  <summary><span class="qnum">Q54</span><span class="qtext">How will you handle the checked exceptions</span><a class="anchor" href="#how-will-you-handle-the-checked-exceptions" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>You can provide a try/catch block to handle it. OR Make sure method declaration includes a throws clause that informs the calling method an exception might be thrown from this particular method. When you extend a class and override a method, can this new method throw exceptions other than those that were declared by the original method. No it cannot throw, except for the subclasses of those exceptions.</p></div>
+</details><details class="qa" id="is-it-legal-for-the-extending-class-which-overrides-a-method-which-thr">
+  <summary><span class="qnum">Q55</span><span class="qtext">Is it legal for the extending class which overrides a method which throws an exception, not o throw in the overridden class</span><a class="anchor" href="#is-it-legal-for-the-extending-class-which-overrides-a-method-which-thr" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes it is perfectly legal</p></div>
+</details><details class="qa" id="explain-the-user-defined-exceptions">
+  <summary><span class="qnum">Q56</span><span class="qtext">Explain the user defined Exceptions?</span><a class="anchor" href="#explain-the-user-defined-exceptions" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>User defined Exceptions are the separate Exception classes defined by the user for specific purposed. An user defined can created by simply sub-classing it to the Exception class. This allows custom exceptions to be generated (using throw) and caught in the same way as normal exceptions.</p>
+<p><strong>Example:</strong></p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> myCustomException <span class="kw">extends</span> <span class="bu">Exception</span> <span class="op">{</span></span></code></pre></div>
+<p>// The class simply has to exist to be an exception</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="objects-and-classes">Objects and Classes</h3></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="multithreading.html"><small>Previous</small>Multithreading</a><a class="next" href="serialization.html"><small>Next</small>Serialization</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

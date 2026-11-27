@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java I/O – Core Java · Java Interview Question Bank</title>
+<meta name="description" content="9 Java I/O interview questions with answers (Core Java).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html" class="active" aria-current="page">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Java I/O</nav>
+<div class="page-head">
+  <div><h1>Java I/O</h1><p class="muted">9 questions · Core Java</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="how-could-java-classes-direct-program-messages-to-the-system-console-b">
+  <summary><span class="qnum">Q1</span><span class="qtext">How could Java classes direct program messages to the system console, but error messages, say to a file?</span><a class="anchor" href="#how-could-java-classes-direct-program-messages-to-the-system-console-b" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The class System has a variable <em>out</em> that represents the standard output, and the variable <em>err</em> that represents the standard error device. By default, they both point at the system console. This how the standard output could be re-directed:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Stream st <span class="op">=</span> <span class="kw">new</span> <span class="fu">Stream</span><span class="op">(</span><span class="kw">new</span> <span class="bu">FileOutputStream</span><span class="op">(</span><span class="st">&quot;output.txt&quot;</span><span class="op">));</span> <span class="bu">System</span><span class="op">.</span><span class="fu">setErr</span><span class="op">(</span>st<span class="op">);</span> <span class="bu">System</span><span class="op">.</span><span class="fu">setOut</span><span class="op">(</span>st<span class="op">);</span></span></code></pre></div></div>
+</details><details class="qa" id="what-value-does-readline-return-when-it-has-reached-the-end-of-a-file">
+  <summary><span class="qnum">Q2</span><span class="qtext">What value does readLine() return when it has reached the end of a file?</span><a class="anchor" href="#what-value-does-readline-return-when-it-has-reached-the-end-of-a-file" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The readLine() method returns null when it has reached the end of a file.</p></div>
+</details><details class="qa" id="what-value-does-read-return-when-it-has-reached-the-end-of-a-file">
+  <summary><span class="qnum">Q3</span><span class="qtext">What value does read() return when it has reached the end of a file?</span><a class="anchor" href="#what-value-does-read-return-when-it-has-reached-the-end-of-a-file" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The read() method returns -1 when it has reached the end of a file.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-the-reader-writer-class-hierarchy-and-t">
+  <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between the Reader/Writer class hierarchy and the InputStream/OutputStream class hierarchy?</span><a class="anchor" href="#what-is-the-difference-between-the-reader-writer-class-hierarchy-and-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Reader/Writer class hierarchy is character-oriented, and the InputStream/OutputStream class hierarchy is byte-oriented.</p></div>
+</details><details class="qa" id="what-is-the-purpose-of-the-file-class">
+  <summary><span class="qnum">Q5</span><span class="qtext">What is the purpose of the File class?</span><a class="anchor" href="#what-is-the-purpose-of-the-file-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The File class is used to create objects that provide access to the files and directories of a local file system.</p></div>
+</details><details class="qa" id="what-class-allows-you-to-read-objects-directly-from-a-stream">
+  <summary><span class="qnum">Q6</span><span class="qtext">What class allows you to read objects directly from a stream?</span><a class="anchor" href="#what-class-allows-you-to-read-objects-directly-from-a-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The ObjectInputStream class supports the reading of objects from input streams.</p></div>
+</details><details class="qa" id="what-an-i-o-filter">
+  <summary><span class="qnum">Q7</span><span class="qtext">What an I/O filter?</span><a class="anchor" href="#what-an-i-o-filter" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An I/O filter is an object that reads from one stream and writes to another, usually altering the data in some way as it is passed from one stream to another.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-the-file-and-randomaccessfile-classes">
+  <summary><span class="qnum">Q8</span><span class="qtext">What is the difference between the File and RandomAccessFile classes?</span><a class="anchor" href="#what-is-the-difference-between-the-file-and-randomaccessfile-classes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The File class encapsulates the files and directories of the local file system. The RandomAccessFile class provides the methods needed to directly access data contained in any part of a file.</p></div>
+</details><details class="qa" id="what-interface-must-an-object-implement-before-it-can-be-written-to-a">
+  <summary><span class="qnum">Q9</span><span class="qtext">What interface must an object implement before it can be written to a stream as an object?</span><a class="anchor" href="#what-interface-must-an-object-implement-before-it-can-be-written-to-a" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An object must implement the Serializable or Externalizable interface before it can be written to a stream as an object.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="jvm-memory.html"><small>Previous</small>JVM, Class Loading &amp; Memory</a><a class="next" href="jdbc.html"><small>Next</small>JDBC</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

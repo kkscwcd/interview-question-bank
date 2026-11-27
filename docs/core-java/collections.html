@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections – Core Java · Java Interview Question Bank</title>
+<meta name="description" content="108 Collections interview questions with answers (Core Java).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">471</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">101</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">80</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">9</span></a></li>
+<li><a href="../core-java/collections.html" class="active" aria-current="page">Collections<span class="count">108</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">46</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">56</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">14</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">32</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">9</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">9</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count soon">soon</span></summary><ul>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Collections</nav>
+<div class="page-head">
+  <div><h1>Collections</h1><p class="muted">108 questions · Core Java</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-difference-between-arraylist-and-vector">
+  <summary><span class="qnum">Q1</span><span class="qtext">What is difference between ArrayList and vector?</span><a class="anchor" href="#what-is-difference-between-arraylist-and-vector" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>1) Synchronization - ArrayList is not thread-safe whereas Vector is thread-safe. In Vector class each method like add(), get(int i) is surrounded with a synchronized block and thus making Vector class thread-safe.</p>
+<p>2) Data growth - Internally, both the ArrayList and Vector hold onto their contents using an Array. When an element is inserted into an ArrayList or a Vector, the object will need to expand its internal array if it runs out of room. A Vector defaults to doubling the size of its array, while the ArrayList increases its array size by 50 percent.</p></div>
+</details><details class="qa" id="how-can-arraylist-be-synchronized-without-using-vector">
+  <summary><span class="qnum">Q2</span><span class="qtext">How can Arraylist be synchronized without using Vector?</span><a class="anchor" href="#how-can-arraylist-be-synchronized-without-using-vector" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Arraylist can be synchronized using:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Collection</span><span class="op">.</span><span class="fu">synchronizedList</span><span class="op">(</span><span class="bu">List</span> list<span class="op">)</span></span></code></pre></div>
+<p>Other collections can be synchronized:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Collection</span><span class="op">.</span><span class="fu">synchronizedMap</span><span class="op">(</span><span class="bu">Map</span> map<span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Collection</span><span class="op">.</span><span class="fu">synchronizedCollection</span><span class="op">(</span><span class="bu">Collection</span> c<span class="op">)</span></span></code></pre></div></div>
+</details><details class="qa" id="if-an-employee-class-is-present-and-its-objects-are-added-in-an-arrayl">
+  <summary><span class="qnum">Q3</span><span class="qtext">If an Employee class is present and its objects are added in an arrayList. Now I want the list to be sorted on the basis of the employeeID of Employee class. What are the steps?</span><a class="anchor" href="#if-an-employee-class-is-present-and-its-objects-are-added-in-an-arrayl" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ol type="1">
+<li>Implement Comparable interface for the Employee class and override the compareTo(Object obj) method in which compare the employeeID</li>
+</ol>
+<p>2) Now call Collections.sort() method and pass list as an argument.</p>
+<p><em>Now consider that Employee class is a jar file.</em></p>
+<p>1) Since Comparable interface cannot be implemented, create Comparator and override the compare(Object obj, Object obj1) method .</p>
+<p>2) Call Collections.sort() on the list and pass comparator as an argument.</p></div>
+</details><details class="qa" id="what-is-difference-between-hashmap-and-hashtable">
+  <summary><span class="qnum">Q4</span><span class="qtext">What is difference between HashMap and HashTable?</span><a class="anchor" href="#what-is-difference-between-hashmap-and-hashtable" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both collections implements Map. Both collections store value as key-value pairs. The key differences between the two are</p>
+<p>1. Hashmap is not synchronized in nature but hshtable is.</p>
+<p>2. Another difference is that iterator in the HashMap is fail-safe while the enumerator for the Hashtable isn't.<br />
+<strong>Fail-safe</strong> - “if the Hashtable is structurally modified at any time after the iterator is created, in any way except through the iterator's own remove method, the iterator will throw a ConcurrentModificationException”?</p>
+<p>3. HashMap permits null values and only one null key, while Hashtable doesn't allow key or value as null.</p></div>
+</details><details class="qa" id="what-are-the-classes-implementing-list-interface">
+  <summary><span class="qnum">Q5</span><span class="qtext">What are the classes implementing List interface?</span><a class="anchor" href="#what-are-the-classes-implementing-list-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>There are three classes that implement List interface:</p>
+<ol type="1">
+<li><p><strong>ArrayList</strong> : It is a resizable array implementation. The size of the ArrayList can be increased dynamically also operations like add,remove and get can be formed once the object is created. It also ensures that the data is retrieved in the manner it was stored. The ArrayList is not thread-safe.</p></li>
+<li><p><strong>Vector</strong>: It is thread-safe implementation of ArrayList. The methods are wrapped around a synchronized block.</p></li>
+<li><p><strong>LinkedList</strong>: the LinkedList also implements Queue interface and provide FIFO(First In First Out) operation for add operation. It is faster if than ArrayList if it performs insertion and deletion of elements from the middle of a list.</p></li>
+</ol></div>
+</details><details class="qa" id="which-all-classes-implement-set-interface">
+  <summary><span class="qnum">Q6</span><span class="qtext">Which all classes implement Set interface?</span><a class="anchor" href="#which-all-classes-implement-set-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A Set is a collection that contains no duplicate elements. More formally, sets contain no pair of elements e1 and e2 such that e1.equals(e2), and at most one null element. <strong>HashSet,SortedSet and TreeSet</strong> are the commnly used class which implements Set interface.</p>
+<p><strong>SortedSet</strong> - It is an interface which extends Set. A the name suggest , the interface allows the data to be iterated in the ascending order or sorted on the basis of Comparator or Comparable interface. All elements inserted into the interface must implement Comparable or Comparator interface.</p>
+<p><strong>TreeSet</strong> - It is the implementation of SortedSet interface.This implementation provides guaranteed log(n) time cost for the basic operations (add, remove and contains). The class is not synchronized.</p>
+<p><strong>HashSet:</strong> This class implements the Set interface, backed by a hash table (actually a HashMap instance). It makes no guarantees as to the iteration order of the set; in particular, it does not guarantee that the order will remain constant over time. This class permits the null element. This class offers constant time performance for the basic operations (add, remove, contains and size), assuming the hash function disperses the elements properly among the buckets</p></div>
+</details><details class="qa" id="what-is-difference-between-list-and-a-set">
+  <summary><span class="qnum">Q7</span><span class="qtext">What is difference between List and a Set?</span><a class="anchor" href="#what-is-difference-between-list-and-a-set" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ol type="1">
+<li>List can contain duplicate values but Set doesnt allow. Set allows only to unique elements.</li>
+<li>List allows retrieval of data to be in same order in the way it is inserted but Set doesnt ensures the sequence in which data can be retrieved.(Except HashSet)</li>
+</ol></div>
+</details><details class="qa" id="what-is-difference-between-arrays-and-arraylist">
+  <summary><span class="qnum">Q8</span><span class="qtext">What is difference between Arrays and ArrayList?</span><a class="anchor" href="#what-is-difference-between-arrays-and-arraylist" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Arrays are created of fix size whereas ArrayList is of not fix size. It means that once array is declared as :</p>
+<ol type="1">
+<li><p>int [] intArray= new int[6];</p></li>
+<li><p>intArray[7] // will give ArraysOutOfBoundException.</p></li>
+</ol>
+<p>Also the size of array cannot be incremented or decremented. But with arrayList the size is variable.</p>
+<ol start="2" type="1">
+<li>Once the array is created elements cannot be added or deleted from it. But with ArrayList the elements can be added and deleted at runtime.</li>
+</ol>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span> list <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">();</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>list<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>list<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="dv">3</span><span class="op">);</span></span></code></pre></div>
+<p>list.remove(0) // will remove the element from the 1st location.</p>
+<ol start="3" type="1">
+<li>ArrayList is one dimensional but array can be multidimensional.</li>
+</ol>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span><span class="op">[][][]</span> intArray<span class="op">=</span> <span class="kw">new</span> <span class="dt">int</span><span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">2</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span>   <span class="co">// 3 dimensional array</span></span></code></pre></div>
+<ol start="4" type="1">
+<li>To create an array the size should be known or initalized to some value. If not initialized carefully there could me memory wastage. But arrayList is all about dynamic creation and there is no wastage of memory.</li>
+</ol></div>
+</details><details class="qa" id="when-to-use-arraylist-or-linkedlist">
+  <summary><span class="qnum">Q9</span><span class="qtext">When to use ArrayList or LinkedList?</span><a class="anchor" href="#when-to-use-arraylist-or-linkedlist" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Adding new elements is pretty fast for either type of list. For the ArrayList, doing random lookup using "get" is fast, but for LinkedList, it's slow. It's slow because there's no efficient way to index into the middle of a linked list. When removing elements, using ArrayList is slow. This is because all remaining elements in the underlying array of Object instances must be shifted down for each remove operation. But here LinkedList is fast, because deletion can be done simply by changing a couple of links. So an ArrayList works best for cases where you're doing random access on the list, and a LinkedList works better if you're doing a lot of editing in the middle of the list.</p>
+<p>Source : Read More - from java.sun</p></div>
+</details><details class="qa" id="consider-a-scenario-if-an-arraylist-has-to-be-iterate-to-read-data-onl">
+  <summary><span class="qnum">Q10</span><span class="qtext">Consider a scenario. If an ArrayList has to be iterate to read data only, what are the possible ways and which is the fastest?</span><a class="anchor" href="#consider-a-scenario-if-an-arraylist-has-to-be-iterate-to-read-data-onl" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>It can be done in two ways, using for loop or using iterator of ArrayList. The first option is faster than using iterator. Because value stored in arraylist is indexed access. So while accessing the value is accessed directly as per the index.</p></div>
+</details><details class="qa" id="now-another-question-with-respect-to-above-question-is-if-accessing-th">
+  <summary><span class="qnum">Q11</span><span class="qtext">Now another question with respect to above question is if accessing through iterator is slow then why do we need it and when to use it.</span><a class="anchor" href="#now-another-question-with-respect-to-above-question-is-if-accessing-th" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For loop does not allow the updation in the array(add or remove operation) inside the loop whereas Iterator does. Also Iterator can be used where there is no clue what type of collections will be used because all collections have iterator.</p></div>
+</details><details class="qa" id="which-design-pattern-iterator-follows">
+  <summary><span class="qnum">Q12</span><span class="qtext">Which design pattern Iterator follows?</span><a class="anchor" href="#which-design-pattern-iterator-follows" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>It follows Iterator design pattern. Iterator Pattern is a type of behavioral pattern. The Iterator pattern is one, which allows you to navigate through a collection of data using a common interface without knowing about the underlying implementation. Iterator should be implemented as an interface. This allows the user to implement it anyway its easier for him/her to return data. The benefits of Iterator are about their strength to provide a common interface for iterating through collections without bothering about underlying implementation.</p>
+<p>Example of Iteration design pattern - Enumeration The class java.util.Enumeration is an example of the Iterator pattern. It represents and abstract means of iterating over a collection of elements in some sequential order without the client having to know the representation of the collection being iterated over. It can be used to provide a uniform interface for traversing collections of all kinds.</p></div>
+</details><details class="qa" id="is-it-better-to-have-a-hashmap-with-large-number-of-records-or-n-numbe">
+  <summary><span class="qnum">Q13</span><span class="qtext">Is it better to have a HashMap with large number of records or n number of small hashMaps?</span><a class="anchor" href="#is-it-better-to-have-a-hashmap-with-large-number-of-records-or-n-numbe" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>It depends on the different scenario one is working on:</p>
+<ol type="1">
+<li>If the objects in the hashMap are same then there is no point in having different hashmap as the traverse time in a hashmap is invariant to the size of the Map.</li>
+<li>If the objects are of different type like one of Person class , other of Animal class etc then also one can have single hashmap but different hashmap would score over it as it would have better readability.</li>
+</ol></div>
+</details><details class="qa" id="why-is-it-preferred-to-declare-list-string-list-new-arraylist-string-i">
+  <summary><span class="qnum">Q14</span><span class="qtext">Why is it preferred to declare: List&lt;String&gt; list = new ArrayList&lt;String&gt;(); instead of ArrayList&lt;String&gt; = new ArrayList&lt;String&gt;();</span><a class="anchor" href="#why-is-it-preferred-to-declare-list-string-list-new-arraylist-string-i" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>It is preferred because:</p>
+<ol type="1">
+<li><p>If later on code needs to be changed from ArrayList to Vector then only at the declaration place we can do that.</p></li>
+<li><p>The most important one – If a function is declared such that it takes list. E.g void showDetails(List list);<br />
+When the parameter is declared as List to the function it can be called by passing any subclass of List like ArrayList,Vector,LinkedList making the function more flexible</p></li>
+</ol></div>
+</details><details class="qa" id="what-is-difference-between-iterator-access-and-index-access">
+  <summary><span class="qnum">Q15</span><span class="qtext">What is difference between iterator access and index access</span><a class="anchor" href="#what-is-difference-between-iterator-access-and-index-access" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>?</p>
+<p>Index based access allow access of the element directly on the basis of index. The cursor of the datastructure can directly goto the 'n' location and get the element. It doesnot traverse through n-1 elements.</p>
+<p>In Iterator based access, the cursor has to traverse through each element to get the desired element.So to reach the 'n'th element it need to traverse through n-1 elements.</p>
+<p>Insertion,updation or deletion will be faster for iterator based access if the operations are performed on elements present in between the datastructure.</p>
+<p>Insertion,updation or deletion will be faster for index based access if the operations are performed on elements present at last of the datastructure.</p>
+<p>Traversal or search in index based datastructure is faster.</p>
+<p>ArrayList is index access and LinkedList is iterator access.</p></div>
+</details><details class="qa" id="how-to-sort-list-in-reverse-order">
+  <summary><span class="qnum">Q16</span><span class="qtext">How to sort list in reverse order?</span><a class="anchor" href="#how-to-sort-list-in-reverse-order" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>To sort the elements of the List in the reverse natural order of the strings, get a reverse Comparator from the Collections class with reverseOrder(). Then, pass the reverse Comparator to the sort() method.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span> list <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">();</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Comparator</span> comp <span class="op">=</span> <span class="bu">Collections</span><span class="op">.</span><span class="fu">reverseOrder</span><span class="op">();</span></span></code></pre></div>
+<p>Collections.sort(list, comp)</p></div>
+</details><details class="qa" id="can-a-null-element-added-to-a-treeset-or-hashset">
+  <summary><span class="qnum">Q17</span><span class="qtext">Can a null element added to a Treeset or HashSet?</span><a class="anchor" href="#can-a-null-element-added-to-a-treeset-or-hashset" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A null element can be added only if the set contains one element because when a second element is added then as per set defination a check is made to check duplicate value and comparison with null element will throw NullPointerException.<br />
+HashSet is based on hashMap and can contain null element.</p></div>
+</details><details class="qa" id="how-to-sort-list-of-strings-case-insensitive">
+  <summary><span class="qnum">Q18</span><span class="qtext">How to sort list of strings - case insensitive?</span><a class="anchor" href="#how-to-sort-list-of-strings-case-insensitive" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>using <span class="bu">Collections</span><span class="op">.</span><span class="fu">sort</span><span class="op">(</span>list<span class="op">,</span> <span class="bu">String</span><span class="op">.</span><span class="fu">CASE_INSENSITIVE_ORDER</span><span class="op">);</span></span></code></pre></div></div>
+</details><details class="qa" id="how-to-make-a-list-arraylist-vector-linkedlist-read-only">
+  <summary><span class="qnum">Q19</span><span class="qtext">How to make a List (ArrayList,Vector,LinkedList) read only?</span><a class="anchor" href="#how-to-make-a-list-arraylist-vector-linkedlist-read-only" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A list implemenation can be made read only using <strong>Collections.unmodifiableList(list)</strong>. This method returns a new list. If a user tries to perform add operation on the new list; UnSupportedOperationException is thrown.</p></div>
+</details><details class="qa" id="what-is-concurrenthashmap">
+  <summary><span class="qnum">Q20</span><span class="qtext">What is ConcurrentHashMap?</span><a class="anchor" href="#what-is-concurrenthashmap" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A concurrentHashMap is thread-safe implementation of Map interface. In this class put and remove method are synchronized but not get method. This class is different from Hashtable in terms of locking; it means that hashtable use object level lock but this class uses bucket level lock thus having better performance.</p></div>
+</details><details class="qa" id="which-is-faster-to-iterate-linkedhashset-or-linkedlist">
+  <summary><span class="qnum">Q21</span><span class="qtext">Which is faster to iterate LinkedHashSet or LinkedList?</span><a class="anchor" href="#which-is-faster-to-iterate-linkedhashset-or-linkedlist" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>LinkedList.</p></div>
+</details><details class="qa" id="which-data-structure-hashset-implements">
+  <summary><span class="qnum">Q22</span><span class="qtext">Which data structure HashSet implements</span><a class="anchor" href="#which-data-structure-hashset-implements" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>HashSet implements hashmap internally to store the data. The data passed to hashset is stored as key in hashmap with null as value.</p></div>
+</details><details class="qa" id="arrange-in-the-order-of-speed-hashmap-hashtable-collections-synchroniz">
+  <summary><span class="qnum">Q23</span><span class="qtext">Arrange in the order of speed - HashMap,HashTable, Collections.synchronizedMap,concurrentHashmap</span><a class="anchor" href="#arrange-in-the-order-of-speed-hashmap-hashtable-collections-synchroniz" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>HashMap is fastest, ConcurrentHashMap,Collections.synchronizedMap,HashTable.</p></div>
+</details><details class="qa" id="what-is-identityhashmap">
+  <summary><span class="qnum">Q24</span><span class="qtext">What is identityHashMap?</span><a class="anchor" href="#what-is-identityhashmap" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The IdentityHashMap uses == for equality checking instead of equals(). This can be used for both performance reasons, if you know that two different elements will never be equals and for preventing spoofing, where an object tries to imitate another.</p></div>
+</details><details class="qa" id="what-is-weakhashmap">
+  <summary><span class="qnum">Q25</span><span class="qtext">What is WeakHashMap?</span><a class="anchor" href="#what-is-weakhashmap" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A hashtable-based Map implementation with weak keys. An entry in a WeakHashMap will automatically be removed when its key is no longer in ordinary use. More precisely, the presence of a mapping for a given key will not prevent the key from being discarded by the garbage collector, that is, made finalizable, finalized, and then reclaimed. When a key has been discarded its entry is effectively removed from the map, so this class behaves somewhat differently than other Map implementations.</p></div>
+</details><details class="qa" id="what-is-an-immutable-class">
+  <summary><span class="qnum">Q26</span><span class="qtext">What is an immutable class?</span><a class="anchor" href="#what-is-an-immutable-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Immutable class is a class which once created, it’s contents can not be changed. Immutable objects are the objects whose state can not be changed once constructed. e.g. String class</p></div>
+</details><details class="qa" id="how-to-create-an-immutable-class">
+  <summary><span class="qnum">Q27</span><span class="qtext">How to create an immutable class?</span><a class="anchor" href="#how-to-create-an-immutable-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>To create an immutable class following steps should be followed:</p>
+<ol type="1">
+<li><p>Create a final class.</p></li>
+<li><p>Set the values of properties using constructor only.</p></li>
+<li><p>Make the properties of the class final and private</p></li>
+<li><p>Do not provide any setters for these properties.</p></li>
+<li><p>If the instance fields include references to mutable objects, don't allow those objects to be changed:</p>
+<ol type="1">
+<li><p>Don't provide methods that modify the mutable objects.</p></li>
+<li><p>Don't share references to the mutable objects. Never store references to external, mutable objects passed to the constructor; if necessary, create copies, and store references to the copies. Similarly, create copies of your internal mutable objects when necessary to avoid returning the originals in your methods.</p></li>
+</ol></li>
+</ol>
+<p>E.g.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">final</span> <span class="kw">class</span> FinalPersonClass <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>      <span class="kw">private</span> <span class="dt">final</span> <span class="bu">String</span> name<span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>      <span class="kw">private</span> <span class="dt">final</span> <span class="dt">int</span> age<span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="fu">FinalPersonClass</span><span class="op">(</span><span class="dt">final</span> <span class="bu">String</span> name<span class="op">,</span> <span class="dt">final</span> <span class="dt">int</span> age<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>            <span class="kw">super</span><span class="op">();</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>            <span class="kw">this</span><span class="op">.</span><span class="fu">name</span> <span class="op">=</span> name<span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            <span class="kw">this</span><span class="op">.</span><span class="fu">age</span> <span class="op">=</span> age<span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="dt">int</span> <span class="fu">getAge</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> age<span class="op">;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="bu">String</span> <span class="fu">getName</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> name<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="immutable-objects-are-automatically-thread-safe-true-false">
+  <summary><span class="qnum">Q28</span><span class="qtext">Immutable objects are automatically thread-safe –true/false?</span><a class="anchor" href="#immutable-objects-are-automatically-thread-safe-true-false" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>True. Since the state of the immutable objects can not be changed once they are created they are automatically synchronized/thread-safe.</p></div>
+</details><details class="qa" id="which-classes-in-java-are-immutable">
+  <summary><span class="qnum">Q29</span><span class="qtext">Which classes in java are immutable?</span><a class="anchor" href="#which-classes-in-java-are-immutable" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All wrapper classes in java.lang are immutable –<br />
+String, Integer, Boolean, Character, Byte, Short, Long, Float, Double, BigDecimal, BigInteger</p></div>
+</details><details class="qa" id="what-are-the-advantages-of-immutability">
+  <summary><span class="qnum">Q30</span><span class="qtext">What are the advantages of immutability?</span><a class="anchor" href="#what-are-the-advantages-of-immutability" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The advantages are:</p>
+<ol type="1">
+<li>Immutable objects are automatically thread-safe, the overhead caused due to use of synchronisation is avoided.</li>
+<li>Once created the state of the immutable object can not be changed so there is no possibility of them getting into an inconsistent state.</li>
+<li>The references to the immutable objects can be easily shared or cached without having to copy or clone them as there state can not be changed ever after construction.</li>
+<li>The best use of the immutable objects is as the keys of a map.</li>
+</ol></div>
+</details><details class="qa" id="what-is-association">
+  <summary><span class="qnum">Q31</span><span class="qtext">What is Association?</span><a class="anchor" href="#what-is-association" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Association <strong>is a</strong> relationship between two classes. In this relationship the object of one instance perform an action on behalf of the other class. The typical behaviour can be invoking the method of other class and using the member of the other class.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMainClass<span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">init</span><span class="op">(){</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> OtherClass<span class="op">.</span><span class="fu">init</span><span class="op">();</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-aggregation">
+  <summary><span class="qnum">Q32</span><span class="qtext">What is Aggregation?</span><a class="anchor" href="#what-is-aggregation" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Aggregation <strong>has a</strong> relationship between two classes. In this relationship the object of one class is a member of the other class. Aggregation always insists for a direction.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMainClass<span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>OtherClass otherClassObj <span class="op">=</span> <span class="kw">new</span> <span class="fu">OtherClass</span><span class="op">();</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-composition">
+  <summary><span class="qnum">Q33</span><span class="qtext">What is Composition?</span><a class="anchor" href="#what-is-composition" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Composition is a special type of aggregation relationship with a difference that its the compulsion for the <strong>OtherClass</strong> object (in previous example) to exist for the existence of <strong>MyMainClass</strong>.</p></div>
+</details><details class="qa" id="what-is-serialization">
+  <summary><span class="qnum">Q34</span><span class="qtext">What is Serialization?</span><a class="anchor" href="#what-is-serialization" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Serializable is a marker interface. When an object has to be transferred over a network ( typically through rmi or EJB) or persist the state of an object to a file, the object Class needs to implement Serializable interface. Implementing this interface will allow the object converted into bytestream and transfer over a network.</p>
+<p><strong>Another way to put it:</strong></p>
+<p>Serialization is the process of writing complete state of java object into output stream, that stream can be file or byte array or stream associated with TCP/IP socket.</p></div>
+</details><details class="qa" id="what-is-use-of-serialversionuid">
+  <summary><span class="qnum">Q35</span><span class="qtext">What is use of serialVersionUID?</span><a class="anchor" href="#what-is-use-of-serialversionuid" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>During object serialization, the default Java serialization mechanism writes the metadata about the object, which includes the class name, field names and types, and superclass. This class definition is stored as a part of the serialized object. This stored metadata enables the deserialization process to reconstitute the objects and map the stream data into the class attributes with the appropriate type<br />
+Everytime an object is serialized the java serialization mechanism automatically computes a hash value. ObjectStreamClass's <em>computeSerialVersionUID</em>() method passes the class name, sorted member names, modifiers, and interfaces to the secure hash algorithm (SHA), which returns a hash value.The serialVersionUID is also called <em>suid</em>.<br />
+So when the serilaize object is retrieved , the JVM first evaluates the <em>suid</em> of the serialized class and compares the <em>suid</em> value with the one of the object. If the suid values match then the object is said to be compatible with the class and hence it is de-serialized. If not <em>InvalidClassException</em> exception is thrown.</p>
+<p>Changes to a serializable class can be compatible or incompatible. Following is the list of changes which are compatible:</p>
+<ul>
+<li><p>Add fields</p></li>
+<li><p>Change a field from static to non-static</p></li>
+<li><p>Change a field from transient to non-transient</p></li>
+<li><p>Add classes to the object tree</p></li>
+</ul>
+<p>List of incompatible changes:</p>
+<ul>
+<li><p>Delete fields</p></li>
+<li><p>Change class hierarchy</p></li>
+<li><p>Change non-static to static</p></li>
+<li><p>Change non-transient to transient</p></li>
+<li><p>Change type of a primitive field</p></li>
+</ul>
+<p>So, if no suid is present , inspite of making compatible changes, jvm generates new <em>suid</em> thus resulting in an exception if prior release version object is used .<br />
+The only way to get rid of the exception is to recompile and deploy the application again.</p>
+<p>If we explicitly metion the suid using the statement:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">final</span> <span class="dt">static</span> <span class="dt">long</span> serialVersionUID <span class="op">=</span> <span class="op">&lt;</span>integer value<span class="op">&gt;</span></span></code></pre></div>
+<p>then if any of the metioned compatible changes are made the class need not to be recompiled. But for incompatible changes there is no other way than to compile again.</p></div>
+</details><details class="qa" id="what-is-the-need-of-serialization">
+  <summary><span class="qnum">Q36</span><span class="qtext">What is the need of Serialization?</span><a class="anchor" href="#what-is-the-need-of-serialization" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The serialization is used :-</p>
+<ul>
+<li><p>To send state of one or more object’s state over the network through a socket.</p></li>
+<li><p>To save the state of an object in a file.</p></li>
+<li><p>An object’s state needs to be manipulated as a stream of bytes.</p></li>
+</ul></div>
+</details><details class="qa" id="other-than-serialization-what-are-the-different-approach-to-make-objec">
+  <summary><span class="qnum">Q37</span><span class="qtext">Other than Serialization what are the different approach to make object Serializable?</span><a class="anchor" href="#other-than-serialization-what-are-the-different-approach-to-make-objec" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Besides the Serializable interface, at least three alternate approaches can serialize Java objects:</p>
+<p>1)For object serialization, instead of implementing the Serializable interface, a developer can implement the Externalizable interface, which extends Serializable. By implementing Externalizable, a developer is responsible for implementing the writeExternal() and readExternal() methods. As a result, a developer has sole control over reading and writing the serialized objects.<br />
+2)XML serialization is an often-used approach for data interchange. This approach lags runtime performance when compared with Java serialization, both in terms of the size of the object and the processing time. With a speedier XML parser, the performance gap with respect to the processing time narrows. Nonetheless, XML serialization provides a more malleable solution when faced with changes in the serializable object.<br />
+3)Finally, consider a "roll-your-own" serialization approach. You can write an object's content directly via either the ObjectOutputStream or the DataOutputStream. While this approach is more involved in its initial implementation, it offers the greatest flexibility and extensibility. In addition, this approach provides a performance advantage over Java serialization.</p></div>
+</details><details class="qa" id="do-we-need-to-implement-any-method-of-serializable-interface-to-make-a">
+  <summary><span class="qnum">Q38</span><span class="qtext">Do we need to implement any method of Serializable interface to make an object serializable?</span><a class="anchor" href="#do-we-need-to-implement-any-method-of-serializable-interface-to-make-a" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. Serializable is a Marker Interface. It does not have any methods.</p></div>
+</details><details class="qa" id="what-happens-if-the-object-to-be-serialized-includes-the-references-to">
+  <summary><span class="qnum">Q39</span><span class="qtext">What happens if the object to be serialized includes the references to other serializable objects?</span><a class="anchor" href="#what-happens-if-the-object-to-be-serialized-includes-the-references-to" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If the object to be serialized includes the references to other objects whose class implements serializable then all those object’s state also will be saved as the part of the serialized state of the object in question. The whole object graph of the object to be serialized will be saved during serialization automatically provided all the objects included in the object’s graph are serializable.</p></div>
+</details><details class="qa" id="what-is-a-thread">
+  <summary><span class="qnum">Q40</span><span class="qtext">What is a Thread?</span><a class="anchor" href="#what-is-a-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In Java, "thread" means two different things:</p>
+<ul>
+<li><p>An instance of class java.lang.Thread.</p></li>
+<li><p>A thread of execution.</p></li>
+</ul>
+<p>An instance of Thread is just…an object. Like any other object in Java, it has variables and methods, and lives and dies on the heap. But a thread of execution is an individual process (a "lightweight" process) that has its own call stack. In Java, there is one thread per call stack—or, to think of it in reverse, one call stack per thread. Even if you don't create any new threads in your program, threads are back there running.</p>
+<p>The main() method, that starts the whole ball rolling, runs in one thread, called (surprisingly) the main thread. If you looked at the main call stack (and you can, any time you get a stack trace from something that happens after main begins, but not within another thread), you'd see that main() is the first method on the stack— the method at the bottom. But as soon as you create a new thread, a new stack materializes and methods called from that thread run in a call stack that's separate from the main() call stack.</p></div>
+</details><details class="qa" id="what-is-difference-between-thread-and-process">
+  <summary><span class="qnum">Q41</span><span class="qtext">What is difference between thread and process?</span><a class="anchor" href="#what-is-difference-between-thread-and-process" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Differences between threads and processes are:-**</p>
+<ol type="1">
+<li>Threads share the address space of the process that created it; processes have their own address.</li>
+</ol>
+<p>2. Threads have direct access to the data segment of its process; processes have their own copy of the data segment of the parent process.</p>
+<p>3. Threads can directly communicate with other threads of its process; processes must use interprocess communication to communicate with sibling processes.</p>
+<p>4. Threads have almost no overhead; processes have considerable overhead.</p>
+<p>5. New threads are easily created; new processes require duplication of the parent process.</p>
+<p>6. Threads can exercise considerable control over threads of the same process; processes can only exercise control over child processes.</p>
+<p>7. Changes to the main thread (cancellation, priority change, etc.) may affect the behavior of the other threads of the process; changes to the parent process do not affect child processes.</p>
+<p><strong>Another way to put it:</strong></p>
+<p>Threads run inside process and they share data.<br />
+One process can have multiple threads, if the process is killed all the threads inside it are killed, they dont share data</p></div>
+</details><details class="qa" id="what-are-the-advantages-or-usage-of-threads">
+  <summary><span class="qnum">Q42</span><span class="qtext">What are the advantages or usage of threads?</span><a class="anchor" href="#what-are-the-advantages-or-usage-of-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>**Threads support concurrent operations. For example, **<br />
+• Multiple requests by a client on a server can be handled as an individual client thread.<br />
+• Long computations or high-latency disk and network operations can be handled in the background without disturbing foreground computations or screen updates.</p>
+<p>**Threads often result in simpler programs. **<br />
+• In sequential programming, updating multiple displays normally requires a big while-loop that performs small parts of each display update. Unfortunately, this loop basically simulates an operating system scheduler. In Java, each view can be assigned a thread to provide continuous updates.<br />
+• Programs that need to respond to user-initiated events can set up service routines to handle the events without having to insert code in the main routine to look for these events.</p>
+<p>**Threads provide a high degree of control. **<br />
+• Imagine launching a complex computation that occasionally takes longer than is satisfactory. A "watchdog" thread can be activated that will "kill" the computation if it becomes costly, perhaps in favor of an alternate, approximate solution. Note that sequential programs must muddy the computation with termination code, whereas, a Java program can use thread control to non-intrusively supervise any operation.</p>
+<p>**Threaded applications exploit parallelism. **<br />
+• A computer with multiple CPUs can literally execute multiple threads on different functional units without having to simulating multi-tasking ("time sharing").<br />
+• On some computers, one CPU handles the display while another handles computations or database accesses, thus, providing extremely fast user interface response times.</p></div>
+</details><details class="qa" id="what-are-the-two-ways-of-creating-thread">
+  <summary><span class="qnum">Q43</span><span class="qtext">What are the two ways of creating thread?</span><a class="anchor" href="#what-are-the-two-ways-of-creating-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>There are two ways to create a new thread.</p>
+<p>1)<strong>Extend the Thread class</strong> and override the run() method in your class. Create an instance of the subclass and invoke the start() method on it, which will create a new thread of execution. e.g.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> NewThread <span class="kw">extends</span> <span class="bu">Thread</span><span class="op">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(){</span></span></code></pre></div>
+<p>// the code that has to be executed in a separate new thread goes here</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span> <span class="op">[]</span> args<span class="op">){</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>NewThread c <span class="op">=</span> <span class="kw">new</span> <span class="fu">NewThread</span><span class="op">();</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>c<span class="op">.</span><span class="fu">start</span><span class="op">();</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>2)**Implements the Runnable interface.**The class will have to implement the run() method in the Runnable interface. Create an instance of this class. Pass the reference of this instance to the Thread constructor a new thread of execution will be created. e.g. class</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> NewThread <span class="kw">implements</span> <span class="bu">Runnable</span><span class="op">{</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(){</span></span></code></pre></div>
+<p>// the code that has to be executed in a separate new thread goes here</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span> <span class="op">[]</span> args<span class="op">){</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>NewThread c <span class="op">=</span> <span class="kw">new</span> <span class="fu">NewThread</span><span class="op">();</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">start</span><span class="op">();</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-are-the-different-states-of-a-thread-s-lifecycle">
+  <summary><span class="qnum">Q44</span><span class="qtext">What are the different states of a thread&#x27;s lifecycle?</span><a class="anchor" href="#what-are-the-different-states-of-a-thread-s-lifecycle" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The different states of threads are as follows:</p>
+<p>1) <strong>New</strong> – When a thread is instantiated it is in New state until the start() method is called on the thread instance. In this state the thread is not considered to be alive.</p>
+<ol start="2" type="1">
+<li><p><strong>Runnable</strong> – The thread enters into this state after the start method is called in the thread instance. The thread may enter into the Runnable state from Running state. In this state the thread is considered to be alive.</p></li>
+<li><p><strong>Running</strong> – When the thread scheduler picks up the thread from the Runnable thread’s pool, the thread starts running and the thread is said to be in Running state.</p></li>
+<li><p><strong>Waiting/Blocked/Sleeping</strong> – In these states the thread is said to be alive but not runnable. The thread switches to this state because of reasons like wait method called or sleep method has been called on the running thread or thread might be waiting for some i/o resource so blocked. 5) Dead – When the thread finishes its execution i.e. the run() method execution completes, it is said to be in dead state. A dead state can not be started again. If a start() method is invoked on a dead thread a runtime exception will occur.</p></li>
+</ol></div>
+</details><details class="qa" id="what-is-use-of-synchronized-keyword">
+  <summary><span class="qnum">Q45</span><span class="qtext">What is use of synchronized keyword?</span><a class="anchor" href="#what-is-use-of-synchronized-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>synchronized keyword can be applied to static/non-static methods or a block of code. Only one thread at a time can access synchronized methods and if there are multiple threads trying to access the same method then other threads have to wait for the execution of method by one thread. Synchronized keyword provides a lock on the object and thus prevents race condition. E.g.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="kw">synchronized</span> <span class="fu">method</span><span class="op">(){}</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="kw">synchronized</span> <span class="fu">staticmethod</span><span class="op">(){}</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">myMethod</span><span class="op">(){</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>            <span class="kw">synchronized</span> <span class="op">(</span><span class="kw">this</span><span class="op">){</span>             <span class="co">// synchronized keyword on block of  code</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-the-difference-when-the-synchronized-keyword-is-applied-to-a-s">
+  <summary><span class="qnum">Q46</span><span class="qtext">What is the difference when the synchronized keyword is applied to a static method or to a non static method?</span><a class="anchor" href="#what-is-the-difference-when-the-synchronized-keyword-is-applied-to-a-s" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When a synch non static method is called a lock is obtained on the object. When a synch static method is called a lock is obtained on the class and not on the object. The lock on the object and the lock on the class don’t interfere with each other. It means, a thread accessing a synch non static method, then the other thread can access the synch static method at the same time but can’t access the synch non static method.</p></div>
+</details><details class="qa" id="what-is-a-volatile-keyword">
+  <summary><span class="qnum">Q47</span><span class="qtext">What is a volatile keyword?</span><a class="anchor" href="#what-is-a-volatile-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In general each thread has its own copy of variable, such that one thread is not concerned with the value of same variable in the other thread. But sometime this may not be the case. Consider a scenario in which the count variable is holding the number of times a method is called for a given class irrespective of any thread calling, in this case irrespective of thread access the count has to be increased so the count variable is declared as volatile. The copy of volatile variable is stored in the main memory, so every time a thread access the variable even for reading purpose the local copy is updated each time from the main memory. The volatile variable also have performance issues.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-yield-and-sleep">
+  <summary><span class="qnum">Q48</span><span class="qtext">What is the difference between yield() and sleep()?</span><a class="anchor" href="#what-is-the-difference-between-yield-and-sleep" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>yield() allows the current the thread to release its lock from the object and scheduler gives the lock of the object to the other thread with same priority.<br />
+sleep() allows the thread to go to sleep state for x milliseconds. When a thread goes into sleep state it doesn’t release the lock.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-wait-and-sleep">
+  <summary><span class="qnum">Q49</span><span class="qtext">What is the difference between wait() and sleep()?</span><a class="anchor" href="#what-is-the-difference-between-wait-and-sleep" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>1) wait() is a method of Object class. sleep() is a method of Object class.</p>
+<p>2) sleep() allows the thread to go to sleep state for x milliseconds. When a thread goes into sleep state it doesn’t release the lock. wait() allows thread to release the lock and goes to suspended state. The thread is only active when a notify() or notifAll() method is called for the same object.</p></div>
+</details><details class="qa" id="what-is-difference-between-notify-and-notfiyall">
+  <summary><span class="qnum">Q50</span><span class="qtext">What is difference between notify() and notfiyAll()?</span><a class="anchor" href="#what-is-difference-between-notify-and-notfiyall" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>notify( ) wakes up the first thread that called wait( ) on the same object.<br />
+notifyAll( ) wakes up all the threads that called wait( ) on the same object. The<br />
+highest priority thread will run first.</p></div>
+</details><details class="qa" id="what-happens-if-a-start-method-is-not-invoked-and-the-run-method-is-di">
+  <summary><span class="qnum">Q51</span><span class="qtext">What happens if a start method is not invoked and the run method is directly invoked?</span><a class="anchor" href="#what-happens-if-a-start-method-is-not-invoked-and-the-run-method-is-di" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If a thread has been instantiated but not started its is said to be in new state. Unless until a start() method is invoked on the instance of the thread, it will not said to be alive. If you do not call a start() method on the newly created thread instance thread is not considered to be alive. If the start() method is not invoked and the run() method is directly called on the Thread instance, the code inside the run() method will not run in a separate new thread but it will start running in the existing thread.</p></div>
+</details><details class="qa" id="what-happens-when-start-is-called">
+  <summary><span class="qnum">Q52</span><span class="qtext">What happens when start() is called?</span><a class="anchor" href="#what-happens-when-start-is-called" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A new thread of execution with a new call stack starts. The state of thread changes from new to runnable. When the thread gets chance to execute its target run() method starts to run.</p></div>
+</details><details class="qa" id="if-code-running-is-a-thread-creates-a-new-thread-what-will-be-the-init">
+  <summary><span class="qnum">Q53</span><span class="qtext">If code running is a thread creates a new thread what will be the initial priority of the newly created thread?</span><a class="anchor" href="#if-code-running-is-a-thread-creates-a-new-thread-what-will-be-the-init" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When a code running in a thread creates a new thread object , the priority of the new thread is set equal to the priority of the thread which has created it.</p></div>
+</details><details class="qa" id="when-jvm-starts-up-which-thread-will-be-started-up-first">
+  <summary><span class="qnum">Q54</span><span class="qtext">When jvm starts up, which thread will be started up first?</span><a class="anchor" href="#when-jvm-starts-up-which-thread-will-be-started-up-first" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When jvm starts up the thread executing main method is started.</p></div>
+</details><details class="qa" id="what-are-the-daemon-threads">
+  <summary><span class="qnum">Q55</span><span class="qtext">What are the daemon threads?</span><a class="anchor" href="#what-are-the-daemon-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Daemon thread are service provider threads run in the background,these not used to run the application code generally.When all user threads(non-daemon threads) complete their execution the jvm exit the application whatever may be the state of the daemon threads. Jvm does not wait for the daemon threads to complete their execution if all user threads have completed their execution.</p>
+<p>To create Daemon thread set the daemon value of Thread using setDaemon(boolean value) method. By default all the threads created by user are user thread. To check whether a thread is a Daemon thread or a user thread use isDaemon() method.</p>
+<p>Example of the Daemon thread is the Garbage Collector run by jvm to reclaim the unused memory by the application. The Garbage collector code runs in a Daemon thread which terminates as all the user threads are done with their execution.</p></div>
+</details><details class="qa" id="what-all-constructors-are-present-in-the-thread-class">
+  <summary><span class="qnum">Q56</span><span class="qtext">What all constructors are present in the Thread class?</span><a class="anchor" href="#what-all-constructors-are-present-in-the-thread-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb16"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span><span class="op">()</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a> <span class="bu">Thread</span><span class="op">(</span><span class="bu">Runnable</span> target<span class="op">)</span></span></code></pre></div>
+<p>Thread(Runnable target, String name)</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span><span class="op">(</span><span class="bu">String</span> name<span class="op">)</span></span></code></pre></div></div>
+</details><details class="qa" id="can-the-variables-or-classes-be-synchronized">
+  <summary><span class="qnum">Q57</span><span class="qtext">Can the variables or classes be Synchronized?</span><a class="anchor" href="#can-the-variables-or-classes-be-synchronized" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. Only methods can be synchronized.</p></div>
+</details><details class="qa" id="how-many-locks-does-an-object-have">
+  <summary><span class="qnum">Q58</span><span class="qtext">How many locks does an object have?</span><a class="anchor" href="#how-many-locks-does-an-object-have" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Each object has only one lock.</p></div>
+</details><details class="qa" id="can-a-class-have-both-synchronized-and-non-synchronized-methods">
+  <summary><span class="qnum">Q59</span><span class="qtext">Can a class have both Synchronized and non-synchronized methods?</span><a class="anchor" href="#can-a-class-have-both-synchronized-and-non-synchronized-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes a class can have both synchronized and non-synchronized methods.</p></div>
+</details><details class="qa" id="if-a-class-has-a-synchronised-method-and-non-synchronised-method-can-m">
+  <summary><span class="qnum">Q60</span><span class="qtext">If a class has a synchronised method and non-synchronised method, can multiple threads execute the non-synchronised methods?</span><a class="anchor" href="#if-a-class-has-a-synchronised-method-and-non-synchronised-method-can-m" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. If a class has a synchronised and non-synchronised methods, multiple threads can access the non-synchronised methods.</p></div>
+</details><details class="qa" id="if-a-thread-goes-to-sleep-does-it-hold-the-lock">
+  <summary><span class="qnum">Q61</span><span class="qtext">If a thread goes to sleep does it hold the lock?</span><a class="anchor" href="#if-a-thread-goes-to-sleep-does-it-hold-the-lock" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes when a thread goes to sleep it does not release the lock.</p></div>
+</details><details class="qa" id="can-a-thread-hold-multiple-locks-at-the-same-time">
+  <summary><span class="qnum">Q62</span><span class="qtext">Can a thread hold multiple locks at the same time?</span><a class="anchor" href="#can-a-thread-hold-multiple-locks-at-the-same-time" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. A thread can hold multiple locks at the same time. Once a thread acquires a lock and enters into the synchronized method / block, it may call another synchronized method and acquire a lock on another object.</p></div>
+</details><details class="qa" id="can-a-thread-call-multiple-synchronized-methods-on-the-object-of-which">
+  <summary><span class="qnum">Q63</span><span class="qtext">Can a thread call multiple synchronized methods on the object of which it hold the lock?</span><a class="anchor" href="#can-a-thread-call-multiple-synchronized-methods-on-the-object-of-which" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. Once a thread acquires a lock in some object, it may call any other synchronized method of that same object using the lock that it already holds.</p></div>
+</details><details class="qa" id="can-static-methods-be-synchronized">
+  <summary><span class="qnum">Q64</span><span class="qtext">Can static methods be synchronized?</span><a class="anchor" href="#can-static-methods-be-synchronized" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. As static methods are class methods and have only one copy of static data for the class, only one lock for the entire class is required. Every class in java is represented by java.lang.Class instance. The lock on this instance is used to synchronize the static methods.</p></div>
+</details><details class="qa" id="can-two-threads-call-two-different-static-synchronized-methods-of-the">
+  <summary><span class="qnum">Q65</span><span class="qtext">Can two threads call two different static synchronized methods of the same class?</span><a class="anchor" href="#can-two-threads-call-two-different-static-synchronized-methods-of-the" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. The static synchronized methods of the same class always block each other as only one lock per class exists. So no two static synchronized methods can execute at the same time.</p></div>
+</details><details class="qa" id="does-a-static-synchronized-method-block-a-non-static-synchronized-meth">
+  <summary><span class="qnum">Q66</span><span class="qtext">Does a static synchronized method block a non-static synchronized method?</span><a class="anchor" href="#does-a-static-synchronized-method-block-a-non-static-synchronized-meth" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No As the thread executing the static synchronized method holds a lock on the class and the thread executing the non-satic synchronized method holds the lock on the object on which the method has been called, these two locks are different and these threads do not block each other.</p></div>
+</details><details class="qa" id="once-a-thread-has-been-started-can-it-be-started-again">
+  <summary><span class="qnum">Q67</span><span class="qtext">Once a thread has been started can it be started again?</span><a class="anchor" href="#once-a-thread-has-been-started-can-it-be-started-again" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No. Only a thread can be started only once in its lifetime. If you try starting a thread which has been already started once an IllegalThreadStateException is thrown, which is a runtime exception. A thread in runnable state or a dead thread can not be restarted.</p></div>
+</details><details class="qa" id="when-does-deadlock-occur-and-how-to-avoid-it">
+  <summary><span class="qnum">Q68</span><span class="qtext">When does deadlock occur and how to avoid it?</span><a class="anchor" href="#when-does-deadlock-occur-and-how-to-avoid-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When a locked object tries to access a locked object which is trying to access the first locked object. When the threads are waiting for each other to release the lock on a particular object, deadlock occurs .</p></div>
+</details><details class="qa" id="what-is-a-better-way-of-creating-multithreaded-application-extending-t">
+  <summary><span class="qnum">Q69</span><span class="qtext">What is a better way of creating multithreaded application? Extending Thread class or implementing Runnable?</span><a class="anchor" href="#what-is-a-better-way-of-creating-multithreaded-application-extending-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>If a class is made to extend the thread class to have a multithreaded application then this subclass of Thread can not extend any other class and the required application will have to be added to this class as it can not be inherited from any other class. If a class is made to implement Runnable interface, then the class can extend other class or implement other interface.</p></div>
+</details><details class="qa" id="can-the-start-method-of-the-thread-class-be-overridden-if-yes-should-i">
+  <summary><span class="qnum">Q70</span><span class="qtext">Can the start() method of the Thread class be overridden? If yes should it be overridden?</span><a class="anchor" href="#can-the-start-method-of-the-thread-class-be-overridden-if-yes-should-i" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes the start() method can be overridden. But it should not be overridden as it’s implementation in thread class has the code to create a new executable thread and is specialised.</p></div>
+</details><details class="qa" id="what-are-the-methods-of-the-thread-class-used-to-schedule-the-threads">
+  <summary><span class="qnum">Q71</span><span class="qtext">What are the methods of the thread class used to schedule the threads?</span><a class="anchor" href="#what-are-the-methods-of-the-thread-class-used-to-schedule-the-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The methods are as follows:</p>
+<ul>
+<li><p>public static void sleep(long millis) throws InterruptedException</p></li>
+<li><p>public static void yield()</p></li>
+<li><p>public final void join() throws InterruptedException</p></li>
+<li><p>public final void setPriority(int priority)</p></li>
+<li><p>public final void wait() throws InterruptedException</p></li>
+<li><p>public final void notify()</p></li>
+<li><p>public final void notifyAll()</p></li>
+</ul></div>
+</details><details class="qa" id="which-thread-related-methods-are-available-in-object-class">
+  <summary><span class="qnum">Q72</span><span class="qtext">Which thread related methods are available in Object class?</span><a class="anchor" href="#which-thread-related-methods-are-available-in-object-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The methods are:</p>
+<ul>
+<li><p>public final void wait() throws Interrupted exception</p></li>
+<li><p>public final void notify()</p></li>
+<li><p>public final void notifyAll()</p></li>
+</ul></div>
+</details><details class="qa" id="which-thread-related-methods-are-available-in-thread-class">
+  <summary><span class="qnum">Q73</span><span class="qtext">Which thread related methods are available in Thread class?</span><a class="anchor" href="#which-thread-related-methods-are-available-in-thread-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Methods which are mainly used :</p>
+<ul>
+<li><p>public static void sleep(long millis) throws Interrupted exception</p></li>
+<li><p>public static void yield() public final void join() throws Interrupted exception</p></li>
+<li><p>public final void setPriority(int priority)</p></li>
+<li><p>public void start()</p></li>
+<li><p>public void interrupt()</p></li>
+<li><p>public final void join()</p></li>
+<li><p>public void run()</p></li>
+<li><p>public void resume()</p></li>
+</ul></div>
+</details><details class="qa" id="list-the-methods-which-when-called-the-thread-does-not-release-the-loc">
+  <summary><span class="qnum">Q74</span><span class="qtext">List the methods which when called the thread does not release the locks held?</span><a class="anchor" href="#list-the-methods-which-when-called-the-thread-does-not-release-the-loc" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Following are the methods.</p>
+<ul>
+<li><p>notify()</p></li>
+<li><p>join()</p></li>
+<li><p>sleep()</p></li>
+<li><p>yield()</p></li>
+</ul></div>
+</details><details class="qa" id="list-the-methods-which-when-called-on-the-object-the-thread-releases-t">
+  <summary><span class="qnum">Q75</span><span class="qtext">List the methods which when called on the object the thread releases the locks held on that object?</span><a class="anchor" href="#list-the-methods-which-when-called-on-the-object-the-thread-releases-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb18"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wait</span><span class="op">()</span></span></code></pre></div></div>
+</details><details class="qa" id="does-each-thread-has-its-own-thread-stack">
+  <summary><span class="qnum">Q76</span><span class="qtext">Does each thread has its own thread stack?</span><a class="anchor" href="#does-each-thread-has-its-own-thread-stack" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes each thread has its own call stack. For eg</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t1 <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">();</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t2 <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">();</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t3 <span class="op">=</span> t1<span class="op">;</span></span></code></pre></div>
+<p>In the above example t1 and t3 will have the same stack and t2 will have its own independent stack.</p></div>
+</details><details class="qa" id="what-is-thread-starvation">
+  <summary><span class="qnum">Q77</span><span class="qtext">What is thread starvation?</span><a class="anchor" href="#what-is-thread-starvation" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In a multi-threaded environment thread starvation occurs if a low priority thread is not able to run or get a lock on the resoruce because of presence of many high priority threads. This is mainly possible by setting thread priorities inappropriately.</p></div>
+</details><details class="qa" id="what-is-threadlocal-variable">
+  <summary><span class="qnum">Q78</span><span class="qtext">What is threadLocal variable?</span><a class="anchor" href="#what-is-threadlocal-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>ThreadLocal is a class. If a variable is declared as threadLocal then each thread will have a its own copy of variable and would not interfere with the other's thread copy. Typical scenario to use this would be giving JDBc connection to each thread so that there is no conflict.</p>
+<p><strong>ThreadLocal class by JAVA API</strong></p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> <span class="bu">ThreadLocal</span> <span class="op">{</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">get</span><span class="op">();</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">void</span> <span class="fu">set</span><span class="op">(</span><span class="bu">Object</span> newValue<span class="op">);</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">initialValue</span><span class="op">();</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Implementation of ThreadLocal</strong></p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ConnectionDispenser <span class="op">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">private</span> <span class="dt">static</span> <span class="kw">class</span> ThreadLocalConnection <span class="kw">extends</span> <span class="bu">ThreadLocal</span> <span class="op">{</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">initialValue</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="bu">DriverManager</span><span class="op">.</span><span class="fu">getConnection</span><span class="op">(</span>ConfigurationSingleton<span class="op">.</span><span class="fu">getDbUrl</span><span class="op">());</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">private</span> <span class="dt">static</span> ThreadLocalConnection conn <span class="op">=</span> <span class="kw">new</span> <span class="fu">ThreadLocalConnection</span><span class="op">();</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="bu">Connection</span> <span class="fu">getConnection</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="op">(</span><span class="bu">Connection</span><span class="op">)</span> conn<span class="op">.</span><span class="fu">get</span><span class="op">();</span></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-the-difference-between-custom-jsp-tags-and-javabeans">
+  <summary><span class="qnum">Q79</span><span class="qtext">What is the difference between custom JSP tags and JavaBeans?</span><a class="anchor" href="#what-is-the-difference-between-custom-jsp-tags-and-javabeans" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In the context of a JSP page, both accomplish similar goals but the differences are:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Custom Tags</strong></th>
+<th><strong>JavaBeans</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Can manipulate JSP content.</td>
+<td>Can't manipulate JSP content.</td>
+</tr>
+<tr>
+<td>Custom tags can simplify the complex operations much better than the bean can. But require a bit more work to set up.</td>
+<td>Easier to set up.</td>
+</tr>
+<tr>
+<td>Used only in JSPs in a relatively self-contained manner.</td>
+<td>Can be used in both Servlets and JSPs. You can define a bean in one Servlet and use them in another Servlet or a JSP page.</td>
+</tr>
+</tbody>
+</table>
+<p>JavaBeans declaration and usage example:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:useBean</span> <span class="ot">id=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">class=</span><span class="st">&quot;packageName.className&quot;</span>/&gt;</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:setProperty</span> <span class="ot">name=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">property=</span><span class="st">&quot;classField&quot;</span> <span class="ot">value=</span><span class="st">&quot;someValue&quot;</span> /&gt;</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:getProperty</span> <span class="ot">name=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">property=</span><span class="st">&quot;classField&quot;</span> /&gt;</span></code></pre></div>
+<p>&lt;%=identifier.getclassField() %&gt;</p></div>
+</details><details class="qa" id="what-is-a-expression">
+  <summary><span class="qnum">Q80</span><span class="qtext">What is a Expression?</span><a class="anchor" href="#what-is-a-expression" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An expression tag contains a scripting language expression that is evaluated, converted to a String, and inserted where the expression appears in the JSP file. Because the value of an expression is converted to a String, you can use an expression within text in a JSP file. Like<br />
+&lt;%= someexpression %&gt;<br />
+&lt;%= (new java.util.Date()).toLocaleString() %&gt;<br />
+You cannot use a semicolon to end an expression.</p></div>
+</details><details class="qa" id="difference-between-forward-and-sendredirect">
+  <summary><span class="qnum">Q81</span><span class="qtext">Difference between forward and sendRedirect?</span><a class="anchor" href="#difference-between-forward-and-sendredirect" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When you invoke a forward request, the request is sent to another resource on the server, without the client being informed that a different resource is going to process the request. This process occurs completly with in the web container. When a sendRedirtect method is invoked, it causes the web container to return to the browser indicating that a new URL should be requested. Because the browser issues a completly new request any object that are stored as request attributes before the redirect occurs will be lost. This extra round trip a redirect is slower than forward.</p></div>
+</details><details class="qa" id="what-are-implicit-objects-list-them">
+  <summary><span class="qnum">Q82</span><span class="qtext">What are implicit objects? List them?</span><a class="anchor" href="#what-are-implicit-objects-list-them" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Certain objects that are available for the use in JSP documents without being declared first. These objects are parsed by the JSP engine and inserted into the generated servlet. The implicit objects are listed below:</p>
+<p>request<br />
+response<br />
+pageContext<br />
+session<br />
+application<br />
+out<br />
+config<br />
+page<br />
+exception</p></div>
+</details><details class="qa" id="how-do-i-prevent-the-output-of-my-jsp-or-servlet-pages-from-being-cach">
+  <summary><span class="qnum">Q83</span><span class="qtext">How do I prevent the output of my JSP or Servlet pages from being cached by the browser?</span><a class="anchor" href="#how-do-i-prevent-the-output-of-my-jsp-or-servlet-pages-from-being-cach" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>You will need to set the appropriate HTTP header attributes to prevent the dynamic content output by the JSP page from being cached by the browser. Just execute the following scriptlet at the beginning of your JSP pages to prevent them from being cached at the browser. You need both the statements to take care of some of the older browser versions.</p>
+<p>&lt;% response.setHeader("Cache-Control","no-store"); //HTTP 1.1</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>response<span class="op">.</span><span class="fu">setHeader</span><span class="op">(</span><span class="st">&quot;Pragma</span><span class="er">\,</span><span class="st">&quot;</span>no<span class="op">-</span>cache<span class="st">&quot;); //HTTP 1.0</span></span></code></pre></div>
+<p>response.setDateHeader ("Expires", 0); //prevents caching at the proxy server<br />
+%&gt;</p></div>
+</details><details class="qa" id="how-to-implement-a-thread-safe-jsp-page-what-are-the-advantages-and-di">
+  <summary><span class="qnum">Q84</span><span class="qtext">How to implement a thread-safe JSP page? What are the advantages and Disadvantages of using it?</span><a class="anchor" href="#how-to-implement-a-thread-safe-jsp-page-what-are-the-advantages-and-di" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>JSPs can be thread-safe by having them implement the SingleThreadModel interface. This is done by adding the directive</p>
+<p>&lt;%@ page isThreadSafe="false" %&gt;</p>
+<p>within your JSP page. With this, instead of a single instance of the servlet generated for your JSP page loaded in memory, you will have N instances of the servlet loaded and initialized, with the service method of each instance effectively synchronized. You can typically control the number of instances (N) that are instantiated for all servlets implementing SingleThreadModel through the admin screen for your JSP engine. More importantly, avoid using the tag for variables. If you do use this tag, then you should set isThreadSafe to true, as mentioned above. Otherwise, all requests to that page will access those variables, causing a nasty race condition. SingleThreadModel is not recommended for normal use. There are many pitfalls, including the example above of not being able to use &lt;%! %&gt;. You should try really hard to make them thread-safe the old fashioned way: by making them thread-safe .</p></div>
+</details><details class="qa" id="why-to-use-the-httpservlet-init-method-to-perform-expensive-operations">
+  <summary><span class="qnum">Q85</span><span class="qtext">Why to use the HttpServlet Init method to perform expensive operations that need only be done once?</span><a class="anchor" href="#why-to-use-the-httpservlet-init-method-to-perform-expensive-operations" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Because the servlet init() method is invoked when servlet instance is loaded, it is the perfect location to carry out expensive operations that need only be performed during initialization. By definition, the init() method is thread-safe. The results of operations in the HttpServlet.init() method can be cached safely in servlet instance variables, which become read-only in the servlet service method.</p></div>
+</details><details class="qa" id="why-is-it-not-a-good-practice-to-create-httpsessions-in-jsps-by-defaul">
+  <summary><span class="qnum">Q86</span><span class="qtext">Why is it not a good practice to create HttpSessions in JSPs by default?</span><a class="anchor" href="#why-is-it-not-a-good-practice-to-create-httpsessions-in-jsps-by-defaul" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>By default, JSP files create HttpSessions. This is in compliance with J2EETM to facilitate the use of JSP implicit objects, which can be referenced in JSP source and tags without explicit declaration. HttpSession is one of those objects. If you do not use HttpSession in your JSP files then you can save some performance overhead with the following JSP page directive:<br />
+&lt;%@ page session="false"%&gt;</p></div>
+</details><details class="qa" id="what-are-the-standard-actions-available-in-jsp">
+  <summary><span class="qnum">Q87</span><span class="qtext">What are the standard actions available in JSP?</span><a class="anchor" href="#what-are-the-standard-actions-available-in-jsp" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The standard actions available in JSP are as follows:<br />
+&lt;jsp:include&gt;: It includes a response from a servlet or a JSP page into the current page. It differs from an include directive in that it includes a resource at request processing time, whereas the include directive includes a resource at translation time.<br />
+&lt;jsp:forward&gt;: It forwards a response from a servlet or a JSP page to another page.<br />
+&lt;jsp:useBean&gt;: It makes a JavaBean available to a page and instantiates the bean.<br />
+&lt;jsp:setProperty&gt;: It sets the properties for a JavaBean.<br />
+&lt;jsp:getProperty&gt;: It gets the value of a property from a JavaBean component and adds it to the response.<br />
+&lt;jsp:param&gt;: It is used in conjunction with &lt;jsp:forward&gt;;, &lt;jsp:, or plugin&gt;; to add a parameter to a request. These parameters are provided using the name-value pairs.<br />
+&lt;jsp:plugin&gt;: It is used to include a Java applet or a JavaBean in the current JSP page.</p></div>
+</details><details class="qa" id="what-s-the-difference-between-a-queue-and-a-stack">
+  <summary><span class="qnum">Q88</span><span class="qtext">What&#x27;s the difference between a queue and a stack?</span><a class="anchor" href="#what-s-the-difference-between-a-queue-and-a-stack" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Stacks works by last-in-first-out rule (LIFO), while queues use the FIFO rule</p></div>
+</details><details class="qa" id="you-are-planning-to-do-an-indexed-search-in-a-list-of-objects-which-of">
+  <summary><span class="qnum">Q89</span><span class="qtext">You are planning to do an indexed search in a list of objects. Which of the two Java collections should you use: ArrayList or LinkedList?</span><a class="anchor" href="#you-are-planning-to-do-an-indexed-search-in-a-list-of-objects-which-of" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>ArrayList</p></div>
+</details><details class="qa" id="how-can-you-minimize-the-need-of-garbage-collection-and-make-the-memor">
+  <summary><span class="qnum">Q90</span><span class="qtext">How can you minimize the need of garbage collection and make the memory use more effective?</span><a class="anchor" href="#how-can-you-minimize-the-need-of-garbage-collection-and-make-the-memor" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use object pooling and weak object references.</p></div>
+</details><details class="qa" id="how-you-can-force-the-garbage-collection">
+  <summary><span class="qnum">Q91</span><span class="qtext">How you can force the garbage collection?</span><a class="anchor" href="#how-you-can-force-the-garbage-collection" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Garbage collection automatic process and can't be forced. We can call garbage collector in Java by calling System.gc() and Runtime.gc(), JVM tries to recycle the unused objects, but there is no guarantee when all the objects will garbage collected.</p></div>
+</details><details class="qa" id="what-is-a-collection">
+  <summary><span class="qnum">Q92</span><span class="qtext">What is a collection?</span><a class="anchor" href="#what-is-a-collection" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Collection is a group of objects. java.util package provides important types of collections. There are two fundamental types of collections they are Collection and Map. Collection types hold a group of objects, Eg. Lists and Sets where as Map types hold group of objects as key, value pairs Eg. HashMap and Hashtable.</p></div>
+</details><details class="qa" id="explain-garbage-collection">
+  <summary><span class="qnum">Q93</span><span class="qtext">Explain garbage collection?</span><a class="anchor" href="#explain-garbage-collection" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Garbage collection is an important part of Java's security strategy. Garbage collection is also called automatic memory management as JVM automatically removes the unused variables/objects from the memory. The name "garbage collection" implies that objects that are no longer needed by the program are "garbage" and can be thrown away. A more accurate and up-to-date metaphor might be "memory recycling." When an object is no longer referenced by the program, the heap space it occupies must be recycled so that the space is available for subsequent new objects. The garbage collector must somehow determine which objects are no longer referenced by the program and make available the heap space occupied by such unreferenced objects. In the process of freeing unreferenced objects, the garbage collector must run any finalizers of objects being freed</p></div>
+</details><details class="qa" id="what-is-the-collections-api">
+  <summary><span class="qnum">Q94</span><span class="qtext">What is the Collections API?</span><a class="anchor" href="#what-is-the-collections-api" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Collections API is a set of classes and interfaces that support operations on collections of objects.</p></div>
+</details><details class="qa" id="what-is-the-list-interface">
+  <summary><span class="qnum">Q95</span><span class="qtext">What is the List interface?</span><a class="anchor" href="#what-is-the-list-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The List interface provides support for ordered collections of objects.</p></div>
+</details><details class="qa" id="what-is-the-vector-class">
+  <summary><span class="qnum">Q96</span><span class="qtext">What is the Vector class?</span><a class="anchor" href="#what-is-the-vector-class" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Vector class provides the capability to implement a growable array of objects</p></div>
+</details><details class="qa" id="what-is-an-iterator-interface">
+  <summary><span class="qnum">Q97</span><span class="qtext">What is an Iterator interface?</span><a class="anchor" href="#what-is-an-iterator-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Iterator interface is used to step through the elements of a Collection.</p></div>
+</details><details class="qa" id="which-method-of-the-component-class-is-used-to-set-the-position-and-si">
+  <summary><span class="qnum">Q98</span><span class="qtext">Which method of the Component class is used to set the position and size of a component?</span><a class="anchor" href="#which-method-of-the-component-class-is-used-to-set-the-position-and-si" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb24"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setBounds</span><span class="op">()</span></span></code></pre></div></div>
+</details><details class="qa" id="does-garbage-collection-guarantee-that-a-program-will-not-run-out-of-m">
+  <summary><span class="qnum">Q99</span><span class="qtext">Does garbage collection guarantee that a program will not run out of memory?</span><a class="anchor" href="#does-garbage-collection-guarantee-that-a-program-will-not-run-out-of-m" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Garbage collection does not guarantee that a program will not run out of memory. It is possible for programs to use up memory resources faster than they are garbage collected. It is also possible for programs to create objects that are not subject to garbage collection</p></div>
+</details><details class="qa" id="what-is-the-map-interface">
+  <summary><span class="qnum">Q100</span><span class="qtext">What is the Map interface?</span><a class="anchor" href="#what-is-the-map-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Map interface replaces the JDK 1.1 Dictionary class and is used associate keys with values.</p></div>
+</details><details class="qa" id="what-is-the-set-interface">
+  <summary><span class="qnum">Q101</span><span class="qtext">What is the Set interface?</span><a class="anchor" href="#what-is-the-set-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Set interface provides methods for accessing the elements of a finite mathematical set. Sets do not allow duplicate elements.</p></div>
+</details><details class="qa" id="what-is-the-purpose-of-garbage-collection">
+  <summary><span class="qnum">Q102</span><span class="qtext">What is the purpose of garbage collection?</span><a class="anchor" href="#what-is-the-purpose-of-garbage-collection" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The purpose of garbage collection is to identify and discard objects that are no longer needed by a program so that their resources may be reclaimed and reused.</p></div>
+</details><details class="qa" id="when-is-an-object-subject-to-garbage-collection">
+  <summary><span class="qnum">Q103</span><span class="qtext">When is an object subject to garbage collection?</span><a class="anchor" href="#when-is-an-object-subject-to-garbage-collection" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An object is subject to garbage collection when it becomes unreachable to the program in which it is used.</p></div>
+</details><details class="qa" id="how-many-number-of-non-public-class-definitions-can-a-source-file-have">
+  <summary><span class="qnum">Q104</span><span class="qtext">How many number of non-public class definitions can a source file have A source file can contain unlimited number of non-public class definitions List primitive data types, there size and there range (min, max)</span><a class="anchor" href="#how-many-number-of-non-public-class-definitions-can-a-source-file-have" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>Data Type</strong></th>
+<th style="text-align: center;"><strong>Bytes</strong></th>
+<th style="text-align: center;"><strong>bits</strong></th>
+<th style="text-align: center;"><strong>min</strong></th>
+<th style="text-align: center;"><strong>max</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">boolean</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">char</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2^16-1</td>
+</tr>
+<tr>
+<td style="text-align: center;">byte</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">-2^7</td>
+<td style="text-align: center;">2^7-1</td>
+</tr>
+<tr>
+<td style="text-align: center;">short</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">-2^15</td>
+<td style="text-align: center;">2^15-1</td>
+</tr>
+<tr>
+<td style="text-align: center;">int</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">-2^31</td>
+<td style="text-align: center;">2^31-1</td>
+</tr>
+<tr>
+<td style="text-align: center;">long</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">-2^63</td>
+<td style="text-align: center;">2^63-1</td>
+</tr>
+<tr>
+<td style="text-align: center;">float</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: center;">double</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">64</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+</tbody>
+</table></div>
+</details><details class="qa" id="does-system-gc-and-runtime-gc-guarantee-garbage-collection">
+  <summary><span class="qnum">Q105</span><span class="qtext">Does System.gc and Runtime.gc() guarantee garbage collection</span><a class="anchor" href="#does-system-gc-and-runtime-gc-guarantee-garbage-collection" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>No</p>
+<h3 id="operators-and-assignment">Operators and assignment</h3></div>
+</details><details class="qa" id="what-is-collection-api">
+  <summary><span class="qnum">Q106</span><span class="qtext">What is Collection API</span><a class="anchor" href="#what-is-collection-api" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Collection API is a set of classes and interfaces that support operation on collections of objects. These classes and interfaces are more flexible, more powerful, and more regular than the vectors, arrays, and hashtables if effectively replaces.<br />
+Example of classes: HashSet, HashMap, ArrayList, LinkedList, TreeSet and TreeMap.<br />
+Example of interfaces: Collection, Set, List and Map.</p></div>
+</details><details class="qa" id="what-are-different-types-of-collections">
+  <summary><span class="qnum">Q107</span><span class="qtext">What are different types of collections</span><a class="anchor" href="#what-are-different-types-of-collections" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A collection has no special order and does not reject duplicates<br />
+A list is ordered and does not reject duplicates<br />
+A set has no special order but rejects duplicates<br />
+A map supports searching on a key field, values of which must be unique</p></div>
+</details><details class="qa" id="iterator-a-class-or-interface-what-is-its-use">
+  <summary><span class="qnum">Q108</span><span class="qtext">Iterator a Class or Interface? What is its use?</span><a class="anchor" href="#iterator-a-class-or-interface-what-is-its-use" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Iterator is an interface which is used to step through the elements of a Collection</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="strings-immutability.html"><small>Previous</small>Strings &amp; Immutability</a><a class="next" href="multithreading.html"><small>Next</small>Multithreading</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
