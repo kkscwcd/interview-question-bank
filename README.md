@@ -12,6 +12,24 @@ A static website of Java interview questions and answers, organised by category 
 
 The site has full-text search (press `/`), a filter on each topic page, show/hide answers for self-testing, a random-question button, links to individual questions, dark mode and a phone layout. There is no framework and nothing to install for visitors: it's plain HTML, CSS and JS.
 
+## Run it locally
+
+The site is already built in `docs/`. From the repository folder, start a local web server (Python 3 is preinstalled on macOS):
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+Then open <http://localhost:8000> in your browser. Press `Ctrl+C` in the terminal to stop the server.
+
+To use a different port, change `8000` (e.g. `python3 -m http.server 9000 --directory docs`). If you have Node.js instead, `npx serve docs` works too.
+
+After editing anything in `content/`, rebuild before refreshing the page (needs [pandoc](https://pandoc.org/installing.html), `brew install pandoc`):
+
+```bash
+python3 build.py
+```
+
 ## Folder layout
 
 ```
