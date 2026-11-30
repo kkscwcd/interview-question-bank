@@ -84,13 +84,13 @@
   <div><h1>HQL &amp; Criteria Queries</h1><p class="muted">5 questions · Hibernate</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-hibernate-query-language-hql">
+<div class="qas" id="qas"><details class="qa" id="what-is-hibernate-query-language-hql" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is Hibernate Query Language (HQL)?</span><a class="anchor" href="#what-is-hibernate-query-language-hql" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Hibernate Query Language is query language which is used to develop the data independent query language in the application. This HQL queries are not related to any database. Hibernate offers a query language that embodies a very powerful and flexible mechanism to query, store, update, and retrieve objects from a database. This language, the Hibernate query Language (HQL), is an object-oriented extension to SQL.</p></div>
-</details><details class="qa" id="what-are-the-ways-to-express-joins-in-hql">
+</details><details class="qa" id="what-are-the-ways-to-express-joins-in-hql" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What are the ways to express joins in HQL?</span><a class="anchor" href="#what-are-the-ways-to-express-joins-in-hql" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>HQL provides four ways of expressing (inner and outer) joins:-</p>
 <ul>
@@ -99,7 +99,7 @@
 <li><p>A fetch join in the FROM clause.</p></li>
 <li><p>A <em>theta-style</em> join in the WHERE clause.</p></li>
 </ul></div>
-</details><details class="qa" id="what-do-you-mean-by-named-sql-query">
+</details><details class="qa" id="what-do-you-mean-by-named-sql-query" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What do you mean by Named – SQL query?</span><a class="anchor" href="#what-do-you-mean-by-named-sql-query" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Named SQL queries are defined in the mapping xml document and called wherever required.<br />
 <strong>Example:</strong></p>
@@ -124,7 +124,7 @@ emp.EMP_ADDRESS AS {emp.address},</p>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    { ? = call selectAllEmployees() }</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a> &lt;/<span class="kw">return</span>&gt;</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">sql-query</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="explain-criteria-api">
+</details><details class="qa" id="explain-criteria-api" open>
   <summary><span class="qnum">Q4</span><span class="qtext">Explain Criteria API</span><a class="anchor" href="#explain-criteria-api" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The interface org.hibernate.Criteria represents a query against a particular persistent class. The Session is a factory for Criteria instances. Criteria is a simplified API for retrieving entities by composing Criterion objects. This is a very convenient approach for functionality like "search" screens where there is a variable number of conditions to be placed upon the result set.<br />
 <strong>Example</strong> :</p>
@@ -134,7 +134,7 @@ emp.EMP_ADDRESS AS {emp.address},</p>
 .addOrder(Order.asc("name") )</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span><span class="fu">list</span><span class="op">();</span></span></code></pre></div>
 <hr /></div>
-</details><details class="qa" id="if-you-want-to-see-the-hibernate-generated-sql-statements-on-console-w">
+</details><details class="qa" id="if-you-want-to-see-the-hibernate-generated-sql-statements-on-console-w" open>
   <summary><span class="qnum">Q5</span><span class="qtext">If you want to see the Hibernate generated SQL statements on console, what should we do?</span><a class="anchor" href="#if-you-want-to-see-the-hibernate-generated-sql-statements-on-console-w" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>By using “show_sql” property of the hibernate configuration file<br />
 In Hibernate configuration file set as follows:</p>

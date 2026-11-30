@@ -84,10 +84,10 @@
   <div><h1>Event-Driven Fundamentals</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-event-driven-architecture-and-why-use-it">
+<div class="qas" id="qas"><details class="qa" id="what-is-event-driven-architecture-and-why-use-it" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is event-driven architecture and why use it?</span><a class="anchor" href="#what-is-event-driven-architecture-and-why-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In an event-driven architecture, services communicate by <strong>publishing events</strong> ("OrderPlaced", "PaymentFailed") to a broker instead of calling each other directly. Interested services <strong>subscribe</strong> and react on their own schedule.</p>
 <p>Benefits:</p>
@@ -98,14 +98,14 @@
 <li><strong>Audit and replay</strong>: with a log-based broker like Kafka you can replay history.</li>
 </ul>
 <p>Trade-offs: eventual consistency, harder debugging and tracing, duplicate and out-of-order messages, and the need for schema management.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-a-message-queue-and-a-publish-subscribe">
+</details><details class="qa" id="what-is-the-difference-between-a-message-queue-and-a-publish-subscribe" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between a message queue and a publish/subscribe topic?</span><a class="anchor" href="#what-is-the-difference-between-a-message-queue-and-a-publish-subscribe" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Queue (point-to-point)</strong>: each message is delivered to <strong>one</strong> consumer. Several consumers on the same queue share the work (competing consumers). Example: an <code>email-jobs</code> queue.</li>
 <li><strong>Topic (publish/subscribe)</strong>: each message is delivered to <strong>every</strong> subscriber. Example: <code>order.placed</code> read by billing, shipping and analytics.</li>
 </ul>
 <p>Brokers combine both. In Kafka, each <strong>consumer group</strong> gets every message (pub/sub between groups), while consumers inside one group share partitions (queue-like). In RabbitMQ, an exchange fans messages out to several queues. In Solace, a queue can subscribe to topics, so topic messages are stored in a queue for its consumers.</p></div>
-</details><details class="qa" id="compare-kafka-rabbitmq-and-solace">
+</details><details class="qa" id="compare-kafka-rabbitmq-and-solace" open>
   <summary><span class="qnum">Q3</span><span class="qtext">Compare Kafka, RabbitMQ and Solace.</span><a class="anchor" href="#compare-kafka-rabbitmq-and-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -161,14 +161,14 @@
 </tr>
 </tbody>
 </table></div>
-</details><details class="qa" id="what-are-delivery-guarantees-at-most-once-at-least-once-and-exactly-on">
+</details><details class="qa" id="what-are-delivery-guarantees-at-most-once-at-least-once-and-exactly-on" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What are delivery guarantees: at-most-once, at-least-once and exactly-once?</span><a class="anchor" href="#what-are-delivery-guarantees-at-most-once-at-least-once-and-exactly-on" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>At-most-once</strong>: a message is delivered zero or one times. Acknowledge (commit) <strong>before</strong> processing. Fast, but messages can be lost if the consumer crashes.</li>
 <li><strong>At-least-once</strong>: a message is delivered one or more times. Acknowledge <strong>after</strong> processing. Nothing is lost, but a crash after processing and before acknowledging causes a <strong>redelivery</strong>. This is the most common choice.</li>
 <li><strong>Exactly-once</strong>: the effect happens once. Kafka offers exactly-once <strong>within Kafka</strong> (idempotent producer + transactions for read-process-write). Once there are external side effects (database writes, emails, payments), you get exactly-once only by combining at-least-once delivery with an <strong>idempotent consumer</strong>.</li>
 </ul></div>
-</details><details class="qa" id="what-is-an-event-vs-a-command-vs-a-query-message">
+</details><details class="qa" id="what-is-an-event-vs-a-command-vs-a-query-message" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is an event vs a command vs a query message?</span><a class="anchor" href="#what-is-an-event-vs-a-command-vs-a-query-message" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Event</strong>: a fact that already happened, named in the past tense: <code>OrderPlaced</code>, <code>PaymentCaptured</code>. The producer doesn't care who reacts. Pub/sub.</li>
@@ -176,7 +176,7 @@
 <li><strong>Query</strong>: asks for data and expects a reply; usually better as a synchronous API call.</li>
 </ul>
 <p>Mixing them up (e.g. publishing "commands" disguised as events) creates hidden coupling.</p></div>
-</details><details class="qa" id="what-are-common-event-driven-patterns">
+</details><details class="qa" id="what-are-common-event-driven-patterns" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What are common event-driven patterns?</span><a class="anchor" href="#what-are-common-event-driven-patterns" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Event notification</strong>: a small event ("Order 42 changed"); consumers call back for details.</li>
@@ -187,7 +187,7 @@
 <li><strong>Transactional outbox</strong>: write the event to an outbox table in the same DB transaction as the business change, then publish it.</li>
 <li><strong>Dead letter queue (DLQ)</strong>: park messages that keep failing so they don't block the rest.</li>
 </ul></div>
-</details><details class="qa" id="how-do-spring-application-events-work-eventlistener-transactionalevent">
+</details><details class="qa" id="how-do-spring-application-events-work-eventlistener-transactionalevent" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do Spring application events work (@EventListener, @TransactionalEventListener)?</span><a class="anchor" href="#how-do-spring-application-events-work-eventlistener-transactionalevent" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring has an in-process event bus, useful for decoupling modules inside one application:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">OrderPlacedEvent</span><span class="op">(</span><span class="bu">Long</span> orderId<span class="op">,</span> <span class="bu">String</span> customerEmail<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
@@ -221,7 +221,7 @@
 <li><code>@TransactionalEventListener</code> waits for the transaction outcome (<code>AFTER_COMMIT</code> by default; also <code>AFTER_ROLLBACK</code>, <code>AFTER_COMPLETION</code>, <code>BEFORE_COMMIT</code>), so you never email about an order that was rolled back.</li>
 <li>These events live in memory: they are lost if the app crashes. For cross-service or must-not-lose events, use a broker plus the outbox pattern. <strong>Spring Modulith</strong> adds an event publication registry that persists them.</li>
 </ul></div>
-</details><details class="qa" id="what-is-spring-cloud-stream">
+</details><details class="qa" id="what-is-spring-cloud-stream" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What is Spring Cloud Stream?</span><a class="anchor" href="#what-is-spring-cloud-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Cloud Stream is a framework for message-driven microservices that hides broker details behind <strong>binders</strong> (Kafka, RabbitMQ, Solace, Pulsar, Kinesis, Azure Event Hubs…). You write plain Java functions and bind them to destinations in configuration:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
@@ -247,7 +247,7 @@
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">createInvoice-out-0</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">destination</span><span class="kw">:</span><span class="at"> invoices.created </span><span class="kw">}</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">handlePaymentFailure-in-0</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">destination</span><span class="kw">:</span><span class="at"> payments.failed</span><span class="kw">,</span><span class="at"> </span><span class="fu">group</span><span class="kw">:</span><span class="at"> orders </span><span class="kw">}</span></span></code></pre></div>
 <p>Binding names follow <code>&lt;function&gt;-in-&lt;index&gt;</code> / <code>&lt;function&gt;-out-&lt;index&gt;</code>. To send messages from ordinary code, use <code>StreamBridge.send("orders.placed", event)</code>. Switching from Kafka to Solace or RabbitMQ is mostly a dependency and configuration change.</p></div>
-</details><details class="qa" id="how-do-you-handle-schema-changes-in-events">
+</details><details class="qa" id="how-do-you-handle-schema-changes-in-events" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you handle schema changes in events?</span><a class="anchor" href="#how-do-you-handle-schema-changes-in-events" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Events are a contract, and consumers may be deployed later than producers:</p>
 <ul>
@@ -256,7 +256,7 @@
 <li>For breaking changes, publish a new event type or version (<code>OrderPlaced.v2</code>) and run both until all consumers move.</li>
 <li>Consumers should ignore unknown fields (<code>spring.jackson.deserialization.fail-on-unknown-properties=false</code>, which is already the default in Spring Boot).</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-trace-a-request-across-services-that-communicate-through-ev">
+</details><details class="qa" id="how-do-you-trace-a-request-across-services-that-communicate-through-ev" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you trace a request across services that communicate through events?</span><a class="anchor" href="#how-do-you-trace-a-request-across-services-that-communicate-through-ev" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Propagate a <strong>correlation ID / trace context</strong> in message headers. Micrometer Tracing (with OpenTelemetry or Brave) does this automatically for <code>KafkaTemplate</code>, <code>RabbitTemplate</code> and listeners when observation is enabled (e.g. <code>spring.kafka.template.observation-enabled=true</code> and <code>spring.kafka.listener.observation-enabled=true</code>).</li>

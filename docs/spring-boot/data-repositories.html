@@ -84,10 +84,10 @@
   <div><h1>Spring Data Repositories</h1><p class="muted">12 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-the-spring-data-repository-hierarchy">
+<div class="qas" id="qas"><details class="qa" id="what-is-the-spring-data-repository-hierarchy" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the Spring Data repository hierarchy?</span><a class="anchor" href="#what-is-the-spring-data-repository-hierarchy" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -121,7 +121,7 @@
 </table>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>Spring Data generates the implementation at runtime as a proxy, so you write only the interface. In Spring Boot no <code>@Repository</code> annotation or <code>@EnableJpaRepositories</code> is needed; the starter auto-configures them.</p></div>
-</details><details class="qa" id="how-do-derived-query-methods-work">
+</details><details class="qa" id="how-do-derived-query-methods-work" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do derived query methods work?</span><a class="anchor" href="#how-do-derived-query-methods-work" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Data parses the method name and builds the query for you:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;</span> <span class="op">{</span></span>
@@ -134,7 +134,7 @@
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">findByCustomerNameContainingIgnoreCase</span><span class="op">(</span><span class="bu">String</span> part<span class="op">);</span>   <span class="co">// nested property</span></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Keywords include <code>And</code>, <code>Or</code>, <code>Between</code>, <code>LessThan</code>, <code>Like</code>, <code>Containing</code>, <code>In</code>, <code>IsNull</code>, <code>OrderBy</code>, <code>First</code>/<code>Top</code>, <code>Distinct</code>. Invalid names fail at startup. For anything complex, switch to <code>@Query</code>.</p></div>
-</details><details class="qa" id="how-do-you-write-custom-queries-with-query">
+</details><details class="qa" id="how-do-you-write-custom-queries-with-query" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do you write custom queries with @Query?</span><a class="anchor" href="#how-do-you-write-custom-queries-with-query" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;</span> <span class="op">{</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -153,7 +153,7 @@
 <li>JPQL works on <strong>entities and fields</strong>; native SQL works on <strong>tables and columns</strong>.</li>
 <li>Update and delete queries need <code>@Modifying</code> and a transaction. Add <code>@Modifying(clearAutomatically = true)</code> so the persistence context doesn't hold stale entities afterwards.</li>
 </ul></div>
-</details><details class="qa" id="how-do-pagination-and-sorting-work-what-is-the-difference-between-page">
+</details><details class="qa" id="how-do-pagination-and-sorting-work-what-is-the-difference-between-page" open>
   <summary><span class="qnum">Q4</span><span class="qtext">How do pagination and sorting work? What is the difference between Page and Slice?</span><a class="anchor" href="#how-do-pagination-and-sorting-work-what-is-the-difference-between-page" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Page<span class="op">&lt;</span>Order<span class="op">&gt;</span> page <span class="op">=</span> repository<span class="op">.</span><span class="fu">findByStatus</span><span class="op">(</span>OrderStatus<span class="op">.</span><span class="fu">NEW</span><span class="op">,</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        PageRequest<span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">20</span><span class="op">,</span> Sort<span class="op">.</span><span class="fu">by</span><span class="op">(</span><span class="st">&quot;createdAt&quot;</span><span class="op">).</span><span class="fu">descending</span><span class="op">()));</span></span>
@@ -167,7 +167,7 @@
 <li><strong><code>Slice</code></strong> only knows whether there is a next page (it fetches size + 1 rows). It is cheaper for infinite scrolling on large tables.</li>
 </ul>
 <p>For very large tables, keyset pagination ("give me 20 orders after id X", or Spring Data's <code>ScrollPosition</code>/<code>Window</code> API) is faster than deep offset pages.</p></div>
-</details><details class="qa" id="what-are-projections-in-spring-data">
+</details><details class="qa" id="what-are-projections-in-spring-data" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What are projections in Spring Data?</span><a class="anchor" href="#what-are-projections-in-spring-data" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Projections fetch only the fields you need instead of whole entities:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Interface projection</span></span>
@@ -187,7 +187,7 @@
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>OrderView<span class="op">&gt;</span> <span class="fu">findViews</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;status&quot;</span><span class="op">)</span> OrderStatus status<span class="op">);</span></span>
 <span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Projections are read-only and reduce memory use and network traffic.</p></div>
-</details><details class="qa" id="what-is-the-n-1-select-problem-and-how-do-you-fix-it">
+</details><details class="qa" id="what-is-the-n-1-select-problem-and-how-do-you-fix-it" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is the N+1 select problem and how do you fix it?</span><a class="anchor" href="#what-is-the-n-1-select-problem-and-how-do-you-fix-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Loading 100 orders and then touching <code>order.getLines()</code> on each runs <strong>1</strong> query for the orders plus <strong>100</strong> queries for the lines (with lazy loading). Fixes:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 1. Fetch join</span></span>
@@ -202,7 +202,7 @@
 <li>Use a DTO projection when you only need a few fields.</li>
 </ol>
 <p>Detect it by enabling SQL logging (<code>spring.jpa.show-sql=true</code> or <code>logging.level.org.hibernate.SQL=debug</code>) in development.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-save-and-saveandflush-how-does-save-dec">
+</details><details class="qa" id="what-is-the-difference-between-save-and-saveandflush-how-does-save-dec" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What is the difference between save() and saveAndFlush()? How does save() decide between insert and update?</span><a class="anchor" href="#what-is-the-difference-between-save-and-saveandflush-how-does-save-dec" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><code>save()</code> puts the change in the persistence context; SQL is sent at flush time (usually when the transaction commits).</li>
@@ -210,11 +210,11 @@
 </ul>
 <p><code>save()</code> calls <code>persist()</code> for <strong>new</strong> entities and <code>merge()</code> for existing ones. An entity is "new" if its <code>@Id</code> is null (or its <code>@Version</code> is null). With manually assigned IDs, Spring can't tell, and <code>merge()</code> first runs a <code>SELECT</code>. Implement <code>Persistable&lt;ID&gt;</code> with an <code>isNew()</code> method to avoid that.</p>
 <p>Inside a transaction, you don't even need to call <code>save()</code> for a managed entity: changing its fields is detected by <strong>dirty checking</strong> and written on commit.</p></div>
-</details><details class="qa" id="what-is-spring-jpa-open-in-view-and-should-you-disable-it">
+</details><details class="qa" id="what-is-spring-jpa-open-in-view-and-should-you-disable-it" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What is spring.jpa.open-in-view and should you disable it?</span><a class="anchor" href="#what-is-spring-jpa-open-in-view-and-should-you-disable-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Open Session In View keeps the Hibernate session open until the HTTP response is written, so lazy associations can load in controllers or during JSON serialization. Spring Boot enables it by default and logs a warning.</p>
 <p>Downsides: database connections are held for the whole request, and hidden lazy queries run outside your service layer (often causing N+1 problems). Most teams set <code>spring.jpa.open-in-view=false</code> and load what they need explicitly in <code>@Transactional</code> service methods (fetch joins, entity graphs, DTOs).</p></div>
-</details><details class="qa" id="how-does-optimistic-locking-work-how-is-it-different-from-pessimistic">
+</details><details class="qa" id="how-does-optimistic-locking-work-how-is-it-different-from-pessimistic" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How does optimistic locking work? How is it different from pessimistic locking?</span><a class="anchor" href="#how-does-optimistic-locking-work-how-is-it-different-from-pessimistic" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><strong>Optimistic locking</strong> assumes conflicts are rare. Add a version column:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Entity</span></span>
@@ -229,7 +229,7 @@
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select p from Product p where p.id = :id&quot;</span><span class="op">)</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Optional<span class="op">&lt;</span>Product<span class="op">&gt;</span> <span class="fu">findForUpdate</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;id&quot;</span><span class="op">)</span> <span class="bu">Long</span> id<span class="op">);</span></span></code></pre></div>
 <p>Use optimistic locking for most web apps (no locks held, scales well). Use pessimistic locking when conflicts are frequent and retries would be expensive, such as decrementing a hot stock counter, but keep those transactions short.</p></div>
-</details><details class="qa" id="how-do-you-enable-auditing-created-modified-dates-and-users">
+</details><details class="qa" id="how-do-you-enable-auditing-created-modified-dates-and-users" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you enable auditing (created/modified dates and users)?</span><a class="anchor" href="#how-do-you-enable-auditing-created-modified-dates-and-users" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableJpaAuditing</span></span>
@@ -249,7 +249,7 @@
 <span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CreatedBy</span>        <span class="bu">String</span> createdBy<span class="op">;</span></span>
 <span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">@LastModifiedBy</span>   <span class="bu">String</span> updatedBy<span class="op">;</span></span>
 <span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="how-do-you-add-a-custom-method-implementation-to-a-spring-data-reposit">
+</details><details class="qa" id="how-do-you-add-a-custom-method-implementation-to-a-spring-data-reposit" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How do you add a custom method implementation to a Spring Data repository?</span><a class="anchor" href="#how-do-you-add-a-custom-method-implementation-to-a-spring-data-reposit" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Create a fragment interface and an implementation class named with the <code>Impl</code> suffix, then extend both:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderSearch <span class="op">{</span></span>
@@ -267,7 +267,7 @@
 <span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;,</span> OrderSearch <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>For dynamic filters you can also extend <code>JpaSpecificationExecutor&lt;Order&gt;</code> and combine <code>Specification</code>s, or use Querydsl.</p></div>
-</details><details class="qa" id="how-should-you-manage-database-schema-changes-in-spring-boot">
+</details><details class="qa" id="how-should-you-manage-database-schema-changes-in-spring-boot" open>
   <summary><span class="qnum">Q12</span><span class="qtext">How should you manage database schema changes in Spring Boot?</span><a class="anchor" href="#how-should-you-manage-database-schema-changes-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use a migration tool, not <code>spring.jpa.hibernate.ddl-auto=update</code>, in real environments:</p>
 <ul>

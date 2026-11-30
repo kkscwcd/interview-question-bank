@@ -84,21 +84,21 @@
   <div><h1>Java Basics</h1><p class="muted">114 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="explain-the-usage-of-java-packages">
+<div class="qas" id="qas"><details class="qa" id="explain-the-usage-of-java-packages" open>
   <summary><span class="qnum">Q1</span><span class="qtext">Explain the usage of Java packages.</span><a class="anchor" href="#explain-the-usage-of-java-packages" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This is a way to organize files when a project consists of multiple modules. It also helps resolve naming conflicts when different packages have classes with the same names. Packages access level also allows you to protect data from being used by the non-authorized classes.</p>
 <p><strong>Another way to put it:</strong></p>
 <p>Packages are a way to organize files in java when a project consists of more than one module. It helps in resolving name conflicts when different modules have classes with the same names.</p></div>
-</details><details class="qa" id="what-comes-to-mind-when-you-hear-about-a-young-generation-in-java">
+</details><details class="qa" id="what-comes-to-mind-when-you-hear-about-a-young-generation-in-java" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What comes to mind when you hear about a young generation in Java?</span><a class="anchor" href="#what-comes-to-mind-when-you-hear-about-a-young-generation-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Garbage collection.</p></div>
-</details><details class="qa" id="what-comes-to-mind-when-someone-mentions-a-shallow-copy-in-java">
+</details><details class="qa" id="what-comes-to-mind-when-someone-mentions-a-shallow-copy-in-java" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What comes to mind when someone mentions a shallow copy in Java?</span><a class="anchor" href="#what-comes-to-mind-when-someone-mentions-a-shallow-copy-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Object cloning.</p></div>
-</details><details class="qa" id="what-are-the-static-fields-static-methods">
+</details><details class="qa" id="what-are-the-static-fields-static-methods" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What are the static fields &amp; static Methods?</span><a class="anchor" href="#what-are-the-static-fields-static-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If a field or method defined as a static, there is only one copy for entire class, rather than one copy for each instance of class. static method cannot accecss non-static field or call non-static method</p>
 <p>Example Java Code</p>
@@ -107,12 +107,12 @@
 <p>Java-class-object.field-or-method-name</p>
 <p>or using the class name instead of the name of the class object:</p>
 <p>Java- class-name.field-or-method-name</p></div>
-</details><details class="qa" id="what-are-the-final-fields-final-methods">
+</details><details class="qa" id="what-are-the-final-fields-final-methods" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What are the Final fields &amp; Final Methods?</span><a class="anchor" href="#what-are-the-final-fields-final-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Fields and methods can also be declared final. A final method cannot be overridden in a subclass. A final field is like a constant: once it has been given a value, it cannot be assigned to again.</p>
 <p>Java Code</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">static</span> <span class="dt">final</span> <span class="dt">int</span> MAXATTEMPTS <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span></code></pre></div></div>
-</details><details class="qa" id="describe-the-wrapper-classes-in-java">
+</details><details class="qa" id="describe-the-wrapper-classes-in-java" open>
   <summary><span class="qnum">Q6</span><span class="qtext">Describe the wrapper classes in Java?</span><a class="anchor" href="#describe-the-wrapper-classes-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Wrapper class is wrapper around a primitive data type. An instance of a wrapper class contains, or wraps, a primitive value of the corresponding type.</p>
 <p>Following table lists the primitive types and the corresponding wrapper classes:</p>
@@ -226,171 +226,171 @@
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">tr</span>&gt;</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">tbody</span>&gt;</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">table</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="how-are-observer-and-observable-used">
+</details><details class="qa" id="how-are-observer-and-observable-used" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How are Observer and Observable used?</span><a class="anchor" href="#how-are-observer-and-observable-used" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Objects that subclass the Observable class maintain a list of observers. When an Observable object is updated it invokes the update() method of each of its observers to notify the observers that it has changed state. The Observer interface is implemented by objects that observe Observable objects.</p></div>
-</details><details class="qa" id="what-s-new-with-the-stop-suspend-and-resume-methods-in-jdk-1-2">
+</details><details class="qa" id="what-s-new-with-the-stop-suspend-and-resume-methods-in-jdk-1-2" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What&#x27;s new with the stop(), suspend() and resume() methods in JDK 1.2?</span><a class="anchor" href="#what-s-new-with-the-stop-suspend-and-resume-methods-in-jdk-1-2" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The stop(), suspend() and resume() methods have been deprecated in JDK 1.2.</p></div>
-</details><details class="qa" id="is-null-a-keyword">
+</details><details class="qa" id="is-null-a-keyword" open>
   <summary><span class="qnum">Q9</span><span class="qtext">Is null a keyword?</span><a class="anchor" href="#is-null-a-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The null value is not a keyword.</p>
 <p>.</p></div>
-</details><details class="qa" id="which-characters-may-be-used-as-the-second-character-of-an-identifier">
+</details><details class="qa" id="which-characters-may-be-used-as-the-second-character-of-an-identifier" open>
   <summary><span class="qnum">Q10</span><span class="qtext">Which characters may be used as the second character of an identifier, but not as the first character of an identifier?</span><a class="anchor" href="#which-characters-may-be-used-as-the-second-character-of-an-identifier" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The digits 0 through 9 may not be used as the first character of an identifier but they may be used after the first character of an identifier.</p></div>
-</details><details class="qa" id="how-does-java-handle-integer-overflows-and-underflows">
+</details><details class="qa" id="how-does-java-handle-integer-overflows-and-underflows" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How does Java handle integer overflows and underflows?</span><a class="anchor" href="#how-does-java-handle-integer-overflows-and-underflows" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It uses those low order bytes of the result that can fit into the size of the type allowed by the operation.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-the-and-operators">
+</details><details class="qa" id="what-is-the-difference-between-the-and-operators" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What is the difference between the &gt;&gt; and &gt;&gt;&gt; operators?</span><a class="anchor" href="#what-is-the-difference-between-the-and-operators" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The &gt;&gt; operator carries the sign bit when shifting right. The &gt;&gt;&gt; zero-fills bits that have been shifted out.</p></div>
-</details><details class="qa" id="how-many-bits-are-used-to-represent-unicode-ascii-utf-16-and-utf-8-cha">
+</details><details class="qa" id="how-many-bits-are-used-to-represent-unicode-ascii-utf-16-and-utf-8-cha" open>
   <summary><span class="qnum">Q13</span><span class="qtext">How many bits are used to represent Unicode, ASCII, UTF-16, and UTF-8 characters?</span><a class="anchor" href="#how-many-bits-are-used-to-represent-unicode-ascii-utf-16-and-utf-8-cha" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Unicode requires 16 bits and ASCII require 7 bits. Although the ASCII character set uses only 7 bits, it is usually represented as 8 bits. UTF-8 represents characters using 8, 16, and 18 bit patterns. UTF-16 uses 16-bit and larger bit patterns.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-yielding-and-sleeping">
+</details><details class="qa" id="what-is-the-difference-between-yielding-and-sleeping" open>
   <summary><span class="qnum">Q14</span><span class="qtext">What is the difference between yielding and sleeping?</span><a class="anchor" href="#what-is-the-difference-between-yielding-and-sleeping" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When a task invokes its yield() method, it returns to the ready state. When a task invokes its sleep() method, it returns to the waiting state.</p></div>
-</details><details class="qa" id="is-sizeof-a-keyword">
+</details><details class="qa" id="is-sizeof-a-keyword" open>
   <summary><span class="qnum">Q15</span><span class="qtext">Is sizeof a keyword?</span><a class="anchor" href="#is-sizeof-a-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The sizeof operator is not a keyword.</p></div>
-</details><details class="qa" id="what-are-wrapped-classes">
+</details><details class="qa" id="what-are-wrapped-classes" open>
   <summary><span class="qnum">Q16</span><span class="qtext">What are wrapped classes?</span><a class="anchor" href="#what-are-wrapped-classes" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Wrapped classes are classes that allow primitive types to be accessed as objects.</p></div>
-</details><details class="qa" id="what-restrictions-are-placed-on-the-location-of-a-package-statement-wi">
+</details><details class="qa" id="what-restrictions-are-placed-on-the-location-of-a-package-statement-wi" open>
   <summary><span class="qnum">Q17</span><span class="qtext">What restrictions are placed on the location of a package statement within a source code file?</span><a class="anchor" href="#what-restrictions-are-placed-on-the-location-of-a-package-statement-wi" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A package statement must appear as the first line in a source code file (excluding blank lines and comments).</p></div>
-</details><details class="qa" id="what-is-the-difference-between-preemptive-scheduling-and-time-slicing">
+</details><details class="qa" id="what-is-the-difference-between-preemptive-scheduling-and-time-slicing" open>
   <summary><span class="qnum">Q18</span><span class="qtext">What is the difference between preemptive scheduling and time slicing?</span><a class="anchor" href="#what-is-the-difference-between-preemptive-scheduling-and-time-slicing" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Under preemptive scheduling, the highest priority task executes until it enters the waiting or dead states or a higher priority task comes into existence. Under time slicing, a task executes for a predefined slice of time and then reenters the pool of ready tasks. The scheduler then determines which task should execute next, based on priority and other factors.</p></div>
-</details><details class="qa" id="what-is-a-native-method">
+</details><details class="qa" id="what-is-a-native-method" open>
   <summary><span class="qnum">Q19</span><span class="qtext">What is a native method?</span><a class="anchor" href="#what-is-a-native-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A native method is a method that is implemented in a language other than Java.</p></div>
-</details><details class="qa" id="can-a-for-statement-loop-indefinitely">
+</details><details class="qa" id="can-a-for-statement-loop-indefinitely" open>
   <summary><span class="qnum">Q20</span><span class="qtext">Can a for statement loop indefinitely?</span><a class="anchor" href="#can-a-for-statement-loop-indefinitely" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb24"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>Yes<span class="op">,</span> a <span class="cf">for</span> statement can loop indefinitely<span class="op">.</span> <span class="fu">For</span> example<span class="op">,</span> consider the following<span class="op">:</span> <span class="cf">for</span><span class="op">(;;)</span> <span class="op">;</span></span></code></pre></div></div>
-</details><details class="qa" id="what-are-order-of-precedence-and-associativity-and-how-are-they-used">
+</details><details class="qa" id="what-are-order-of-precedence-and-associativity-and-how-are-they-used" open>
   <summary><span class="qnum">Q21</span><span class="qtext">What are order of precedence and associativity, and how are they used?</span><a class="anchor" href="#what-are-order-of-precedence-and-associativity-and-how-are-they-used" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Order of precedence determines the order in which operators are evaluated in expressions. Associatity determines whether an expression is evaluated left-to-right or right-to-left</p></div>
-</details><details class="qa" id="what-is-a-task-s-priority-and-how-is-it-used-in-scheduling">
+</details><details class="qa" id="what-is-a-task-s-priority-and-how-is-it-used-in-scheduling" open>
   <summary><span class="qnum">Q22</span><span class="qtext">What is a task&#x27;s priority and how is it used in scheduling?</span><a class="anchor" href="#what-is-a-task-s-priority-and-how-is-it-used-in-scheduling" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A task's priority is an integer value that identifies the relative order in which it should be executed with respect to other tasks. The scheduler attempts to schedule higher priority tasks before lower priority tasks.</p></div>
-</details><details class="qa" id="what-is-the-range-of-the-short-type">
+</details><details class="qa" id="what-is-the-range-of-the-short-type" open>
   <summary><span class="qnum">Q23</span><span class="qtext">What is the range of the short type?</span><a class="anchor" href="#what-is-the-range-of-the-short-type" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The range of the short type is -(2^15) to 2^15 - 1.</p></div>
-</details><details class="qa" id="what-is-the-range-of-the-char-type">
+</details><details class="qa" id="what-is-the-range-of-the-char-type" open>
   <summary><span class="qnum">Q24</span><span class="qtext">What is the range of the char type?</span><a class="anchor" href="#what-is-the-range-of-the-char-type" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The range of the char type is 0 to 2^16 - 1.</p></div>
-</details><details class="qa" id="what-is-the-purpose-of-finalization">
+</details><details class="qa" id="what-is-the-purpose-of-finalization" open>
   <summary><span class="qnum">Q25</span><span class="qtext">What is the purpose of finalization?</span><a class="anchor" href="#what-is-the-purpose-of-finalization" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The purpose of finalization is to give an unreachable object the opportunity to perform any cleanup processing before the object is garbage collected.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-the-boolean-operator-and-the-operator">
+</details><details class="qa" id="what-is-the-difference-between-the-boolean-operator-and-the-operator" open>
   <summary><span class="qnum">Q26</span><span class="qtext">What is the difference between the Boolean &amp; operator and the &amp;&amp; operator?</span><a class="anchor" href="#what-is-the-difference-between-the-boolean-operator-and-the-operator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If an expression involving the Boolean &amp; operator is evaluated, both operands are evaluated. Then the &amp; operator is applied to the operand. When an expression involving the &amp;&amp; operator is evaluated, the first operand is evaluated. If the first operand returns a value of true then the second operand is evaluated. The &amp;&amp; operator is then applied to the first and second operands. If the first operand evaluates to false, the evaluation of the second operand is skipped.</p></div>
-</details><details class="qa" id="what-is-the-argument-type-of-a-program-s-main-method">
+</details><details class="qa" id="what-is-the-argument-type-of-a-program-s-main-method" open>
   <summary><span class="qnum">Q27</span><span class="qtext">What is the argument type of a program&#x27;s main() method?</span><a class="anchor" href="#what-is-the-argument-type-of-a-program-s-main-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A program's main() method takes an argument of the String[] type.</p></div>
-</details><details class="qa" id="which-java-operator-is-right-associative">
+</details><details class="qa" id="which-java-operator-is-right-associative" open>
   <summary><span class="qnum">Q28</span><span class="qtext">Which Java operator is right associative?</span><a class="anchor" href="#which-java-operator-is-right-associative" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The = operator is right associative.</p></div>
-</details><details class="qa" id="can-a-double-value-be-cast-to-a-byte">
+</details><details class="qa" id="can-a-double-value-be-cast-to-a-byte" open>
   <summary><span class="qnum">Q29</span><span class="qtext">Can a double value be cast to a byte?</span><a class="anchor" href="#can-a-double-value-be-cast-to-a-byte" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes, a double value can be cast to a byte.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-a-break-statement-and-a-continue-statem">
+</details><details class="qa" id="what-is-the-difference-between-a-break-statement-and-a-continue-statem" open>
   <summary><span class="qnum">Q30</span><span class="qtext">What is the difference between a break statement and a continue statement?</span><a class="anchor" href="#what-is-the-difference-between-a-break-statement-and-a-continue-statem" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A break statement results in the termination of the statement to which it applies (switch, for, do, or while). A continue statement is used to end the current loop iteration and return control to the loop statement.</p>
 <p><strong>Another way to put it:</strong></p>
 <p>When continue statement is applied it prematurely completes the iteration of a loop.<br />
 When break statement is applied it causes the entire loop to be abandoned.</p></div>
-</details><details class="qa" id="how-are-commas-used-in-the-initialization-and-iteration-parts-of-a-for">
+</details><details class="qa" id="how-are-commas-used-in-the-initialization-and-iteration-parts-of-a-for" open>
   <summary><span class="qnum">Q31</span><span class="qtext">How are commas used in the initialization and iteration parts of a for statement?</span><a class="anchor" href="#how-are-commas-used-in-the-initialization-and-iteration-parts-of-a-for" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Commas are used to separate multiple statements within the initialization and iteration parts of a for statement.</p></div>
-</details><details class="qa" id="how-are-java-source-code-files-named">
+</details><details class="qa" id="how-are-java-source-code-files-named" open>
   <summary><span class="qnum">Q32</span><span class="qtext">How are Java source code files named?</span><a class="anchor" href="#how-are-java-source-code-files-named" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A Java source code file takes the name of a public class or interface that is defined within the file. A source code file may contain at most one public class or interface. If a public class or interface is defined within a source code file, then the source code file must take the name of the public class or interface. If no public class or interface is defined</p>
 <p>within a source code file, then the file must take on a name that is different than its classes and interfaces. Source code files use the .java extension.</p></div>
-</details><details class="qa" id="if-a-variable-is-declared-as-private-where-may-the-variable-be-accesse">
+</details><details class="qa" id="if-a-variable-is-declared-as-private-where-may-the-variable-be-accesse" open>
   <summary><span class="qnum">Q33</span><span class="qtext">If a variable is declared as private, where may the variable be accessed?</span><a class="anchor" href="#if-a-variable-is-declared-as-private-where-may-the-variable-be-accesse" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A private variable may only be accessed within the class in which it is declared.</p></div>
-</details><details class="qa" id="what-is-the-operator">
+</details><details class="qa" id="what-is-the-operator" open>
   <summary><span class="qnum">Q34</span><span class="qtext">What is the % operator?</span><a class="anchor" href="#what-is-the-operator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It is referred to as the modulo or remainder operator. It returns the remainder of dividing the first operand by the second operand.</p></div>
-</details><details class="qa" id="is-the-ternary-operator-written-x-y-z-or-x-y-z">
+</details><details class="qa" id="is-the-ternary-operator-written-x-y-z-or-x-y-z" open>
   <summary><span class="qnum">Q35</span><span class="qtext">Is the ternary operator written x : y? z or x? y : z?</span><a class="anchor" href="#is-the-ternary-operator-written-x-y-z-or-x-y-z" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It is written x ? y : z.</p></div>
-</details><details class="qa" id="how-is-rounding-performed-under-integer-division">
+</details><details class="qa" id="how-is-rounding-performed-under-integer-division" open>
   <summary><span class="qnum">Q36</span><span class="qtext">How is rounding performed under integer division?</span><a class="anchor" href="#how-is-rounding-performed-under-integer-division" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The fractional part of the result is truncated. This is known as rounding toward zero.</p></div>
-</details><details class="qa" id="for-which-statements-does-it-make-sense-to-use-a-label">
+</details><details class="qa" id="for-which-statements-does-it-make-sense-to-use-a-label" open>
   <summary><span class="qnum">Q37</span><span class="qtext">For which statements does it make sense to use a label?</span><a class="anchor" href="#for-which-statements-does-it-make-sense-to-use-a-label" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The only statements for which it makes sense to use a label are those statements that can enclose a break or continue statement.</p></div>
-</details><details class="qa" id="is-a-valid-java-operator">
+</details><details class="qa" id="is-a-valid-java-operator" open>
   <summary><span class="qnum">Q38</span><span class="qtext">Is &amp;&amp;= a valid Java operator?</span><a class="anchor" href="#is-a-valid-java-operator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No, it is not.</p></div>
-</details><details class="qa" id="name-the-eight-primitive-java-types">
+</details><details class="qa" id="name-the-eight-primitive-java-types" open>
   <summary><span class="qnum">Q39</span><span class="qtext">Name the eight primitive Java types.</span><a class="anchor" href="#name-the-eight-primitive-java-types" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The eight primitive types are byte, char, short, int, long, float, double, and boolean.</p></div>
-</details><details class="qa" id="is-abc-a-primitive-value">
+</details><details class="qa" id="is-abc-a-primitive-value" open>
   <summary><span class="qnum">Q40</span><span class="qtext">Is &quot;abc&quot; a primitive value?</span><a class="anchor" href="#is-abc-a-primitive-value" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The String literal "abc" is not a primitive value. It is a String object.</p></div>
-</details><details class="qa" id="what-restrictions-are-placed-on-the-values-of-each-case-of-a-switch-st">
+</details><details class="qa" id="what-restrictions-are-placed-on-the-values-of-each-case-of-a-switch-st" open>
   <summary><span class="qnum">Q41</span><span class="qtext">What restrictions are placed on the values of each case of a switch statement?</span><a class="anchor" href="#what-restrictions-are-placed-on-the-values-of-each-case-of-a-switch-st" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>During compilation, the values of each case of a switch statement must evaluate to a value that can be promoted to an int value.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-a-while-statement-and-a-dostatement">
+</details><details class="qa" id="what-is-the-difference-between-a-while-statement-and-a-dostatement" open>
   <summary><span class="qnum">Q42</span><span class="qtext">What is the difference between a while statement and a dostatement?</span><a class="anchor" href="#what-is-the-difference-between-a-while-statement-and-a-dostatement" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A while statement checks at the beginning of a loop to see whether the next loop iteration should occur. A do statement checks at the end of a loop to see whether the next iteration of a loop should occur. The do statement will always execute the body of a loop at least once.</p></div>
-</details><details class="qa" id="which-math-method-is-used-to-calculate-the-absolute-value-of-a-number">
+</details><details class="qa" id="which-math-method-is-used-to-calculate-the-absolute-value-of-a-number" open>
   <summary><span class="qnum">Q43</span><span class="qtext">Which Math method is used to calculate the absolute value of a number?</span><a class="anchor" href="#which-math-method-is-used-to-calculate-the-absolute-value-of-a-number" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The abs() method is used to calculate absolute values.</p></div>
-</details><details class="qa" id="if-a-method-is-declared-as-protected-where-may-the-method-be-accessed">
+</details><details class="qa" id="if-a-method-is-declared-as-protected-where-may-the-method-be-accessed" open>
   <summary><span class="qnum">Q44</span><span class="qtext">If a method is declared as protected, where may the method be accessed?</span><a class="anchor" href="#if-a-method-is-declared-as-protected-where-may-the-method-be-accessed" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A protected method may only be accessed by classes or interfaces of the same package or by subclasses of the class in which it is declared.</p></div>
-</details><details class="qa" id="which-non-unicode-letter-characters-may-be-used-as-the-first-character">
+</details><details class="qa" id="which-non-unicode-letter-characters-may-be-used-as-the-first-character" open>
   <summary><span class="qnum">Q45</span><span class="qtext">Which non-Unicode letter characters may be used as the first character of an identifier?</span><a class="anchor" href="#which-non-unicode-letter-characters-may-be-used-as-the-first-character" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The non-Unicode letter characters $ and _ may appear as the first character of an identifier</p></div>
-</details><details class="qa" id="what-is-casting">
+</details><details class="qa" id="what-is-casting" open>
   <summary><span class="qnum">Q46</span><span class="qtext">What is casting?</span><a class="anchor" href="#what-is-casting" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are two types of casting, casting between primitive numeric types and casting between object references. Casting between numeric types is used to convert larger values, such as double values, to smaller values, such as byte values. Casting between object references is used to refer to an object by a compatible class, interface, or array type reference.</p></div>
-</details><details class="qa" id="what-is-the-return-type-of-a-program-s-main-method">
+</details><details class="qa" id="what-is-the-return-type-of-a-program-s-main-method" open>
   <summary><span class="qnum">Q47</span><span class="qtext">What is the return type of a program&#x27;s main() method?</span><a class="anchor" href="#what-is-the-return-type-of-a-program-s-main-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A program's main() method has a void return type.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-a-field-variable-and-a-local-variable">
+</details><details class="qa" id="what-is-the-difference-between-a-field-variable-and-a-local-variable" open>
   <summary><span class="qnum">Q48</span><span class="qtext">What is the difference between a field variable and a local variable?</span><a class="anchor" href="#what-is-the-difference-between-a-field-variable-and-a-local-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A field variable is a variable that is declared as a member of a class. A local variable is a variable that is declared local to a method.</p></div>
-</details><details class="qa" id="what-are-the-legal-operands-of-the-instance-of-operator">
+</details><details class="qa" id="what-are-the-legal-operands-of-the-instance-of-operator" open>
   <summary><span class="qnum">Q49</span><span class="qtext">What are the legal operands of the instance of operator?</span><a class="anchor" href="#what-are-the-legal-operands-of-the-instance-of-operator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The left operand is an object reference or null value and the right operand is a class, interface, or array type.</p></div>
-</details><details class="qa" id="what-are-e-and-pi">
+</details><details class="qa" id="what-are-e-and-pi" open>
   <summary><span class="qnum">Q50</span><span class="qtext">What are E and PI?</span><a class="anchor" href="#what-are-e-and-pi" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>E is the base of the natural logarithm and PI is mathematical value pi.</p></div>
-</details><details class="qa" id="are-true-and-false-keywords">
+</details><details class="qa" id="are-true-and-false-keywords" open>
   <summary><span class="qnum">Q51</span><span class="qtext">Are true and false keywords?</span><a class="anchor" href="#are-true-and-false-keywords" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The values true and false are not keywords.</p></div>
-</details><details class="qa" id="what-is-a-void-return-type">
+</details><details class="qa" id="what-is-a-void-return-type" open>
   <summary><span class="qnum">Q52</span><span class="qtext">What is a void return type?</span><a class="anchor" href="#what-is-a-void-return-type" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A void return type indicates that a method does not return a value.</p></div>
-</details><details class="qa" id="what-is-your-platform-s-default-character-encoding">
+</details><details class="qa" id="what-is-your-platform-s-default-character-encoding" open>
   <summary><span class="qnum">Q53</span><span class="qtext">What is your platform&#x27;s default character encoding?</span><a class="anchor" href="#what-is-your-platform-s-default-character-encoding" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If you are running Java on English Windows platforms, it is probably Cp1252. If you are running Java on English Solaris platforms, it is most likely 8859_1..</p></div>
-</details><details class="qa" id="which-package-is-always-imported-by-default">
+</details><details class="qa" id="which-package-is-always-imported-by-default" open>
   <summary><span class="qnum">Q54</span><span class="qtext">Which package is always imported by default?</span><a class="anchor" href="#which-package-is-always-imported-by-default" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The java.lang package is always imported by default.</p></div>
-</details><details class="qa" id="what-is-a-compilation-unit">
+</details><details class="qa" id="what-is-a-compilation-unit" open>
   <summary><span class="qnum">Q55</span><span class="qtext">What is a compilation unit?</span><a class="anchor" href="#what-is-a-compilation-unit" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A compilation unit is a Java source code file.</p></div>
-</details><details class="qa" id="what-is-numeric-promotion">
+</details><details class="qa" id="what-is-numeric-promotion" open>
   <summary><span class="qnum">Q56</span><span class="qtext">What is numeric promotion?</span><a class="anchor" href="#what-is-numeric-promotion" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Numeric promotion is the conversion of a smaller numeric type to a larger numeric type, so that integer and floating-point operations may take place. In numerical promotion, byte, char, and short values are converted to int values. The int values are also converted to long values, if necessary. The long and float values are converted to double values, as required.</p></div>
-</details><details class="qa" id="to-what-value-is-a-variable-of-the-boolean-type-automatically-initiali">
+</details><details class="qa" id="to-what-value-is-a-variable-of-the-boolean-type-automatically-initiali" open>
   <summary><span class="qnum">Q57</span><span class="qtext">To what value is a variable of the boolean type automatically initialized?</span><a class="anchor" href="#to-what-value-is-a-variable-of-the-boolean-type-automatically-initiali" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The default value of the boolean type is false.</p></div>
-</details><details class="qa" id="what-is-the-purpose-of-a-statement-block">
+</details><details class="qa" id="what-is-the-purpose-of-a-statement-block" open>
   <summary><span class="qnum">Q58</span><span class="qtext">What is the purpose of a statement block?</span><a class="anchor" href="#what-is-the-purpose-of-a-statement-block" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A statement block is used to organize a sequence of statements as a single statement group.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-an-if-statement-and-a-switch-statement">
+</details><details class="qa" id="what-is-the-difference-between-an-if-statement-and-a-switch-statement" open>
   <summary><span class="qnum">Q59</span><span class="qtext">What is the difference between an if statement and a switch statement?</span><a class="anchor" href="#what-is-the-difference-between-an-if-statement-and-a-switch-statement" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If statement is used to select from two alternatives. It uses a boolean expression to decide which alternative should be executed. The expression in if must be a boolean value. The switch statement is used to select from multiple alternatives. The case values must be promoted to an to int value.</p></div>
-</details><details class="qa" id="why-do-we-need-public-static-void-main-string-args-method-in-java">
+</details><details class="qa" id="why-do-we-need-public-static-void-main-string-args-method-in-java" open>
   <summary><span class="qnum">Q60</span><span class="qtext">Why do we need public static void main(String args[]) method in Java</span><a class="anchor" href="#why-do-we-need-public-static-void-main-string-args-method-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>We need</p>
 <ul>
@@ -401,94 +401,94 @@ When break statement is applied it causes the entire loop to be abandoned.</p></
 </ul>
 <p>If the main() was not static, you would require an instance of the class in order to execute the method.<br />
 If this is the case, what would create the instance of the class? What if your class did not have a public constructor?</p></div>
-</details><details class="qa" id="what-is-the-difference-between-parameters-and-arguments">
+</details><details class="qa" id="what-is-the-difference-between-parameters-and-arguments" open>
   <summary><span class="qnum">Q61</span><span class="qtext">What is the difference between parameters and arguments</span><a class="anchor" href="#what-is-the-difference-between-parameters-and-arguments" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>While defining method, variables passed in the method are called parameters. While using those methods, values passed to those variables are called arguments.</p></div>
-</details><details class="qa" id="what-is-reflection-in-java">
+</details><details class="qa" id="what-is-reflection-in-java" open>
   <summary><span class="qnum">Q62</span><span class="qtext">What is reflection in java</span><a class="anchor" href="#what-is-reflection-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Reflection allows Java code to discover information about the fields, methods and constructors of loaded classes and to dynamically invoke them</p></div>
-</details><details class="qa" id="what-are-parsers">
+</details><details class="qa" id="what-are-parsers" open>
   <summary><span class="qnum">Q63</span><span class="qtext">What are parsers</span><a class="anchor" href="#what-are-parsers" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Parsers are used for processing XML documents. There are 2 types of parsers DOM parser and SAX Parser</p></div>
-</details><details class="qa" id="difference-between-sax-and-dom-parser">
+</details><details class="qa" id="difference-between-sax-and-dom-parser" open>
   <summary><span class="qnum">Q64</span><span class="qtext">Difference between SAX and DOM parser</span><a class="anchor" href="#difference-between-sax-and-dom-parser" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>DOM parsers are Object based and SAX parsers are event based<br />
 DOM parsers creates Tree in the memory whereas SAX parser does not and hence it is faster than DOM<br />
 DOM parser are useful when we have to modify the XML, with SAX parser you cannot modify the xml, it is read only</p></div>
-</details><details class="qa" id="what-are-virtual-function">
+</details><details class="qa" id="what-are-virtual-function" open>
   <summary><span class="qnum">Q65</span><span class="qtext">What are virtual function</span><a class="anchor" href="#what-are-virtual-function" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In OOP when a derived class inherits from a base class, an object of the derived class may be referred to (or cast) as either being the base class type or the derived class type. If there are base class functions overridden by the derived class, a problem then arises when a derived object has been cast as the base class type. When a derived object is referred to as being of the base's type, the desired function call behavior is ambiguous.</p>
 <p>The distinction between virtual and not virtual is provided to solve this issue. If the function in question is designated "virtual" then the derived class's function would be called (if it exists). If it is not virtual, the base class's function would be called.</p></div>
-</details><details class="qa" id="does-java-support-virtual-functions">
+</details><details class="qa" id="does-java-support-virtual-functions" open>
   <summary><span class="qnum">Q66</span><span class="qtext">Does java support virtual functions</span><a class="anchor" href="#does-java-support-virtual-functions" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No java does not support virtual functions direclty like in C++, but it supports using Abstract class and interfaces</p></div>
-</details><details class="qa" id="what-is-instanceof-operator-used-for">
+</details><details class="qa" id="what-is-instanceof-operator-used-for" open>
   <summary><span class="qnum">Q67</span><span class="qtext">What is *instanceOf* operator used for</span><a class="anchor" href="#what-is-instanceof-operator-used-for" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It is used to if an object can be cast into a specific type without throwing Class cast exception</p></div>
-</details><details class="qa" id="what-is-the-difference-between-authentication-and-authorization">
+</details><details class="qa" id="what-is-the-difference-between-authentication-and-authorization" open>
   <summary><span class="qnum">Q68</span><span class="qtext">What is the difference between Authentication and Authorization</span><a class="anchor" href="#what-is-the-difference-between-authentication-and-authorization" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Authentication is a process for verifying that an individual is who they say they are. Authorization is an additional level of security, and it means that a particular user (usually authenticated), may have access to a particular resource say record, file, directory or script.</p>
 <h3 id="language-fundamentals">Language Fundamentals</h3></div>
-</details><details class="qa" id="what-types-of-values-does-boolean-variables-take-it-only-takes-values">
+</details><details class="qa" id="what-types-of-values-does-boolean-variables-take-it-only-takes-values" open>
   <summary><span class="qnum">Q69</span><span class="qtext">What types of values does boolean variables take It only takes values true and false. Which primitive datatypes are signed.</span><a class="anchor" href="#what-types-of-values-does-boolean-variables-take-it-only-takes-values" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>All except char and Boolean</p></div>
-</details><details class="qa" id="is-char-type-signed-or-unsigned">
+</details><details class="qa" id="is-char-type-signed-or-unsigned" open>
   <summary><span class="qnum">Q70</span><span class="qtext">Is char type signed or unsigned</span><a class="anchor" href="#is-char-type-signed-or-unsigned" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>char type is integral but unsigned. It range is 0 to 2^7-1</p></div>
-</details><details class="qa" id="what-forms-an-integral-literal-can-be">
+</details><details class="qa" id="what-forms-an-integral-literal-can-be" open>
   <summary><span class="qnum">Q71</span><span class="qtext">What forms an integral literal can be</span><a class="anchor" href="#what-forms-an-integral-literal-can-be" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>decimal, octal and hexadecimal, hence example it can be 28, 034 and 0x1c respectively</p></div>
-</details><details class="qa" id="what-is-the-default-value-of-boolean">
+</details><details class="qa" id="what-is-the-default-value-of-boolean" open>
   <summary><span class="qnum">Q72</span><span class="qtext">What is the default value of Boolean</span><a class="anchor" href="#what-is-the-default-value-of-boolean" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>False</p></div>
-</details><details class="qa" id="why-is-the-main-method-static">
+</details><details class="qa" id="why-is-the-main-method-static" open>
   <summary><span class="qnum">Q73</span><span class="qtext">Why is the main method static</span><a class="anchor" href="#why-is-the-main-method-static" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>So that it can be invoked without creating an instance of that class</p></div>
-</details><details class="qa" id="when-are-automatic-variable-initialized">
+</details><details class="qa" id="when-are-automatic-variable-initialized" open>
   <summary><span class="qnum">Q74</span><span class="qtext">When are automatic variable initialized</span><a class="anchor" href="#when-are-automatic-variable-initialized" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Automatic variable have to be initialized explicitly</p></div>
-</details><details class="qa" id="how-is-an-argument-passed-in-java-by-copy-or-by-reference">
+</details><details class="qa" id="how-is-an-argument-passed-in-java-by-copy-or-by-reference" open>
   <summary><span class="qnum">Q75</span><span class="qtext">How is an argument passed in java, by copy or by reference</span><a class="anchor" href="#how-is-an-argument-passed-in-java-by-copy-or-by-reference" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If the variable is primitive datatype then it is passed by copy.<br />
 If the variable is an object then it is passed by reference</p></div>
-</details><details class="qa" id="what-are-different-types-of-operators-in-java">
+</details><details class="qa" id="what-are-different-types-of-operators-in-java" open>
   <summary><span class="qnum">Q76</span><span class="qtext">What are different types of operators in java</span><a class="anchor" href="#what-are-different-types-of-operators-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Uniary ++, --, +, -, |, ~, ()<br />
 Arithmetic *, /, %,+, -<br />
 Shift &lt;&lt;, &gt;&gt;, &gt;&gt;&gt;<br />
 Comparison =, instanceof, = =,!=Bitwise &amp;, ^, |Short Circuit &amp;&amp;, ||Ternary ?:Assignment =</p></div>
-</details><details class="qa" id="how-does-bitwise-operator-work">
+</details><details class="qa" id="how-does-bitwise-operator-work" open>
   <summary><span class="qnum">Q77</span><span class="qtext">How does bitwise (~) operator work</span><a class="anchor" href="#how-does-bitwise-operator-work" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It converts all the 1 bits in a binary value to 0s and all the 0 bits to 1s, e.g 11110000 coverts to 00001111</p></div>
-</details><details class="qa" id="what-is-a-modulo-operator">
+</details><details class="qa" id="what-is-a-modulo-operator" open>
   <summary><span class="qnum">Q78</span><span class="qtext">What is a modulo operator %</span><a class="anchor" href="#what-is-a-modulo-operator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This operator gives the value which is related to the remainder of a divisione.g x=7%4 gives remainder 3 as an answer</p></div>
-</details><details class="qa" id="can-shift-operators-be-applied-to-float-types">
+</details><details class="qa" id="can-shift-operators-be-applied-to-float-types" open>
   <summary><span class="qnum">Q79</span><span class="qtext">Can shift operators be applied to float types.</span><a class="anchor" href="#can-shift-operators-be-applied-to-float-types" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No, shift operators can be applied only to integer or long types</p></div>
-</details><details class="qa" id="what-happens-to-the-bits-that-fall-off-after-shifting">
+</details><details class="qa" id="what-happens-to-the-bits-that-fall-off-after-shifting" open>
   <summary><span class="qnum">Q80</span><span class="qtext">What happens to the bits that fall off after shifting</span><a class="anchor" href="#what-happens-to-the-bits-that-fall-off-after-shifting" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>They are discarded</p></div>
-</details><details class="qa" id="what-values-of-the-bits-are-shifted-in-after-the-shift">
+</details><details class="qa" id="what-values-of-the-bits-are-shifted-in-after-the-shift" open>
   <summary><span class="qnum">Q81</span><span class="qtext">What values of the bits are shifted in after the shift</span><a class="anchor" href="#what-values-of-the-bits-are-shifted-in-after-the-shift" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In case of signed left shift &gt;&gt; the new bits are set to zero But in case of signed right shift it takes the value of most significant bit before the shift, that is if the most significant bit before shift is 0 it will introduce 0, else if it is 1, it will introduce 1</p>
 <h3 id="modifiers">Modifiers</h3></div>
-</details><details class="qa" id="what-are-access-modifiers">
+</details><details class="qa" id="what-are-access-modifiers" open>
   <summary><span class="qnum">Q82</span><span class="qtext">What are access modifiers</span><a class="anchor" href="#what-are-access-modifiers" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>These public, protected and private, these can be applied to class, variables, constructors and methods. But if you don't specify an access modifier then it is considered as Friendly</p></div>
-</details><details class="qa" id="can-protected-or-friendly-features-be-accessed-from-different-packages">
+</details><details class="qa" id="can-protected-or-friendly-features-be-accessed-from-different-packages" open>
   <summary><span class="qnum">Q83</span><span class="qtext">Can protected or friendly features be accessed from different packages</span><a class="anchor" href="#can-protected-or-friendly-features-be-accessed-from-different-packages" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No when features are friendly or protected they can be accessed from all the classes in that package but not from classes in another package</p></div>
-</details><details class="qa" id="how-can-you-access-protected-features-from-another-package">
+</details><details class="qa" id="how-can-you-access-protected-features-from-another-package" open>
   <summary><span class="qnum">Q84</span><span class="qtext">How can you access protected features from another package</span><a class="anchor" href="#how-can-you-access-protected-features-from-another-package" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You can access protected features from other classes by subclassing the that class in another package, but this cannot be done for friendly features</p></div>
-</details><details class="qa" id="explain-modifier-final">
+</details><details class="qa" id="explain-modifier-final" open>
   <summary><span class="qnum">Q85</span><span class="qtext">Explain modifier final</span><a class="anchor" href="#explain-modifier-final" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Final can be applied to classes, methods and variables and the features cannot be changed. Final class cannot be subclassed, methods cannot be overridden</p></div>
-</details><details class="qa" id="where-can-static-modifiers-be-used">
+</details><details class="qa" id="where-can-static-modifiers-be-used" open>
   <summary><span class="qnum">Q86</span><span class="qtext">Where can static modifiers be used</span><a class="anchor" href="#where-can-static-modifiers-be-used" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>They can be applied to variables, methods and even a block of code, static methods and variables are not associated with any instance of class</p></div>
-</details><details class="qa" id="what-is-static-initializer-code">
+</details><details class="qa" id="what-is-static-initializer-code" open>
   <summary><span class="qnum">Q87</span><span class="qtext">What is static initializer code</span><a class="anchor" href="#what-is-static-initializer-code" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A class can have a block of initializer code that is simply surrounded by curly braces and labeled as static e.g.</p>
 <div class="sourceCode" id="cb25"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> Demo<span class="op">{</span></span>
@@ -499,25 +499,25 @@ Comparison =, instanceof, = =,!=Bitwise &amp;, ^, |Short Circuit &amp;&amp;, ||T
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>And this code is executed exactly once at the time of class load</p>
 <p>Where is native modifier used It can refer only to methods and it indicates that the body of the method is to be found else where and it is usually written in non java language</p></div>
-</details><details class="qa" id="what-are-the-four-general-cases-for-conversion-and-casting">
+</details><details class="qa" id="what-are-the-four-general-cases-for-conversion-and-casting" open>
   <summary><span class="qnum">Q88</span><span class="qtext">What are the four general cases for Conversion and Casting</span><a class="anchor" href="#what-are-the-four-general-cases-for-conversion-and-casting" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Conversion of primitives<br />
 Casting of primitives<br />
 Conversion of object references<br />
 Casting of object references</p></div>
-</details><details class="qa" id="when-can-conversion-happen">
+</details><details class="qa" id="when-can-conversion-happen" open>
   <summary><span class="qnum">Q89</span><span class="qtext">When can conversion happen</span><a class="anchor" href="#when-can-conversion-happen" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It can happen during</p>
 <p>Assignment<br />
 Method call<br />
 Arithmetic promotion</p></div>
-</details><details class="qa" id="what-are-the-rules-for-primitive-assignment-and-method-call-conversion">
+</details><details class="qa" id="what-are-the-rules-for-primitive-assignment-and-method-call-conversion" open>
   <summary><span class="qnum">Q90</span><span class="qtext">What are the rules for primitive assignment and method call conversion</span><a class="anchor" href="#what-are-the-rules-for-primitive-assignment-and-method-call-conversion" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A boolean can not be converted to any other type<br />
 A non Boolean can be converted to another non boolean type, if the conversion is widening conversion<br />
 A non Boolean cannot be converted to another non boolean type, if the conversion is narrowing conversion<br />
 See figure below for simplicity</p></div>
-</details><details class="qa" id="what-are-the-rules-for-primitive-arithmetic-promotion-conversion">
+</details><details class="qa" id="what-are-the-rules-for-primitive-arithmetic-promotion-conversion" open>
   <summary><span class="qnum">Q91</span><span class="qtext">What are the rules for primitive arithmetic promotion conversion</span><a class="anchor" href="#what-are-the-rules-for-primitive-arithmetic-promotion-conversion" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>For Unary operators :</p>
 <p>If operant is byte, short or a char it is converted to an int<br />
@@ -527,77 +527,77 @@ If it is any other type it is not converted</p>
 Else If one of the operands is float, the other operand is converted to float<br />
 Else If one of the operands is long, the other operand is converted to long<br />
 Else both the operands are converted to int</p></div>
-</details><details class="qa" id="what-are-the-rules-for-casting-primitive-types">
+</details><details class="qa" id="what-are-the-rules-for-casting-primitive-types" open>
   <summary><span class="qnum">Q92</span><span class="qtext">What are the rules for casting primitive types</span><a class="anchor" href="#what-are-the-rules-for-casting-primitive-types" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You can cast any non Boolean type to any other non boolean type<br />
 You cannot cast a boolean to any other type; you cannot cast any other type to a boolean</p></div>
-</details><details class="qa" id="what-is-the-difference-between-while-and-do-while-loop">
+</details><details class="qa" id="what-is-the-difference-between-while-and-do-while-loop" open>
   <summary><span class="qnum">Q93</span><span class="qtext">What is the difference between while and do while loop</span><a class="anchor" href="#what-is-the-difference-between-while-and-do-while-loop" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Do while loop walways executes the body of the loop at least once, since the test is performed at the end of the body</p></div>
-</details><details class="qa" id="what-happens-when-the-run-method-returns">
+</details><details class="qa" id="what-happens-when-the-run-method-returns" open>
   <summary><span class="qnum">Q94</span><span class="qtext">What happens when the run() method returns</span><a class="anchor" href="#what-happens-when-the-run-method-returns" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When the run() method returns, the thread has finished its task and is considered dead. You can't restart a dead thread. You can call the methods of dead thread</p></div>
-</details><details class="qa" id="what-is-the-range-of-priority-integer">
+</details><details class="qa" id="what-is-the-range-of-priority-integer" open>
   <summary><span class="qnum">Q95</span><span class="qtext">What is the range of priority integer</span><a class="anchor" href="#what-is-the-range-of-priority-integer" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It is from 1 to 10. 10 beings the highest priority and 1 being the lowest</p></div>
-</details><details class="qa" id="what-is-the-advantage-of-yielding">
+</details><details class="qa" id="what-is-the-advantage-of-yielding" open>
   <summary><span class="qnum">Q96</span><span class="qtext">What is the advantage of yielding</span><a class="anchor" href="#what-is-the-advantage-of-yielding" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It allows a time consuming thread to permit other threads to execute</p></div>
-</details><details class="qa" id="what-is-preemptive-scheduling">
+</details><details class="qa" id="what-is-preemptive-scheduling" open>
   <summary><span class="qnum">Q97</span><span class="qtext">What is preemptive scheduling</span><a class="anchor" href="#what-is-preemptive-scheduling" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In preemptive scheduling there are only two ways for the thread to leave the running state without ecplicitly calling wait() or suspended() It can cease t be ready to execute ()by calling a blocking I/O method). It can get moved out by CPU by a higher priorit thread that becomes ready to execute</p></div>
-</details><details class="qa" id="what-is-non-preemptive-or-time-sliced-or-round-robin-scheduling">
+</details><details class="qa" id="what-is-non-preemptive-or-time-sliced-or-round-robin-scheduling" open>
   <summary><span class="qnum">Q98</span><span class="qtext">What is non-preemptive or Time sliced or round robin scheduling</span><a class="anchor" href="#what-is-non-preemptive-or-time-sliced-or-round-robin-scheduling" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>With time slicing the thread is allowd to execute for a limited amount of time. It is then moved to ready state, where it must contend with all the other ready threads.</p></div>
-</details><details class="qa" id="what-is-the-ultimate-ancestor-of-all-java-classes">
+</details><details class="qa" id="what-is-the-ultimate-ancestor-of-all-java-classes" open>
   <summary><span class="qnum">Q99</span><span class="qtext">What is the ultimate ancestor of all java classes</span><a class="anchor" href="#what-is-the-ultimate-ancestor-of-all-java-classes" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Object class is the ancestor of all the java classes</p></div>
-</details><details class="qa" id="what-is-the-difference-between-and-equals">
+</details><details class="qa" id="what-is-the-difference-between-and-equals" open>
   <summary><span class="qnum">Q100</span><span class="qtext">What is the difference between “= =” and “equals()”</span><a class="anchor" href="#what-is-the-difference-between-and-equals" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>“= =” does shallow comparison, It retuns true if the two object points to the same address in the memory, i.e if the same the same reference<br />
 “equals()” does deep comparison, it checks if the values of the data in the object are same</p>
 <p><strong>Another way to put it:</strong></p>
 <p>The equals method can be considered to perform a deep comparison of the value of an object, whereas the == operator performs a shallow comparison. If we are not overriding the equals method both will give the same result. == will is used to compare the object references. It is used to check whether two objects are points to the same reference.</p></div>
-</details><details class="qa" id="tell-me-something-about-arrays">
+</details><details class="qa" id="tell-me-something-about-arrays" open>
   <summary><span class="qnum">Q101</span><span class="qtext">Tell me something about Arrays</span><a class="anchor" href="#tell-me-something-about-arrays" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Arrays are fast to access, but are inefficient if the number of elements grow and if you have to insert or delete an element</p></div>
-</details><details class="qa" id="what-is-a-the-difference-between-system-err-and-system-out">
+</details><details class="qa" id="what-is-a-the-difference-between-system-err-and-system-out" open>
   <summary><span class="qnum">Q102</span><span class="qtext">What is a the difference between System.err and System.out</span><a class="anchor" href="#what-is-a-the-difference-between-system-err-and-system-out" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>We can redirect System.out to another file but we cannot redirect System.err stream</p></div>
-</details><details class="qa" id="what-is-static">
+</details><details class="qa" id="what-is-static" open>
   <summary><span class="qnum">Q103</span><span class="qtext">What is static?</span><a class="anchor" href="#what-is-static" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>static means one per class. static variables are created when the class loads. They are associated with the class. In order to access a static we don't need objects. We can directly access static methods and variable by calling classname.variablename.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-static-and-non-static-variables">
+</details><details class="qa" id="what-is-the-difference-between-static-and-non-static-variables" open>
   <summary><span class="qnum">Q104</span><span class="qtext">What is the difference between static and non static variables?</span><a class="anchor" href="#what-is-the-difference-between-static-and-non-static-variables" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A static variable is associated with the class as a whole rather than with specific instances of a class. There will be only one value for static variable for all instances of that class. Non-static variables take on unique values with each object instance.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-the-prefix-and-postfix-forms-of-the-ope">
+</details><details class="qa" id="what-is-the-difference-between-the-prefix-and-postfix-forms-of-the-ope" open>
   <summary><span class="qnum">Q105</span><span class="qtext">What is the difference between the prefix and postfix forms of the ++ operator?</span><a class="anchor" href="#what-is-the-difference-between-the-prefix-and-postfix-forms-of-the-ope" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The prefix form first performs the increment operation and then returns the value of the increment operation. The postfix form first returns the current value of the expression and then performs the increment operation on that value.</p></div>
-</details><details class="qa" id="what-is-final">
+</details><details class="qa" id="what-is-final" open>
   <summary><span class="qnum">Q106</span><span class="qtext">What is final?</span><a class="anchor" href="#what-is-final" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A final is a keyword in java. If final keyword is applied to a variable, then the variable will become a constant. If it applied to method, sub classes cannot override the method. If final keyword is applied to a class we cannot extend from that class.</p></div>
-</details><details class="qa" id="why-java-is-said-to-be-pass-by-value">
+</details><details class="qa" id="why-java-is-said-to-be-pass-by-value" open>
   <summary><span class="qnum">Q107</span><span class="qtext">Why java is said to be pass-by-value?</span><a class="anchor" href="#why-java-is-said-to-be-pass-by-value" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When assigning an object to a variable, we are actually assigning the memory address of that object to the variable. So the value passed is actually the memory location of the object. This results in object aliasing, meaning you can have many variables referring to the same object on the heap.</p></div>
-</details><details class="qa" id="what-is-jit">
+</details><details class="qa" id="what-is-jit" open>
   <summary><span class="qnum">Q108</span><span class="qtext">What is JIT?</span><a class="anchor" href="#what-is-jit" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>JIT stands for Just In Time compiler. It compiles java byte code to native code.</p></div>
-</details><details class="qa" id="what-is-a-dictionary">
+</details><details class="qa" id="what-is-a-dictionary" open>
   <summary><span class="qnum">Q109</span><span class="qtext">What is a Dictionary?</span><a class="anchor" href="#what-is-a-dictionary" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Dictionary is a parent class for any class that maps keys to values., In a dictionary every key is associated with at most one value.</p></div>
-</details><details class="qa" id="what-is-static-initializer-block-what-is-its-use">
+</details><details class="qa" id="what-is-static-initializer-block-what-is-its-use" open>
   <summary><span class="qnum">Q110</span><span class="qtext">What is static initializer block? What is its use?</span><a class="anchor" href="#what-is-static-initializer-block-what-is-its-use" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A static initializer block is a block of code that declares with the static keyword. It normally contains the block of code that must execute at the time of class loading. The static initializer block will execute only once at the time of loading the class only.</p></div>
-</details><details class="qa" id="what-is-the-security-mechnaism-used-in-java">
+</details><details class="qa" id="what-is-the-security-mechnaism-used-in-java" open>
   <summary><span class="qnum">Q111</span><span class="qtext">What is the security mechnaism used in java?</span><a class="anchor" href="#what-is-the-security-mechnaism-used-in-java" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Java uses sand box security model.</p></div>
-</details><details class="qa" id="what-is-sandbox">
+</details><details class="qa" id="what-is-sandbox" open>
   <summary><span class="qnum">Q112</span><span class="qtext">What is sandbox?</span><a class="anchor" href="#what-is-sandbox" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A sandbox is a security mechanism for safely running programs. The sandbox typically provides a tightly-controlled set of resources for guest programs to run in, such as scratch space on disk and memory.</p></div>
-</details><details class="qa" id="what-are-the-differences-between-jit-and-hotspot">
+</details><details class="qa" id="what-are-the-differences-between-jit-and-hotspot" open>
   <summary><span class="qnum">Q113</span><span class="qtext">What are the differences between JIT and HotSpot?</span><a class="anchor" href="#what-are-the-differences-between-jit-and-hotspot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The Hotspot VM is a collection of techniques, the most important of which is called adaptive optimization. The original JVMs interpreted byte codes one at a time. Second-generation JVMs added a JIT compiler, which compiles each method to native code upon first execution, then executes the native code. Thereafter, whenever the method is called, the native code is executed. The adaptive optimization technique used by Hotspot is a hybrid approach, one that combines byte code interpretation and run-time compilation to native code. Hotspot, unlike a regular JIT compiling VM, doesn't do "premature optimization"</p></div>
-</details><details class="qa" id="what-is-the-use-of-assert-keyword">
+</details><details class="qa" id="what-is-the-use-of-assert-keyword" open>
   <summary><span class="qnum">Q114</span><span class="qtext">What is the use of assert keyword</span><a class="anchor" href="#what-is-the-use-of-assert-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Assert keyword validates certain expressions. It replaces the if block effectively and throws an AssertionError on failure. The assert keyword should be used only for critical arguments (means without that the method does nothing).</p></div>
 </details></div>

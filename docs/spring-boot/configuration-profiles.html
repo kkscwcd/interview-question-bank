@@ -84,10 +84,10 @@
   <div><h1>Configuration &amp; Profiles</h1><p class="muted">7 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-the-order-of-precedence-for-spring-boot-configuration-properti">
+<div class="qas" id="qas"><details class="qa" id="what-is-the-order-of-precedence-for-spring-boot-configuration-properti" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the order of precedence for Spring Boot configuration properties?</span><a class="anchor" href="#what-is-the-order-of-precedence-for-spring-boot-configuration-properti" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Later sources override earlier ones. The most commonly used, from lowest to highest priority:</p>
 <ol type="1">
@@ -103,7 +103,7 @@
 <li>Command-line arguments (<code>--server.port=9090</code>)</li>
 </ol>
 <p>So a command-line argument beats an environment variable, which beats the packaged <code>application.yml</code>. Environment variables use <strong>relaxed binding</strong>: <code>SPRING_DATASOURCE_URL</code> maps to <code>spring.datasource.url</code>.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-value-and-configurationproperties">
+</details><details class="qa" id="what-is-the-difference-between-value-and-configurationproperties" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between @Value and @ConfigurationProperties?</span><a class="anchor" href="#what-is-the-difference-between-value-and-configurationproperties" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -152,7 +152,7 @@
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">retry-count</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">timeout</span><span class="kw">:</span><span class="at"> 5s</span></span></code></pre></div>
 <p>Register it with <code>@EnableConfigurationProperties(PaymentProperties.class)</code> or <code>@ConfigurationPropertiesScan</code>. Prefer <code>@ConfigurationProperties</code> for groups of settings and use <code>@Value("${app.name}")</code> for a single value.</p></div>
-</details><details class="qa" id="how-do-spring-profiles-work">
+</details><details class="qa" id="how-do-spring-profiles-work" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do Spring profiles work?</span><a class="anchor" href="#how-do-spring-profiles-work" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Profiles let you activate different beans and settings per environment.</p>
 <ul>
@@ -172,7 +172,7 @@
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    FileStorage <span class="fu">s3Storage</span><span class="op">(</span>S3Client s3<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="kw">new</span> <span class="fu">S3FileStorage</span><span class="op">(</span>s3<span class="op">);</span> <span class="op">}</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>You can also put several profiles in one YAML file, separated by <code>---</code>, using <code>spring.config.activate.on-profile: prod</code> in each section. Profile groups (<code>spring.profiles.group.prod=prod-db,prod-mq</code>) activate several profiles at once.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-commandlinerunner-and-applicationrunner">
+</details><details class="qa" id="what-is-the-difference-between-commandlinerunner-and-applicationrunner" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between CommandLineRunner and ApplicationRunner?</span><a class="anchor" href="#what-is-the-difference-between-commandlinerunner-and-applicationrunner" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Both run once, right after the application context has started and before the app starts serving. The only difference is the argument type:</p>
 <ul>
@@ -187,7 +187,7 @@
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Use <code>@Order</code> to control the order when there are several runners.</p></div>
-</details><details class="qa" id="how-do-you-keep-secrets-such-as-passwords-out-of-application-yml">
+</details><details class="qa" id="how-do-you-keep-secrets-such-as-passwords-out-of-application-yml" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you keep secrets such as passwords out of application.yml?</span><a class="anchor" href="#how-do-you-keep-secrets-such-as-passwords-out-of-application-yml" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Use <strong>environment variables</strong> or command-line arguments and reference them: <code>spring.datasource.password=${DB_PASSWORD}</code>.</li>
@@ -195,7 +195,7 @@
 <li>Use a secrets manager: Spring Cloud Vault, AWS Secrets Manager or Azure Key Vault integrations.</li>
 <li>Never commit real secrets. Keep only placeholders in the repository.</li>
 </ul></div>
-</details><details class="qa" id="what-is-the-difference-between-application-properties-and-application">
+</details><details class="qa" id="what-is-the-difference-between-application-properties-and-application" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is the difference between application.properties and application.yml?</span><a class="anchor" href="#what-is-the-difference-between-application-properties-and-application" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Both hold the same configuration and you can use either (if both exist, <code>.properties</code> wins for the same key). YAML is hierarchical and easier to read for nested settings and lists. Properties files are flat <code>key=value</code> lines.</p>
 <pre class="properties"><code>spring.datasource.url=jdbc:postgresql://localhost:5432/orders
@@ -204,7 +204,7 @@ spring.datasource.username=app</code></pre>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">datasource</span><span class="kw">:</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">url</span><span class="kw">:</span><span class="at"> jdbc:postgresql://localhost:5432/orders</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">username</span><span class="kw">:</span><span class="at"> app</span></span></code></pre></div></div>
-</details><details class="qa" id="how-do-you-change-the-server-port-or-context-path">
+</details><details class="qa" id="how-do-you-change-the-server-port-or-context-path" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you change the server port or context path?</span><a class="anchor" href="#how-do-you-change-the-server-port-or-context-path" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">server</span><span class="kw">:</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8081</span><span class="co">               # 0 picks a random free port</span></span>

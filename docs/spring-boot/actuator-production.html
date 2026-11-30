@@ -84,10 +84,10 @@
   <div><h1>Actuator, Caching, Async &amp; Production</h1><p class="muted">10 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-spring-boot-actuator-which-endpoints-are-most-useful">
+<div class="qas" id="qas"><details class="qa" id="what-is-spring-boot-actuator-which-endpoints-are-most-useful" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is Spring Boot Actuator? Which endpoints are most useful?</span><a class="anchor" href="#what-is-spring-boot-actuator-which-endpoints-are-most-useful" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Actuator (<code>spring-boot-starter-actuator</code>) adds production-ready endpoints under <code>/actuator</code>:</p>
 <table>
@@ -133,7 +133,7 @@
 </tbody>
 </table>
 <p>Only <code>health</code> is exposed over HTTP by default. Expose others with <code>management.endpoints.web.exposure.include=health,info,prometheus</code> and protect them (see the Security topic).</p></div>
-</details><details class="qa" id="how-do-you-write-a-custom-health-indicator">
+</details><details class="qa" id="how-do-you-write-a-custom-health-indicator" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you write a custom health indicator?</span><a class="anchor" href="#how-do-you-write-a-custom-health-indicator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PaymentGatewayHealthIndicator <span class="kw">implements</span> HealthIndicator <span class="op">{</span></span>
@@ -151,7 +151,7 @@
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>It appears as <code>paymentGateway</code> under <code>/actuator/health</code>. For Kubernetes, Spring Boot provides <code>/actuator/health/liveness</code> and <code>/actuator/health/readiness</code> probes; keep external dependencies out of the liveness check so a slow downstream service doesn't get your pod restarted.</p></div>
-</details><details class="qa" id="how-do-you-add-custom-metrics-with-micrometer">
+</details><details class="qa" id="how-do-you-add-custom-metrics-with-micrometer" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do you add custom metrics with Micrometer?</span><a class="anchor" href="#how-do-you-add-custom-metrics-with-micrometer" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderMetrics <span class="op">{</span></span>
@@ -167,7 +167,7 @@
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">&lt;</span>T<span class="op">&gt;</span> T <span class="fu">timePayment</span><span class="op">(</span>Supplier<span class="op">&lt;</span>T<span class="op">&gt;</span> s<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> paymentTimer<span class="op">.</span><span class="fu">record</span><span class="op">(</span>s<span class="op">);</span> <span class="op">}</span></span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Micrometer is a facade (like SLF4J for metrics) that exports to Prometheus, Datadog, New Relic, CloudWatch and others. You can also annotate methods with <code>@Timed</code> or <code>@Counted</code> when the <code>TimedAspect</code>/<code>CountedAspect</code> beans are registered.</p></div>
-</details><details class="qa" id="how-does-caching-work-in-spring-boot">
+</details><details class="qa" id="how-does-caching-work-in-spring-boot" open>
   <summary><span class="qnum">Q4</span><span class="qtext">How does caching work in Spring Boot?</span><a class="anchor" href="#how-does-caching-work-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Enable it with <code>@EnableCaching</code> and annotate methods:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -183,7 +183,7 @@
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">delete</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span> <span class="fu">remove</span><span class="op">(</span>sku<span class="op">);</span> <span class="op">}</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Spring Boot picks a provider from the classpath: Caffeine (local, in-memory), Redis (shared across instances), Hazelcast, or a simple <code>ConcurrentHashMap</code> by default. Always set expiry (TTL) and size limits, e.g. <code>spring.cache.caffeine.spec=maximumSize=10000,expireAfterWrite=10m</code>. Caching uses proxies, so self-invocation isn't cached.</p></div>
-</details><details class="qa" id="how-do-you-run-methods-asynchronously-with-async">
+</details><details class="qa" id="how-do-you-run-methods-asynchronously-with-async" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you run methods asynchronously with @Async?</span><a class="anchor" href="#how-do-you-run-methods-asynchronously-with-async" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableAsync</span></span>
@@ -203,7 +203,7 @@
 <li>It must be called through the proxy: no self-invocation, and the method must be public.</li>
 <li>Thread-local context (security context, MDC, transaction) is not copied automatically; use a <code>TaskDecorator</code> to propagate MDC.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-schedule-tasks">
+</details><details class="qa" id="how-do-you-schedule-tasks" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you schedule tasks?</span><a class="anchor" href="#how-do-you-schedule-tasks" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableScheduling</span></span>
@@ -221,7 +221,7 @@
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">nightlyCleanup</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>When several instances of the app run, each one executes the job. Use <strong>ShedLock</strong> (a database lock) or a single scheduler service so the job runs once across the cluster.</p></div>
-</details><details class="qa" id="how-do-you-enable-graceful-shutdown">
+</details><details class="qa" id="how-do-you-enable-graceful-shutdown" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you enable graceful shutdown?</span><a class="anchor" href="#how-do-you-enable-graceful-shutdown" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">server</span><span class="kw">:</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">shutdown</span><span class="kw">:</span><span class="at"> graceful</span></span>
@@ -229,11 +229,11 @@
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">lifecycle</span><span class="kw">:</span></span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">timeout-per-shutdown-phase</span><span class="kw">:</span><span class="at"> 30s</span></span></code></pre></div>
 <p>On SIGTERM, the server stops accepting new requests and waits up to 30 s for in-flight requests to finish before the context closes. Message listener containers (Kafka, RabbitMQ) also stop consuming and finish the current messages. In Kubernetes, also add a short <code>preStop</code> sleep so the pod is removed from the load balancer before shutdown begins.</p></div>
-</details><details class="qa" id="what-are-virtual-threads-and-how-do-you-enable-them-in-spring-boot">
+</details><details class="qa" id="what-are-virtual-threads-and-how-do-you-enable-them-in-spring-boot" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What are virtual threads and how do you enable them in Spring Boot?</span><a class="anchor" href="#what-are-virtual-threads-and-how-do-you-enable-them-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Virtual threads (Java 21, Project Loom) are lightweight threads managed by the JVM. Blocking calls (JDBC, REST, file I/O) park the virtual thread instead of an expensive OS thread, so a simple blocking app can handle many more concurrent requests.</p>
 <p>Set <code>spring.threads.virtual.enabled=true</code> (Spring Boot 3.2+). Tomcat, <code>@Async</code>, scheduling and message listeners then use virtual threads. Watch out for code that holds a lock inside <code>synchronized</code> blocks during blocking I/O (it "pins" the carrier thread on Java 21; fixed in Java 24), and remember that the database connection pool size is still the real limit on concurrent DB work.</p></div>
-</details><details class="qa" id="how-do-you-package-and-deploy-a-spring-boot-application">
+</details><details class="qa" id="how-do-you-package-and-deploy-a-spring-boot-application" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you package and deploy a Spring Boot application?</span><a class="anchor" href="#how-do-you-package-and-deploy-a-spring-boot-application" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Executable JAR</strong>: <code>mvn package</code> builds a fat JAR with an embedded server; run it with <code>java -jar app.jar</code>.</li>
@@ -241,7 +241,7 @@
 <li><strong>GraalVM native image</strong>: <code>mvn -Pnative native:compile</code> gives very fast startup and low memory, at the cost of longer builds and reflection limitations.</li>
 <li><strong>WAR</strong>: extend <code>SpringBootServletInitializer</code> and deploy to an external Tomcat, only if you must.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-configure-logging-in-spring-boot">
+</details><details class="qa" id="how-do-you-configure-logging-in-spring-boot" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you configure logging in Spring Boot?</span><a class="anchor" href="#how-do-you-configure-logging-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Boot uses SLF4J with Logback by default.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">logging</span><span class="kw">:</span></span>

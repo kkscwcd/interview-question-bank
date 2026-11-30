@@ -84,26 +84,26 @@
   <div><h1>Data Access &amp; JDBC Template</h1><p class="muted">13 questions · Spring</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-jdbc-abstraction-and-dao-module">
+<div class="qas" id="qas"><details class="qa" id="what-is-jdbc-abstraction-and-dao-module" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is JDBC abstraction and DAO module?</span><a class="anchor" href="#what-is-jdbc-abstraction-and-dao-module" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Using this module we can keep up the database code clean and simple, and prevent problems that result from a failure to close database resources. A new layer of meaningful exceptions on top of the error messages given by several database servers is bought in this module. In addition, this module uses <em><strong>Spring’s AOP module</strong></em> to provide transaction management services for objects in a Spring application.</p></div>
-</details><details class="qa" id="what-are-object-relational-mapping-integration-module">
+</details><details class="qa" id="what-are-object-relational-mapping-integration-module" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What are object/relational mapping integration module?</span><a class="anchor" href="#what-are-object-relational-mapping-integration-module" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring also supports for using of an object/relational mapping (ORM) tool over straight JDBC by providing the ORM module. Spring provide support to tie into several popular <em><strong>ORM frameworks</strong></em>, including *** \t "_blank"*** <em><strong>Hibernate</strong></em>, <em><strong>JDO</strong></em>, and <em><strong>iBATIS SQL Maps</strong></em>. Spring’s transaction management supports each of these <em><strong>ORM frameworks</strong></em> as well as <em><strong>JDBC</strong></em>.</p></div>
-</details><details class="qa" id="what-is-the-exception-class-related-to-all-the-exceptions-that-are-thr">
+</details><details class="qa" id="what-is-the-exception-class-related-to-all-the-exceptions-that-are-thr" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What is the Exception class related to all the exceptions that are thrown in spring applications?</span><a class="anchor" href="#what-is-the-exception-class-related-to-all-the-exceptions-that-are-thr" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>DataAccessException -</p>
 <p>org.springframework.dao.DataAccessException</p></div>
-</details><details class="qa" id="what-kind-of-exceptions-those-spring-dao-classes-throw">
+</details><details class="qa" id="what-kind-of-exceptions-those-spring-dao-classes-throw" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What kind of exceptions those spring DAO classes throw?</span><a class="anchor" href="#what-kind-of-exceptions-those-spring-dao-classes-throw" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The spring’s DAO class does not throw any technology related exceptions such as SQLException. They throw exceptions which are subclasses of DataAccessException.</p></div>
-</details><details class="qa" id="what-is-dataaccessexception">
+</details><details class="qa" id="what-is-dataaccessexception" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is DataAccessException?</span><a class="anchor" href="#what-is-dataaccessexception" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>DataAccessException is a RuntimeException. This is an Unchecked Exception. The user is not forced to handle these kinds of exceptions.</p></div>
-</details><details class="qa" id="how-can-you-configure-a-bean-to-get-datasource-from-jndi">
+</details><details class="qa" id="how-can-you-configure-a-bean-to-get-datasource-from-jndi" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How can you configure a bean to get DataSource from JNDI?</span><a class="anchor" href="#how-can-you-configure-a-bean-to-get-datasource-from-jndi" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb1"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">bean</span> <span class="ot">id=</span><span class="st">&quot;dataSource&quot;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>      <span class="ot">class=</span><span class="st">&quot;org.springframework.jndi.JndiObjectFactoryBean&quot;</span>&gt;</span>
@@ -111,7 +111,7 @@
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">value</span>&gt;java:comp/env/jdbc/myDatasource&lt;/<span class="kw">value</span>&gt;</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">property</span>&gt;</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">bean</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="how-can-you-create-a-datasource-connection-pool">
+</details><details class="qa" id="how-can-you-create-a-datasource-connection-pool" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How can you create a DataSource connection pool?</span><a class="anchor" href="#how-can-you-create-a-datasource-connection-pool" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb2"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">bean</span> <span class="ot">id=</span><span class="st">&quot;dataSource&quot;</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>     <span class="ot">class=</span><span class="st">&quot;org.apache.commons.dbcp.BasicDataSource&quot;</span>&gt;</span>
@@ -128,10 +128,10 @@
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>           &lt;<span class="kw">value</span>&gt;${db.password}&lt;/<span class="kw">value</span>&gt;</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        &lt;/<span class="kw">property</span>&gt;</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a> &lt;/<span class="kw">bean</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="how-jdbc-can-be-used-more-efficiently-in-spring-framework">
+</details><details class="qa" id="how-jdbc-can-be-used-more-efficiently-in-spring-framework" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How JDBC can be used more efficiently in spring framework?</span><a class="anchor" href="#how-jdbc-can-be-used-more-efficiently-in-spring-framework" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>JDBC can be used more efficiently with the help of a template class provided by spring framework called as <strong>JdbcTemplate</strong>.</p></div>
-</details><details class="qa" id="how-jdbctemplate-can-be-used">
+</details><details class="qa" id="how-jdbctemplate-can-be-used" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How JdbcTemplate can be used?</span><a class="anchor" href="#how-jdbctemplate-can-be-used" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>With use of Spring JDBC framework the burden of resource management and error handling is reduced a lot. So it leaves developers to write the statements and queries to get the data to and from the database.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">strong</span>&gt;JdbcTemplate&lt;/<span class="kw">strong</span>&gt; template = new &lt;<span class="kw">strong</span>&gt;JdbcTemplate&lt;/<span class="kw">strong</span>&gt;(myDataSource);</span></code></pre></div>
@@ -158,22 +158,22 @@
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>          &lt;<span class="kw">ref</span> <span class="ot">bean=</span><span class="st">&quot;jdbcTemplate&quot;</span>/&gt;</span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>          &lt;/<span class="kw">property</span>&gt;</span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>       &lt;/<span class="kw">bean</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="how-do-you-write-data-to-backend-in-spring-using-jdbctemplate">
+</details><details class="qa" id="how-do-you-write-data-to-backend-in-spring-using-jdbctemplate" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you write data to backend in spring using JdbcTemplate?</span><a class="anchor" href="#how-do-you-write-data-to-backend-in-spring-using-jdbctemplate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The JdbcTemplate uses several of these callbacks when writing data to the database. The usefulness you will find in each of these interfaces will vary. There are two simple interfaces. One is <strong>PreparedStatementCreator</strong> and the other interface is <strong>BatchPreparedStatementSetter</strong>.</p></div>
-</details><details class="qa" id="explain-about-preparedstatementcreator">
+</details><details class="qa" id="explain-about-preparedstatementcreator" open>
   <summary><span class="qnum">Q11</span><span class="qtext">Explain about PreparedStatementCreator?</span><a class="anchor" href="#explain-about-preparedstatementcreator" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>PreparedStatementCreator is one of the most common used interfaces for writing data to database. The interface has one method createPreparedStatement().</p>
 <p>PreparedStatement &lt;strong&gt;createPreparedStatement&lt;/strong&gt;</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">(</span><span class="bu">Connection</span> conn<span class="op">)</span> <span class="kw">throws</span> <span class="bu">SQLException</span><span class="op">;</span></span></code></pre></div>
 <p>When this interface is implemented, we should create and return a PreparedStatement from the Connection argument, and the exception handling is automatically taken care off. When this interface is implemented, another interface <strong>SqlProvider</strong> is also implemented which has a method called <strong>getSql()</strong> which is used to provide sql strings to JdbcTemplate.</p></div>
-</details><details class="qa" id="explain-about-batchpreparedstatementsetter">
+</details><details class="qa" id="explain-about-batchpreparedstatementsetter" open>
   <summary><span class="qnum">Q12</span><span class="qtext">Explain about BatchPreparedStatementSetter?</span><a class="anchor" href="#explain-about-batchpreparedstatementsetter" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If the user what to update more than one row at a shot then he can go for <strong>BatchPreparedStatementSetter</strong>. This interface provides two methods</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setValues</span><span class="op">(</span><span class="bu">PreparedStatement</span> ps<span class="op">,</span> <span class="dt">int</span> i<span class="op">)</span> <span class="kw">throws</span> <span class="bu">SQLException</span><span class="op">;</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> <span class="fu">getBatchSize</span><span class="op">();</span></span></code></pre></div>
 <p>The getBatchSize() tells the JdbcTemplate class how many statements to create. And this also determines how many times setValues() will be called.</p></div>
-</details><details class="qa" id="explain-about-rowcallbackhandler-and-why-it-is-used">
+</details><details class="qa" id="explain-about-rowcallbackhandler-and-why-it-is-used" open>
   <summary><span class="qnum">Q13</span><span class="qtext">Explain about RowCallbackHandler and why it is used?</span><a class="anchor" href="#explain-about-rowcallbackhandler-and-why-it-is-used" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In order to navigate through the records we generally go for ResultSet. But spring provides an interface that handles this entire burden and leaves the user to decide what to do with each row. The interface provided by spring is <strong>RowCallbackHandler</strong>. There is a method processRow() which needs to be implemented so that it is applicable for each and everyrow.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">processRow</span><span class="op">(</span>java<span class="op">.</span><span class="fu">sql</span><span class="op">.</span><span class="fu">ResultSet</span> rs<span class="op">);</span></span></code></pre></div></div>

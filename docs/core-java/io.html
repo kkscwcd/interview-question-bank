@@ -84,47 +84,47 @@
   <div><h1>Java I/O</h1><p class="muted">13 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="how-could-java-classes-direct-program-messages-to-the-system-console-b">
+<div class="qas" id="qas"><details class="qa" id="how-could-java-classes-direct-program-messages-to-the-system-console-b" open>
   <summary><span class="qnum">Q1</span><span class="qtext">How could Java classes direct program messages to the system console, but error messages, say to a file?</span><a class="anchor" href="#how-could-java-classes-direct-program-messages-to-the-system-console-b" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The class System has a variable <em>out</em> that represents the standard output, and the variable <em>err</em> that represents the standard error device. By default, they both point at the system console. This how the standard output could be re-directed:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Stream st <span class="op">=</span> <span class="kw">new</span> <span class="fu">Stream</span><span class="op">(</span><span class="kw">new</span> <span class="bu">FileOutputStream</span><span class="op">(</span><span class="st">&quot;output.txt&quot;</span><span class="op">));</span> <span class="bu">System</span><span class="op">.</span><span class="fu">setErr</span><span class="op">(</span>st<span class="op">);</span> <span class="bu">System</span><span class="op">.</span><span class="fu">setOut</span><span class="op">(</span>st<span class="op">);</span></span></code></pre></div></div>
-</details><details class="qa" id="what-value-does-readline-return-when-it-has-reached-the-end-of-a-file">
+</details><details class="qa" id="what-value-does-readline-return-when-it-has-reached-the-end-of-a-file" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What value does readLine() return when it has reached the end of a file?</span><a class="anchor" href="#what-value-does-readline-return-when-it-has-reached-the-end-of-a-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The readLine() method returns null when it has reached the end of a file.</p></div>
-</details><details class="qa" id="what-value-does-read-return-when-it-has-reached-the-end-of-a-file">
+</details><details class="qa" id="what-value-does-read-return-when-it-has-reached-the-end-of-a-file" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What value does read() return when it has reached the end of a file?</span><a class="anchor" href="#what-value-does-read-return-when-it-has-reached-the-end-of-a-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The read() method returns -1 when it has reached the end of a file.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-the-reader-writer-class-hierarchy-and-t">
+</details><details class="qa" id="what-is-the-difference-between-the-reader-writer-class-hierarchy-and-t" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between the Reader/Writer class hierarchy and the InputStream/OutputStream class hierarchy?</span><a class="anchor" href="#what-is-the-difference-between-the-reader-writer-class-hierarchy-and-t" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The Reader/Writer class hierarchy is character-oriented, and the InputStream/OutputStream class hierarchy is byte-oriented.</p></div>
-</details><details class="qa" id="what-is-the-purpose-of-the-file-class">
+</details><details class="qa" id="what-is-the-purpose-of-the-file-class" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is the purpose of the File class?</span><a class="anchor" href="#what-is-the-purpose-of-the-file-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The File class is used to create objects that provide access to the files and directories of a local file system.</p></div>
-</details><details class="qa" id="what-class-allows-you-to-read-objects-directly-from-a-stream">
+</details><details class="qa" id="what-class-allows-you-to-read-objects-directly-from-a-stream" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What class allows you to read objects directly from a stream?</span><a class="anchor" href="#what-class-allows-you-to-read-objects-directly-from-a-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The ObjectInputStream class supports the reading of objects from input streams.</p></div>
-</details><details class="qa" id="what-an-i-o-filter">
+</details><details class="qa" id="what-an-i-o-filter" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What an I/O filter?</span><a class="anchor" href="#what-an-i-o-filter" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An I/O filter is an object that reads from one stream and writes to another, usually altering the data in some way as it is passed from one stream to another.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-the-file-and-randomaccessfile-classes">
+</details><details class="qa" id="what-is-the-difference-between-the-file-and-randomaccessfile-classes" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What is the difference between the File and RandomAccessFile classes?</span><a class="anchor" href="#what-is-the-difference-between-the-file-and-randomaccessfile-classes" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The File class encapsulates the files and directories of the local file system. The RandomAccessFile class provides the methods needed to directly access data contained in any part of a file.</p></div>
-</details><details class="qa" id="what-interface-must-an-object-implement-before-it-can-be-written-to-a">
+</details><details class="qa" id="what-interface-must-an-object-implement-before-it-can-be-written-to-a" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What interface must an object implement before it can be written to a stream as an object?</span><a class="anchor" href="#what-interface-must-an-object-implement-before-it-can-be-written-to-a" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An object must implement the Serializable or Externalizable interface before it can be written to a stream as an object.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-readers-and-streams">
+</details><details class="qa" id="what-is-the-difference-between-readers-and-streams" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What is the difference between readers and streams?</span><a class="anchor" href="#what-is-the-difference-between-readers-and-streams" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Readers are character oriented where streams are byte oriented. The readers are having full support for Unicode data.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-randomaccessfile-and-file">
+</details><details class="qa" id="what-is-the-difference-between-randomaccessfile-and-file" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What is the difference between RandomAccessFile and File?</span><a class="anchor" href="#what-is-the-difference-between-randomaccessfile-and-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The File class contains information the files and directories of the local file system. The RandomAccessFile class contains the methods needed to directly access data contained in any part of a file.</p></div>
-</details><details class="qa" id="what-is-jar-file">
+</details><details class="qa" id="what-is-jar-file" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What is JAR file?</span><a class="anchor" href="#what-is-jar-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>JAR stands for Java Archive. This is a file format that enables you to bundle multiple files into a single archive file. A jar file will contains a manifest.mf file inside META-INF folder that describes the version and other features of jar file.</p></div>
-</details><details class="qa" id="what-is-a-stream-and-what-are-the-types-of-streams-and-classes-of-the">
+</details><details class="qa" id="what-is-a-stream-and-what-are-the-types-of-streams-and-classes-of-the" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What is a stream and what are the types of Streams and classes of the Streams?</span><a class="anchor" href="#what-is-a-stream-and-what-are-the-types-of-streams-and-classes-of-the" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A stream is a flow of data from one direction to another. . There are two types of Streams Byte Streams: Provide a convenient means for handling input and output of bytes. And Character Streams: Provide a convenient means for handling input &amp; output of characters.</p>
 <p>KundanKumarSingh founder of <a href="http://www.javagiant.9k.com">www.javagiant.9k.com</a> Page PAGE \ MERGEFORMAT 3</p></div>

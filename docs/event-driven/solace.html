@@ -84,10 +84,10 @@
   <div><h1>Solace PubSub+</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-solace-pubsub-and-what-are-its-key-concepts">
+<div class="qas" id="qas"><details class="qa" id="what-is-solace-pubsub-and-what-are-its-key-concepts" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is Solace PubSub+ and what are its key concepts?</span><a class="anchor" href="#what-is-solace-pubsub-and-what-are-its-key-concepts" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Solace PubSub+ is an event broker, available as software, cloud service or hardware appliance, widely used in banking and enterprise integration. Several brokers can be linked into an <strong>event mesh</strong> across data centres and clouds.</p>
 <ul>
@@ -99,7 +99,7 @@
 <li><strong>DMQ (dead message queue)</strong>: where messages go after too many redeliveries or when they expire.</li>
 <li><strong>Protocols</strong>: Solace's SMF API (JCSMP for Java), JMS, MQTT, AMQP 1.0, REST and WebSocket, all interoperable on the same topics.</li>
 </ul></div>
-</details><details class="qa" id="how-do-solace-topic-wildcards-work">
+</details><details class="qa" id="how-do-solace-topic-wildcards-work" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do Solace topic wildcards work?</span><a class="anchor" href="#how-do-solace-topic-wildcards-work" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><code>*</code> matches <strong>one level</strong> (and can be used as a prefix within a level, e.g. <code>ord*</code>).</li>
@@ -132,14 +132,14 @@
 </tbody>
 </table>
 <p>A good topic taxonomy (<code>&lt;domain&gt;/&lt;entity&gt;/&lt;verb&gt;/&lt;region&gt;/&lt;id&gt;</code>) lets consumers subscribe exactly to what they need, and lets the broker filter instead of your code.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-exclusive-and-non-exclusive-queues">
+</details><details class="qa" id="what-is-the-difference-between-exclusive-and-non-exclusive-queues" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What is the difference between exclusive and non-exclusive queues?</span><a class="anchor" href="#what-is-the-difference-between-exclusive-and-non-exclusive-queues" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Exclusive queue</strong>: many consumers can bind, but only <strong>one is active</strong> and receives all messages; the others are on standby and take over if it fails. This gives <strong>strict ordering plus failover</strong>.</li>
 <li><strong>Non-exclusive queue</strong>: messages are <strong>load-balanced</strong> round-robin across all bound consumers. This gives higher throughput, but <strong>no ordering</strong> across messages.</li>
 <li><strong>Partitioned queue</strong>: a non-exclusive queue split into partitions. Messages with the same key stay in order, while different keys are processed in parallel (next question).</li>
 </ul></div>
-</details><details class="qa" id="what-is-a-solace-partitioned-queue-and-how-do-you-consume-from-it">
+</details><details class="qa" id="what-is-a-solace-partitioned-queue-and-how-do-you-consume-from-it" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is a Solace partitioned queue and how do you consume from it?</span><a class="anchor" href="#what-is-a-solace-partitioned-queue-and-how-do-you-consume-from-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A partitioned queue (PubSub+ broker 10.4 and later) is a non-exclusive queue with a configured <strong>partition count</strong>. It gives Kafka-like <strong>per-key ordering with horizontal scaling</strong>:</p>
 <ol type="1">
@@ -156,7 +156,7 @@
 <p>With Spring Cloud Stream and the Solace binder, set the binder's partition-key header (<code>SolaceBinderHeaders.PARTITION_KEY</code>) on the outgoing message.</p>
 <p>On the consumer side there is nothing special: bind several consumers (instances or threads) to the queue as usual, and the broker assigns partitions. Scale consumers up to the partition count; extra consumers stay idle. Pick enough partitions for future growth, because changing the count re-maps keys to partitions.</p>
 <p>Compared with Kafka: in Kafka the <strong>producer</strong> picks the partition and the <strong>consumer group</strong> coordinates assignment. In Solace, publishers only provide a key and the <strong>broker</strong> does both partitioning and assignment.</p></div>
-</details><details class="qa" id="how-do-you-connect-spring-boot-to-solace">
+</details><details class="qa" id="how-do-you-connect-spring-boot-to-solace" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you connect Spring Boot to Solace?</span><a class="anchor" href="#how-do-you-connect-spring-boot-to-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are three common options:</p>
 <ol type="1">
@@ -196,7 +196,7 @@
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Publish to a topic with <code>jmsTemplate.setPubSubDomain(true)</code> and <code>jmsTemplate.convertAndSend("acme/orders/created/eu", event)</code>. The queue <code>q.billing.orders</code> would subscribe to <code>acme/orders/created/&gt;</code> on the broker.</p></div>
-</details><details class="qa" id="how-do-you-consume-solace-messages-with-spring-cloud-stream">
+</details><details class="qa" id="how-do-you-consume-solace-messages-with-spring-cloud-stream" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you consume Solace messages with Spring Cloud Stream?</span><a class="anchor" href="#how-do-you-consume-solace-messages-with-spring-cloud-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BillingFunctions <span class="op">{</span></span>
@@ -243,7 +243,7 @@
 <li><strong>Without a group</strong>, each instance gets a temporary anonymous queue that disappears when it disconnects (pub/sub, no durability).</li>
 <li>Publish with <code>StreamBridge.send("acme/orders/created/eu", event)</code>, or set the <code>BinderHeaders.TARGET_DESTINATION</code> header to pick the topic per message.</li>
 </ul></div>
-</details><details class="qa" id="how-do-acknowledgments-redelivery-and-dmqs-work-in-solace">
+</details><details class="qa" id="how-do-acknowledgments-redelivery-and-dmqs-work-in-solace" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do acknowledgments, redelivery and DMQs work in Solace?</span><a class="anchor" href="#how-do-acknowledgments-redelivery-and-dmqs-work-in-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Guaranteed messages stay on the queue until the consumer <strong>acknowledges</strong> them. JCSMP uses client-ack mode with <code>message.ackMessage()</code>; Spring JMS acks after the listener returns (or commits the transacted session); the Spring Cloud Stream binder acks after the function returns.</li>
@@ -266,7 +266,7 @@
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="how-is-ordering-guaranteed-with-solace">
+</details><details class="qa" id="how-is-ordering-guaranteed-with-solace" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How is ordering guaranteed with Solace?</span><a class="anchor" href="#how-is-ordering-guaranteed-with-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Messages on one queue are delivered in the order they were spooled.</li>
@@ -275,10 +275,10 @@
 <li>A <strong>non-exclusive</strong> queue with several consumers doesn't preserve order.</li>
 <li>Redelivery can reorder messages relative to newer ones in the same flow. Keep consumers idempotent and use version numbers if strict state ordering matters.</li>
 </ul></div>
-</details><details class="qa" id="what-is-the-difference-between-solace-queues-and-topic-endpoints">
+</details><details class="qa" id="what-is-the-difference-between-solace-queues-and-topic-endpoints" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between Solace queues and topic endpoints?</span><a class="anchor" href="#what-is-the-difference-between-solace-queues-and-topic-endpoints" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Both store guaranteed messages. A <strong>queue</strong> can have <strong>many topic subscriptions</strong> and many consumers, and is the usual choice. A <strong>topic endpoint</strong> has a single subscription, set by the consumer when it binds, and exists mainly to implement <strong>JMS durable topic subscribers</strong>. Prefer queues with topic subscriptions in new designs.</p></div>
-</details><details class="qa" id="what-features-does-solace-provide-for-reliability-and-operations">
+</details><details class="qa" id="what-features-does-solace-provide-for-reliability-and-operations" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What features does Solace provide for reliability and operations?</span><a class="anchor" href="#what-features-does-solace-provide-for-reliability-and-operations" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Message replay</strong>: replay messages from a replay log to a queue from a point in time, e.g. after a consumer bug.</li>

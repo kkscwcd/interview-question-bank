@@ -84,13 +84,13 @@
   <div><h1>REST APIs &amp; Validation</h1><p class="muted">7 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-the-difference-between-controller-and-restcontroller">
+<div class="qas" id="qas"><details class="qa" id="what-is-the-difference-between-controller-and-restcontroller" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the difference between @Controller and @RestController?</span><a class="anchor" href="#what-is-the-difference-between-controller-and-restcontroller" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code>. Every handler method's return value is written straight to the HTTP response body (usually as JSON via Jackson). With a plain <code>@Controller</code>, return values are treated as <strong>view names</strong> (Thymeleaf, JSP) unless the method is annotated <code>@ResponseBody</code>.</p></div>
-</details><details class="qa" id="write-a-simple-rest-controller-with-the-common-annotations">
+</details><details class="qa" id="write-a-simple-rest-controller-with-the-common-annotations" open>
   <summary><span class="qnum">Q2</span><span class="qtext">Write a simple REST controller with the common annotations.</span><a class="anchor" href="#write-a-simple-rest-controller-with-the-common-annotations" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestController</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequestMapping</span><span class="op">(</span><span class="st">&quot;/api/orders&quot;</span><span class="op">)</span></span>
@@ -127,7 +127,7 @@
 <li><code>@PathVariable</code> reads <code>/orders/{id}</code>, <code>@RequestParam</code> reads <code>?status=NEW</code>, <code>@RequestBody</code> reads the JSON body, and <code>@RequestHeader</code> reads a header.</li>
 <li><code>ResponseEntity</code> gives full control of the status, headers and body.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-validate-request-data">
+</details><details class="qa" id="how-do-you-validate-request-data" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do you validate request data?</span><a class="anchor" href="#how-do-you-validate-request-data" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Add <code>spring-boot-starter-validation</code>, put Jakarta Bean Validation constraints on the DTO and mark the parameter <code>@Valid</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">CreateOrderRequest</span><span class="op">(</span></span>
@@ -137,7 +137,7 @@
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">OrderLine</span><span class="op">(</span><span class="at">@NotBlank</span> <span class="bu">String</span> sku<span class="op">,</span> <span class="at">@Positive</span> <span class="dt">int</span> quantity<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>If validation fails, Spring throws <code>MethodArgumentNotValidException</code>, which you turn into a 400 response in a <code>@RestControllerAdvice</code> (see Exception Handling). For <code>@PathVariable</code>/<code>@RequestParam</code> constraints, annotate the controller with <code>@Validated</code>. Since Spring 6.1, method validation on controllers is built in and raises <code>HandlerMethodValidationException</code>.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-a-filter-and-a-handlerinterceptor">
+</details><details class="qa" id="what-is-the-difference-between-a-filter-and-a-handlerinterceptor" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between a Filter and a HandlerInterceptor?</span><a class="anchor" href="#what-is-the-difference-between-a-filter-and-a-handlerinterceptor" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -185,7 +185,7 @@
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        registry<span class="op">.</span><span class="fu">addInterceptor</span><span class="op">(</span>timing<span class="op">).</span><span class="fu">addPathPatterns</span><span class="op">(</span><span class="st">&quot;/api/**&quot;</span><span class="op">);</span></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="what-is-the-difference-between-put-and-patch-and-which-http-status-cod">
+</details><details class="qa" id="what-is-the-difference-between-put-and-patch-and-which-http-status-cod" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is the difference between PUT and PATCH, and which HTTP status codes should a REST API return?</span><a class="anchor" href="#what-is-the-difference-between-put-and-patch-and-which-http-status-cod" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>PUT</strong> replaces the whole resource and is idempotent (sending it twice has the same effect).</li>
@@ -193,7 +193,7 @@
 <li><strong>POST</strong> creates a resource (not idempotent); <strong>DELETE</strong> removes one (idempotent).</li>
 </ul>
 <p>Common status codes: <code>200 OK</code>, <code>201 Created</code> (with a <code>Location</code> header), <code>204 No Content</code>, <code>400 Bad Request</code> (validation), <code>401 Unauthorized</code> (not logged in), <code>403 Forbidden</code> (no permission), <code>404 Not Found</code>, <code>409 Conflict</code> (duplicate or version conflict), <code>422 Unprocessable Entity</code>, <code>500 Internal Server Error</code>, <code>503 Service Unavailable</code>.</p></div>
-</details><details class="qa" id="how-do-you-enable-cors-in-a-spring-boot-rest-api">
+</details><details class="qa" id="how-do-you-enable-cors-in-a-spring-boot-rest-api" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you enable CORS in a Spring Boot REST API?</span><a class="anchor" href="#how-do-you-enable-cors-in-a-spring-boot-rest-api" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Per controller or method with <code>@CrossOrigin(origins = "https://app.example.com")</code>, or globally:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
@@ -206,7 +206,7 @@
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>If Spring Security is on the classpath, also enable it in the security chain with <code>http.cors(Customizer.withDefaults())</code>, otherwise the security filters reject the preflight <code>OPTIONS</code> request first.</p></div>
-</details><details class="qa" id="how-do-you-handle-file-uploads-in-spring-boot">
+</details><details class="qa" id="how-do-you-handle-file-uploads-in-spring-boot" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you handle file uploads in Spring Boot?</span><a class="anchor" href="#how-do-you-handle-file-uploads-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@PostMapping</span><span class="op">(</span>path <span class="op">=</span> <span class="st">&quot;/documents&quot;</span><span class="op">,</span> consumes <span class="op">=</span> MediaType<span class="op">.</span><span class="fu">MULTIPART_FORM_DATA_VALUE</span><span class="op">)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="bu">String</span> <span class="fu">upload</span><span class="op">(</span><span class="at">@RequestParam</span><span class="op">(</span><span class="st">&quot;file&quot;</span><span class="op">)</span> MultipartFile file<span class="op">)</span> <span class="kw">throws</span> <span class="bu">IOException</span> <span class="op">{</span></span>

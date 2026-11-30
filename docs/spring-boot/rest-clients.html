@@ -84,10 +84,10 @@
   <div><h1>RestTemplate, WebClient &amp; RestClient</h1><p class="muted">9 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-are-the-options-for-calling-rest-apis-from-spring-boot">
+<div class="qas" id="qas"><details class="qa" id="what-are-the-options-for-calling-rest-apis-from-spring-boot" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What are the options for calling REST APIs from Spring Boot?</span><a class="anchor" href="#what-are-the-options-for-calling-rest-apis-from-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -126,7 +126,7 @@
 </tbody>
 </table>
 <p>For a new blocking (Spring MVC) app, use <code>RestClient</code>. For a WebFlux app, or when making many calls in parallel, use <code>WebClient</code>.</p></div>
-</details><details class="qa" id="how-do-you-use-resttemplate-show-get-post-and-exchange">
+</details><details class="qa" id="how-do-you-use-resttemplate-show-get-post-and-exchange" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you use RestTemplate? Show GET, POST and exchange.</span><a class="anchor" href="#how-do-you-use-resttemplate-show-get-post-and-exchange" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Build it from the auto-configured <code>RestTemplateBuilder</code> so message converters and metrics are applied:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
@@ -167,7 +167,7 @@
 <span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>By default RestTemplate throws <code>HttpClientErrorException</code> for 4xx and <code>HttpServerErrorException</code> for 5xx. Catch them, or register a custom <code>ResponseErrorHandler</code>.</p></div>
-</details><details class="qa" id="how-do-you-use-webclient-show-get-post-error-handling-and-timeouts">
+</details><details class="qa" id="how-do-you-use-webclient-show-get-post-error-handling-and-timeouts" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do you use WebClient? Show GET, POST, error handling and timeouts.</span><a class="anchor" href="#how-do-you-use-webclient-show-get-post-error-handling-and-timeouts" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Add <code>spring-boot-starter-webflux</code>, then build clients from the auto-configured <code>WebClient.Builder</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
@@ -222,7 +222,7 @@
 <li><code>bodyToMono</code> is for one object and <code>bodyToFlux</code> for a stream or list.</li>
 <li>Nothing happens until something <strong>subscribes</strong> (returned from a WebFlux controller, or <code>.subscribe()</code>/<code>.block()</code>).</li>
 </ul></div>
-</details><details class="qa" id="can-you-use-webclient-in-a-spring-mvc-blocking-application">
+</details><details class="qa" id="can-you-use-webclient-in-a-spring-mvc-blocking-application" open>
   <summary><span class="qnum">Q4</span><span class="qtext">Can you use WebClient in a Spring MVC (blocking) application?</span><a class="anchor" href="#can-you-use-webclient-in-a-spring-mvc-blocking-application" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes. You can call <code>.block()</code> to wait for the result:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>StockDto stock <span class="op">=</span> inventoryClient<span class="op">.</span><span class="fu">getStock</span><span class="op">(</span><span class="st">&quot;SKU-1&quot;</span><span class="op">).</span><span class="fu">block</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span></span></code></pre></div>
@@ -235,7 +235,7 @@
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">map</span><span class="op">(</span>t <span class="op">-&gt;</span> <span class="kw">new</span> <span class="fu">ProductPage</span><span class="op">(</span>t<span class="op">.</span><span class="fu">getT1</span><span class="op">(),</span> t<span class="op">.</span><span class="fu">getT2</span><span class="op">(),</span> t<span class="op">.</span><span class="fu">getT3</span><span class="op">()))</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">block</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">5</span><span class="op">));</span>     <span class="co">// total time ≈ the slowest call, not the sum</span></span></code></pre></div>
 <p>Never call <code>.block()</code> inside a WebFlux (reactive) application; it blocks the event-loop threads.</p></div>
-</details><details class="qa" id="what-is-restclient-and-how-is-it-different-from-resttemplate-and-webcl">
+</details><details class="qa" id="what-is-restclient-and-how-is-it-different-from-resttemplate-and-webcl" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is RestClient and how is it different from RestTemplate and WebClient?</span><a class="anchor" href="#what-is-restclient-and-how-is-it-different-from-resttemplate-and-webcl" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>RestClient</code> (Spring Framework 6.1, Spring Boot 3.2) is a <strong>synchronous</strong> client with WebClient's fluent API, without needing the reactive stack:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
@@ -261,7 +261,7 @@
 <li>vs <strong>RestTemplate</strong>: same blocking model, but a modern fluent API; RestTemplate gets no new features.</li>
 <li>vs <strong>WebClient</strong>: RestClient blocks the calling thread. Combined with virtual threads (Java 21, <code>spring.threads.virtual.enabled=true</code>) that is cheap, and you get simple, readable code.</li>
 </ul></div>
-</details><details class="qa" id="what-are-http-interface-clients-httpexchange">
+</details><details class="qa" id="what-are-http-interface-clients-httpexchange" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What are HTTP interface clients (@HttpExchange)?</span><a class="anchor" href="#what-are-http-interface-clients-httpexchange" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You declare a Java interface and Spring generates the client, similar to Feign:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@HttpExchange</span><span class="op">(</span><span class="st">&quot;/api/stock&quot;</span><span class="op">)</span></span>
@@ -284,7 +284,7 @@
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Use <code>WebClientAdapter</code> instead to get reactive return types like <code>Mono&lt;StockDto&gt;</code>.</p></div>
-</details><details class="qa" id="how-do-you-add-resilience-retry-circuit-breaker-timeout-to-rest-calls">
+</details><details class="qa" id="how-do-you-add-resilience-retry-circuit-breaker-timeout-to-rest-calls" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you add resilience (retry, circuit breaker, timeout) to REST calls?</span><a class="anchor" href="#how-do-you-add-resilience-retry-circuit-breaker-timeout-to-rest-calls" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li><strong>Always set timeouts</strong> (connect and read). Without them, one slow dependency can tie up all your threads.</li>
@@ -312,7 +312,7 @@
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">inventory</span><span class="kw">:</span></span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">max-attempts</span><span class="kw">:</span><span class="at"> </span><span class="dv">3</span></span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">wait-duration</span><span class="kw">:</span><span class="at"> 500ms</span></span></code></pre></div></div>
-</details><details class="qa" id="how-do-you-log-or-modify-every-outgoing-request-for-example-to-add-a-c">
+</details><details class="qa" id="how-do-you-log-or-modify-every-outgoing-request-for-example-to-add-a-c" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How do you log or modify every outgoing request (for example to add a correlation ID)?</span><a class="anchor" href="#how-do-you-log-or-modify-every-outgoing-request-for-example-to-add-a-c" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>RestTemplate / RestClient</strong>: add a <code>ClientHttpRequestInterceptor</code>.</li>
@@ -333,7 +333,7 @@
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>With Micrometer Tracing on the classpath, Spring Boot propagates trace headers (<code>traceparent</code>) automatically for clients built from the auto-configured builders.</p></div>
-</details><details class="qa" id="how-do-you-test-code-that-calls-rest-apis">
+</details><details class="qa" id="how-do-you-test-code-that-calls-rest-apis" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you test code that calls REST APIs?</span><a class="anchor" href="#how-do-you-test-code-that-calls-rest-apis" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><code>@RestClientTest(InventoryClient.class)</code> with <strong><code>MockRestServiceServer</code></strong> for RestTemplate and RestClient:</li>

@@ -84,25 +84,25 @@
   <div><h1>JVM, Class Loading &amp; Memory</h1><p class="muted">13 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="can-an-object-s-finalize-method-be-invoked-while-it-is-reachable">
+<div class="qas" id="qas"><details class="qa" id="can-an-object-s-finalize-method-be-invoked-while-it-is-reachable" open>
   <summary><span class="qnum">Q1</span><span class="qtext">Can an object&#x27;s finalize() method be invoked while it is reachable?</span><a class="anchor" href="#can-an-object-s-finalize-method-be-invoked-while-it-is-reachable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An object's finalize() method cannot be invoked by the garbage collector while the object is still reachable. However, an object's finalize() method may be invoked by other objects.</p></div>
-</details><details class="qa" id="how-many-times-may-an-object-s-finalize-method-be-invoked-by-the-garba">
+</details><details class="qa" id="how-many-times-may-an-object-s-finalize-method-be-invoked-by-the-garba" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How many times may an object&#x27;s finalize() method be invoked by the garbage collector?</span><a class="anchor" href="#how-many-times-may-an-object-s-finalize-method-be-invoked-by-the-garba" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An object's finalize() method may only be invoked once by the garbage collector.</p></div>
-</details><details class="qa" id="can-an-object-be-garbage-collected-while-it-is-still-reachable">
+</details><details class="qa" id="can-an-object-be-garbage-collected-while-it-is-still-reachable" open>
   <summary><span class="qnum">Q3</span><span class="qtext">Can an object be garbage collected while it is still reachable?</span><a class="anchor" href="#can-an-object-be-garbage-collected-while-it-is-still-reachable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A reachable object cannot be garbage collected. Only unreachable objects may be garbage collected..</p></div>
-</details><details class="qa" id="under-what-conditions-is-an-object-s-finalize-method-invoked-by-the-ga">
+</details><details class="qa" id="under-what-conditions-is-an-object-s-finalize-method-invoked-by-the-ga" open>
   <summary><span class="qnum">Q4</span><span class="qtext">Under what conditions is an object&#x27;s finalize() method invoked by the garbage collector?</span><a class="anchor" href="#under-what-conditions-is-an-object-s-finalize-method-invoked-by-the-ga" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The garbage collector invokes an object's finalize() method when it detects that the object has become unreachable.</p></div>
-</details><details class="qa" id="if-an-object-is-garbage-collected-can-it-become-reachable-again">
+</details><details class="qa" id="if-an-object-is-garbage-collected-can-it-become-reachable-again" open>
   <summary><span class="qnum">Q5</span><span class="qtext">If an object is garbage collected, can it become reachable again?</span><a class="anchor" href="#if-an-object-is-garbage-collected-can-it-become-reachable-again" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Once an object is garbage collected, it ceases to exist.It can no longer become reachable again.</p></div>
-</details><details class="qa" id="what-is-jvm">
+</details><details class="qa" id="what-is-jvm" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is JVM</span><a class="anchor" href="#what-is-jvm" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When we install a java package. It contains 2 things<br />
 * The Java Runtime Environment (JRE)<br />
@@ -111,13 +111,13 @@
 <p>Both the JRE and the JDK include a Java Virtual Machine (JVM). This is the application that executes a Java program. A Java program requires a JVM to run on a particular platform</p>
 <p><strong>Another way to put it:</strong></p>
 <p>JVM stands for Java Virtual Machine. It is the run time for java programs. All are java programs are running inside this JVM only. It converts java byte code to OS specific commands. In addition to governing the execution of an application's byte codes, the virtual machine handles related tasks such as managing the system's memory, providing security against malicious code, and managing multiple threads of program execution.</p></div>
-</details><details class="qa" id="when-are-the-static-variables-loaded-into-the-memory">
+</details><details class="qa" id="when-are-the-static-variables-loaded-into-the-memory" open>
   <summary><span class="qnum">Q7</span><span class="qtext">When are the static variables loaded into the memory</span><a class="anchor" href="#when-are-the-static-variables-loaded-into-the-memory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>During the class load time</p></div>
-</details><details class="qa" id="when-are-the-non-static-variables-loaded-into-the-memory">
+</details><details class="qa" id="when-are-the-non-static-variables-loaded-into-the-memory" open>
   <summary><span class="qnum">Q8</span><span class="qtext">When are the non static variables loaded into the memory</span><a class="anchor" href="#when-are-the-non-static-variables-loaded-into-the-memory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>They are loaded just before the constructor is called</p></div>
-</details><details class="qa" id="what-are-the-bootstrap-extension-and-system-class-loaders">
+</details><details class="qa" id="what-are-the-bootstrap-extension-and-system-class-loaders" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What are the Bootstrap, Extension and System class loaders?</span><a class="anchor" href="#what-are-the-bootstrap-extension-and-system-class-loaders" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There three types of class loaders:-</p>
 <p>Bootstrap Class loader also called as primordial class loader.</p>
@@ -130,20 +130,20 @@
 <p>The extension class loader also termed as the standard extensions class loader is a child of the bootstrap class loader. Its primary responsibility is to load classes from the extension directories, normally located the “jre/lib/ext” directory. This provides the ability to simply drop in new extensions, such as various security extensions, without requiring modification to the user's class path.</p>
 <p><strong>System Class loader</strong></p>
 <p>The system class loader also termed application class loader is the class loader responsible for loading code from the path specified by the CLASSPATH environment variable. It is also used to load an application’s entry point class that is the "static void main ()" method in a class.</p></div>
-</details><details class="qa" id="what-is-the-difference-among-jvm-spec-jvm-implementation-jvm-runtime">
+</details><details class="qa" id="what-is-the-difference-among-jvm-spec-jvm-implementation-jvm-runtime" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What is the difference among JVM Spec, JVM Implementation, JVM Runtime?</span><a class="anchor" href="#what-is-the-difference-among-jvm-spec-jvm-implementation-jvm-runtime" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The JVM spec is the blueprint for the JVM generated and owned by Sun. The JVM implementation is the actual implementation of the spec by a vendor and the JVM runtime is the actual running instance of a JVM implementation</p></div>
-</details><details class="qa" id="what-is-difference-between-java-lang-class-and-java-lang-classloader-w">
+</details><details class="qa" id="what-is-difference-between-java-lang-class-and-java-lang-classloader-w" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What is difference between java.lang.Class and java.lang.ClassLoader? What is the hierarchy of ClassLoader?</span><a class="anchor" href="#what-is-difference-between-java-lang-class-and-java-lang-classloader-w" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Class 'java.lang.Class' represent classes and interfaces in a running Java application. JVM construct 'Class' object when class in loaded. Where as a ClassLoader is also a class which loads the class files into memory in order for the Java programs to execute properly. The hierarchy of ClassLoaders is:<br />
 Bootstrap ClassLoaders<br />
 Extensive ClassLoaders<br />
 System Classpath ClassLoaders<br />
 Application ClassLoaders</p></div>
-</details><details class="qa" id="what-is-phantom-memory">
+</details><details class="qa" id="what-is-phantom-memory" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What is phantom memory?</span><a class="anchor" href="#what-is-phantom-memory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Phantom memory is the memory that does not exist in reality.</p></div>
-</details><details class="qa" id="what-is-an-object-and-how-do-you-allocate-memory-to-it">
+</details><details class="qa" id="what-is-an-object-and-how-do-you-allocate-memory-to-it" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What is an Object and how do you allocate memory to it?</span><a class="anchor" href="#what-is-an-object-and-how-do-you-allocate-memory-to-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Object is an instance of a class and it is a software unit that combines a structured set of data with a set of operations for inspecting and manipulating that data. When an object is created using new operator, memory is allocated to it.</p></div>
 </details></div>

@@ -84,22 +84,22 @@
   <div><h1>Multithreading</h1><p class="muted">56 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="why-would-you-use-a-synchronized-block-vs-synchronized-method">
+<div class="qas" id="qas"><details class="qa" id="why-would-you-use-a-synchronized-block-vs-synchronized-method" open>
   <summary><span class="qnum">Q1</span><span class="qtext">Why would you use a synchronized block vs. synchronized method?</span><a class="anchor" href="#why-would-you-use-a-synchronized-block-vs-synchronized-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Synchronized blocks place locks for shorter periods than synchronized methods.</p></div>
-</details><details class="qa" id="what-s-the-difference-between-the-methods-sleep-and-wait">
+</details><details class="qa" id="what-s-the-difference-between-the-methods-sleep-and-wait" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What&#x27;s the difference between the methods sleep() and wait()</span><a class="anchor" href="#what-s-the-difference-between-the-methods-sleep-and-wait" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The code sleep(1000); puts thread aside for exactly one second. The code wait(1000), causes a wait of up to one second. A thread could stop waiting earlier if it receives the notify() or notifyAll() call. The method wait() is defined in the class Object and the method sleep() is defined in the class Thread.</p></div>
-</details><details class="qa" id="what-methods-java-providing-for-thread-communications">
+</details><details class="qa" id="what-methods-java-providing-for-thread-communications" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What methods java providing for Thread communications?</span><a class="anchor" href="#what-methods-java-providing-for-thread-communications" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Java provides three methods that threads can use to communicate with each other: wait, notify, and notifyAll. These methods are defined for all Objects (not just Threads). The idea is that a method called by a thread may need to wait for some condition to be satisfied by another thread; in that case, it can call the wait method, which causes its thread to wait until another thread calls notify or notifyAll.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-notify-and-notify-all-methods">
+</details><details class="qa" id="what-is-the-difference-between-notify-and-notify-all-methods" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between notify and notify All methods?</span><a class="anchor" href="#what-is-the-difference-between-notify-and-notify-all-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A call to notify causes at most one thread waiting on the same object to be notified (i.e., the object that calls notify must be the same as the object that called wait). A call to notifyAll causes all threads waiting on the same object to be notified. If more than one thread is waiting on that object, there is no way to control which of them is notified by a call to notify (so it is often better to use notifyAll than notify).</p></div>
-</details><details class="qa" id="what-is-runnable-interface-are-there-any-other-ways-to-make-a-java-pro">
+</details><details class="qa" id="what-is-runnable-interface-are-there-any-other-ways-to-make-a-java-pro" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is Runnable interface ? Are there any other ways to make a java program as multithred java program?</span><a class="anchor" href="#what-is-runnable-interface-are-there-any-other-ways-to-make-a-java-pro" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are two ways to create new kinds of threads:</p>
 <ul>
@@ -107,7 +107,7 @@
 <li>Define a new class that implements the Runnable interface, and pass an object of that class to a Thread's constructor.</li>
 <li>An advantage of the second approach is that the new class can be a subclass of any class, not just of the Thread class.</li>
 </ul></div>
-</details><details class="qa" id="how-can-i-tell-what-state-a-thread-is-in">
+</details><details class="qa" id="how-can-i-tell-what-state-a-thread-is-in" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How can i tell what state a thread is in ?</span><a class="anchor" href="#how-can-i-tell-what-state-a-thread-is-in" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Prior to Java 5, isAlive() was commonly used to test a threads state. If isAlive() returned false the thread was either new or terminated but there was simply no way to differentiate between the two.</p>
 <p>Starting with the release of Tiger (Java 5) you can now get what state a thread is in by using the getState() method which returns an Enum of Thread.States. A thread can only be in one of the following states at a given point in time.</p>
@@ -182,7 +182,7 @@
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">tbody</span>&gt;</span>
 <span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">table</span>&gt;</span>
 <span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>The folowing code prints out all thread states. public class ThreadStates{ public static void main(String[] args){ Thread t = new Thread(); Thread.State e = t.getState(); Thread.State[] ts = e.values(); for(int i = 0; i <span class="er">&lt;</span> ts.length; i++){ System.out.println(ts[i]); } } }</span></code></pre></div></div>
-</details><details class="qa" id="what-is-synchronized-keyword-in-what-situations-you-will-use-it">
+</details><details class="qa" id="what-is-synchronized-keyword-in-what-situations-you-will-use-it" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What is synchronized keyword? In what situations you will Use it?</span><a class="anchor" href="#what-is-synchronized-keyword-in-what-situations-you-will-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Synchronization is the act of serializing access to critical sections of code. We will use this keyword when we expect multiple threads to access/modify the same data. To understand synchronization we need to look into thread execution manner.</p>
 <p>Threads may execute in a manner where their paths of execution are completely independent of each other. Neither thread depends upon the other for assistance. For example, one thread might execute a print job, while a second thread repaints a window. And then there are threads that require synchronization, the act of serializing access to critical sections of code, at various moments during their executions. For example, say that two threads need to send data packets over a single network connection. Each thread must be able to send its entire data packet before the other thread starts sending its data packet; otherwise, the data is scrambled. This scenario requires each thread to synchronize its access to the code that does the actual data-packet sending.</p>
@@ -195,98 +195,98 @@
 <p>Note: that the BankAccount's constructor is not declared to be synchronized. That is because it can only be executed when the object is being created, and no other method can be called until that creation is finished.</p>
 <p>There are cases where we need to synchronize a group of statements, we can do that using synchrozed statement.</p>
 <div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Java Code Example <span class="kw">synchronized</span> <span class="op">(</span> B <span class="op">)</span> <span class="op">{</span> <span class="cf">if</span> <span class="op">(</span> D <span class="op">&gt;</span> B<span class="op">.</span><span class="fu">Balance</span><span class="op">()</span> <span class="op">)</span> <span class="op">{</span> <span class="fu">ReportInsuffucientFunds</span><span class="op">();</span> <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span> B<span class="op">.</span><span class="fu">Withdraw</span><span class="op">(</span> D <span class="op">);</span> <span class="op">}</span> <span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="why-do-threads-block-on-i-o">
+</details><details class="qa" id="why-do-threads-block-on-i-o" open>
   <summary><span class="qnum">Q8</span><span class="qtext">Why do threads block on I/O?</span><a class="anchor" href="#why-do-threads-block-on-i-o" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Threads block on i/o (that is enters the waiting state) so that other threads may execute while the i/o Operation is performed.</p></div>
-</details><details class="qa" id="what-is-synchronization-and-why-is-it-important">
+</details><details class="qa" id="what-is-synchronization-and-why-is-it-important" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is synchronization and why is it important?</span><a class="anchor" href="#what-is-synchronization-and-why-is-it-important" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>With respect to multithreading, synchronization is the capability to control the access of multiple threads to shared resources. Without synchronization, it is possible for one thread to modify a shared object while another thread is in the process of using or updating that object's value. This often leads to significant errors.</p></div>
-</details><details class="qa" id="can-a-lock-be-acquired-on-a-class">
+</details><details class="qa" id="can-a-lock-be-acquired-on-a-class" open>
   <summary><span class="qnum">Q10</span><span class="qtext">Can a lock be acquired on a class?</span><a class="anchor" href="#can-a-lock-be-acquired-on-a-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes, a lock can be acquired on a class. This lock is acquired on the class's Class object.</p></div>
-</details><details class="qa" id="what-state-does-a-thread-enter-when-it-terminates-its-processing">
+</details><details class="qa" id="what-state-does-a-thread-enter-when-it-terminates-its-processing" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What state does a thread enter when it terminates its processing?</span><a class="anchor" href="#what-state-does-a-thread-enter-when-it-terminates-its-processing" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When a thread terminates its processing, it enters the dead state.</p></div>
-</details><details class="qa" id="when-a-thread-blocks-on-i-o-what-state-does-it-enter">
+</details><details class="qa" id="when-a-thread-blocks-on-i-o-what-state-does-it-enter" open>
   <summary><span class="qnum">Q12</span><span class="qtext">When a thread blocks on I/O, what state does it enter?</span><a class="anchor" href="#when-a-thread-blocks-on-i-o-what-state-does-it-enter" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A thread enters the waiting state when it blocks on I/O.</p></div>
-</details><details class="qa" id="when-a-thread-is-created-and-started-what-is-its-initial-state">
+</details><details class="qa" id="when-a-thread-is-created-and-started-what-is-its-initial-state" open>
   <summary><span class="qnum">Q13</span><span class="qtext">When a thread is created and started, what is its initial state?</span><a class="anchor" href="#when-a-thread-is-created-and-started-what-is-its-initial-state" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A thread is in the ready state after it has been created and started.</p></div>
-</details><details class="qa" id="what-invokes-a-thread-s-run-method">
+</details><details class="qa" id="what-invokes-a-thread-s-run-method" open>
   <summary><span class="qnum">Q14</span><span class="qtext">What invokes a thread&#x27;s run() method?</span><a class="anchor" href="#what-invokes-a-thread-s-run-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>After a thread is started, via its start() method or that of the Thread class, the JVM invokes the thread's run() method when the thread is initially executed.</p></div>
-</details><details class="qa" id="what-method-is-invoked-to-cause-an-object-to-begin-executing-as-a-sepa">
+</details><details class="qa" id="what-method-is-invoked-to-cause-an-object-to-begin-executing-as-a-sepa" open>
   <summary><span class="qnum">Q15</span><span class="qtext">What method is invoked to cause an object to begin executing as a separate thread?</span><a class="anchor" href="#what-method-is-invoked-to-cause-an-object-to-begin-executing-as-a-sepa" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The start() method of the Thread class is invoked to cause an object to begin executing as a separate thread.</p></div>
-</details><details class="qa" id="what-is-the-purpose-of-the-wait-notify-and-notifyall-methods">
+</details><details class="qa" id="what-is-the-purpose-of-the-wait-notify-and-notifyall-methods" open>
   <summary><span class="qnum">Q16</span><span class="qtext">What is the purpose of the wait(), notify(), and notifyAll() methods?</span><a class="anchor" href="#what-is-the-purpose-of-the-wait-notify-and-notifyall-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The wait(),notify(), and notifyAll() methods are used to provide an efficient way for threads to wait for a shared resource. When a thread executes an object's wait() method, it enters the waiting state. It only enters the ready state after another thread invokes the object's notify() or notifyAll() methods.</p></div>
-</details><details class="qa" id="what-are-the-high-level-thread-states">
+</details><details class="qa" id="what-are-the-high-level-thread-states" open>
   <summary><span class="qnum">Q17</span><span class="qtext">What are the high-level thread states?</span><a class="anchor" href="#what-are-the-high-level-thread-states" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The high-level thread states are ready, running, waiting, and dead.</p></div>
-</details><details class="qa" id="what-is-an-object-s-lock-and-which-object-s-have-locks">
+</details><details class="qa" id="what-is-an-object-s-lock-and-which-object-s-have-locks" open>
   <summary><span class="qnum">Q18</span><span class="qtext">What is an object&#x27;s lock and which object&#x27;s have locks?</span><a class="anchor" href="#what-is-an-object-s-lock-and-which-object-s-have-locks" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An object's lock is a mechanism that is used by multiple threads to obtain synchronized access to the object. A thread may execute a synchronized method of an object only after it has acquired the object's lock. All objects and classes have locks. A class's lock is acquired on the class's Class object.</p></div>
-</details><details class="qa" id="what-happens-when-a-thread-cannot-acquire-a-lock-on-an-object">
+</details><details class="qa" id="what-happens-when-a-thread-cannot-acquire-a-lock-on-an-object" open>
   <summary><span class="qnum">Q19</span><span class="qtext">What happens when a thread cannot acquire a lock on an object?</span><a class="anchor" href="#what-happens-when-a-thread-cannot-acquire-a-lock-on-an-object" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If a thread attempts to execute a synchronized method or synchronized statement and is unable to acquire an object's lock, it enters the waiting state until the lock becomes available.</p></div>
-</details><details class="qa" id="how-does-multithreading-take-place-on-a-computer-with-a-single-cpu">
+</details><details class="qa" id="how-does-multithreading-take-place-on-a-computer-with-a-single-cpu" open>
   <summary><span class="qnum">Q20</span><span class="qtext">How does multithreading take place on a computer with a single CPU?</span><a class="anchor" href="#how-does-multithreading-take-place-on-a-computer-with-a-single-cpu" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The operating system's task scheduler allocates execution time to multiple tasks. By quickly switching between executing tasks, it creates the impression that tasks execute sequentially.</p></div>
-</details><details class="qa" id="what-happens-when-you-invoke-a-thread-s-interrupt-method-while-it-is-s">
+</details><details class="qa" id="what-happens-when-you-invoke-a-thread-s-interrupt-method-while-it-is-s" open>
   <summary><span class="qnum">Q21</span><span class="qtext">What happens when you invoke a thread&#x27;s interrupt method while it is sleeping or waiting?</span><a class="anchor" href="#what-happens-when-you-invoke-a-thread-s-interrupt-method-while-it-is-s" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When a task's interrupt() method is executed, the task enters the ready state. The next time the task enters the running state, an InterruptedException is thrown.</p></div>
-</details><details class="qa" id="what-state-is-a-thread-in-when-it-is-executing">
+</details><details class="qa" id="what-state-is-a-thread-in-when-it-is-executing" open>
   <summary><span class="qnum">Q22</span><span class="qtext">What state is a thread in when it is executing?</span><a class="anchor" href="#what-state-is-a-thread-in-when-it-is-executing" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An executing thread is in the running state.</p></div>
-</details><details class="qa" id="how-can-a-dead-thread-be-restarted">
+</details><details class="qa" id="how-can-a-dead-thread-be-restarted" open>
   <summary><span class="qnum">Q23</span><span class="qtext">How can a dead thread be restarted?</span><a class="anchor" href="#how-can-a-dead-thread-be-restarted" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A dead thread cannot be restarted.</p></div>
-</details><details class="qa" id="what-are-three-ways-in-which-a-thread-can-enter-the-waiting-state">
+</details><details class="qa" id="what-are-three-ways-in-which-a-thread-can-enter-the-waiting-state" open>
   <summary><span class="qnum">Q24</span><span class="qtext">What are three ways in which a thread can enter the waiting state?</span><a class="anchor" href="#what-are-three-ways-in-which-a-thread-can-enter-the-waiting-state" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A thread can enter the waiting state by invoking its sleep() method, by blocking on I/O, by unsuccessfully attempting to acquire an object's lock, or by invoking an object's wait() method. It can also enter the waiting state by invoking its (deprecated) suspend() method.</p></div>
-</details><details class="qa" id="what-method-must-be-implemented-by-all-threads">
+</details><details class="qa" id="what-method-must-be-implemented-by-all-threads" open>
   <summary><span class="qnum">Q25</span><span class="qtext">What method must be implemented by all threads?</span><a class="anchor" href="#what-method-must-be-implemented-by-all-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>All tasks must implement the run() method, whether they are a subclass ofThread or implement the Runnable interface.</p></div>
-</details><details class="qa" id="what-are-synchronized-methods-and-synchronized-statements">
+</details><details class="qa" id="what-are-synchronized-methods-and-synchronized-statements" open>
   <summary><span class="qnum">Q26</span><span class="qtext">What are synchronized methods and synchronized statements?</span><a class="anchor" href="#what-are-synchronized-methods-and-synchronized-statements" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Synchronized methods are methods that are used to control access to an object. A thread only executes a synchronized method after it has acquired the lock for the method's object or class. Synchronized statements are similar to synchronized methods. A synchronized statement can only be executed after a thread has acquired the lock for the object or class referenced in the synchronized statement.</p></div>
-</details><details class="qa" id="what-are-the-two-basic-ways-in-which-classes-that-can-be-run-as-thread">
+</details><details class="qa" id="what-are-the-two-basic-ways-in-which-classes-that-can-be-run-as-thread" open>
   <summary><span class="qnum">Q27</span><span class="qtext">What are the two basic ways in which classes that can be run as threads may be defined?</span><a class="anchor" href="#what-are-the-two-basic-ways-in-which-classes-that-can-be-run-as-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A thread class may be declared as a subclass of Thread, or it may implement the Runnable interface.</p></div>
-</details><details class="qa" id="what-are-volatile-variables">
+</details><details class="qa" id="what-are-volatile-variables" open>
   <summary><span class="qnum">Q28</span><span class="qtext">What are volatile variables</span><a class="anchor" href="#what-are-volatile-variables" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It indicates that these variables can be modified asynchronously</p>
 <h3 id="conversion-casting-and-promotion">Conversion Casting and Promotion</h3></div>
-</details><details class="qa" id="where-does-java-thread-support-reside">
+</details><details class="qa" id="where-does-java-thread-support-reside" open>
   <summary><span class="qnum">Q29</span><span class="qtext">Where does java thread support reside</span><a class="anchor" href="#where-does-java-thread-support-reside" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It resides in three places</p>
 <p>The java.lang.Thread class (Most of the support resides here)<br />
 The java.lang.Object class<br />
 The java language and virtual machine</p></div>
-</details><details class="qa" id="what-happens-when-you-call-the-start-method-of-the-thread">
+</details><details class="qa" id="what-happens-when-you-call-the-start-method-of-the-thread" open>
   <summary><span class="qnum">Q30</span><span class="qtext">What happens when you call the start() method of the thread</span><a class="anchor" href="#what-happens-when-you-call-the-start-method-of-the-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This registers the thread with a piece of system code called thread scheduler<br />
 The schedulers determines which thread is actually running</p></div>
-</details><details class="qa" id="does-calling-start-method-of-the-thread-causes-it-to-run">
+</details><details class="qa" id="does-calling-start-method-of-the-thread-causes-it-to-run" open>
   <summary><span class="qnum">Q31</span><span class="qtext">Does calling start () method of the thread causes it to run</span><a class="anchor" href="#does-calling-start-method-of-the-thread-causes-it-to-run" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No it merely makes it eligible to run. The thread still has to wait for the CPU time along with the other threads, then at some time in future, the scheduler will permit the thread to run</p></div>
-</details><details class="qa" id="when-the-thread-gets-to-execute-what-does-it-execute">
+</details><details class="qa" id="when-the-thread-gets-to-execute-what-does-it-execute" open>
   <summary><span class="qnum">Q32</span><span class="qtext">When the thread gets to execute, what does it execute</span><a class="anchor" href="#when-the-thread-gets-to-execute-what-does-it-execute" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The thread executes a method call run(). It can execute run() method of either of the two choices given below :<br />
 The thread can execute it own run() method.<br />
 The thread can execute the run() method of some other objects<br />
 For the first case you need to subclass the Thread class and give your subclass a run() method<br />
 For the second method you need to have a class implement the interface runnable. Define your run method. Pass this object as an argument to the Thread constructor</p></div>
-</details><details class="qa" id="how-many-methods-are-declared-in-the-interface-runnable">
+</details><details class="qa" id="how-many-methods-are-declared-in-the-interface-runnable" open>
   <summary><span class="qnum">Q33</span><span class="qtext">How many methods are declared in the interface runnable</span><a class="anchor" href="#how-many-methods-are-declared-in-the-interface-runnable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The runnable method declares only one method :</p>
 <div class="sourceCode" id="cb16"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">();</span></span></code></pre></div></div>
-</details><details class="qa" id="which-way-would-you-prefer-to-implement-threading-by-extending-thread">
+</details><details class="qa" id="which-way-would-you-prefer-to-implement-threading-by-extending-thread" open>
   <summary><span class="qnum">Q34</span><span class="qtext">Which way would you prefer to implement threading , by extending Thread class or implementing Runnable interface</span><a class="anchor" href="#which-way-would-you-prefer-to-implement-threading-by-extending-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The preferred way will be to use Interface Runnable, because by subclassing the Thread class you have single inheritance i.e you wont be able to extend any other class</p></div>
-</details><details class="qa" id="what-are-the-different-states-of-the-thread">
+</details><details class="qa" id="what-are-the-different-states-of-the-thread" open>
   <summary><span class="qnum">Q35</span><span class="qtext">What are the different states of the thread</span><a class="anchor" href="#what-are-the-different-states-of-the-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>They are as follows:</p>
 <p>Running: The state that all thread aspire to be<br />
@@ -295,74 +295,74 @@ Ready : Waiting only for the CPU<br />
 Dead : All done</p>
 <p><strong>Another way to put it:</strong></p>
 <p>The different thread states are born,runnable,running,wait/block,dead</p></div>
-</details><details class="qa" id="what-is-thread-priority">
+</details><details class="qa" id="what-is-thread-priority" open>
   <summary><span class="qnum">Q36</span><span class="qtext">What is Thread priority</span><a class="anchor" href="#what-is-thread-priority" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Every thread has a priority, the higher priorit thread gets preference over the lower priority thread by the thread scheduler</p>
 <p><strong>Another way to put it:</strong></p>
 <p>Thread Priority is an integer value that identifies the relative order in which it should be executed with respect to others. The thread priority values ranging from 1- 10 and the default value is 5. But if a thread have higher priority doesn't means that it will execute first. The thread scheduling depends on the OS.</p></div>
-</details><details class="qa" id="what-is-the-default-priority-of-the-thread">
+</details><details class="qa" id="what-is-the-default-priority-of-the-thread" open>
   <summary><span class="qnum">Q37</span><span class="qtext">What is the default priority of the thread</span><a class="anchor" href="#what-is-the-default-priority-of-the-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The default priority is 5</p></div>
-</details><details class="qa" id="what-happens-when-you-call-thread-yield">
+</details><details class="qa" id="what-happens-when-you-call-thread-yield" open>
   <summary><span class="qnum">Q38</span><span class="qtext">What happens when you call Thread.yield()</span><a class="anchor" href="#what-happens-when-you-call-thread-yield" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It caused the currently executing thread to move to the ready state if the scheduler is willing to run any other thread in place of the yielding thread. Yield is a static method of class Thread</p></div>
-</details><details class="qa" id="what-happens-when-you-call-thread-sleep">
+</details><details class="qa" id="what-happens-when-you-call-thread-sleep" open>
   <summary><span class="qnum">Q39</span><span class="qtext">What happens when you call Thread.sleep()</span><a class="anchor" href="#what-happens-when-you-call-thread-sleep" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It passes time without doing anything and without using the CPU. A call to sleep method requests the currently executing thread to cease executing for a specified amount of time.</p></div>
-</details><details class="qa" id="does-the-thread-method-start-executing-as-soon-as-the-sleep-time-is-ov">
+</details><details class="qa" id="does-the-thread-method-start-executing-as-soon-as-the-sleep-time-is-ov" open>
   <summary><span class="qnum">Q40</span><span class="qtext">Does the thread method start executing as soon as the sleep time is over</span><a class="anchor" href="#does-the-thread-method-start-executing-as-soon-as-the-sleep-time-is-ov" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No, after the specified time is over the thread enters into ready state and will only execute when the scheduler allows it to do so.</p></div>
-</details><details class="qa" id="what-do-you-mean-by-thread-blocking">
+</details><details class="qa" id="what-do-you-mean-by-thread-blocking" open>
   <summary><span class="qnum">Q41</span><span class="qtext">What do you mean by thread blocking</span><a class="anchor" href="#what-do-you-mean-by-thread-blocking" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If a method needs to wait an indeterminable amount of time until some I/O occurrence takes place, then a thread executing that method should graciously step out of the Running state. All java I/O methods behave this way. A thread that has graciously stepped out in this way is said to be blocked.</p></div>
-</details><details class="qa" id="what-threading-related-methods-are-there-in-object-class">
+</details><details class="qa" id="what-threading-related-methods-are-there-in-object-class" open>
   <summary><span class="qnum">Q42</span><span class="qtext">What threading related methods are there in object class</span><a class="anchor" href="#what-threading-related-methods-are-there-in-object-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>wait(), notify() and notifyAll() are all part of Object class and they have to be called from synchronized code only</p></div>
-</details><details class="qa" id="what-are-the-two-ways-of-synchronizing-the-code">
+</details><details class="qa" id="what-are-the-two-ways-of-synchronizing-the-code" open>
   <summary><span class="qnum">Q43</span><span class="qtext">What are the two ways of synchronizing the code</span><a class="anchor" href="#what-are-the-two-ways-of-synchronizing-the-code" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Synchronizing an entire method by putting the synchronized modifier in the methods declaration. To execute the method, a thread must acquire the lock of the object that owns the method.</p>
 <p>Synchronize a subset of a method by surrounding the desired lines of code with curly brackets and inserting the synchronized expression before the opening curly. This allows you to synchronize the block on the lock of any object at all, not necessarily the object that owns the code</p></div>
-</details><details class="qa" id="what-happens-when-the-wait-method-is-called">
+</details><details class="qa" id="what-happens-when-the-wait-method-is-called" open>
   <summary><span class="qnum">Q44</span><span class="qtext">What happens when the wait() method is called</span><a class="anchor" href="#what-happens-when-the-wait-method-is-called" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The calling thread gives up CPU<br />
 The calling thread gives up the lock<br />
 The calling thread goes into the monitor's waiting pool</p></div>
-</details><details class="qa" id="what-happens-when-the-notify-method-is-called">
+</details><details class="qa" id="what-happens-when-the-notify-method-is-called" open>
   <summary><span class="qnum">Q45</span><span class="qtext">What happens when the notify() method is called</span><a class="anchor" href="#what-happens-when-the-notify-method-is-called" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>One thread gets moved out of monitors waiting pool and into the ready state<br />
 The thread that was notified ust reacquire the monitors locl before it can proceed</p></div>
-</details><details class="qa" id="using-notify-method-how-you-can-specify-which-thread-should-be-notifie">
+</details><details class="qa" id="using-notify-method-how-you-can-specify-which-thread-should-be-notifie" open>
   <summary><span class="qnum">Q46</span><span class="qtext">Using notify () method how you can specify which thread should be notified</span><a class="anchor" href="#using-notify-method-how-you-can-specify-which-thread-should-be-notifie" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You cannot specify which thread is to be notified, hence it is always better to call notifyAll() method</p>
 <h3 id="javalang--javautil-packages">java.lang &amp; java.util Packages</h3></div>
-</details><details class="qa" id="what-is-the-difference-between-notify-and-notifyall-method">
+</details><details class="qa" id="what-is-the-difference-between-notify-and-notifyall-method" open>
   <summary><span class="qnum">Q47</span><span class="qtext">What is the difference between notify and notifyAll method?</span><a class="anchor" href="#what-is-the-difference-between-notify-and-notifyall-method" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>notify wakes up a single thread that is waiting for object's monitor. If any threads are waiting on this object, one of them is chosen to be awakened. The choice is arbitrary and occurs at the discretion of the implementation. notifyAll Wakes up all threads that are waiting on this object's monitor. A thread waits on an object's monitor by calling one of the wait methods.</p></div>
-</details><details class="qa" id="what-does-wait-method-do">
+</details><details class="qa" id="what-does-wait-method-do" open>
   <summary><span class="qnum">Q48</span><span class="qtext">What does wait method do?</span><a class="anchor" href="#what-does-wait-method-do" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It causes current thread to wait until either another thread invokes notify or notifyAll method of the current object, or a specified amount of time has elapsed.</p></div>
-</details><details class="qa" id="what-are-the-different-ways-in-which-a-thread-can-enter-into-waiting-s">
+</details><details class="qa" id="what-are-the-different-ways-in-which-a-thread-can-enter-into-waiting-s" open>
   <summary><span class="qnum">Q49</span><span class="qtext">What are the different ways in which a thread can enter into waiting state?</span><a class="anchor" href="#what-are-the-different-ways-in-which-a-thread-can-enter-into-waiting-s" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are three ways for a thread to enter into waiting state. By invoking its sleep() method, by blocking on I/O, by unsuccessfully attempting to acquire an object's lock, or by invoking an object's wait() method.</p></div>
-</details><details class="qa" id="how-can-we-create-a-thread">
+</details><details class="qa" id="how-can-we-create-a-thread" open>
   <summary><span class="qnum">Q50</span><span class="qtext">How can we create a thread?</span><a class="anchor" href="#how-can-we-create-a-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A thread can be created by extending Thread class or by implementing Runnable interface. Then we need to override the method public void run().</p></div>
-</details><details class="qa" id="what-is-deadlock">
+</details><details class="qa" id="what-is-deadlock" open>
   <summary><span class="qnum">Q51</span><span class="qtext">What is deadlock?</span><a class="anchor" href="#what-is-deadlock" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A Deadlock is a situation when two threads are waiting on each other to release a resource. Each thread waiting for a resource which is held by the other waiting thread.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-creating-a-thread-by-extending-thread-c">
+</details><details class="qa" id="what-is-the-difference-between-creating-a-thread-by-extending-thread-c" open>
   <summary><span class="qnum">Q52</span><span class="qtext">What is the difference between creating a thread by extending Thread class and by implementing Runnable interface? Which one should prefer?</span><a class="anchor" href="#what-is-the-difference-between-creating-a-thread-by-extending-thread-c" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When creating a thread by extending the Thread class, it is not mandatory to override the run method (If we are not overriding the run method , it is useless), because Thread class have already given a default implementation for run method. But if we are implementing Runnable , it is mandatory to override the run method. The preferred way to create a thread is by implementing Runnable interface, because it give loose coupling.</p></div>
-</details><details class="qa" id="what-is-daemon-thread">
+</details><details class="qa" id="what-is-daemon-thread" open>
   <summary><span class="qnum">Q53</span><span class="qtext">What is daemon thread?</span><a class="anchor" href="#what-is-daemon-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Theards which are running on the background are called deamon threads. daemon thread is a thread which doesn't give any chance to run other threads once it enters into the run state it doesn't give any chance to run other threads. Normally it will run forever, but when all other non-daemon threads are dead, daemon thread will be killed by JVM</p></div>
-</details><details class="qa" id="what-is-a-green-thread">
+</details><details class="qa" id="what-is-a-green-thread" open>
   <summary><span class="qnum">Q54</span><span class="qtext">What is a green thread?</span><a class="anchor" href="#what-is-a-green-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Native threads can switch between threads preemptively. Green threads switch only when control is explicitly given up by a thread ( Thread.yield(), Object.wait(), etc.) or a thread performs a blocking operation (read(), etc.). On multi-CPU machines, native threads can run more than one thread simultaneously by assigning different threads to different CPUs. Green threads run on only one CPU. Native threads create the appearance that many Java processes are running: each thread takes up its own entry in the process table. One clue that these are all threads of the same process is that the memory size is identical for all the threads - they are all using the same memory. The process table is not infinitely large, and processes can only create a limited number of threads before running out of system resources or hitting configured limits.</p></div>
-</details><details class="qa" id="what-is-volatile-variable">
+</details><details class="qa" id="what-is-volatile-variable" open>
   <summary><span class="qnum">Q55</span><span class="qtext">What is volatile variable?</span><a class="anchor" href="#what-is-volatile-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A volatile variable is not allowed to have a local copy of a variable that is different from the value currently held in "main" memory. Volatile modifier requests the JVM to always access the shared copy of the variable so the its most current value is always read.</p></div>
-</details><details class="qa" id="how-would-you-implement-a-thread-pool">
+</details><details class="qa" id="how-would-you-implement-a-thread-pool" open>
   <summary><span class="qnum">Q56</span><span class="qtext">How would you implement a thread pool?</span><a class="anchor" href="#how-would-you-implement-a-thread-pool" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The ThreadPool class is a generic implementation of a thread pool, which takes the following input Size of the pool to be constructed and name of the class which implements Runnable (which has a visible default constructor) and constructs a thread pool with active threads that are waiting for activation. once the threads have finished processing they come back and wait once again in the pool.</p></div>
 </details></div>

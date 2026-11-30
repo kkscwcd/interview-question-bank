@@ -84,10 +84,10 @@
   <div><h1>Auto-configuration &amp; Starters</h1><p class="muted">11 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-spring-boot-and-how-is-it-different-from-the-spring-framework">
+<div class="qas" id="qas"><details class="qa" id="what-is-spring-boot-and-how-is-it-different-from-the-spring-framework" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is Spring Boot and how is it different from the Spring Framework?</span><a class="anchor" href="#what-is-spring-boot-and-how-is-it-different-from-the-spring-framework" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Framework provides the core features (dependency injection, AOP, MVC, transactions, data access), but you have to wire and configure everything yourself. Spring Boot is built on top of Spring and removes most of that setup:</p>
 <ul>
@@ -97,7 +97,7 @@
 <li><strong>Production features</strong>: Actuator health checks, metrics and externalized configuration.</li>
 </ul>
 <p>In short, Spring is the toolbox and Spring Boot is the opinionated, ready-to-run setup of that toolbox.</p></div>
-</details><details class="qa" id="what-does-springbootapplication-do">
+</details><details class="qa" id="what-does-springbootapplication-do" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What does @SpringBootApplication do?</span><a class="anchor" href="#what-does-springbootapplication-do" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It is a convenience annotation that combines three annotations:</p>
 <table>
@@ -129,7 +129,7 @@
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Because component scanning starts at this class's package, put the main class in the root package (for example <code>com.acme.orders</code>) so all your sub-packages are scanned.</p></div>
-</details><details class="qa" id="how-does-spring-boot-auto-configuration-work-internally">
+</details><details class="qa" id="how-does-spring-boot-auto-configuration-work-internally" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How does Spring Boot auto-configuration work internally?</span><a class="anchor" href="#how-does-spring-boot-auto-configuration-work-internally" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li><code>@EnableAutoConfiguration</code> imports <code>AutoConfigurationImportSelector</code>.</li>
@@ -150,7 +150,7 @@
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>The key idea: <strong>your beans always take precedence</strong>, and auto-configuration only fills the gaps.</p></div>
-</details><details class="qa" id="what-are-the-most-important-conditional-annotations">
+</details><details class="qa" id="what-are-the-most-important-conditional-annotations" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What are the most important @Conditional annotations?</span><a class="anchor" href="#what-are-the-most-important-conditional-annotations" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -191,7 +191,7 @@
 </tbody>
 </table>
 <p>You can also write your own condition by implementing <code>Condition</code> and using <code>@Conditional(MyCondition.class)</code>.</p></div>
-</details><details class="qa" id="how-do-you-exclude-or-disable-a-specific-auto-configuration">
+</details><details class="qa" id="how-do-you-exclude-or-disable-a-specific-auto-configuration" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you exclude or disable a specific auto-configuration?</span><a class="anchor" href="#how-do-you-exclude-or-disable-a-specific-auto-configuration" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use the <code>exclude</code> attribute or a property:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@SpringBootApplication</span><span class="op">(</span>exclude <span class="op">=</span> <span class="op">{</span> DataSourceAutoConfiguration<span class="op">.</span><span class="fu">class</span> <span class="op">})</span></span>
@@ -201,14 +201,14 @@
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">exclude</span><span class="kw">:</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration</span></span></code></pre></div>
 <p>Often you don't need to exclude anything: defining your own bean of the same type makes the auto-configured one back off because of <code>@ConditionalOnMissingBean</code>.</p></div>
-</details><details class="qa" id="how-can-you-see-which-auto-configurations-were-applied-and-why">
+</details><details class="qa" id="how-can-you-see-which-auto-configurations-were-applied-and-why" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How can you see which auto-configurations were applied and why?</span><a class="anchor" href="#how-can-you-see-which-auto-configurations-were-applied-and-why" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Start the app with <code>--debug</code> (or <code>debug=true</code> in properties). Spring Boot prints a <strong>Conditions Evaluation Report</strong> listing positive matches, negative matches and the reason for each.</li>
 <li>With Actuator, call <code>GET /actuator/conditions</code> for the same report as JSON.</li>
 <li><code>GET /actuator/beans</code> lists every bean in the context.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-create-your-own-auto-configuration-or-custom-starter">
+</details><details class="qa" id="how-do-you-create-your-own-auto-configuration-or-custom-starter" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you create your own auto-configuration or custom starter?</span><a class="anchor" href="#how-do-you-create-your-own-auto-configuration-or-custom-starter" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li>Create a configuration class annotated with <code>@AutoConfiguration</code> and guard the beans with conditions.</li>
@@ -231,7 +231,7 @@
 <pre class="text"><code># META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
 com.acme.audit.autoconfigure.AuditAutoConfiguration</code></pre>
 <p>Custom starters should be named <code>xxx-spring-boot-starter</code>. The <code>spring-boot-starter-*</code> prefix is reserved for official starters.</p></div>
-</details><details class="qa" id="what-are-spring-boot-starters-name-a-few">
+</details><details class="qa" id="what-are-spring-boot-starters-name-a-few" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What are Spring Boot starters? Name a few.</span><a class="anchor" href="#what-are-spring-boot-starters-name-a-few" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Starters are dependency descriptors that pull in everything needed for a feature, with versions managed by Spring Boot's BOM, so you don't hunt for compatible versions.</p>
 <table>
@@ -276,7 +276,7 @@ com.acme.audit.autoconfigure.AuditAutoConfiguration</code></pre>
 </tr>
 </tbody>
 </table></div>
-</details><details class="qa" id="how-do-you-change-the-embedded-server-from-tomcat-to-jetty-or-undertow">
+</details><details class="qa" id="how-do-you-change-the-embedded-server-from-tomcat-to-jetty-or-undertow" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you change the embedded server from Tomcat to Jetty or Undertow?</span><a class="anchor" href="#how-do-you-change-the-embedded-server-from-tomcat-to-jetty-or-undertow" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Exclude Tomcat from the web starter and add the other server's starter:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dependency</span>&gt;</span>
@@ -294,7 +294,7 @@ com.acme.audit.autoconfigure.AuditAutoConfiguration</code></pre>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">artifactId</span>&gt;spring-boot-starter-jetty&lt;/<span class="kw">artifactId</span>&gt;</span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">dependency</span>&gt;</span></code></pre></div>
 <p>Server settings such as the port use the same properties for every server, e.g. <code>server.port=8081</code>.</p></div>
-</details><details class="qa" id="what-happens-when-you-call-springapplication-run">
+</details><details class="qa" id="what-happens-when-you-call-springapplication-run" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What happens when you call SpringApplication.run()?</span><a class="anchor" href="#what-happens-when-you-call-springapplication-run" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li>Creates a <code>SpringApplication</code> and works out the application type (servlet, reactive or none).</li>
@@ -305,7 +305,7 @@ com.acme.audit.autoconfigure.AuditAutoConfiguration</code></pre>
 <li>Calls all <code>CommandLineRunner</code> and <code>ApplicationRunner</code> beans.</li>
 <li>Publishes events along the way (<code>ApplicationStartingEvent</code>, <code>ApplicationEnvironmentPreparedEvent</code>, <code>ApplicationStartedEvent</code>, <code>ApplicationReadyEvent</code>). Listen for <code>ApplicationReadyEvent</code> to run code once the app is fully up.</li>
 </ol></div>
-</details><details class="qa" id="what-is-new-in-spring-boot-3-compared-with-spring-boot-2">
+</details><details class="qa" id="what-is-new-in-spring-boot-3-compared-with-spring-boot-2" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What is new in Spring Boot 3 compared with Spring Boot 2?</span><a class="anchor" href="#what-is-new-in-spring-boot-3-compared-with-spring-boot-2" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Java 17 minimum</strong> and Spring Framework 6.</li>

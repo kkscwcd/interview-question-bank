@@ -84,10 +84,10 @@
   <div><h1>Transactions &amp; Isolation Levels</h1><p class="muted">14 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="how-does-transactional-work-internally">
+<div class="qas" id="qas"><details class="qa" id="how-does-transactional-work-internally" open>
   <summary><span class="qnum">Q1</span><span class="qtext">How does @Transactional work internally?</span><a class="anchor" href="#how-does-transactional-work-internally" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring wraps the bean in an <strong>AOP proxy</strong>. When a <code>@Transactional</code> method is called through the proxy:</p>
 <ol type="1">
@@ -110,7 +110,7 @@
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Spring Boot configures the transaction manager automatically; <code>@EnableTransactionManagement</code> isn't needed.</p></div>
-</details><details class="qa" id="why-doesn-t-transactional-work-when-a-method-calls-another-method-in-t">
+</details><details class="qa" id="why-doesn-t-transactional-work-when-a-method-calls-another-method-in-t" open>
   <summary><span class="qnum">Q2</span><span class="qtext">Why doesn&#x27;t @Transactional work when a method calls another method in the same class?</span><a class="anchor" href="#why-doesn-t-transactional-work-when-a-method-calls-another-method-in-t" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This is the <strong>self-invocation</strong> problem. <code>this.innerMethod()</code> bypasses the proxy, so the annotation on <code>innerMethod</code> is ignored.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -126,7 +126,7 @@
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Fixes: move <code>generateOne</code> to another bean (cleanest), inject the bean into itself lazily (<code>@Lazy ReportService self</code>) and call <code>self.generateOne(id)</code>, or use <code>TransactionTemplate</code>. The same limitation applies to <code>@Async</code>, <code>@Cacheable</code> and method security.</p>
 <p>Also note: <code>@Transactional</code> has no effect on <strong>private</strong> methods. Since Spring 6, protected and package-private methods work with class-based (CGLIB) proxies, but public methods are the safe convention.</p></div>
-</details><details class="qa" id="what-are-the-transaction-propagation-types">
+</details><details class="qa" id="what-are-the-transaction-propagation-types" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What are the transaction propagation types?</span><a class="anchor" href="#what-are-the-transaction-propagation-types" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Propagation decides what happens when a transactional method is called while a transaction may already exist.</p>
 <table>
@@ -181,7 +181,7 @@
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    auditRepository<span class="op">.</span><span class="fu">save</span><span class="op">(</span><span class="kw">new</span> <span class="fu">AuditEntry</span><span class="op">(</span>action<span class="op">));</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><code>NESTED</code> needs JDBC savepoints (works with <code>DataSourceTransactionManager</code>; JPA has limited support).</p></div>
-</details><details class="qa" id="which-exceptions-cause-a-rollback-how-do-you-change-that">
+</details><details class="qa" id="which-exceptions-cause-a-rollback-how-do-you-change-that" open>
   <summary><span class="qnum">Q4</span><span class="qtext">Which exceptions cause a rollback? How do you change that?</span><a class="anchor" href="#which-exceptions-cause-a-rollback-how-do-you-change-that" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>By default:</p>
 <ul>
@@ -194,7 +194,7 @@
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>noRollbackFor <span class="op">=</span> DuplicateEntryWarning<span class="op">.</span><span class="fu">class</span><span class="op">)</span>    <span class="co">// keep the work for this one</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">sync</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>If you catch an exception inside the method and don't rethrow it, Spring never sees it and <strong>commits</strong>.</p></div>
-</details><details class="qa" id="what-are-transaction-isolation-levels-and-which-problems-do-they-preve">
+</details><details class="qa" id="what-are-transaction-isolation-levels-and-which-problems-do-they-preve" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What are transaction isolation levels and which problems do they prevent?</span><a class="anchor" href="#what-are-transaction-isolation-levels-and-which-problems-do-they-preve" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Isolation controls how much concurrent transactions can see of each other's uncommitted or in-progress changes.</p>
 <p><strong>The read anomalies:</strong></p>
@@ -242,7 +242,7 @@
 <p>* MySQL InnoDB and PostgreSQL prevent most phantoms at <code>REPEATABLE_READ</code> too, using MVCC snapshots and gap locks.</p>
 <p><code>Isolation.DEFAULT</code> (Spring's default) means "use the database's default": <strong>READ_COMMITTED</strong> for PostgreSQL, Oracle and SQL Server, and <strong>REPEATABLE_READ</strong> for MySQL InnoDB.</p>
 <p>Higher isolation means fewer anomalies but more locking or serialization failures and lower throughput.</p></div>
-</details><details class="qa" id="how-do-you-set-the-isolation-level-and-when-would-you-change-it">
+</details><details class="qa" id="how-do-you-set-the-isolation-level-and-when-would-you-change-it" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you set the isolation level, and when would you change it?</span><a class="anchor" href="#how-do-you-set-the-isolation-level-and-when-would-you-change-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span>isolation <span class="op">=</span> Isolation<span class="op">.</span><span class="fu">REPEATABLE_READ</span><span class="op">)</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> MonthlyStatement <span class="fu">buildStatement</span><span class="op">(</span><span class="bu">Long</span> accountId<span class="op">)</span> <span class="op">{</span></span>
@@ -260,7 +260,7 @@
 <li><strong>READ_UNCOMMITTED</strong>: almost never; only for rough statistics where accuracy doesn't matter.</li>
 </ul>
 <p>Often a <strong>unique constraint</strong>, <code>SELECT ... FOR UPDATE</code> or optimistic locking solves the concurrency problem more cheaply than raising isolation for the whole transaction. The isolation level only applies when a <strong>new</strong> transaction starts; a method that joins an existing transaction uses the outer one's level.</p></div>
-</details><details class="qa" id="what-is-a-lost-update-and-how-do-you-prevent-it">
+</details><details class="qa" id="what-is-a-lost-update-and-how-do-you-prevent-it" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What is a &quot;lost update&quot; and how do you prevent it?</span><a class="anchor" href="#what-is-a-lost-update-and-how-do-you-prevent-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Two users read the same row (stock = 10), each subtracts 1 and saves 9. One update is lost; the stock should be 8. <code>READ_COMMITTED</code> doesn't prevent this. Options:</p>
 <ol type="1">
@@ -269,7 +269,7 @@
 <li><strong>Atomic update</strong> in SQL: <code>UPDATE product SET stock = stock - 1 WHERE id = ? AND stock &gt; 0</code>.</li>
 <li>A higher isolation level, which detects or blocks the conflict on some databases.</li>
 </ol></div>
-</details><details class="qa" id="what-does-readonly-true-do">
+</details><details class="qa" id="what-does-readonly-true-do" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What does readOnly = true do?</span><a class="anchor" href="#what-does-readonly-true-do" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>@Transactional(readOnly = true)</code> is a hint for read-only work:</p>
 <ul>
@@ -277,11 +277,11 @@
 <li>The JDBC connection is marked read-only, so some databases and drivers optimize, and routing data sources can send the query to a read replica.</li>
 </ul>
 <p>A common pattern is <code>@Transactional(readOnly = true)</code> on the service class and plain <code>@Transactional</code> on the methods that write.</p></div>
-</details><details class="qa" id="what-is-unexpectedrollbackexception-and-when-does-it-happen">
+</details><details class="qa" id="what-is-unexpectedrollbackexception-and-when-does-it-happen" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is UnexpectedRollbackException and when does it happen?</span><a class="anchor" href="#what-is-unexpectedrollbackexception-and-when-does-it-happen" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The outer method calls an inner <code>@Transactional</code> (REQUIRED) method that throws. The outer method <strong>catches</strong> the exception and carries on. But the inner method already marked the shared transaction <strong>rollback-only</strong>, so when the outer method tries to commit, Spring rolls back and throws <code>UnexpectedRollbackException: Transaction silently rolled back because it has been marked as rollback-only</code>.</p>
 <p>Fixes: don't swallow the exception, run the inner call with <code>REQUIRES_NEW</code> (or <code>NESTED</code>) if its failure should be independent, or avoid making the inner method transactional.</p></div>
-</details><details class="qa" id="how-do-you-manage-transactions-programmatically">
+</details><details class="qa" id="how-do-you-manage-transactions-programmatically" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you manage transactions programmatically?</span><a class="anchor" href="#how-do-you-manage-transactions-programmatically" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use <code>TransactionTemplate</code> when you need fine-grained control, for example committing in batches in a loop:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -299,11 +299,11 @@
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="does-a-transaction-carry-over-to-async-methods-or-new-threads">
+</details><details class="qa" id="does-a-transaction-carry-over-to-async-methods-or-new-threads" open>
   <summary><span class="qnum">Q11</span><span class="qtext">Does a transaction carry over to @Async methods or new threads?</span><a class="anchor" href="#does-a-transaction-carry-over-to-async-methods-or-new-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No. Transactions are bound to the <strong>current thread</strong>. An <code>@Async</code> method or a task in an executor runs in another thread, so it gets its own transaction (if annotated) or none. Changes made in the caller's transaction aren't visible to the async code until the caller commits.</p>
 <p>To start async work only after a successful commit, publish an event and handle it with <code>@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)</code>.</p></div>
-</details><details class="qa" id="how-do-you-handle-transactions-that-span-multiple-services-or-database">
+</details><details class="qa" id="how-do-you-handle-transactions-that-span-multiple-services-or-database" open>
   <summary><span class="qnum">Q12</span><span class="qtext">How do you handle transactions that span multiple services or databases?</span><a class="anchor" href="#how-do-you-handle-transactions-that-span-multiple-services-or-database" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Local <code>@Transactional</code> only covers one resource (one database). Across services:</p>
 <ul>
@@ -312,10 +312,10 @@
 <li>Use the <strong>Transactional Outbox</strong>: save the business change and the outgoing event in the same database transaction, then a relay publishes the event to Kafka/RabbitMQ. This avoids the "DB committed but message lost" problem.</li>
 <li>Make consumers <strong>idempotent</strong>, because messages can be delivered more than once.</li>
 </ul></div>
-</details><details class="qa" id="what-is-the-difference-between-transactional-from-spring-and-from-jaka">
+</details><details class="qa" id="what-is-the-difference-between-transactional-from-spring-and-from-jaka" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What is the difference between @Transactional from Spring and from jakarta.transaction?</span><a class="anchor" href="#what-is-the-difference-between-transactional-from-spring-and-from-jaka" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring supports both, but <code>org.springframework.transaction.annotation.Transactional</code> is richer: it has <code>propagation</code>, <code>isolation</code>, <code>readOnly</code>, <code>timeout</code>, <code>rollbackFor</code> and a transaction manager qualifier. <code>jakarta.transaction.Transactional</code> only has <code>value</code> (TxType) and <code>rollbackOn</code>/<code>dontRollbackOn</code>. Use Spring's annotation in Spring applications.</p></div>
-</details><details class="qa" id="how-do-you-set-a-transaction-timeout">
+</details><details class="qa" id="how-do-you-set-a-transaction-timeout" open>
   <summary><span class="qnum">Q14</span><span class="qtext">How do you set a transaction timeout?</span><a class="anchor" href="#how-do-you-set-a-transaction-timeout" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>@Transactional(timeout = 5)</code> rolls the transaction back if it runs longer than 5 seconds; Spring passes the remaining time to JDBC statements as a query timeout. Set a default with <code>spring.transaction.default-timeout=30s</code>. Timeouts protect the connection pool from long-running or stuck transactions.</p></div>
 </details></div>

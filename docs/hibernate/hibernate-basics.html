@@ -84,10 +84,10 @@
   <div><h1>Hibernate Basics</h1><p class="muted">21 questions · Hibernate</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-the-advantage-of-hibernate-over-jdbc">
+<div class="qas" id="qas"><details class="qa" id="what-is-the-advantage-of-hibernate-over-jdbc" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the advantage of Hibernate over JDBC?</span><a class="anchor" href="#what-is-the-advantage-of-hibernate-over-jdbc" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are so many</p>
 <ol type="1">
@@ -110,14 +110,14 @@ In case of JDBC you need to write your own connection pool<br />
 9) You can load your objects on start up using lazy=false in case of Hibernate.<br />
 JDBC Dont have such support.<br />
 10 ) Hibernate Supports automatic versioning of rows but JDBC Not.</p></div>
-</details><details class="qa" id="what-is-hibernate">
+</details><details class="qa" id="what-is-hibernate" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What is Hibernate?</span><a class="anchor" href="#what-is-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Hibernate is an open source, light weight Object Relational Mapping tool to develop the database independent persistence login in java and j2ee based applications.<br />
 Hibernate is a pure Java object-relational mapping (ORM) and persistence framework that allows you to map plain old Java objects to relational database tables using (XML) configuration and mapping files. Its purpose is to relieve the developer from a significant amount of relational data persistence-related programming tasks</p></div>
-</details><details class="qa" id="what-is-orm">
+</details><details class="qa" id="what-is-orm" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What is ORM?</span><a class="anchor" href="#what-is-orm" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>ORM stands for object/relational mapping, means providing the mapping between class with table and member variables with columns is called ORM. ORM is the automated persistence of objects in a Java application to the tables in a relational database.</p></div>
-</details><details class="qa" id="what-does-orm-consists-of">
+</details><details class="qa" id="what-does-orm-consists-of" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What does ORM consists of?</span><a class="anchor" href="#what-does-orm-consists-of" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An ORM solution consists of the following four pieces:</p>
 <ul>
@@ -126,7 +126,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Facilities to specify metadata</p></li>
 <li><p>Optimization facilities : dirty checking,lazy associations fetching</p></li>
 </ul></div>
-</details><details class="qa" id="what-are-the-orm-levels">
+</details><details class="qa" id="what-are-the-orm-levels" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What are the ORM levels?</span><a class="anchor" href="#what-are-the-orm-levels" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The ORM levels are:</p>
 <ul>
@@ -136,7 +136,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Full object Mapping (composition,inheritance, polymorphism, persistence by reachability)</p></li>
 </ul>
 <p>.</p></div>
-</details><details class="qa" id="why-do-you-need-orm-tools-like-hibernate">
+</details><details class="qa" id="why-do-you-need-orm-tools-like-hibernate" open>
   <summary><span class="qnum">Q6</span><span class="qtext">Why do you need ORM tools like hibernate?</span><a class="anchor" href="#why-do-you-need-orm-tools-like-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The main advantage of ORM like hibernate is that it can develop the database independent persistence logic. Apart from this, ORM provides following benefits:</p>
 <ul>
@@ -159,7 +159,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p><strong>Improved portability</strong></p></li>
 <li><p>ORM framework generates database-specific SQL for you</p></li>
 </ul></div>
-</details><details class="qa" id="what-does-hibernate-simplify">
+</details><details class="qa" id="what-does-hibernate-simplify" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What Does Hibernate Simplify?</span><a class="anchor" href="#what-does-hibernate-simplify" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Hibernate simplifies:</p>
 <ul>
@@ -169,7 +169,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Complex joins for retrieving related items</p></li>
 <li><p>Schema creation from object model</p></li>
 </ul></div>
-</details><details class="qa" id="what-is-the-main-difference-between-entity-beans-and-hibernate">
+</details><details class="qa" id="what-is-the-main-difference-between-entity-beans-and-hibernate" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What is the main difference between Entity Beans and Hibernate?</span><a class="anchor" href="#what-is-the-main-difference-between-entity-beans-and-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>1)In Entity Bean at a time we can interact with only one data Base. Where as in Hibernate we can able to establishes the connections to more than One Data Base. Only thing we need to write one more configuration file.</p>
 <ol start="2" type="1">
@@ -179,7 +179,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>In Hibernate C3P0 can be used as a connection pool.</p></li>
 <li><p>Hibernate is container independent. EJB not.</p></li>
 </ol></div>
-</details><details class="qa" id="what-are-the-core-interfaces-and-classes-of-hibernate-framework">
+</details><details class="qa" id="what-are-the-core-interfaces-and-classes-of-hibernate-framework" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What are the Core interfaces and classes of Hibernate framework?</span><a class="anchor" href="#what-are-the-core-interfaces-and-classes-of-hibernate-framework" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The five core interfaces are used in just about every Hibernate application. Using these interfaces, you can store and retrieve persistent objects and control transactions.</p>
 <ul>
@@ -189,7 +189,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Transaction interface (org.hibernate package)</p></li>
 <li><p>Query and Criteria interfaces (org.hibernate package)</p></li>
 </ul></div>
-</details><details class="qa" id="what-is-the-general-flow-of-hibernate-communication-with-rdbms">
+</details><details class="qa" id="what-is-the-general-flow-of-hibernate-communication-with-rdbms" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What is the general flow of Hibernate communication with RDBMS?</span><a class="anchor" href="#what-is-the-general-flow-of-hibernate-communication-with-rdbms" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The general flow of Hibernate communication with RDBMS is :</p>
 <ul>
@@ -199,7 +199,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Create HQL Query</p></li>
 <li><p>Execute query to get list containing Java objects.</p></li>
 </ul></div>
-</details><details class="qa" id="what-are-the-collection-types-in-hibernate">
+</details><details class="qa" id="what-are-the-collection-types-in-hibernate" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What are the Collection types in Hibernate?</span><a class="anchor" href="#what-are-the-collection-types-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><p>Set</p></li>
@@ -208,7 +208,7 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Map</p></li>
 <li><p>Bag</p></li>
 </ul></div>
-</details><details class="qa" id="what-is-the-difference-between-sorted-and-ordered-collection-in-hibern">
+</details><details class="qa" id="what-is-the-difference-between-sorted-and-ordered-collection-in-hibern" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What is the difference between sorted and ordered collection in hibernate?</span><a class="anchor" href="#what-is-the-difference-between-sorted-and-ordered-collection-in-hibern" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><strong>sorted collection vs. order collection</strong> :-</p>
 <table>
@@ -229,10 +229,10 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 </tr>
 </tbody>
 </table></div>
-</details><details class="qa" id="define-hibernatetemplate">
+</details><details class="qa" id="define-hibernatetemplate" open>
   <summary><span class="qnum">Q13</span><span class="qtext">Define HibernateTemplate?</span><a class="anchor" href="#define-hibernatetemplate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>org.springframework.orm.hibernate.HibernateTemplate is a helper class which provides different methods for querying/retrieving data from the database. It also converts checked HibernateExceptions into unchecked DataAccessExceptions.</p></div>
-</details><details class="qa" id="what-are-the-benefits-does-hibernatetemplate-provide">
+</details><details class="qa" id="what-are-the-benefits-does-hibernatetemplate-provide" open>
   <summary><span class="qnum">Q14</span><span class="qtext">What are the benefits does HibernateTemplate provide?</span><a class="anchor" href="#what-are-the-benefits-does-hibernatetemplate-provide" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The benefits of HibernateTemplate are :</p>
 <ul>
@@ -241,26 +241,26 @@ Hibernate is a pure Java object-relational mapping (ORM) and persistence framewo
 <li><p>Sessions are automatically closed.</p></li>
 <li><p>Exceptions are automatically caught and converted to runtime exceptions.</p></li>
 </ul></div>
-</details><details class="qa" id="how-do-you-switch-between-relational-databases-without-code-changes">
+</details><details class="qa" id="how-do-you-switch-between-relational-databases-without-code-changes" open>
   <summary><span class="qnum">Q15</span><span class="qtext">How do you switch between relational databases without code changes?</span><a class="anchor" href="#how-do-you-switch-between-relational-databases-without-code-changes" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Using Hibernate SQL Dialects , we can switch databases. Hibernate will generate appropriate hql queries based on the dialect defined.</p>
 <hr /></div>
-</details><details class="qa" id="explain-about-the-id-field">
+</details><details class="qa" id="explain-about-the-id-field" open>
   <summary><span class="qnum">Q16</span><span class="qtext">Explain about the id field?</span><a class="anchor" href="#explain-about-the-id-field" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This id field is used to configure the primary key in the mapping file, and also we can configure primary key generation algorithm.</p></div>
-</details><details class="qa" id="what-are-callback-interfaces">
+</details><details class="qa" id="what-are-callback-interfaces" open>
   <summary><span class="qnum">Q17</span><span class="qtext">What are Callback interfaces?</span><a class="anchor" href="#what-are-callback-interfaces" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Callback interfaces allow the application to receive a notification when something interesting happens to an object—for example, when an object is loaded, saved, or deleted. Hibernate applications don't need to implement these callbacks, but they're useful for implementing certain kinds of generic functionality.</p></div>
-</details><details class="qa" id="what-is-hibernate-proxy">
+</details><details class="qa" id="what-is-hibernate-proxy" open>
   <summary><span class="qnum">Q18</span><span class="qtext">What is Hibernate proxy?</span><a class="anchor" href="#what-is-hibernate-proxy" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The proxy attribute enables lazy initialization of persistent instances of the class. Hibernate will initially return CGLIB proxies which implement the named interface. The actual persistent object will be loaded when a method of the proxy is invoked.</p></div>
-</details><details class="qa" id="how-can-a-whole-class-be-mapped-as-immutable">
+</details><details class="qa" id="how-can-a-whole-class-be-mapped-as-immutable" open>
   <summary><span class="qnum">Q19</span><span class="qtext">How can a whole class be mapped as immutable?</span><a class="anchor" href="#how-can-a-whole-class-be-mapped-as-immutable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Mark the class as mutable="false" (Default is true),. This specifies that instances of the class are (not) mutable. Immutable classes, may not be updated or deleted by the application.</p></div>
-</details><details class="qa" id="explain-about-transparent-persistence-of-hibernate">
+</details><details class="qa" id="explain-about-transparent-persistence-of-hibernate" open>
   <summary><span class="qnum">Q20</span><span class="qtext">Explain about transparent persistence of Hibernate?</span><a class="anchor" href="#explain-about-transparent-persistence-of-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Transparent persistence is provided for Plain old Java objects or POJOs. For proper functioning of the applications importance should be given to the methods equals () and hash Code methods (). It has a requirement which should be strictly followed in the applications which is a no-argument constructor.</p></div>
-</details><details class="qa" id="explain-about-addclass-function">
+</details><details class="qa" id="explain-about-addclass-function" open>
   <summary><span class="qnum">Q21</span><span class="qtext">Explain about addClass function?</span><a class="anchor" href="#explain-about-addclass-function" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This function translates a Java class name into file name. This translated file name is then loaded as an input stream from the Java class loader. This addClass function is important if you want efficient usage of classes in your code.</p></div>
 </details></div>

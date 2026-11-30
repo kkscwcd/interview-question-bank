@@ -67,9 +67,16 @@
   toggle && toggle.addEventListener("click", function () {
     var open = toggle.getAttribute("aria-pressed") !== "true";
     qas.forEach(function (d) { if (!d.hidden) d.open = open; });
+    store("qb-answers", open ? "shown" : "hidden");     // remember the reader's choice
     syncToggle();
   });
   qas.forEach(function (d) { d.addEventListener("toggle", syncToggle); });
+  // Answers are open by default; collapse them if the reader chose "Hide all answers" before.
+  if (qas.length && store("qb-answers") === "hidden") {
+    var target = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+    qas.forEach(function (d) { d.open = d.id === target; });
+  }
+  syncToggle();
 
   /* ---------- filter this page ---------- */
   var filter = document.getElementById("filterInput"), noMatch = document.getElementById("noMatch");

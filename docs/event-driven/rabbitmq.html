@@ -84,10 +84,10 @@
   <div><h1>RabbitMQ with Spring AMQP</h1><p class="muted">11 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="explain-rabbitmq-s-core-concepts-exchange-queue-binding-routing-key">
+<div class="qas" id="qas"><details class="qa" id="explain-rabbitmq-s-core-concepts-exchange-queue-binding-routing-key" open>
   <summary><span class="qnum">Q1</span><span class="qtext">Explain RabbitMQ&#x27;s core concepts: exchange, queue, binding, routing key.</span><a class="anchor" href="#explain-rabbitmq-s-core-concepts-exchange-queue-binding-routing-key" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Producer</strong> publishes a message to an <strong>exchange</strong> (never directly to a queue), with a <strong>routing key</strong>.</li>
@@ -125,7 +125,7 @@
 </tbody>
 </table>
 <p>The <strong>default exchange</strong> (empty name) routes to the queue whose name equals the routing key.</p></div>
-</details><details class="qa" id="how-do-you-configure-rabbitmq-with-spring-boot-and-declare-exchanges-q">
+</details><details class="qa" id="how-do-you-configure-rabbitmq-with-spring-boot-and-declare-exchanges-q" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you configure RabbitMQ with Spring Boot and declare exchanges, queues and bindings?</span><a class="anchor" href="#how-do-you-configure-rabbitmq-with-spring-boot-and-declare-exchanges-q" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Add <code>spring-boot-starter-amqp</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
@@ -170,7 +170,7 @@
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Jackson2JsonMessageConverter</span><span class="op">();</span>             <span class="co">// send/receive objects as JSON</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="how-do-you-publish-and-consume-messages-with-rabbittemplate-and-rabbit">
+</details><details class="qa" id="how-do-you-publish-and-consume-messages-with-rabbittemplate-and-rabbit" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do you publish and consume messages with RabbitTemplate and @RabbitListener?</span><a class="anchor" href="#how-do-you-publish-and-consume-messages-with-rabbittemplate-and-rabbit" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
@@ -203,7 +203,7 @@
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        key <span class="op">=</span> <span class="st">&quot;order.created.#&quot;</span><span class="op">))</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">ship</span><span class="op">(</span>OrderCreated event<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p><code>@RabbitListener</code> can also be put on a class, with <code>@RabbitHandler</code> on methods to dispatch by payload type. Returning a value from the listener sends a reply (request/reply) when the message has a <code>replyTo</code> property or the method has <code>@SendTo</code>.</p></div>
-</details><details class="qa" id="what-acknowledgment-modes-does-spring-amqp-support-how-do-you-ack-manu">
+</details><details class="qa" id="what-acknowledgment-modes-does-spring-amqp-support-how-do-you-ack-manu" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What acknowledgment modes does Spring AMQP support? How do you ack manually?</span><a class="anchor" href="#what-acknowledgment-modes-does-spring-amqp-support-how-do-you-ack-manu" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -240,7 +240,7 @@
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Be careful with requeue = true on errors that will never succeed: the message loops forever. Throwing <strong><code>AmqpRejectAndDontRequeueException</code></strong> in <code>AUTO</code> mode rejects without requeueing.</p></div>
-</details><details class="qa" id="how-do-you-handle-retries-and-dead-letter-queues-in-rabbitmq">
+</details><details class="qa" id="how-do-you-handle-retries-and-dead-letter-queues-in-rabbitmq" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you handle retries and dead-letter queues in RabbitMQ?</span><a class="anchor" href="#how-do-you-handle-retries-and-dead-letter-queues-in-rabbitmq" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li><strong>Stateless retry</strong> in the listener container (<code>spring.rabbitmq.listener.simple.retry.*</code>): Spring retries the call in memory with back-off. After the last attempt, the default recoverer <strong>rejects without requeue</strong>.</li>
@@ -254,7 +254,7 @@
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> BindingBuilder<span class="op">.</span><span class="fu">bind</span><span class="op">(</span><span class="fu">billingDlq</span><span class="op">()).</span><span class="fu">to</span><span class="op">(</span><span class="fu">deadLetterExchange</span><span class="op">()).</span><span class="fu">with</span><span class="op">(</span><span class="st">&quot;billing.order-created.dlq&quot;</span><span class="op">);</span></span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>For <strong>delayed retries</strong> without blocking a consumer thread, send failed messages to a "wait" queue with a message TTL whose DLX points back to the main queue, or use the delayed-message exchange plugin. Use <code>RepublishMessageRecoverer</code> to send failures to an error exchange with the stack trace in headers.</p></div>
-</details><details class="qa" id="what-is-prefetch-and-how-do-concurrency-settings-work">
+</details><details class="qa" id="what-is-prefetch-and-how-do-concurrency-settings-work" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is prefetch, and how do concurrency settings work?</span><a class="anchor" href="#what-is-prefetch-and-how-do-concurrency-settings-work" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><strong>Prefetch</strong> (<code>basic.qos</code>) is the maximum number of <strong>unacknowledged</strong> messages the broker pushes to one consumer at a time.</p>
 <ul>
@@ -262,7 +262,7 @@
 <li>Higher prefetch (50–250): better throughput for fast, small messages.</li>
 </ul>
 <p><strong>Concurrency</strong> sets how many consumers (threads) a listener container runs: <code>concurrency: 3</code> and <code>max-concurrency: 10</code> start 3 and scale up to 10 under load (<code>SimpleMessageListenerContainer</code>). Several consumers on one queue work as <strong>competing consumers</strong>, which means messages may be processed out of order.</p></div>
-</details><details class="qa" id="how-do-you-guarantee-message-ordering-in-rabbitmq">
+</details><details class="qa" id="how-do-you-guarantee-message-ordering-in-rabbitmq" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you guarantee message ordering in RabbitMQ?</span><a class="anchor" href="#how-do-you-guarantee-message-ordering-in-rabbitmq" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A queue delivers messages in FIFO order, but ordering is lost when several consumers share the queue, a high prefetch is used with requeues, or retries redeliver later. Options:</p>
 <ul>
@@ -270,7 +270,7 @@
 <li><strong>Partition by key</strong>: route by key to several queues (the <strong>consistent hash exchange</strong> plugin, or a routing key that includes a shard number) with one active consumer each. Each key stays in order while you scale out.</li>
 <li><strong>RabbitMQ Streams / super streams</strong>: partitioned, Kafka-like logs with single active consumer per partition (via <code>spring-rabbit-stream</code>).</li>
 </ul></div>
-</details><details class="qa" id="how-do-publisher-confirms-and-returns-work">
+</details><details class="qa" id="how-do-publisher-confirms-and-returns-work" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How do publisher confirms and returns work?</span><a class="anchor" href="#how-do-publisher-confirms-and-returns-work" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>They make publishing reliable:</p>
 <ul>
@@ -293,19 +293,19 @@
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>rabbitTemplate<span class="op">.</span><span class="fu">setReturnsCallback</span><span class="op">(</span>returned <span class="op">-&gt;</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">error</span><span class="op">(</span><span class="st">&quot;Unroutable message {} to {}&quot;</span><span class="op">,</span> returned<span class="op">.</span><span class="fu">getMessage</span><span class="op">(),</span> returned<span class="op">.</span><span class="fu">getRoutingKey</span><span class="op">()));</span></span></code></pre></div>
 <p>Also publish with <strong>persistent</strong> delivery mode (the Spring default) to <strong>durable</strong> or quorum queues, so messages survive a broker restart.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-classic-quorum-queues-and-streams">
+</details><details class="qa" id="what-is-the-difference-between-classic-quorum-queues-and-streams" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between classic, quorum queues and streams?</span><a class="anchor" href="#what-is-the-difference-between-classic-quorum-queues-and-streams" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Classic queues</strong>: the original queue type. Non-replicated (classic mirroring was removed in RabbitMQ 4.0).</li>
 <li><strong>Quorum queues</strong>: replicated across nodes using Raft consensus. Data-safe and the recommended choice for durable work queues. They support poison-message handling with a delivery limit (<code>x-delivery-limit</code>).</li>
 <li><strong>Streams</strong>: append-only logs that keep messages after consumption. Support replay from an offset and very high throughput, like Kafka partitions; <strong>super streams</strong> add partitioning.</li>
 </ul></div>
-</details><details class="qa" id="kafka-or-rabbitmq-how-do-you-choose">
+</details><details class="qa" id="kafka-or-rabbitmq-how-do-you-choose" open>
   <summary><span class="qnum">Q10</span><span class="qtext">Kafka or RabbitMQ: how do you choose?</span><a class="anchor" href="#kafka-or-rabbitmq-how-do-you-choose" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Choose <strong>RabbitMQ</strong> for task/work queues, complex routing (topic/headers exchanges), request/reply, per-message acknowledgment and delayed retries, and lower message volumes with low latency.</p>
 <p>Choose <strong>Kafka</strong> for high-throughput event streaming, keeping events for replay or for new consumers to read history, event sourcing, stream processing and analytics pipelines, and strict per-key ordering at scale.</p>
 <p>Many organisations use both: Kafka as the event backbone and RabbitMQ for task distribution inside a domain.</p></div>
-</details><details class="qa" id="what-annotations-classes-and-methods-are-used-most-with-spring-amqp">
+</details><details class="qa" id="what-annotations-classes-and-methods-are-used-most-with-spring-amqp" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What annotations, classes and methods are used most with Spring AMQP?</span><a class="anchor" href="#what-annotations-classes-and-methods-are-used-most-with-spring-amqp" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>

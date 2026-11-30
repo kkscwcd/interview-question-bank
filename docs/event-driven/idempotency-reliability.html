@@ -84,10 +84,10 @@
   <div><h1>Idempotency, Retries &amp; Reliability</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-an-idempotent-consumer-and-why-do-you-need-one">
+<div class="qas" id="qas"><details class="qa" id="what-is-an-idempotent-consumer-and-why-do-you-need-one" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is an idempotent consumer and why do you need one?</span><a class="anchor" href="#what-is-an-idempotent-consumer-and-why-do-you-need-one" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>An operation is <strong>idempotent</strong> if doing it twice has the same effect as doing it once. Most brokers deliver <strong>at least once</strong>, so the same message can arrive again because of:</p>
 <ul>
@@ -97,7 +97,7 @@
 <li>broker failover and redelivery, or manual replays.</li>
 </ul>
 <p>An idempotent consumer detects or tolerates duplicates so that, for example, a customer is never charged twice.</p></div>
-</details><details class="qa" id="how-do-you-implement-an-idempotent-consumer-in-spring-boot">
+</details><details class="qa" id="how-do-you-implement-an-idempotent-consumer-in-spring-boot" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you implement an idempotent consumer in Spring Boot?</span><a class="anchor" href="#how-do-you-implement-an-idempotent-consumer-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The most reliable way is a <strong>processed-messages table</strong> with a unique key, written in the <strong>same database transaction</strong> as the business change:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">create</span> <span class="kw">table</span> processed_message (</span>
@@ -144,7 +144,7 @@
 <li>Because the dedupe record and the business change commit together, a crash can never leave one without the other.</li>
 <li>Clean up old rows after the broker's maximum redelivery or replay window.</li>
 </ul></div>
-</details><details class="qa" id="what-other-techniques-make-message-processing-idempotent">
+</details><details class="qa" id="what-other-techniques-make-message-processing-idempotent" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What other techniques make message processing idempotent?</span><a class="anchor" href="#what-other-techniques-make-message-processing-idempotent" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Natural idempotency</strong>: design operations so repeats are harmless. Use "set status = SHIPPED" instead of "toggle", and <strong>upserts</strong> (<code>INSERT ... ON CONFLICT DO NOTHING/UPDATE</code>) instead of blind inserts.</li>
@@ -153,7 +153,7 @@
 <li><strong>Distributed cache dedupe</strong>: Redis <code>SET key value NX EX 86400</code> before processing. It's fast, but not transactional with your database, so it's best for side effects like emails, where an occasional duplicate is acceptable.</li>
 <li><strong>Idempotency keys for external APIs</strong>: pass the event ID as the <code>Idempotency-Key</code> header to payment providers (Stripe, Adyen) so their side de-duplicates too.</li>
 </ul></div>
-</details><details class="qa" id="what-is-the-transactional-outbox-pattern">
+</details><details class="qa" id="what-is-the-transactional-outbox-pattern" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is the Transactional Outbox pattern?</span><a class="anchor" href="#what-is-the-transactional-outbox-pattern" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Problem (<strong>dual write</strong>): saving to the database and then publishing to Kafka are two separate operations. If the app crashes in between, the database says "order placed" but no event is ever sent, or vice versa.</p>
 <p>Solution:</p>
@@ -173,7 +173,7 @@
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> order<span class="op">;</span>                <span class="co">// both rows commit together, or neither does</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>The relay may publish an event more than once (for example, it crashes after publishing but before marking the row), so consumers must still be idempotent. The outbox guarantees <strong>no lost events</strong>, and idempotency handles <strong>duplicates</strong>.</p></div>
-</details><details class="qa" id="what-is-a-dead-letter-queue-topic-and-how-should-you-use-it">
+</details><details class="qa" id="what-is-a-dead-letter-queue-topic-and-how-should-you-use-it" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is a dead letter queue/topic and how should you use it?</span><a class="anchor" href="#what-is-a-dead-letter-queue-topic-and-how-should-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A DLQ (or DLT in Kafka) holds messages that failed after all retries, so one bad message doesn't block or slow the rest.</p>
 <p>Good practice:</p>
@@ -184,7 +184,7 @@
 <li><strong>Alert</strong> when messages land in the DLQ, and have a tool or runbook to inspect, fix and <strong>replay</strong> them.</li>
 <li>Keep the DLQ consumer idempotent too, because replays create duplicates by design.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-design-retries-in-message-consumers">
+</details><details class="qa" id="how-do-you-design-retries-in-message-consumers" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you design retries in message consumers?</span><a class="anchor" href="#how-do-you-design-retries-in-message-consumers" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Blocking (in-place) retries</strong> keep ordering but stop the partition or queue while waiting. Use them for short delays (milliseconds to a few seconds).</li>
@@ -193,7 +193,7 @@
 <li><strong>Classify exceptions</strong> into retryable and non-retryable ones.</li>
 <li>Put a <strong>circuit breaker</strong> around downstream calls. When a dependency is down, <strong>pause the consumer</strong> (Kafka <code>pause()</code>, stop the RabbitMQ container) instead of burning through retries and filling the DLQ.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-handle-out-of-order-events">
+</details><details class="qa" id="how-do-you-handle-out-of-order-events" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you handle out-of-order events?</span><a class="anchor" href="#how-do-you-handle-out-of-order-events" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Use a <strong>partition key</strong> (Kafka key, Solace partition key, RabbitMQ consistent hashing) so all events for an entity go through one ordered lane.</li>
@@ -201,7 +201,7 @@
 <li>Prefer <strong>state-carrying events</strong> ("order is now SHIPPED, version 7") over deltas, so a late event can be detected and discarded safely.</li>
 <li>Use event timestamps from the source, not processing time, when ordering matters for analytics.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-achieve-exactly-once-processing-end-to-end">
+</details><details class="qa" id="how-do-you-achieve-exactly-once-processing-end-to-end" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How do you achieve exactly-once processing end to end?</span><a class="anchor" href="#how-do-you-achieve-exactly-once-processing-end-to-end" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>True exactly-once delivery across systems isn't possible, but you can get <strong>exactly-once effects</strong>:</p>
 <ol type="1">
@@ -210,7 +210,7 @@
 <li><strong>Consumer with external side effects</strong>: at-least-once delivery plus <strong>idempotent processing</strong> (dedupe table in the same DB transaction, upserts, or idempotency keys).</li>
 </ol>
 <p>Alternatively, store the consumed <strong>offset in the same database transaction</strong> as the result, and seek to it on startup. Then the offset and the data can never disagree.</p></div>
-</details><details class="qa" id="how-do-you-handle-backpressure-when-consumers-can-t-keep-up">
+</details><details class="qa" id="how-do-you-handle-backpressure-when-consumers-can-t-keep-up" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you handle backpressure when consumers can&#x27;t keep up?</span><a class="anchor" href="#how-do-you-handle-backpressure-when-consumers-can-t-keep-up" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Pull-based brokers</strong> (Kafka) naturally buffer. Consumers fetch at their own pace, and lag grows instead of the consumer being overwhelmed.</li>
@@ -220,7 +220,7 @@
 <li><strong>Pause</strong> consumption when a downstream dependency is saturated, and resume later.</li>
 <li>Monitor <strong>lag / queue depth</strong> and alert before retention limits or disk quotas are reached, otherwise messages can be lost.</li>
 </ul></div>
-</details><details class="qa" id="what-should-you-check-in-an-event-driven-system-before-going-to-produc">
+</details><details class="qa" id="what-should-you-check-in-an-event-driven-system-before-going-to-produc" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What should you check in an event-driven system before going to production?</span><a class="anchor" href="#what-should-you-check-in-an-event-driven-system-before-going-to-produc" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Delivery guarantee chosen per flow (at-least-once by default) and <strong>idempotent consumers</strong> everywhere.</li>

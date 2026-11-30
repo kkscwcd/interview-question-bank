@@ -84,10 +84,10 @@
   <div><h1>Apache Kafka with Spring</h1><p class="muted">19 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="explain-kafka-s-core-concepts-topic-partition-offset-broker-consumer-g">
+<div class="qas" id="qas"><details class="qa" id="explain-kafka-s-core-concepts-topic-partition-offset-broker-consumer-g" open>
   <summary><span class="qnum">Q1</span><span class="qtext">Explain Kafka&#x27;s core concepts: topic, partition, offset, broker, consumer group.</span><a class="anchor" href="#explain-kafka-s-core-concepts-topic-partition-offset-broker-consumer-g" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Broker</strong>: a Kafka server. A <strong>cluster</strong> has several brokers.</li>
@@ -100,7 +100,7 @@
 <li><strong>Leader / ISR</strong>: each partition has a leader replica handling reads and writes, and in-sync replicas ready to take over.</li>
 </ul>
 <p>Records stay in Kafka for the retention period (e.g. 7 days) whether or not they were read, so consumers can rewind and replay.</p></div>
-</details><details class="qa" id="how-do-you-configure-a-kafka-producer-and-consumer-in-spring-boot">
+</details><details class="qa" id="how-do-you-configure-a-kafka-producer-and-consumer-in-spring-boot" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you configure a Kafka producer and consumer in Spring Boot?</span><a class="anchor" href="#how-do-you-configure-a-kafka-producer-and-consumer-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Add <code>spring-kafka</code>. Spring Boot auto-configures <code>KafkaTemplate</code>, the consumer factory and the listener container factory from properties:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
@@ -142,7 +142,7 @@
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>In Spring Kafka 3.x, <code>send()</code> returns a <code>CompletableFuture&lt;SendResult&lt;K, V&gt;&gt;</code> (earlier versions returned a <code>ListenableFuture</code>).</p></div>
-</details><details class="qa" id="write-a-kafkalistener-and-explain-its-main-attributes">
+</details><details class="qa" id="write-a-kafkalistener-and-explain-its-main-attributes" open>
   <summary><span class="qnum">Q3</span><span class="qtext">Write a @KafkaListener and explain its main attributes.</span><a class="anchor" href="#write-a-kafkalistener-and-explain-its-main-attributes" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Slf4j</span></span>
@@ -163,7 +163,7 @@
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Other useful attributes: <code>topicPattern = "orders\\..*"</code> (regex subscription), <code>topicPartitions</code> (manual assignment), <code>properties = {"max.poll.records=50"}</code>, <code>autoStartup = "false"</code>, <code>batch = "true"</code>, <code>errorHandler</code>, and <code>clientIdPrefix</code>. You can also receive the whole <code>ConsumerRecord&lt;String, OrderPlaced&gt;</code>, plus <code>Acknowledgment</code> for manual commits or <code>Consumer&lt;?, ?&gt;</code> for low-level access.</p></div>
-</details><details class="qa" id="how-does-kafka-assign-partitions-to-consumers-and-how-many-consumers-c">
+</details><details class="qa" id="how-does-kafka-assign-partitions-to-consumers-and-how-many-consumers-c" open>
   <summary><span class="qnum">Q4</span><span class="qtext">How does Kafka assign partitions to consumers, and how many consumers can you run?</span><a class="anchor" href="#how-does-kafka-assign-partitions-to-consumers-and-how-many-consumers-c" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Within a consumer group, each partition goes to <strong>one</strong> consumer, and one consumer can own several partitions. So the useful parallelism equals the <strong>number of partitions</strong>:</p>
 <ul>
@@ -172,7 +172,7 @@
 <li>6 partitions and 8 consumers: 2 consumers sit <strong>idle</strong>.</li>
 </ul>
 <p><code>concurrency</code> in Spring is per application instance. With 2 instances and <code>concurrency = 3</code> you have 6 consumers. When consumers join or leave, the group <strong>rebalances</strong>. Use the <code>CooperativeStickyAssignor</code> (<code>partition.assignment.strategy</code>) so rebalances move only the partitions that need to move instead of stopping everything.</p></div>
-</details><details class="qa" id="how-do-you-consume-from-specific-partitions-or-start-at-a-specific-off">
+</details><details class="qa" id="how-do-you-consume-from-specific-partitions-or-start-at-a-specific-off" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you consume from specific partitions or start at a specific offset?</span><a class="anchor" href="#how-do-you-consume-from-specific-partitions-or-start-at-a-specific-off" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use <code>topicPartitions</code> for <strong>manual assignment</strong>. The consumer then isn't part of group rebalancing for those partitions:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>id <span class="op">=</span> <span class="st">&quot;audit-replay&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;audit&quot;</span><span class="op">,</span></span>
@@ -183,7 +183,7 @@
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">})</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">replay</span><span class="op">(</span>ConsumerRecord<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">String</span><span class="op">&gt;</span> <span class="kw">record</span><span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>To rewind dynamically (e.g. reprocess from a timestamp), extend <code>AbstractConsumerSeekAware</code> and call <code>seekToBeginning</code>, <code>seekToTimestamp</code> or <code>seek(topic, partition, offset)</code> in <code>onPartitionsAssigned</code>. For operational resets, use the CLI: <code>kafka-consumer-groups.sh --reset-offsets --to-datetime ... --execute</code> while the group is stopped.</p></div>
-</details><details class="qa" id="how-do-you-guarantee-ordering-in-kafka">
+</details><details class="qa" id="how-do-you-guarantee-ordering-in-kafka" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you guarantee ordering in Kafka?</span><a class="anchor" href="#how-do-you-guarantee-ordering-in-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Kafka only guarantees order <strong>within a partition</strong>. To keep related events in order:</p>
 <ol type="1">
@@ -193,7 +193,7 @@
 <li>Don't change the number of partitions on a keyed topic casually: adding partitions changes which partition a key maps to.</li>
 </ol>
 <p>Records with different keys in different partitions have no ordering relative to each other.</p></div>
-</details><details class="qa" id="what-acknowledgment-commit-modes-are-available-in-spring-kafka">
+</details><details class="qa" id="what-acknowledgment-commit-modes-are-available-in-spring-kafka" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What acknowledgment (commit) modes are available in Spring Kafka?</span><a class="anchor" href="#what-acknowledgment-commit-modes-are-available-in-spring-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>With <code>enable.auto.commit=false</code> (Spring's default), the listener container commits offsets according to <code>AckMode</code>:</p>
 <table>
@@ -240,7 +240,7 @@
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    ack<span class="op">.</span><span class="fu">acknowledge</span><span class="op">();</span>             <span class="co">// commit only after successful processing</span></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Committing after processing gives <strong>at-least-once</strong> delivery, so make the processing idempotent.</p></div>
-</details><details class="qa" id="how-do-you-handle-errors-and-retries-in-a-kafka-consumer">
+</details><details class="qa" id="how-do-you-handle-errors-and-retries-in-a-kafka-consumer" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How do you handle errors and retries in a Kafka consumer?</span><a class="anchor" href="#how-do-you-handle-errors-and-retries-in-a-kafka-consumer" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Kafka's <strong><code>DefaultErrorHandler</code></strong> retries a failed record in place (re-seeking it) with a back-off, then calls a recoverer, typically <strong><code>DeadLetterPublishingRecoverer</code></strong>, which sends the record to <code>&lt;topic&gt;.DLT</code>:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
@@ -255,7 +255,7 @@
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Spring Boot automatically sets a single <code>CommonErrorHandler</code> bean on the auto-configured container factory. Don't retry errors that will never succeed (bad data, validation); send them straight to the DLT.</p>
 <p>Note that blocking retries hold up the whole partition while they wait. For long retry delays, use non-blocking retry topics (next question).</p></div>
-</details><details class="qa" id="what-are-non-blocking-retries-retryabletopic">
+</details><details class="qa" id="what-are-non-blocking-retries-retryabletopic" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What are non-blocking retries (@RetryableTopic)?</span><a class="anchor" href="#what-are-non-blocking-retries-retryabletopic" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Instead of retrying in place, the failed record is forwarded to retry topics with increasing delays, so the main topic keeps flowing:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RetryableTopic</span><span class="op">(</span></span>
@@ -273,10 +273,10 @@
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    alerting<span class="op">.</span><span class="fu">notify</span><span class="op">(</span><span class="st">&quot;Payment &quot;</span> <span class="op">+</span> event<span class="op">.</span><span class="fu">id</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; failed permanently: &quot;</span> <span class="op">+</span> error<span class="op">);</span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Spring creates topics such as <code>payments-retry-0</code>, <code>payments-retry-1</code> and <code>payments-dlt</code>. The trade-off: a retried record can be processed <strong>after</strong> newer records with the same key, so <strong>ordering is lost</strong> for retried messages. Use blocking retries when strict per-key order matters.</p></div>
-</details><details class="qa" id="how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized">
+</details><details class="qa" id="how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you handle &quot;poison pill&quot; messages that can&#x27;t be deserialized?</span><a class="anchor" href="#how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Without protection, a record that can't be deserialized fails on every <code>poll()</code>, and the consumer is stuck forever. Wrap the real deserializer in <strong><code>ErrorHandlingDeserializer</code></strong> (shown in the configuration above). The failure is then passed to the error handler as a <code>DeserializationException</code>, which is not retryable by default, and the <code>DeadLetterPublishingRecoverer</code> sends the raw bytes to the DLT so the consumer moves on.</p></div>
-</details><details class="qa" id="how-do-you-consume-records-in-batches">
+</details><details class="qa" id="how-do-you-consume-records-in-batches" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How do you consume records in batches?</span><a class="anchor" href="#how-do-you-consume-records-in-batches" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;clicks&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;analytics&quot;</span><span class="op">,</span> batch <span class="op">=</span> <span class="st">&quot;true&quot;</span><span class="op">,</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>               properties <span class="op">=</span> <span class="st">&quot;max.poll.records=500&quot;</span><span class="op">)</span></span>
@@ -284,7 +284,7 @@
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    clickRepository<span class="op">.</span><span class="fu">saveAll</span><span class="op">(</span>records<span class="op">.</span><span class="fu">stream</span><span class="op">().</span><span class="fu">map</span><span class="op">(</span>ConsumerRecord<span class="op">::</span>value<span class="op">).</span><span class="fu">toList</span><span class="op">());</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Batch listeners suit bulk inserts. For error handling, throw a <strong><code>BatchListenerFailedException(message, index)</code></strong> so Spring commits the records before the failed one and retries from there, instead of reprocessing the whole batch.</p></div>
-</details><details class="qa" id="what-are-the-important-consumer-settings-related-to-rebalancing-and-ti">
+</details><details class="qa" id="what-are-the-important-consumer-settings-related-to-rebalancing-and-ti" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What are the important consumer settings related to rebalancing and timeouts?</span><a class="anchor" href="#what-are-the-important-consumer-settings-related-to-rebalancing-and-ti" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><code>max.poll.records</code>: records returned per poll. Lower it if processing is slow.</li>
@@ -294,7 +294,7 @@
 <li><code>auto.offset.reset</code>: <code>earliest</code> or <code>latest</code> when the group has no committed offset.</li>
 </ul>
 <p>Implement <code>ConsumerAwareRebalanceListener</code> if you need to flush or commit state when partitions are revoked.</p></div>
-</details><details class="qa" id="how-do-you-make-a-kafka-producer-reliable-and-idempotent">
+</details><details class="qa" id="how-do-you-make-a-kafka-producer-reliable-and-idempotent" open>
   <summary><span class="qnum">Q13</span><span class="qtext">How do you make a Kafka producer reliable and idempotent?</span><a class="anchor" href="#how-do-you-make-a-kafka-producer-reliable-and-idempotent" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><code>acks=all</code>: the leader waits for all in-sync replicas before acknowledging.</li>
@@ -304,7 +304,7 @@
 <li>Handle the send result (callback or <code>CompletableFuture</code>). Fire-and-forget hides failures.</li>
 </ul>
 <p>The idempotent producer prevents duplicates caused by <strong>producer retries only</strong>. If your application calls <code>send()</code> twice for the same business event, consumers still need their own idempotency.</p></div>
-</details><details class="qa" id="how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring">
+</details><details class="qa" id="how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring" open>
   <summary><span class="qnum">Q14</span><span class="qtext">How do Kafka transactions and exactly-once semantics work in Spring?</span><a class="anchor" href="#how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Set <code>spring.kafka.producer.transaction-id-prefix=order-tx-</code>. Spring then creates transactional producers, and you can send atomically:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span><span class="op">(</span><span class="st">&quot;kafkaTransactionManager&quot;</span><span class="op">)</span>      <span class="co">// or kafkaTemplate.executeInTransaction(...)</span></span>
@@ -313,7 +313,7 @@
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>For a <strong>consume → process → produce</strong> flow, the listener container runs each record in a Kafka transaction and sends the consumer offsets in the same transaction, so the output records and the offset commit succeed or fail together. Consumers must use <code>isolation.level=read_committed</code> to skip records from aborted transactions.</p>
 <p>This is exactly-once <strong>inside Kafka</strong>. A database write in the same flow is a separate transaction; use the outbox pattern or idempotent writes to cover it.</p></div>
-</details><details class="qa" id="how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime">
+</details><details class="qa" id="how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime" open>
   <summary><span class="qnum">Q15</span><span class="qtext">How do you pause, resume or stop a Kafka listener at runtime?</span><a class="anchor" href="#how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Look up the container by its <code>id</code> in the <code>KafkaListenerEndpointRegistry</code>:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -325,7 +325,7 @@
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">resumeOrders</span><span class="op">()</span> <span class="op">{</span> registry<span class="op">.</span><span class="fu">getListenerContainer</span><span class="op">(</span><span class="st">&quot;order-listener&quot;</span><span class="op">).</span><span class="fu">resume</span><span class="op">();</span> <span class="op">}</span></span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><code>pause()</code> keeps the consumer in the group (no rebalance) but stops fetching records. This is useful when a downstream system is down. <code>stop()</code> leaves the group. Use <code>autoStartup = "false"</code> to start a listener only when you choose.</p></div>
-</details><details class="qa" id="what-annotations-classes-and-methods-are-used-most-with-spring-kafka">
+</details><details class="qa" id="what-annotations-classes-and-methods-are-used-most-with-spring-kafka" open>
   <summary><span class="qnum">Q16</span><span class="qtext">What annotations, classes and methods are used most with Spring Kafka?</span><a class="anchor" href="#what-annotations-classes-and-methods-are-used-most-with-spring-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -399,14 +399,14 @@
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">config</span><span class="op">(</span>TopicConfig<span class="op">.</span><span class="fu">RETENTION_MS_CONFIG</span><span class="op">,</span> <span class="bu">String</span><span class="op">.</span><span class="fu">valueOf</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofDays</span><span class="op">(</span><span class="dv">7</span><span class="op">).</span><span class="fu">toMillis</span><span class="op">()))</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="what-is-consumer-lag-and-how-do-you-monitor-it">
+</details><details class="qa" id="what-is-consumer-lag-and-how-do-you-monitor-it" open>
   <summary><span class="qnum">Q17</span><span class="qtext">What is consumer lag and how do you monitor it?</span><a class="anchor" href="#what-is-consumer-lag-and-how-do-you-monitor-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Lag is the difference between the latest offset in a partition and the consumer group's committed offset: how many records are waiting. Rising lag means consumers can't keep up (too slow, too few partitions/consumers, or stuck on errors).</p>
 <p>Monitor it with <code>kafka-consumer-groups.sh --describe --group billing-service</code>, Burrow, Kafka UI tools, or Micrometer metrics (<code>kafka.consumer.fetch.manager.records.lag.max</code>) in Prometheus/Grafana, and alert on sustained growth. Fixes: optimize processing, add partitions and consumers, use batch processing, or scale out instances (up to the partition count).</p></div>
-</details><details class="qa" id="what-is-a-compacted-topic-and-when-would-you-use-it">
+</details><details class="qa" id="what-is-a-compacted-topic-and-when-would-you-use-it" open>
   <summary><span class="qnum">Q18</span><span class="qtext">What is a compacted topic and when would you use it?</span><a class="anchor" href="#what-is-a-compacted-topic-and-when-would-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>With <code>cleanup.policy=compact</code>, Kafka keeps at least the <strong>latest record for each key</strong> instead of deleting by age. Sending a record with a null value (a <strong>tombstone</strong>) eventually removes the key. Compacted topics act like a durable key-value changelog: current customer profiles, product prices, or configuration. New consumers can rebuild the latest state by reading the topic from the beginning. Kafka Streams state stores use them internally.</p></div>
-</details><details class="qa" id="what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer">
+</details><details class="qa" id="what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer" open>
   <summary><span class="qnum">Q19</span><span class="qtext">What is Kafka Streams and how does it differ from a plain consumer?</span><a class="anchor" href="#what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Kafka Streams is a Java library for stateful stream processing on top of Kafka: filtering, mapping, joins, windowed aggregations ("orders per minute") and tables (<code>KTable</code>), with local state stores backed by compacted changelog topics and exactly-once processing. A plain <code>@KafkaListener</code> processes one record at a time with no built-in state or windowing. Spring Boot supports Streams with <code>@EnableKafkaStreams</code> and a <code>StreamsBuilder</code> bean, or the Spring Cloud Stream Kafka Streams binder.</p></div>
 </details></div>

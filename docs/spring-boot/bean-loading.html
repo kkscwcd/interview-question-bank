@@ -84,10 +84,10 @@
   <div><h1>Bean Loading &amp; Lifecycle</h1><p class="muted">13 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="how-does-spring-boot-find-and-load-beans">
+<div class="qas" id="qas"><details class="qa" id="how-does-spring-boot-find-and-load-beans" open>
   <summary><span class="qnum">Q1</span><span class="qtext">How does Spring Boot find and load beans?</span><a class="anchor" href="#how-does-spring-boot-find-and-load-beans" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Beans come from three places:</p>
 <ol type="1">
@@ -96,7 +96,7 @@
 <li><strong>Auto-configuration</strong> classes listed in <code>AutoConfiguration.imports</code>, applied only when their conditions match.</li>
 </ol>
 <p>Spring first collects <strong>bean definitions</strong> (metadata), runs <code>BeanFactoryPostProcessor</code>s that can change those definitions, then creates singleton beans eagerly at startup, resolving dependencies in the right order.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-component-and-bean">
+</details><details class="qa" id="what-is-the-difference-between-component-and-bean" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between @Component and @Bean?</span><a class="anchor" href="#what-is-the-difference-between-component-and-bean" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -132,7 +132,7 @@
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><code>@Service</code>, <code>@Repository</code> and <code>@Controller</code> are specialisations of <code>@Component</code>. <code>@Repository</code> also translates persistence exceptions into Spring's <code>DataAccessException</code>.</p></div>
-</details><details class="qa" id="what-are-the-bean-scopes-in-spring">
+</details><details class="qa" id="what-are-the-bean-scopes-in-spring" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What are the bean scopes in Spring?</span><a class="anchor" href="#what-are-the-bean-scopes-in-spring" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -172,7 +172,7 @@
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Scope</span><span class="op">(</span>ConfigurableBeanFactory<span class="op">.</span><span class="fu">SCOPE_PROTOTYPE</span><span class="op">)</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ReportBuilder <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>Singletons must be thread-safe because they are shared by all requests. Keep them stateless.</p></div>
-</details><details class="qa" id="explain-the-spring-bean-lifecycle">
+</details><details class="qa" id="explain-the-spring-bean-lifecycle" open>
   <summary><span class="qnum">Q4</span><span class="qtext">Explain the Spring bean lifecycle.</span><a class="anchor" href="#explain-the-spring-bean-lifecycle" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li><strong>Instantiate</strong> the bean (constructor).</li>
@@ -193,13 +193,13 @@
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">close</span><span class="op">()</span> <span class="op">{</span> <span class="co">/* release connections */</span> <span class="op">}</span></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Prototype beans are not destroyed by Spring. You must clean them up yourself.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-beanfactorypostprocessor-and-beanpostpr">
+</details><details class="qa" id="what-is-the-difference-between-beanfactorypostprocessor-and-beanpostpr" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is the difference between BeanFactoryPostProcessor and BeanPostProcessor?</span><a class="anchor" href="#what-is-the-difference-between-beanfactorypostprocessor-and-beanpostpr" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong><code>BeanFactoryPostProcessor</code></strong> runs <strong>before any bean is created</strong> and works on bean <em>definitions</em>. Example: <code>PropertySourcesPlaceholderConfigurer</code> resolves <code>${...}</code> placeholders.</li>
 <li><strong><code>BeanPostProcessor</code></strong> runs <strong>for every bean instance</strong> after it is created, before and after initialization. Example: <code>AutowiredAnnotationBeanPostProcessor</code>, and the AOP auto-proxy creator that wraps beans in proxies.</li>
 </ul></div>
-</details><details class="qa" id="why-is-constructor-injection-recommended-over-field-injection">
+</details><details class="qa" id="why-is-constructor-injection-recommended-over-field-injection" open>
   <summary><span class="qnum">Q6</span><span class="qtext">Why is constructor injection recommended over field injection?</span><a class="anchor" href="#why-is-constructor-injection-recommended-over-field-injection" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Dependencies can be <code>final</code>, so the object is immutable and always fully initialized.</li>
@@ -219,7 +219,7 @@
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Use setter injection only for optional dependencies.</p></div>
-</details><details class="qa" id="how-do-you-handle-multiple-beans-of-the-same-type">
+</details><details class="qa" id="how-do-you-handle-multiple-beans-of-the-same-type" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you handle multiple beans of the same type?</span><a class="anchor" href="#how-do-you-handle-multiple-beans-of-the-same-type" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If two beans implement <code>NotificationSender</code>, injecting <code>NotificationSender</code> fails with <code>NoUniqueBeanDefinitionException</code>. Options:</p>
 <ul>
@@ -235,7 +235,7 @@
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">send</span><span class="op">(</span><span class="bu">String</span> channel<span class="op">,</span> <span class="bu">String</span> msg<span class="op">)</span> <span class="op">{</span> senders<span class="op">.</span><span class="fu">get</span><span class="op">(</span>channel <span class="op">+</span> <span class="st">&quot;Sender&quot;</span><span class="op">).</span><span class="fu">send</span><span class="op">(</span>msg<span class="op">);</span> <span class="op">}</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="what-is-lazy-initialization-when-would-you-use-it">
+</details><details class="qa" id="what-is-lazy-initialization-when-would-you-use-it" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What is lazy initialization? When would you use it?</span><a class="anchor" href="#what-is-lazy-initialization-when-would-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>By default, singleton beans are created at startup, so configuration errors show up immediately. With lazy initialization a bean is created the first time it is needed.</p>
 <ul>
@@ -243,7 +243,7 @@
 <li>Globally: <code>spring.main.lazy-initialization=true</code>.</li>
 </ul>
 <p>Lazy init speeds up startup (useful in development and tests) but moves errors to the first request and can make the first request slow. Most production apps keep eager initialization.</p></div>
-</details><details class="qa" id="how-does-spring-boot-handle-circular-dependencies">
+</details><details class="qa" id="how-does-spring-boot-handle-circular-dependencies" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How does Spring Boot handle circular dependencies?</span><a class="anchor" href="#how-does-spring-boot-handle-circular-dependencies" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Since Spring Boot 2.6, circular references are <strong>prohibited by default</strong> and startup fails with <code>BeanCurrentlyInCreationException</code> showing the cycle (A → B → A).</p>
 <p>Fixes, best first:</p>
@@ -252,7 +252,7 @@
 <li>Inject one side lazily: <code>@Lazy</code> on a constructor parameter or <code>ObjectProvider&lt;B&gt;</code>.</li>
 <li>Last resort: <code>spring.main.allow-circular-references=true</code> (works only for setter/field injection).</li>
 </ol></div>
-</details><details class="qa" id="how-do-you-inject-a-prototype-bean-into-a-singleton-bean">
+</details><details class="qa" id="how-do-you-inject-a-prototype-bean-into-a-singleton-bean" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you inject a prototype bean into a singleton bean?</span><a class="anchor" href="#how-do-you-inject-a-prototype-bean-into-a-singleton-bean" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A singleton is created once, so a prototype injected into it is also created only once. To get a new instance each time:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -268,7 +268,7 @@
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Alternatives are a <code>@Lookup</code> method or a scoped proxy (<code>@Scope(value = "prototype", proxyMode = ScopedProxyMode.TARGET_CLASS)</code>).</p></div>
-</details><details class="qa" id="how-can-you-control-the-order-in-which-beans-are-created-or-run">
+</details><details class="qa" id="how-can-you-control-the-order-in-which-beans-are-created-or-run" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How can you control the order in which beans are created or run?</span><a class="anchor" href="#how-can-you-control-the-order-in-which-beans-are-created-or-run" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Dependencies</strong> decide creation order automatically: if A needs B, B is created first.</li>
@@ -276,10 +276,10 @@
 <li><strong><code>@Order</code> / <code>Ordered</code></strong> controls the order of beans in an injected <code>List</code>, and the order of runners, filters and aspects. It does not control creation order.</li>
 <li><code>SmartLifecycle</code> with <code>getPhase()</code> controls start/stop order for components such as message listeners.</li>
 </ul></div>
-</details><details class="qa" id="what-is-the-difference-between-applicationcontext-and-beanfactory">
+</details><details class="qa" id="what-is-the-difference-between-applicationcontext-and-beanfactory" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What is the difference between ApplicationContext and BeanFactory?</span><a class="anchor" href="#what-is-the-difference-between-applicationcontext-and-beanfactory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>BeanFactory</code> is the basic container: it creates and wires beans lazily. <code>ApplicationContext</code> extends it and is what Spring Boot always uses. It adds eager singleton creation, event publishing (<code>ApplicationEventPublisher</code>), internationalization (<code>MessageSource</code>), resource loading, environment and profile support, and automatic registration of <code>BeanPostProcessor</code>s.</p></div>
-</details><details class="qa" id="what-are-configuration-proxybeanmethods-and-lite-mode">
+</details><details class="qa" id="what-are-configuration-proxybeanmethods-and-lite-mode" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What are @Configuration proxyBeanMethods and &quot;lite&quot; mode?</span><a class="anchor" href="#what-are-configuration-proxybeanmethods-and-lite-mode" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In a <code>@Configuration</code> class, Spring proxies the class with CGLIB so that calling one <code>@Bean</code> method from another returns the <strong>same singleton</strong> instead of creating a new object. With <code>@Configuration(proxyBeanMethods = false)</code> ("lite" mode) there is no proxy, so startup is faster, but inter-bean method calls create new instances. Spring Boot's own auto-configurations use <code>proxyBeanMethods = false</code> and pass dependencies as method parameters instead.</p></div>
 </details></div>

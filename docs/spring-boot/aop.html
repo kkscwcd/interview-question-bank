@@ -84,10 +84,10 @@
   <div><h1>AOP: Aspects &amp; Advice</h1><p class="muted">9 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-aop-and-what-are-its-key-terms">
+<div class="qas" id="qas"><details class="qa" id="what-is-aop-and-what-are-its-key-terms" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is AOP and what are its key terms?</span><a class="anchor" href="#what-is-aop-and-what-are-its-key-terms" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Aspect-Oriented Programming separates <strong>cross-cutting concerns</strong> (logging, security, transactions, metrics, retries) from business code.</p>
 <table>
@@ -129,7 +129,7 @@
 </tbody>
 </table>
 <p><code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code> and <code>@PreAuthorize</code> are all built on Spring AOP.</p></div>
-</details><details class="qa" id="what-types-of-advice-are-there-give-an-example-of-each">
+</details><details class="qa" id="what-types-of-advice-are-there-give-an-example-of-each" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What types of advice are there? Give an example of each.</span><a class="anchor" href="#what-types-of-advice-are-there-give-an-example-of-each" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Add <code>spring-boot-starter-aop</code> (it brings in the AspectJ weaver that Spring AOP uses to read <code>@Aspect</code> classes).</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span></span>
@@ -207,7 +207,7 @@
 </tbody>
 </table>
 <p><code>@Around</code> is the most powerful. Always call <code>proceed()</code> (unless you mean to skip the method) and return its value.</p></div>
-</details><details class="qa" id="write-an-aspect-driven-by-a-custom-annotation">
+</details><details class="qa" id="write-an-aspect-driven-by-a-custom-annotation" open>
   <summary><span class="qnum">Q3</span><span class="qtext">Write an aspect driven by a custom annotation.</span><a class="anchor" href="#write-an-aspect-driven-by-a-custom-annotation" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Target</span><span class="op">(</span><span class="bu">ElementType</span><span class="op">.</span><span class="fu">METHOD</span><span class="op">)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Retention</span><span class="op">(</span><span class="bu">RetentionPolicy</span><span class="op">.</span><span class="fu">RUNTIME</span><span class="op">)</span></span>
@@ -232,7 +232,7 @@
 <span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">BigDecimal</span> <span class="fu">quote</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="bu">BigDecimal</span><span class="op">.</span><span class="fu">TEN</span><span class="op">;</span> <span class="op">}</span></span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Annotation-driven pointcuts are explicit and easy to understand, which is usually better than broad package-wide expressions.</p></div>
-</details><details class="qa" id="what-pointcut-designators-can-you-use">
+</details><details class="qa" id="what-pointcut-designators-can-you-use" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What pointcut designators can you use?</span><a class="anchor" href="#what-pointcut-designators-can-you-use" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -281,14 +281,14 @@
 </tbody>
 </table>
 <p>Combine them with <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>, e.g. <code>"within(com.acme..*) &amp;&amp; @annotation(Audited)"</code>. In <code>execution(* com.acme..*(..))</code>, the first <code>*</code> is any return type, <code>..</code> in the package means any sub-package, and <code>(..)</code> means any arguments.</p></div>
-</details><details class="qa" id="how-does-spring-aop-create-proxies-jdk-dynamic-proxy-vs-cglib">
+</details><details class="qa" id="how-does-spring-aop-create-proxies-jdk-dynamic-proxy-vs-cglib" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How does Spring AOP create proxies? JDK dynamic proxy vs CGLIB?</span><a class="anchor" href="#how-does-spring-aop-create-proxies-jdk-dynamic-proxy-vs-cglib" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>JDK dynamic proxy</strong>: implements the target's interfaces. Works only through interfaces.</li>
 <li><strong>CGLIB proxy</strong>: creates a subclass of the target class at runtime. Works without interfaces, but can't advise <code>final</code> classes or <code>final</code>/<code>private</code> methods.</li>
 </ul>
 <p>Spring Boot defaults to <strong>CGLIB</strong> (<code>spring.aop.proxy-target-class=true</code>) so injection by class type always works.</p></div>
-</details><details class="qa" id="what-are-the-limitations-of-spring-aop">
+</details><details class="qa" id="what-are-the-limitations-of-spring-aop" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What are the limitations of Spring AOP?</span><a class="anchor" href="#what-are-the-limitations-of-spring-aop" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Only <strong>method execution</strong> join points on <strong>Spring beans</strong> (no field access, constructors, or objects created with <code>new</code>).</li>
@@ -297,13 +297,13 @@
 <li>Slight runtime overhead per proxied call.</li>
 </ul>
 <p>If you need more (field access, constructor join points, non-Spring objects), use full <strong>AspectJ</strong> with compile-time or load-time weaving.</p></div>
-</details><details class="qa" id="how-do-you-control-the-order-of-multiple-aspects">
+</details><details class="qa" id="how-do-you-control-the-order-of-multiple-aspects" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you control the order of multiple aspects?</span><a class="anchor" href="#how-do-you-control-the-order-of-multiple-aspects" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Annotate aspects with <code>@Order</code> (or implement <code>Ordered</code>). A <strong>lower value has higher precedence</strong>: it runs first on the way in and last on the way out.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span> <span class="at">@Component</span> <span class="at">@Order</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span> <span class="kw">class</span> SecurityAspect <span class="op">{</span> <span class="op">}</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Aspect</span> <span class="at">@Component</span> <span class="at">@Order</span><span class="op">(</span><span class="dv">2</span><span class="op">)</span> <span class="kw">class</span> LoggingAspect <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>For example, Spring's transaction advice runs at the lowest precedence by default, so an <code>@Order(1)</code> retry aspect wraps the transaction and each retry gets a fresh transaction.</p></div>
-</details><details class="qa" id="what-are-real-world-uses-of-aop-in-spring-boot-applications">
+</details><details class="qa" id="what-are-real-world-uses-of-aop-in-spring-boot-applications" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What are real-world uses of AOP in Spring Boot applications?</span><a class="anchor" href="#what-are-real-world-uses-of-aop-in-spring-boot-applications" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li>Logging and auditing of service calls.</li>
@@ -312,7 +312,7 @@
 <li>Security checks (<code>@PreAuthorize</code>), transactions (<code>@Transactional</code>), caching (<code>@Cacheable</code>).</li>
 <li>Multi-tenancy (setting a tenant filter before repository calls) and masking sensitive data in logs.</li>
 </ul></div>
-</details><details class="qa" id="what-is-the-difference-between-spring-aop-and-aspectj">
+</details><details class="qa" id="what-is-the-difference-between-spring-aop-and-aspectj" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between Spring AOP and AspectJ?</span><a class="anchor" href="#what-is-the-difference-between-spring-aop-and-aspectj" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>

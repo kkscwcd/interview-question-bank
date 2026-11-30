@@ -84,10 +84,10 @@
   <div><h1>Session, Transactions &amp; Object States</h1><p class="muted">13 questions · Hibernate</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-role-does-the-session-interface-play-in-hibernate">
+<div class="qas" id="qas"><details class="qa" id="what-role-does-the-session-interface-play-in-hibernate" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What role does the Session interface play in Hibernate?</span><a class="anchor" href="#what-role-does-the-session-interface-play-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The main runtime interface between a Java application and Hibernate The Session interface is the primary interface used by Hibernate applications. It is a single-threaded, short-lived object representing a conversation between the application and the persistent store. It allows you to create query objects to retrieve persistent objects.<br />
 The main function of the Session is to offer create, read and delete operations for instances of mapped entity classes. Instances may exist in one of three states:</p>
@@ -101,13 +101,13 @@ The main function of the Session is to offer create, read and delete operations 
 <li><p>Factory for Transaction</p></li>
 <li><p>Holds a mandatory (first-level) cache of persistent objects, used when navigating the object graph or looking up objects by identifier</p></li>
 </ul></div>
-</details><details class="qa" id="what-role-does-the-sessionfactory-interface-play-in-hibernate">
+</details><details class="qa" id="what-role-does-the-sessionfactory-interface-play-in-hibernate" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What role does the SessionFactory interface play in Hibernate?</span><a class="anchor" href="#what-role-does-the-sessionfactory-interface-play-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>SessionFactorys are immutable. The behaviour of a SessionFactory is controlled by properties supplied at configuration time. These properties are defined on Environment.<br />
 The application obtains Session instances from a SessionFactory. There is typically a single SessionFactory for the whole application—created during application initialization. The SessionFactory caches generate SQL statements and other mapping metadata that Hibernate uses at runtime. It also holds cached data that has been read in one unit of work and may be reused in a future unit of work<br />
 Implementors must be threadsafe.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>SessionFactory sessionFactory <span class="op">=</span> configuration<span class="op">.</span><span class="fu">buildSessionFactory</span><span class="op">();</span></span></code></pre></div></div>
-</details><details class="qa" id="difference-between-getcurrentsession-and-opensession-in-hibernate">
+</details><details class="qa" id="difference-between-getcurrentsession-and-opensession-in-hibernate" open>
   <summary><span class="qnum">Q3</span><span class="qtext">Difference between getCurrentSession() and openSession() in Hibernate?</span><a class="anchor" href="#difference-between-getcurrentsession-and-opensession-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>getCurrentSession() :<br />
 Obtains the current session. The "current session" refers to a Hibernate Session bound by Hibernate behind the scenes, to the transaction scope.<br />
@@ -133,7 +133,7 @@ Example :</p>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span> <span class="op">{</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">close</span><span class="op">();</span> <span class="co">// Extra work you need to do</span></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="what-are-the-types-of-hibernate-instance-states">
+</details><details class="qa" id="what-are-the-types-of-hibernate-instance-states" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What are the types of Hibernate instance states?</span><a class="anchor" href="#what-are-the-types-of-hibernate-instance-states" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Three types of instance states:</p>
 <ul>
@@ -141,7 +141,7 @@ Example :</p>
 <li><p>Persistent -The instance is associated with a persistence context</p></li>
 <li><p>Detached -The instance was associated with a persistence context which has been closed – currently not associated</p></li>
 </ul></div>
-</details><details class="qa" id="transaction-with-plain-jdbc-in-hibernate">
+</details><details class="qa" id="transaction-with-plain-jdbc-in-hibernate" open>
   <summary><span class="qnum">Q5</span><span class="qtext">Transaction with plain JDBC in Hibernate?</span><a class="anchor" href="#transaction-with-plain-jdbc-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If you don't have JTA and don't want to deploy it along with your application, you will usually have to fall back to JDBC transaction demarcation. Instead of calling the JDBC API you better use Hibernate's Transaction and the built-in session-per-request functionality:</p>
 <p>To enable the thread-bound strategy in your Hibernate configuration:</p>
@@ -163,7 +163,7 @@ set hibernate.current_session_context_class to thread</p>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">finally</span> <span class="op">{</span></span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>session<span class="op">.</span><span class="fu">close</span><span class="op">();</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-</details><details class="qa" id="what-are-the-general-considerations-or-best-practices-for-defining-you">
+</details><details class="qa" id="what-are-the-general-considerations-or-best-practices-for-defining-you" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What are the general considerations or best practices for defining your Hibernate persistent classes?</span><a class="anchor" href="#what-are-the-general-considerations-or-best-practices-for-defining-you" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>1.You must have a default no-argument constructor for your persistent classes and there should be getXXX()and setXXX() methods for all your persistable instance variables.</p>
 <p>2.You should implement the equals() and hashCode() methods based on your business key and it is important not to use the id field in your equals() and hashCode() definition if the id field is a surrogate key (i.e. Hibernate managed identifier). This is because the Hibernate only generates and sets the field when saving the object.</p>
@@ -171,11 +171,11 @@ set hibernate.current_session_context_class to thread</p>
 <li>It is recommended to implement the Serializable interface. This is potentially useful if you want to migrate around a multi-processor cluster.</li>
 </ol>
 <p>4.The persistent class should not be final because if it is final then lazy loading cannot be used by creating proxy objects.</p></div>
-</details><details class="qa" id="difference-between-session-update-and-session-lock-in-hibernate">
+</details><details class="qa" id="difference-between-session-update-and-session-lock-in-hibernate" open>
   <summary><span class="qnum">Q7</span><span class="qtext">Difference between session.update() and session.lock() in Hibernate?</span><a class="anchor" href="#difference-between-session-update-and-session-lock-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The session.update method is used to update the persistence object in the in the database.<br />
 The session.lock() method simply reattaches the object to the session without checking or updating the database on the assumption that the database in sync with the detached object. It is the best practice to use either session.update(..) or session.saveOrUpdate(). Use session.lock() only if you are absolutely sure that the detached object is in sync with your detached object or if it does not matter because you will be overwriting all the columns that would have changed later on within the same transaction.</p></div>
-</details><details class="qa" id="what-s-the-difference-between-load-and-get">
+</details><details class="qa" id="what-s-the-difference-between-load-and-get" open>
   <summary><span class="qnum">Q8</span><span class="qtext">What’s the difference between load() and get()?</span><a class="anchor" href="#what-s-the-difference-between-load-and-get" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
 <thead>
@@ -199,13 +199,13 @@ The session.lock() method simply reattaches the object to the session without ch
 </tr>
 </tbody>
 </table></div>
-</details><details class="qa" id="what-is-the-difference-between-and-merge-and-update">
+</details><details class="qa" id="what-is-the-difference-between-and-merge-and-update" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is the difference between and merge and update?</span><a class="anchor" href="#what-is-the-difference-between-and-merge-and-update" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use update() if you are sure that the session does not contain an already persistent instance with the same identifier, and merge() if you want to merge your modifications at any time without consideration of the state of the session.</p></div>
-</details><details class="qa" id="explain-about-transaction-file">
+</details><details class="qa" id="explain-about-transaction-file" open>
   <summary><span class="qnum">Q10</span><span class="qtext">Explain about transaction file?</span><a class="anchor" href="#explain-about-transaction-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Transactions denote a work file which can save changes made or revert back the changes. A transaction can be started by session.beginTransaction() and it uses JDBC connection, CORBA or JTA. When this session starts several transactions may occur.</p></div>
-</details><details class="qa" id="difference-between-session-save-session-saveorupdate-and-session-persi">
+</details><details class="qa" id="difference-between-session-save-session-saveorupdate-and-session-persi" open>
   <summary><span class="qnum">Q11</span><span class="qtext">Difference between session.save() , session.saveOrUpdate() and session.persist()?</span><a class="anchor" href="#difference-between-session-save-session-saveorupdate-and-session-persi" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>All methods are used to store the data in to database<br />
 session.save() : save() method uSave does an insert and will fail if the primary key is already persistent.</p>
@@ -218,14 +218,14 @@ if you do :-</p>
 if you do :-</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>session<span class="op">.</span><span class="fu">persist</span><span class="op">(</span>question<span class="op">));</span></span></code></pre></div>
 <p>Compile time error because session.persist() return void.</p></div>
-</details><details class="qa" id="what-is-the-use-of-dynamic-insert-and-dynamic-update-attributes-in-a-c">
+</details><details class="qa" id="what-is-the-use-of-dynamic-insert-and-dynamic-update-attributes-in-a-c" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What is the use of dynamic-insert and dynamic-update attributes in a class mapping?</span><a class="anchor" href="#what-is-the-use-of-dynamic-insert-and-dynamic-update-attributes-in-a-c" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Criteria is a simplified API for retrieving entities by composing Criterion objects. This is a very convenient approach for functionality like "search" screens where there is a variable number of conditions to be placed upon the result set.</p>
 <ul>
 <li><p>dynamic-update (defaults to false): Specifies that UPDATE SQL should be generated at runtime and contain only those columns whose values have changed</p></li>
 <li><p>dynamic-insert (defaults to false): Specifies that INSERT SQL should be generated at runtime and contain only the columns whose values are not null.</p></li>
 </ul></div>
-</details><details class="qa" id="what-is-the-effect-when-a-transient-mapped-object-is-passed-onto-a-ses">
+</details><details class="qa" id="what-is-the-effect-when-a-transient-mapped-object-is-passed-onto-a-ses" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What is the effect when a transient mapped object is passed onto a Sessions save?</span><a class="anchor" href="#what-is-the-effect-when-a-transient-mapped-object-is-passed-onto-a-ses" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When a Sessions save () is passed to a transient mapped object it makes the method to become more persistent. Garbage collection and termination of the Java virtual machine stays as long as it is deleted explicitly. It may head back to its transient state.</p></div>
 </details></div>

@@ -84,17 +84,17 @@
   <div><h1>Configuration &amp; Mapping</h1><p class="muted">10 questions · Hibernate</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-the-need-for-hibernate-mapping-file">
+<div class="qas" id="qas"><details class="qa" id="what-is-the-need-for-hibernate-mapping-file" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the need for Hibernate mapping file?</span><a class="anchor" href="#what-is-the-need-for-hibernate-mapping-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Hibernate mapping file is used to provides the mapping between java class with table member variables with column names of the table. And also we can configure primary key generation algorithm, relations and so on. Typical mapping file look as follows:</p></div>
-</details><details class="qa" id="what-are-the-important-tags-of-hibernate-cfg-xml">
+</details><details class="qa" id="what-are-the-important-tags-of-hibernate-cfg-xml" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What are the important tags of hibernate.cfg.xml?</span><a class="anchor" href="#what-are-the-important-tags-of-hibernate-cfg-xml" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This file can be used to provide the database information like driverclass name, url, database usename, database password, dialect, connection pooling mapping file and so on.<br />
 Following are the important tags of hibernate.cfg.xml:</p></div>
-</details><details class="qa" id="what-are-the-most-common-ways-to-specify-the-hibernate-configuration-p">
+</details><details class="qa" id="what-are-the-most-common-ways-to-specify-the-hibernate-configuration-p" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What are the most common ways to specify the Hibernate configuration properties?</span><a class="anchor" href="#what-are-the-most-common-ways-to-specify-the-hibernate-configuration-p" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The most common methods of Hibernate configuration are:</p>
 <ul>
@@ -106,7 +106,7 @@ Following are the important tags of hibernate.cfg.xml:</p></div>
 <li><p>By using .properties file</p></li>
 <li><p>By Using annotaions.(from Hibernate 3.3 on words)</p></li>
 </ul></div>
-</details><details class="qa" id="how-do-you-map-java-objects-with-database-tables">
+</details><details class="qa" id="how-do-you-map-java-objects-with-database-tables" open>
   <summary><span class="qnum">Q4</span><span class="qtext">How do you map Java Objects with Database tables?</span><a class="anchor" href="#how-do-you-map-java-objects-with-database-tables" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><p>First we need to write Java domain objects (beans with setter and getter).</p></li>
@@ -122,7 +122,7 @@ Following are the important tags of hibernate.cfg.xml:</p></div>
 <p>not-null="true" type="java.lang.String"/&gt;</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a> &lt;/<span class="kw">class</span>&gt;</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">hibernate-mapping</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="how-do-you-define-sequence-generated-primary-key-algorithm-in-hibernat">
+</details><details class="qa" id="how-do-you-define-sequence-generated-primary-key-algorithm-in-hibernat" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you define sequence generated primary key algorithm in hibernate?</span><a class="anchor" href="#how-do-you-define-sequence-generated-primary-key-algorithm-in-hibernat" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>By using &lt;id&gt;, &lt;generator&gt; tags we can configure the primary key and primary key generation algorithm.<br />
 <strong>Example</strong>:-</p>
@@ -131,7 +131,7 @@ Following are the important tags of hibernate.cfg.xml:</p></div>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>     &lt;<span class="kw">param</span> <span class="ot">name=</span><span class="st">&quot;table&quot;</span>&gt;SEQ_NAME&lt;/<span class="kw">param</span>&gt;</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>   &lt;<span class="kw">generator</span>&gt;</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">id</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="what-is-component-mapping-in-hibernate">
+</details><details class="qa" id="what-is-component-mapping-in-hibernate" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is component mapping in Hibernate?</span><a class="anchor" href="#what-is-component-mapping-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><p>A component is an object saved as a value, not as a reference</p></li>
@@ -139,7 +139,7 @@ Following are the important tags of hibernate.cfg.xml:</p></div>
 <li><p>Required to define an empty constructor</p></li>
 <li><p>Shared references not supported</p></li>
 </ul></div>
-</details><details class="qa" id="what-are-the-types-of-inheritance-models-in-hibernate">
+</details><details class="qa" id="what-are-the-types-of-inheritance-models-in-hibernate" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What are the types of inheritance models in Hibernate?</span><a class="anchor" href="#what-are-the-types-of-inheritance-models-in-hibernate" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are three types of inheritance models in Hibernate:</p>
 <ul>
@@ -147,17 +147,17 @@ Following are the important tags of hibernate.cfg.xml:</p></div>
 <li><p>Table per subclass</p></li>
 <li><p>Table per concrete class</p></li>
 </ul></div>
-</details><details class="qa" id="define-cascade-and-inverse-option-in-one-many-mapping">
+</details><details class="qa" id="define-cascade-and-inverse-option-in-one-many-mapping" open>
   <summary><span class="qnum">Q8</span><span class="qtext">Define cascade and inverse option in one-many mapping?</span><a class="anchor" href="#define-cascade-and-inverse-option-in-one-many-mapping" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>cascade - enable operations to cascade to child entities.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>cascade<span class="op">=</span><span class="st">&quot;all|none|save-update|delete|all-delete-orphan&quot;</span></span></code></pre></div>
 <p>inverse - mark this collection as the "inverse" end of a bidirectional association.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>inverse<span class="op">=</span><span class="st">&quot;true|false&quot;</span></span></code></pre></div>
 <p>Essentially "inverse" indicates which end of a relationship should be ignored, so when persisting a parent who has a collection of children, should you ask the parent for its list of children, or ask the children who the parents are?</p></div>
-</details><details class="qa" id="what-are-derived-properties">
+</details><details class="qa" id="what-are-derived-properties" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What are derived properties?</span><a class="anchor" href="#what-are-derived-properties" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The properties that are not mapped to a column, but calculated at runtime by evaluation of an expression are called derived properties. The expression can be defined using the formula attribute of the element.</p></div>
-</details><details class="qa" id="how-can-hibernate-be-configured-to-access-an-instance-variable-directl">
+</details><details class="qa" id="how-can-hibernate-be-configured-to-access-an-instance-variable-directl" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How can Hibernate be configured to access an instance variable directly and not through a setter method?</span><a class="anchor" href="#how-can-hibernate-be-configured-to-access-an-instance-variable-directl" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>By mapping the property with access="field" in Hibernate metadata. This forces hibernate to bypass the setter method and access the instance variable directly while initializing a newly loaded object.</p></div>
 </details></div>

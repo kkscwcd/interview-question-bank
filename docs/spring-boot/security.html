@@ -84,10 +84,10 @@
   <div><h1>Security</h1><p class="muted">12 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="how-does-spring-security-work-internally">
+<div class="qas" id="qas"><details class="qa" id="how-does-spring-security-work-internally" open>
   <summary><span class="qnum">Q1</span><span class="qtext">How does Spring Security work internally?</span><a class="anchor" href="#how-does-spring-security-work-internally" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Security is a chain of servlet filters:</p>
 <ol type="1">
@@ -97,7 +97,7 @@
 <li>On success, the <code>Authentication</code> object is stored in the <strong><code>SecurityContextHolder</code></strong> (thread-local) for the rest of the request.</li>
 <li><code>AuthorizationFilter</code> checks whether the authenticated user may access the URL. Failures go to <code>ExceptionTranslationFilter</code>, which returns 401 (not authenticated) or 403 (not allowed).</li>
 </ol></div>
-</details><details class="qa" id="how-do-you-configure-security-in-spring-boot-3-spring-security-6">
+</details><details class="qa" id="how-do-you-configure-security-in-spring-boot-3-spring-security-6" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you configure security in Spring Boot 3 / Spring Security 6?</span><a class="anchor" href="#how-do-you-configure-security-in-spring-boot-3-spring-security-6" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>WebSecurityConfigurerAdapter</code> was removed. Declare a <code>SecurityFilterChain</code> bean instead:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
@@ -126,13 +126,13 @@
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Rules are checked top to bottom and the first match wins, so put specific rules before general ones.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-authentication-and-authorization">
+</details><details class="qa" id="what-is-the-difference-between-authentication-and-authorization" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What is the difference between authentication and authorization?</span><a class="anchor" href="#what-is-the-difference-between-authentication-and-authorization" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><strong>Authentication</strong>: <em>who are you?</em> Verifying identity with a password, token or certificate. Failure → <strong>401 Unauthorized</strong>.</li>
 <li><strong>Authorization</strong>: <em>what are you allowed to do?</em> Checking roles or permissions after login. Failure → <strong>403 Forbidden</strong>.</li>
 </ul></div>
-</details><details class="qa" id="how-do-you-load-users-from-a-database">
+</details><details class="qa" id="how-do-you-load-users-from-a-database" open>
   <summary><span class="qnum">Q4</span><span class="qtext">How do you load users from a database?</span><a class="anchor" href="#how-do-you-load-users-from-a-database" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Implement <code>UserDetailsService</code>. Spring Security's <code>DaoAuthenticationProvider</code> uses it together with the <code>PasswordEncoder</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -150,7 +150,7 @@
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Never store plain-text passwords. Use <code>BCryptPasswordEncoder</code> (or Argon2/SCrypt), or <code>PasswordEncoderFactories.createDelegatingPasswordEncoder()</code> which supports <code>{bcrypt}</code>-prefixed hashes and future algorithm changes.</p></div>
-</details><details class="qa" id="how-do-you-secure-a-rest-api-with-jwt-in-spring-boot">
+</details><details class="qa" id="how-do-you-secure-a-rest-api-with-jwt-in-spring-boot" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you secure a REST API with JWT in Spring Boot?</span><a class="anchor" href="#how-do-you-secure-a-rest-api-with-jwt-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The standard approach is an <strong>OAuth2 resource server</strong>. Tokens are issued by an identity provider (Keycloak, Okta, Auth0, Azure AD) and your service only validates them.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dependency</span>&gt;</span>
@@ -165,7 +165,7 @@
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">issuer-uri</span><span class="kw">:</span><span class="at"> https://auth.example.com/realms/acme</span></span></code></pre></div>
 <p>With <code>.oauth2ResourceServer(o -&gt; o.jwt(Customizer.withDefaults()))</code> in the filter chain, Spring downloads the provider's public keys (JWKS), checks the signature, expiry and issuer, and builds an <code>Authentication</code> from the claims. Scopes become authorities like <code>SCOPE_orders.read</code>. To map a custom <code>roles</code> claim, register a <code>JwtAuthenticationConverter</code>.</p>
 <p>Writing your own JWT filter is possible, but a resource server is less code and less risk.</p></div>
-</details><details class="qa" id="how-do-you-secure-individual-methods">
+</details><details class="qa" id="how-do-you-secure-individual-methods" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you secure individual methods?</span><a class="anchor" href="#how-do-you-secure-individual-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Enable method security with <code>@EnableMethodSecurity</code>, then:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
@@ -181,13 +181,13 @@
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Order <span class="fu">get</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> repository<span class="op">.</span><span class="fu">findById</span><span class="op">(</span>id<span class="op">).</span><span class="fu">orElseThrow</span><span class="op">();</span> <span class="op">}</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><code>@PreAuthorize</code> checks before the call and <code>@PostAuthorize</code> after (using the return value). <code>@Secured("ROLE_ADMIN")</code> and <code>@RolesAllowed</code> are simpler alternatives without SpEL. Like <code>@Transactional</code>, these work through proxies, so self-invocation is not secured.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-hasrole-and-hasauthority">
+</details><details class="qa" id="what-is-the-difference-between-hasrole-and-hasauthority" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What is the difference between hasRole() and hasAuthority()?</span><a class="anchor" href="#what-is-the-difference-between-hasrole-and-hasauthority" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Both check the user's granted authorities. <code>hasRole("ADMIN")</code> automatically adds the <code>ROLE_</code> prefix and looks for <code>ROLE_ADMIN</code>; <code>hasAuthority("ROLE_ADMIN")</code> matches the exact string. Use roles for coarse groups (<code>ROLE_ADMIN</code>) and authorities for fine-grained permissions (<code>orders:write</code>, <code>SCOPE_orders.read</code>).</p></div>
-</details><details class="qa" id="when-should-you-disable-csrf-protection">
+</details><details class="qa" id="when-should-you-disable-csrf-protection" open>
   <summary><span class="qnum">Q8</span><span class="qtext">When should you disable CSRF protection?</span><a class="anchor" href="#when-should-you-disable-csrf-protection" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>CSRF attacks abuse cookies that browsers send automatically. Keep CSRF <strong>enabled</strong> for browser apps using session cookies (form login). It's safe to disable it for <strong>stateless APIs</strong> that authenticate with an <code>Authorization: Bearer</code> header, because browsers don't attach that header automatically. If an SPA uses cookies, keep CSRF on and use <code>CookieCsrfTokenRepository</code>.</p></div>
-</details><details class="qa" id="how-do-you-get-the-currently-logged-in-user">
+</details><details class="qa" id="how-do-you-get-the-currently-logged-in-user" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you get the currently logged-in user?</span><a class="anchor" href="#how-do-you-get-the-currently-logged-in-user" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// In a controller</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@GetMapping</span><span class="op">(</span><span class="st">&quot;/me&quot;</span><span class="op">)</span></span>
@@ -199,7 +199,7 @@
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>Authentication auth <span class="op">=</span> SecurityContextHolder<span class="op">.</span><span class="fu">getContext</span><span class="op">().</span><span class="fu">getAuthentication</span><span class="op">();</span></span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> username <span class="op">=</span> auth<span class="op">.</span><span class="fu">getName</span><span class="op">();</span></span></code></pre></div>
 <p>The <code>SecurityContext</code> is thread-local, so it is <strong>not</strong> visible in <code>@Async</code> methods or new threads by default. Use <code>DelegatingSecurityContextExecutor</code>, or set <code>SecurityContextHolder.setStrategyName(MODE_INHERITABLETHREADLOCAL)</code> with care.</p></div>
-</details><details class="qa" id="how-do-you-return-custom-401-and-403-responses">
+</details><details class="qa" id="how-do-you-return-custom-401-and-403-responses" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you return custom 401 and 403 responses?</span><a class="anchor" href="#how-do-you-return-custom-401-and-403-responses" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>http<span class="op">.</span><span class="fu">exceptionHandling</span><span class="op">(</span>ex <span class="op">-&gt;</span> ex</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">authenticationEntryPoint</span><span class="op">((</span>req<span class="op">,</span> res<span class="op">,</span> e<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>                 <span class="co">// 401: not authenticated</span></span>
@@ -213,7 +213,7 @@
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">getWriter</span><span class="op">().</span><span class="fu">write</span><span class="op">(</span><span class="st">&quot;{</span><span class="sc">\&quot;</span><span class="st">error</span><span class="sc">\&quot;</span><span class="st">:</span><span class="sc">\&quot;</span><span class="st">Access denied</span><span class="sc">\&quot;</span><span class="st">}&quot;</span><span class="op">);</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}));</span></span></code></pre></div>
 <p>These are needed because security exceptions happen in filters, outside <code>@RestControllerAdvice</code>.</p></div>
-</details><details class="qa" id="how-do-you-secure-actuator-endpoints">
+</details><details class="qa" id="how-do-you-secure-actuator-endpoints" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How do you secure Actuator endpoints?</span><a class="anchor" href="#how-do-you-secure-actuator-endpoints" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Expose only what you need and protect the rest:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">management</span><span class="kw">:</span></span>
@@ -235,7 +235,7 @@
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> http<span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Running Actuator on a separate internal port (<code>management.server.port=9090</code>) is another common safeguard.</p></div>
-</details><details class="qa" id="how-do-you-call-another-service-with-a-token-service-to-service-securi">
+</details><details class="qa" id="how-do-you-call-another-service-with-a-token-service-to-service-securi" open>
   <summary><span class="qnum">Q12</span><span class="qtext">How do you call another service with a token (service-to-service security)?</span><a class="anchor" href="#how-do-you-call-another-service-with-a-token-service-to-service-securi" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use the OAuth2 <strong>client credentials</strong> flow. With <code>spring-boot-starter-oauth2-client</code>, register the client in properties and let Spring fetch and refresh tokens:</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>

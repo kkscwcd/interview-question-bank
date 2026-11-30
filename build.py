@@ -175,7 +175,7 @@ def home(cats):
 </section>''')
     body = f'''<section class="hero">
   <h1>{e(SITE_TITLE)}</h1>
-  <p class="lead">{e(SITE_TAGLINE)} Click a question to reveal its answer, so you can test yourself first.</p>
+  <p class="lead">{e(SITE_TAGLINE)} Answers are shown as you scroll; use <b>Hide all answers</b> on any topic to test yourself first.</p>
   <div class="stats"><div><b>{total}</b><span>questions</span></div><div><b>{subs}</b><span>topics</span></div><div><b>{len(cats)}</b><span>categories</span></div></div>
 </section>
 <div class="cards">{"".join(cards)}</div>'''
@@ -208,7 +208,7 @@ def category_page(cats, c):
 def sub_page(cats, c, s, prev_s, next_s):
     qs = []
     for i, q in enumerate(s["questions"], 1):
-        qs.append(f'''<details class="qa" id="{q["id"]}">
+        qs.append(f'''<details class="qa" id="{q["id"]}" open>
   <summary><span class="qnum">Q{i}</span><span class="qtext">{e(q["q"])}</span><a class="anchor" href="#{q["id"]}" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer">{q["html"]}</div>
 </details>''')
@@ -223,7 +223,7 @@ def sub_page(cats, c, s, prev_s, next_s):
   <div><h1>{e(s["title"])}</h1><p class="muted">{len(s["questions"])} questions · {e(c["title"])}</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
 <div class="qas" id="qas">{"".join(qs)}</div>

@@ -84,10 +84,10 @@
   <div><h1>Exception Handling</h1><p class="muted">8 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="how-do-you-handle-exceptions-globally-in-a-spring-boot-rest-api">
+<div class="qas" id="qas"><details class="qa" id="how-do-you-handle-exceptions-globally-in-a-spring-boot-rest-api" open>
   <summary><span class="qnum">Q1</span><span class="qtext">How do you handle exceptions globally in a Spring Boot REST API?</span><a class="anchor" href="#how-do-you-handle-exceptions-globally-in-a-spring-boot-rest-api" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Create a class annotated with <code>@RestControllerAdvice</code> and add <code>@ExceptionHandler</code> methods. They apply to all controllers.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestControllerAdvice</span></span>
@@ -119,10 +119,10 @@
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>The most specific handler wins: <code>OrderNotFoundException</code> is handled by its own method, and anything else falls through to <code>Exception</code>.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-controlleradvice-and-restcontrolleradvi">
+</details><details class="qa" id="what-is-the-difference-between-controlleradvice-and-restcontrolleradvi" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between @ControllerAdvice and @RestControllerAdvice?</span><a class="anchor" href="#what-is-the-difference-between-controlleradvice-and-restcontrolleradvi" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>@RestControllerAdvice</code> = <code>@ControllerAdvice</code> + <code>@ResponseBody</code>, so handler return values are written as the response body (JSON). Use <code>@ControllerAdvice</code> in MVC apps that return views. Both can be limited to some controllers with <code>basePackages</code>, <code>assignableTypes</code> or <code>annotations</code>, e.g. <code>@RestControllerAdvice(basePackages = "com.acme.api")</code>.</p></div>
-</details><details class="qa" id="what-is-problemdetail-rfc-9457-and-how-do-you-enable-it">
+</details><details class="qa" id="what-is-problemdetail-rfc-9457-and-how-do-you-enable-it" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What is ProblemDetail (RFC 9457) and how do you enable it?</span><a class="anchor" href="#what-is-problemdetail-rfc-9457-and-how-do-you-enable-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>ProblemDetail</code> is Spring 6's standard error body, following RFC 9457 (formerly RFC 7807):</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
@@ -138,7 +138,7 @@
 <li>Set <code>spring.mvc.problemdetails.enabled=true</code> to make Spring's built-in exceptions (validation, 404, 405, unsupported media type…) return ProblemDetail too.</li>
 <li>Or extend <code>ResponseEntityExceptionHandler</code> in your advice class; it already handles all standard Spring MVC exceptions in ProblemDetail format and you override only what you need.</li>
 </ul></div>
-</details><details class="qa" id="what-are-the-ways-to-return-an-http-error-status-from-a-controller">
+</details><details class="qa" id="what-are-the-ways-to-return-an-http-error-status-from-a-controller" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What are the ways to return an HTTP error status from a controller?</span><a class="anchor" href="#what-are-the-ways-to-return-an-http-error-status-from-a-controller" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ol type="1">
 <li><strong>Throw a custom exception</strong> and map it in <code>@RestControllerAdvice</code> (recommended for business errors).</li>
@@ -146,7 +146,7 @@
 <li>Throw <strong><code>ResponseStatusException</code></strong>: quick for one-off cases, e.g. <code>throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already used");</code>.</li>
 <li>Return <strong><code>ResponseEntity</code></strong> with the status explicitly: <code>return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);</code>.</li>
 </ol></div>
-</details><details class="qa" id="what-does-spring-boot-do-with-an-exception-that-no-handler-catches">
+</details><details class="qa" id="what-does-spring-boot-do-with-an-exception-that-no-handler-catches" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What does Spring Boot do with an exception that no handler catches?</span><a class="anchor" href="#what-does-spring-boot-do-with-an-exception-that-no-handler-catches" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The request is forwarded to <code>/error</code>, handled by <code>BasicErrorController</code>. It returns a JSON error (timestamp, status, error, path) for API clients, or the "Whitelabel Error Page" for browsers.</p>
 <p>You can tune it with:</p>
@@ -156,7 +156,7 @@
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-binding-errors</span><span class="kw">:</span><span class="at"> always</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">include-stacktrace</span><span class="kw">:</span><span class="at"> never</span><span class="co">      # never expose stack traces in production</span></span></code></pre></div>
 <p>To customize it fully, add an <code>ErrorController</code> bean or error pages such as <code>src/main/resources/templates/error/404.html</code>.</p></div>
-</details><details class="qa" id="why-doesn-t-controlleradvice-catch-exceptions-thrown-in-a-filter">
+</details><details class="qa" id="why-doesn-t-controlleradvice-catch-exceptions-thrown-in-a-filter" open>
   <summary><span class="qnum">Q6</span><span class="qtext">Why doesn&#x27;t @ControllerAdvice catch exceptions thrown in a Filter?</span><a class="anchor" href="#why-doesn-t-controlleradvice-catch-exceptions-thrown-in-a-filter" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Filters run <strong>before</strong> the <code>DispatcherServlet</code>, and <code>@ControllerAdvice</code> only covers exceptions thrown inside Spring MVC (controllers, interceptors, argument resolution). For filters:</p>
 <ul>
@@ -182,7 +182,7 @@
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Spring Security exceptions are handled by its own <code>AuthenticationEntryPoint</code> (401) and <code>AccessDeniedHandler</code> (403).</p></div>
-</details><details class="qa" id="should-custom-exceptions-be-checked-or-unchecked-in-spring-application">
+</details><details class="qa" id="should-custom-exceptions-be-checked-or-unchecked-in-spring-application" open>
   <summary><span class="qnum">Q7</span><span class="qtext">Should custom exceptions be checked or unchecked in Spring applications?</span><a class="anchor" href="#should-custom-exceptions-be-checked-or-unchecked-in-spring-application" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Prefer <strong>unchecked</strong> exceptions (extend <code>RuntimeException</code>):</p>
 <ul>
@@ -191,7 +191,7 @@
 <li><code>@RestControllerAdvice</code> can map them to HTTP responses centrally.</li>
 </ul>
 <p>A common pattern is a base <code>BusinessException</code> with an error code, and subclasses such as <code>OrderNotFoundException</code> and <code>InsufficientStockException</code>.</p></div>
-</details><details class="qa" id="how-do-you-handle-exceptions-in-async-methods-and-scheduled-tasks">
+</details><details class="qa" id="how-do-you-handle-exceptions-in-async-methods-and-scheduled-tasks" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How do you handle exceptions in @Async methods and scheduled tasks?</span><a class="anchor" href="#how-do-you-handle-exceptions-in-async-methods-and-scheduled-tasks" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Exceptions in <code>@Async void</code> methods are not returned to the caller. Implement <code>AsyncUncaughtExceptionHandler</code> to log or alert:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>

@@ -84,37 +84,37 @@
   <div><h1>IoC Container &amp; Beans</h1><p class="muted">24 questions · Spring</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
-    <button class="btn" id="toggleAll" aria-pressed="false">Show all answers</button>
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
   </div>
 </div>
-<div class="qas" id="qas"><details class="qa" id="what-is-the-core-container-module">
+<div class="qas" id="qas"><details class="qa" id="what-is-the-core-container-module" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the Core container module?</span><a class="anchor" href="#what-is-the-core-container-module" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>This module is provides the fundamental functionality of the spring framework. In this module <strong>BeanFactory</strong> is the heart of any spring-based application. The entire framework was built on the top of this module. This module makes the <em><strong>Spring container</strong></em>.</p></div>
-</details><details class="qa" id="what-is-application-context-module">
+</details><details class="qa" id="what-is-application-context-module" open>
   <summary><span class="qnum">Q2</span><span class="qtext">What is Application context module?</span><a class="anchor" href="#what-is-application-context-module" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The Application context module makes spring a framework. This module extends the concept of <em><strong>BeanFactory</strong></em>, providing support for internationalization (I18N) messages, application lifecycle events, and validation. This module also supplies many enterprise services such JNDI access, <em><strong>EJB integration</strong></em>, remoting, and scheduling. It also provides support to other framework.</p></div>
-</details><details class="qa" id="what-is-a-beanfactory">
+</details><details class="qa" id="what-is-a-beanfactory" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What is a BeanFactory?</span><a class="anchor" href="#what-is-a-beanfactory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A BeanFactory is an implementation of the factory pattern that applies Inversion of Control to separate the application’s configuration and dependencies from the actual application code.</p></div>
-</details><details class="qa" id="what-is-spring-configuration-file">
+</details><details class="qa" id="what-is-spring-configuration-file" open>
   <summary><span class="qnum">Q4</span><span class="qtext">What is Spring configuration file?</span><a class="anchor" href="#what-is-spring-configuration-file" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring configuration file is an XML file. This file contains the classes information and describes how these classes are configured and introduced to each other.</p></div>
-</details><details class="qa" id="what-does-a-simple-spring-application-contain">
+</details><details class="qa" id="what-does-a-simple-spring-application-contain" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What does a simple spring application contain?</span><a class="anchor" href="#what-does-a-simple-spring-application-contain" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>These applications are like any Java application. They are made up of several classes, each performing a specific purpose within the application. But these classes are configured and introduced to each other through an XML file. This XML file describes how to configure the classes, known as the Spring configuration file.</p></div>
-</details><details class="qa" id="what-is-xmlbeanfactory">
+</details><details class="qa" id="what-is-xmlbeanfactory" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is XMLBeanFactory?</span><a class="anchor" href="#what-is-xmlbeanfactory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><em><strong>BeanFactory</strong></em> has many implementations in Spring. But one of the most useful one is <em><strong>org.springframework.beans.factory.xml.XmlBeanFactory</strong></em>, which loads its beans based on the definitions contained in an XML file. To create an <em><strong>XmlBeanFactory</strong></em>, pass a java.io.InputStream to the constructor. The <em><strong>InputStream</strong></em> will provide the XML to the factory. For example, the following code snippet uses a java.io.<em><strong>FileInputStream</strong></em> to provide a bean definition XML file to <em><strong>XmlBeanFactory</strong></em>.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>BeanFactory factory <span class="op">=</span> <span class="kw">new</span> <span class="fu">XmlBeanFactory</span><span class="op">(</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>       <span class="kw">new</span> <span class="bu">FileInputStream</span><span class="op">(</span><span class="st">&quot;beans.xml&quot;</span><span class="op">));</span></span></code></pre></div>
 <p>To retrieve the bean from a BeanFactory, call the getBean() method by passing the name of the bean you want to retrieve.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>MyBean myBean <span class="op">=</span> <span class="op">(</span>MyBean<span class="op">)</span> factory<span class="op">.</span><span class="fu">getBean</span><span class="op">(</span><span class="st">&quot;myBean&quot;</span><span class="op">);</span></span></code></pre></div></div>
-</details><details class="qa" id="what-are-important-applicationcontext-implementations-in-spring-framew">
+</details><details class="qa" id="what-are-important-applicationcontext-implementations-in-spring-framew" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What are important ApplicationContext implementations in spring framework?</span><a class="anchor" href="#what-are-important-applicationcontext-implementations-in-spring-framew" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><strong>ClassPathXmlApplicationContext –</strong> This context loads a context definition from an XML file located in the class path, treating context definition files as class path resources.</p>
 <p><strong>FileSystemXmlApplicationContext –</strong> This context loads a context definition from an XML file in the filesystem.</p>
 <p><strong>XmlWebApplicationContext –</strong> This context loads the context definitions from an XML file contained within a web application.</p></div>
-</details><details class="qa" id="explain-bean-lifecycle-in-spring-framework">
+</details><details class="qa" id="explain-bean-lifecycle-in-spring-framework" open>
   <summary><span class="qnum">Q8</span><span class="qtext">Explain Bean lifecycle in Spring framework?</span><a class="anchor" href="#explain-bean-lifecycle-in-spring-framework" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The spring container finds the bean’s definition from the XML file and instantiates the bean.</p>
 <p>Using the dependency injection, spring populates all of the properties as specified in the bean definition.</p>
@@ -123,10 +123,10 @@
 <p>If there are any <strong>BeanPostProcessors</strong> associated with the bean, their <strong>post- ProcessBeforeInitialization()</strong> methods will be called.</p>
 <p>If an init-method is specified for the bean, it will be called.</p>
 <p>Finally, if there are any <strong>BeanPostProcessors</strong> associated with the bean, their <strong>postProcessAfterInitialization()</strong> methods will be called.</p></div>
-</details><details class="qa" id="what-is-bean-wiring">
+</details><details class="qa" id="what-is-bean-wiring" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What is bean wiring?</span><a class="anchor" href="#what-is-bean-wiring" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Combining together beans within the Spring container is known as bean wiring or wiring. When wiring beans, you should tell the container what beans are needed and how the container should use dependency injection to tie them together.</p></div>
-</details><details class="qa" id="how-do-add-a-bean-in-spring-application">
+</details><details class="qa" id="how-do-add-a-bean-in-spring-application" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do add a bean in spring application?</span><a class="anchor" href="#how-do-add-a-bean-in-spring-application" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb3"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">&lt;?xml</span> <span class="ot">version=</span><span class="st">&quot;1.0&quot;</span> <span class="ot">encoding=</span><span class="st">&quot;UTF-8&quot;</span><span class="fu">?&gt;</span></span></code></pre></div>
 <p>&lt;!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN"</p>
@@ -136,14 +136,14 @@
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        &lt;<span class="kw">bean</span> <span class="ot">id=</span><span class="st">&quot;bar&quot;</span> <span class="ot">class=</span><span class="st">&quot;com.act.Bar&quot;</span><span class="er">/</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">beans</span>&gt;</span></code></pre></div>
 <p>In the bean tag the id attribute specifies the bean name and the class attribute specifies the fully qualified class name.</p></div>
-</details><details class="qa" id="what-are-singleton-beans-and-how-can-you-create-prototype-beans">
+</details><details class="qa" id="what-are-singleton-beans-and-how-can-you-create-prototype-beans" open>
   <summary><span class="qnum">Q11</span><span class="qtext">What are singleton beans and how can you create prototype beans?</span><a class="anchor" href="#what-are-singleton-beans-and-how-can-you-create-prototype-beans" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Beans defined in spring framework are singleton beans. There is an attribute in bean tag named ‘singleton’ if specified true then bean becomes singleton and if set to false then the bean becomes a prototype bean. By default it is set to true. So, all the beans in spring framework are by default singleton beans.</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">beans</span>&gt;</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">bean</span> <span class="ot">id=</span><span class="st">&quot;bar&quot;</span> <span class="ot">class=</span><span class="st">&quot;com.act.Foo&quot;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>      <span class="ot">singleton=</span><span class="st">&quot;false&quot;</span>/&gt;</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">beans</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="what-are-the-important-beans-lifecycle-methods">
+</details><details class="qa" id="what-are-the-important-beans-lifecycle-methods" open>
   <summary><span class="qnum">Q12</span><span class="qtext">What are the important beans lifecycle methods?</span><a class="anchor" href="#what-are-the-important-beans-lifecycle-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are two important bean lifecycle methods. The first one is setup which is called when the bean is loaded in to the container. The second method is the teardown method which is called when the bean is unloaded from the container.</p>
 <p>23) How can you override beans default lifecycle methods?</p>
@@ -152,45 +152,45 @@
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">bean</span> <span class="ot">id=</span><span class="st">&quot;bar&quot;</span> <span class="ot">class=</span><span class="st">&quot;com.act.Foo&quot;</span></span></code></pre></div>
 <p>init-method="fooSetup" destroy="fooTeardown"/&gt;</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">beans</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="what-are-inner-beans">
+</details><details class="qa" id="what-are-inner-beans" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What are Inner Beans?</span><a class="anchor" href="#what-are-inner-beans" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When wiring beans, if a bean element is embedded to a property tag directly, then that bean is said to the Inner Bean. The drawback of this bean is that it cannot be reused anywhere else.</p></div>
-</details><details class="qa" id="what-are-the-different-types-of-bean-injections">
+</details><details class="qa" id="what-are-the-different-types-of-bean-injections" open>
   <summary><span class="qnum">Q14</span><span class="qtext">What are the different types of bean injections?</span><a class="anchor" href="#what-are-the-different-types-of-bean-injections" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are two types of bean injections.</p>
 <p>By setter</p>
 <p>By constructor</p></div>
-</details><details class="qa" id="what-is-auto-wiring">
+</details><details class="qa" id="what-is-auto-wiring" open>
   <summary><span class="qnum">Q15</span><span class="qtext">What is Auto wiring?</span><a class="anchor" href="#what-is-auto-wiring" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You can wire the beans as you wish. But spring framework also does this work for you. It can auto wire the related beans together. All you have to do is just set the autowire attribute of bean tag to an autowire type.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">beans</span>&gt;</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>     &lt;<span class="kw">bean</span> <span class="ot">id=</span><span class="st">&quot;bar&quot;</span> <span class="ot">class=</span><span class="st">&quot;com.act.Foo&quot;</span> <span class="ot">Autowire=</span><span class="st">&quot;autowire type&quot;</span>/&gt;</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">beans</span>&gt;</span></code></pre></div></div>
-</details><details class="qa" id="what-are-different-types-of-autowire-types">
+</details><details class="qa" id="what-are-different-types-of-autowire-types" open>
   <summary><span class="qnum">Q16</span><span class="qtext">What are different types of Autowire types?</span><a class="anchor" href="#what-are-different-types-of-autowire-types" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are four different types by which autowiring can be done.</p>
 <p>byName</p>
 <p>byType</p>
 <p>constructor</p>
 <p>autodetect</p></div>
-</details><details class="qa" id="what-are-the-different-types-of-events-related-to-listeners">
+</details><details class="qa" id="what-are-the-different-types-of-events-related-to-listeners" open>
   <summary><span class="qnum">Q17</span><span class="qtext">What are the different types of events related to Listeners?</span><a class="anchor" href="#what-are-the-different-types-of-events-related-to-listeners" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are a lot of events related to <strong>ApplicationContext</strong> of spring framework. All the events are subclasses of <strong>org.springframework.context.Application-Event</strong>. They are</p>
 <p>ContextClosedEvent – This is fired when the context is closed.</p>
 <p>ContextRefreshedEvent – This is fired when the context is initialized or refreshed.</p>
 <p>RequestHandledEvent – This is fired when the web context handles any request.</p></div>
-</details><details class="qa" id="what-is-ioc-or-dependency-injection">
+</details><details class="qa" id="what-is-ioc-or-dependency-injection" open>
   <summary><span class="qnum">Q18</span><span class="qtext">What is IOC (or Dependency Injection)?</span><a class="anchor" href="#what-is-ioc-or-dependency-injection" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The basic concept of the Inversion of Control pattern (also known as dependency injection) is that you do not create your objects but describe how they should be created. You don't directly connect your components and services together in code but describe which services are needed by which components in a configuration file. A container (in the case of the Spring framework, the IOC container) is then responsible for hooking it all up.</p>
 <p>i.e., Applying IoC, objects are given their dependencies at creation time by some external entity that coordinates each object in the system. That is, dependencies are injected into objects. So, IoC means an inversion of responsibility with regard to how an object obtains references to collaborating objects.</p></div>
-</details><details class="qa" id="what-are-the-different-types-of-ioc-dependency-injection">
+</details><details class="qa" id="what-are-the-different-types-of-ioc-dependency-injection" open>
   <summary><span class="qnum">Q19</span><span class="qtext">What are the different types of IOC (dependency injection)?</span><a class="anchor" href="#what-are-the-different-types-of-ioc-dependency-injection" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are three types of dependency injection:</p>
 <p><strong>Constructor Injection</strong> (e.g. Pico container, Spring etc): Dependencies are provided as constructor parameters.</p>
 <p><strong>Setter Injection</strong> (e.g. Spring): Dependencies are assigned through JavaBeans properties (ex: setter methods).</p>
 <p><strong>Interface Injection</strong> (e.g. Avalon): Injection is done through an interface.</p>
 <p><em>Note: Spring supports only Constructor and Setter Injection</em></p></div>
-</details><details class="qa" id="what-are-the-benefits-of-ioc-dependency-injection">
+</details><details class="qa" id="what-are-the-benefits-of-ioc-dependency-injection" open>
   <summary><span class="qnum">Q20</span><span class="qtext">What are the benefits of IOC (Dependency Injection)?</span><a class="anchor" href="#what-are-the-benefits-of-ioc-dependency-injection" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Benefits of IOC (Dependency Injection) are as follows:</p>
 <div class="sourceCode" id="cb9"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">table</span> <span class="ot">class=</span><span class="st">&quot;t1&quot;</span> <span class="ot">data-cellspacing=</span><span class="st">&quot;0&quot;</span> <span class="ot">data-cellpadding=</span><span class="st">&quot;0&quot;</span>&gt;</span>
@@ -208,24 +208,24 @@
 <p>Make your application more testable by not requiring any singletons or JNDI lookup mechanisms in your unit test cases. IOC containers make unit testing and switching implementations very easy by manually allowing you to inject your own objects into the object under test.</p>
 <p>Loose coupling is promoted with minimal effort and least intrusive mechanism. The factory design pattern is more intrusive because components or services need to be requested explicitly whereas in IOC the dependency is injected into requesting piece of code. Also some containers promote the design to interfaces not to implementations design concept by encouraging managed objects to implement a well-defined service interface of your own.</p>
 <p>IOC containers support eager instantiation and lazy loading of services. Containers also provide support for instantiation of managed objects, cyclical dependencies, life cycles management, and dependency resolution between managed objects etc.</p></div>
-</details><details class="qa" id="what-are-the-types-of-dependency-injection-spring-supports">
+</details><details class="qa" id="what-are-the-types-of-dependency-injection-spring-supports" open>
   <summary><span class="qnum">Q21</span><span class="qtext">What are the types of Dependency Injection Spring supports?</span><a class="anchor" href="#what-are-the-types-of-dependency-injection-spring-supports" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Setter Injection:</p>
 <p>Setter-based DI is realized by calling setter methods on your beans after invoking a no-argument constructor or no-argument static factory method to instantiate your bean.</p>
 <p>Constructor Injection:</p>
 <p>Constructor-based DI is realized by invoking a constructor with a number of arguments, each representing a collaborator.</p></div>
-</details><details class="qa" id="what-is-bean-factory">
+</details><details class="qa" id="what-is-bean-factory" open>
   <summary><span class="qnum">Q22</span><span class="qtext">What is Bean Factory?</span><a class="anchor" href="#what-is-bean-factory" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A BeanFactory is like a factory class that contains a collection of beans. The BeanFactory holds Bean Definitions of multiple beans within itself and then instantiates the bean whenever asked for by clients.</p>
 <p>BeanFactory is able to create associations between collaborating objects as they are instantiated. This removes the burden of configuration from bean itself and the beans client.</p>
 <p>BeanFactory also takes part in the life cycle of a bean, making calls to custom initialization and destruction methods.</p></div>
-</details><details class="qa" id="what-is-application-context">
+</details><details class="qa" id="what-is-application-context" open>
   <summary><span class="qnum">Q23</span><span class="qtext">What is Application Context?</span><a class="anchor" href="#what-is-application-context" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A bean factory is fine to simple applications, but to take advantage of the full power of the Spring framework, you may want to move up to Springs more advanced container, the application context. On the surface, an application context is same as a bean factory.Both load bean definitions, wire beans together, and dispense beans upon request. But it also provides:</p>
 <p>A means for resolving text messages, including support for internationalization.</p>
 <p>A generic way to load file resources.</p>
 <p>Events to beans that are registered as listeners.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-bean-factory-and-application-context">
+</details><details class="qa" id="what-is-the-difference-between-bean-factory-and-application-context" open>
   <summary><span class="qnum">Q24</span><span class="qtext">What is the difference between Bean Factory and Application Context?</span><a class="anchor" href="#what-is-the-difference-between-bean-factory-and-application-context" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>On the surface, an application context is same as a bean factory. But application context offers much more..</p>
 <p>Application contexts provide a means for resolving text messages, including support for i18n of those messages.</p>
