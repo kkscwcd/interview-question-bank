@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lambdas, Streams &amp; Modern Java – Core Java · Java Interview Question Bank</title>
+<meta name="description" content="14 Lambdas, Streams &amp; Modern Java interview questions with answers (Core Java).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html" class="active" aria-current="page">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Lambdas, Streams &amp; Modern Java</nav>
+<div class="page-head">
+  <div><h1>Lambdas, Streams &amp; Modern Java</h1><p class="muted">14 questions · Core Java</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="which-modern-java-features-are-most-useful-in-backend-services" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Which modern Java features are most useful in backend services?</span><a class="anchor" href="#which-modern-java-features-are-most-useful-in-backend-services" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For current Spring Boot 3 services, Java 17 is the common baseline and Java 21 is attractive where the platform supports it. I use records for immutable request, response, and event value objects; sealed types for closed domain outcomes; pattern matching to make type handling clearer; text blocks for readable test fixtures; and switch expressions to make exhaustive state transitions explicit.</p>
+<p>The value is not novelty. These features reduce accidental mutability and make illegal states harder to represent. For example, a sealed payment result can force the compiler to handle success, retryable failure, and permanent failure. Records are useful at boundaries, but I do not automatically use them as mutable JPA entities because persistence proxies, no-argument construction, and lifecycle mutation have different needs.</p>
+<p>With Java 21, virtual threads can simplify high-concurrency blocking I/O, but they do not remove database connection limits, external-service limits, or the need for timeouts and backpressure.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why might a record be a poor JPA entity?</li>
+<li>What is the difference between a sealed interface and an enum?</li>
+<li>What resource becomes the bottleneck after adding many virtual threads?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain where a feature improves correctness or operability. Avoid answering with a version-feature checklist only.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-streams-lambdas-and-functional-interfaces-including-production" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">Explain streams, lambdas, and functional interfaces, including production pitfalls.</span><a class="anchor" href="#explain-streams-lambdas-and-functional-interfaces-including-production" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A lambda is an implementation of a functional interface, which has one abstract method. Streams describe a lazy pipeline over data: intermediate operations such as map and filter build the pipeline, and a terminal operation such as collect or reduce executes it.</p>
+<p>I use streams for side-effect-free transformations and aggregations. I avoid hiding database calls, remote calls, mutation, or exception-heavy logic inside a stream because it becomes difficult to reason about ordering, retries, and partial failure. I also avoid parallelStream by default in server code because it uses the common ForkJoinPool and can interfere with unrelated work. Parallel processing is useful only after measuring the workload and controlling the executor and data size.</p>
+<p>For large datasets, a Java stream does not make loading all rows safe. The database should filter and aggregate, and the application should paginate or stream with a bounded persistence context.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between map and flatMap?</li>
+<li>Why is a stateful lambda dangerous in a parallel stream?</li>
+<li>When would reduce be wrong compared with collect?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention laziness, side effects, encounter order, the common pool, and memory usage. Those are common counter-question areas.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-records-sealed-classes-and-pattern-matching-improve-domain-mode" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do records, sealed classes, and pattern matching improve domain modeling?</span><a class="anchor" href="#how-do-records-sealed-classes-and-pattern-matching-improve-domain-mode" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A record is a concise nominal data carrier whose components define private final fields, accessors, a canonical constructor, and value-oriented equals, hashCode, and toString. It is shallowly immutable: a record component may still reference a mutable object. Use compact constructors to validate and defensive copies to protect ownership.</p>
+<p>A sealed class or interface restricts which types may extend or implement it. This is useful for closed domain alternatives such as payment results or commands. Pattern matching can then make exhaustive branching clearer while the compiler helps detect missing alternatives. These features reduce boilerplate, but the domain contract still needs careful invariants and evolution strategy.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sealed</span> <span class="kw">interface</span> PaymentResult <span class="kw">permits</span> Approved<span class="op">,</span> Declined <span class="op">{}</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Approved</span><span class="op">(</span><span class="bu">String</span> authorizationId<span class="op">)</span> <span class="kw">implements</span> PaymentResult <span class="op">{}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Declined</span><span class="op">(</span><span class="bu">String</span> reason<span class="op">)</span> <span class="kw">implements</span> PaymentResult <span class="op">{}</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">String</span> <span class="fu">message</span><span class="op">(</span>PaymentResult result<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="cf">switch</span> <span class="op">(</span>result<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> Approved a <span class="op">-&gt;</span> <span class="st">&quot;Approved: &quot;</span> <span class="op">+</span> a<span class="op">.</span><span class="fu">authorizationId</span><span class="op">();</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">case</span> Declined d <span class="op">-&gt;</span> <span class="st">&quot;Declined: &quot;</span> <span class="op">+</span> d<span class="op">.</span><span class="fu">reason</span><span class="op">();</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention shallow immutability, serialization/API evolution, and why a closed hierarchy is valuable only when the set of variants is genuinely controlled.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling every DTO a record without considering mutable components, framework requirements, or versioned API compatibility.</p>
+</blockquote></div>
+</details><details class="qa" id="how-should-optional-be-used-and-where-should-it-usually-not-be-used" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How should Optional be used, and where should it usually not be used?</span><a class="anchor" href="#how-should-optional-be-used-and-where-should-it-usually-not-be-used" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Optional is a return-type signal that a value may be absent and that the caller should handle that branch. Prefer map, flatMap, filter, orElseGet, orElseThrow, and ifPresentOrElse when they improve clarity. orElse evaluates its argument eagerly, while orElseGet invokes a supplier only when empty.</p>
+<p>Optional is usually a poor choice for entity fields, DTO fields, method parameters, collection elements, and performance-sensitive hot data structures. It complicates serialization and can obscure validation. Use an empty collection for zero results rather than Optional&lt;List&lt;T&gt;&gt; in most APIs.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Customer customer <span class="op">=</span> repository<span class="op">.</span><span class="fu">findById</span><span class="op">(</span>id<span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span><span class="op">(</span>Customer<span class="op">::</span>isActive<span class="op">)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">orElseThrow</span><span class="op">(()</span> <span class="op">-&gt;</span> <span class="kw">new</span> <span class="fu">CustomerNotFoundException</span><span class="op">(</span>id<span class="op">));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Treat Optional as an API design signal, distinguish absence from failure, and discuss eager orElse side effects.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling get() without checking, returning null Optional, or using Optional for every nullable field.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-a-functional-interface-and-how-does-lambda-capture-work" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What is a functional interface, and how does lambda capture work?</span><a class="anchor" href="#what-is-a-functional-interface-and-how-does-lambda-capture-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A functional interface has one abstract method, although it may inherit or declare Object methods, default methods, and static methods. A lambda provides an implementation whose target type supplies the method signature. Local variables captured by a lambda must be final or effectively final because the lambda captures a value, not a mutable stack slot.</p>
+<p>Instance fields can be mutated because the captured value is the reference to this. That does not make mutation safe across threads. Lambdas may allocate or be cached depending on capture and runtime optimization; do not rely on a specific object identity.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> threshold <span class="op">=</span> <span class="dv">10</span><span class="op">;</span> <span class="co">// effectively final</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Predicate</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> large <span class="op">=</span> order <span class="op">-&gt;</span> order<span class="op">.</span><span class="fu">itemCount</span><span class="op">()</span> <span class="op">&gt;=</span> threshold<span class="op">;</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate lexical capture from thread safety and explain why stateful lambdas can make parallel pipelines incorrect.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying every lambda creates an anonymous inner class or that captured variables are shared mutable locals.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-predicate-function-consumer-supplier-unaryoperator-and-method" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">Explain Predicate, Function, Consumer, Supplier, UnaryOperator, and method references.</span><a class="anchor" href="#explain-predicate-function-consumer-supplier-unaryoperator-and-method" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Predicate&lt;T&gt; tests a value, Function&lt;T,R&gt; transforms it, Consumer&lt;T&gt; performs an action, Supplier&lt;T&gt; provides a value, and UnaryOperator&lt;T&gt; transforms T to T. Primitive specializations such as IntFunction and LongSupplier avoid boxing. Method references are concise lambda forms such as Type::staticMethod, instance::method, Type::instanceMethod, and Type::new.</p>
+<p>Choose the interface that communicates intent. A Consumer with hidden return-channel mutation is often harder to test than a Function returning a value. Method references improve readability only when the referenced operation is obvious in context.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss checked-exception friction and avoid creating custom throwing functional interfaces throughout a public API without a coherent error model.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using Consumer for business transformations because it avoids defining a return type.</p>
+</blockquote></div>
+</details><details class="qa" id="how-are-stream-pipelines-evaluated-and-why-are-streams-single-use" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">How are stream pipelines evaluated, and why are streams single-use?</span><a class="anchor" href="#how-are-stream-pipelines-evaluated-and-why-are-streams-single-use" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A stream describes a source, zero or more intermediate operations, and a terminal operation. Intermediate operations are lazy; traversal begins when a terminal operation requests elements. Stateless operations can be fused, short-circuiting operations may stop early, and stateful operations such as sorted or distinct may buffer data.</p>
+<p>A stream represents one traversal and is consumed by a terminal operation. Reusing it throws IllegalStateException or is otherwise invalid. Create a Supplier&lt;Stream&lt;T&gt;&gt; when multiple traversals are needed, or materialize data when repeated access is intentional.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Optional<span class="op">&lt;</span>Order<span class="op">&gt;</span> firstLarge <span class="op">=</span> orders<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span><span class="op">(</span>Order<span class="op">::</span>isOpen<span class="op">)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span><span class="op">(</span>o <span class="op">-&gt;</span> o<span class="op">.</span><span class="fu">total</span><span class="op">().</span><span class="fu">compareTo</span><span class="op">(</span>limit<span class="op">)</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">findFirst</span><span class="op">();</span> <span class="co">// may stop before visiting every order</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain laziness, short-circuiting, stateful operations, and source closing for I/O-backed streams.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Assuming intermediate operations execute as each line is declared or attempting to reuse a consumed stream.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-the-difference-between-map-and-flatmap" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What is the difference between map and flatMap?</span><a class="anchor" href="#what-is-the-difference-between-map-and-flatmap" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>map transforms one input into one output value. If that output is itself a container or stream, the result becomes nested. flatMap transforms each input into a stream-like sequence and flattens those sequences into one stream. It is useful for one-to-many relationships and optional chaining.</p>
+<p>Flattening changes cardinality, so it should be intentional. For very large nested data, consider whether flattening creates an expensive global pipeline or hides a natural batch boundary.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> skuIds <span class="op">=</span> orders<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">flatMap</span><span class="op">(</span>order <span class="op">-&gt;</span> order<span class="op">.</span><span class="fu">lines</span><span class="op">().</span><span class="fu">stream</span><span class="op">())</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span><span class="op">(</span>OrderLine<span class="op">::</span>sku<span class="op">)</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">distinct</span><span class="op">()</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">toList</span><span class="op">();</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss cardinality and preserve domain boundaries rather than flattening everything into anonymous tuples.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using map and ending with Stream&lt;List&lt;T&gt;&gt;, then adding extra loops because the nesting was accidental.</p>
+</blockquote></div>
+</details><details class="qa" id="reduce-or-collect-which-should-you-use" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">reduce or collect: which should you use?</span><a class="anchor" href="#reduce-or-collect-which-should-you-use" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>reduce combines elements into one value using an associative accumulator and, in parallel form, a compatible combiner. It is appropriate for immutable reductions such as sum, minimum, or combining value objects. collect performs mutable reduction through a supplier, accumulator, and combiner and is appropriate for lists, maps, grouping, and custom mutable result containers.</p>
+<p>Do not mutate a shared external container inside reduce or forEach. For parallel correctness, identity, accumulator, and combiner must obey the required algebraic properties. A solution that works sequentially may be wrong in parallel if the operation is order-sensitive or non-associative.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Money total <span class="op">=</span> orders<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span><span class="op">(</span>Order<span class="op">::</span>total<span class="op">)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">reduce</span><span class="op">(</span>Money<span class="op">.</span><span class="fu">zero</span><span class="op">(),</span> Money<span class="op">::</span>add<span class="op">);</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;&gt;</span> byCustomer <span class="op">=</span> orders<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">collect</span><span class="op">(</span>Collectors<span class="op">.</span><span class="fu">groupingBy</span><span class="op">(</span>Order<span class="op">::</span>customerId<span class="op">));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Use associative operations and explain identity/combiner behavior, not only the method signatures.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using reduce to mutate ArrayList or assuming subtraction is a safe parallel reduction.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-groupingby-partitioningby-and-tomap-behave-with-duplicates-and" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">How do groupingBy, partitioningBy, and toMap behave with duplicates and nulls?</span><a class="anchor" href="#how-do-groupingby-partitioningby-and-tomap-behave-with-duplicates-and" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>groupingBy creates a map from a classifier to downstream aggregated results. partitioningBy always creates boolean partitions. toMap requires unique keys unless a merge function is supplied; duplicate keys otherwise fail. A map supplier can choose ordering or concurrency semantics.</p>
+<p>Null acceptance depends on the collector and map implementation and should not be used as a vague business rule. Validate or normalize missing keys explicitly. For large data sets, grouping retains all groups and may consume substantial memory; database aggregation or streaming batches may be better.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> Order<span class="op">&gt;</span> newestByCustomer <span class="op">=</span> orders<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">collect</span><span class="op">(</span>Collectors<span class="op">.</span><span class="fu">toMap</span><span class="op">(</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        Order<span class="op">::</span>customerId<span class="op">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        Function<span class="op">.</span><span class="fu">identity</span><span class="op">(),</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        BinaryOperator<span class="op">.</span><span class="fu">maxBy</span><span class="op">(</span><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparing</span><span class="op">(</span>Order<span class="op">::</span>updatedAt<span class="op">)),</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">LinkedHashMap</span><span class="op">::</span><span class="kw">new</span><span class="op">));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Always state the duplicate-key policy and whether encounter order, concurrency, or bounded memory is required.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using toMap on non-unique business keys without a merge function.</p>
+</blockquote></div>
+</details><details class="qa" id="when-are-parallel-streams-appropriate-and-why-are-they-risky-in-backen" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">When are parallel streams appropriate, and why are they risky in backend services?</span><a class="anchor" href="#when-are-parallel-streams-appropriate-and-why-are-they-risky-in-backen" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Parallel streams split work through a ForkJoinPool and can help CPU-bound, stateless, associative operations over sufficiently large, splittable in-memory data. Benefits depend on element cost, data size, cores, source splitting, combining cost, and memory bandwidth.</p>
+<p>They are risky for blocking I/O, small collections, order-sensitive logic, thread-local context, mutable side effects, and shared application pools. The common pool is a process-wide resource, so one slow pipeline can interfere with unrelated work. In request-serving systems, explicit executors and measured bulkheads are usually easier to operate.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Demand a benchmark under realistic contention and explain pool ownership, blocking behavior, and nested parallelism.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Adding parallel() because the server has many cores or because sequential code missed a latency target.</p>
+</blockquote></div>
+</details><details class="qa" id="why-are-side-effects-in-streams-dangerous-and-what-does-encounter-orde" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">Why are side effects in streams dangerous, and what does encounter order mean?</span><a class="anchor" href="#why-are-side-effects-in-streams-dangerous-and-what-does-encounter-orde" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A pipeline is easiest to reason about when operations are stateless and non-interfering. Mutating external lists, counters, entities, or maps can create race conditions in parallel execution and subtle dependency on traversal order even when the stream is sequential.</p>
+<p>Encounter order comes from the source and operations. Lists are ordered; HashSet does not promise a stable order. forEach may ignore encounter order in a parallel stream, whereas forEachOrdered preserves it at a coordination cost. Use collectors for accumulation and make ordering explicit when it is part of the result contract.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain whether order is semantic or incidental and remove it with unordered() only after proving it is safe and beneficial.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using a synchronized external list inside parallel forEach and calling the result correct and efficient.</p>
+</blockquote></div>
+</details><details class="qa" id="what-modern-language-features-should-a-senior-java-engineer-be-ready-t" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">What modern language features should a senior Java engineer be ready to discuss?</span><a class="anchor" href="#what-modern-language-features-should-a-senior-java-engineer-be-ready-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Be comfortable with records, sealed types, pattern matching, switch expressions, text blocks, local-variable type inference, collection factory methods, and newer sequence operations. Explain the problem each feature solves and its compatibility or readability trade-off rather than reciting release numbers.</p>
+<p>var is local type inference, not dynamic typing; the static type is fixed at compile time. Use it when the initializer makes the type obvious and avoid it when it hides an important abstraction or unit. Switch expressions should be exhaustive and can return values, reducing fall-through bugs.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">var</span> totalsByCurrency <span class="op">=</span> invoices<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">collect</span><span class="op">(</span>Collectors<span class="op">.</span><span class="fu">groupingBy</span><span class="op">(</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        Invoice<span class="op">::</span>currency<span class="op">,</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        Collectors<span class="op">.</span><span class="fu">reducing</span><span class="op">(</span>Money<span class="op">.</span><span class="fu">zero</span><span class="op">(),</span> Invoice<span class="op">::</span>total<span class="op">,</span> Money<span class="op">::</span>add<span class="op">)));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate permanent features from preview or incubator features and verify the target runtime before adopting syntax in a shared codebase.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using var for every declaration or presenting preview features as universally production-ready.</p>
+</blockquote></div>
+</details><details class="qa" id="why-is-java-time-preferred-and-how-do-you-avoid-time-zone-bugs" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">Why is java.time preferred, and how do you avoid time-zone bugs?</span><a class="anchor" href="#why-is-java-time-preferred-and-how-do-you-avoid-time-zone-bugs" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The java.time types are immutable and thread-safe. Instant represents a point on the UTC timeline, LocalDate and LocalDateTime are calendar values without a zone, ZonedDateTime combines local time with zone rules, OffsetDateTime carries a fixed offset, and Duration or Period model different kinds of elapsed amount.</p>
+<p>Store absolute event timestamps as Instant or an equivalent UTC database type, and store the business zone separately when future local scheduling matters. Inject Clock for deterministic tests. Never assume a local date-time identifies one instant: daylight-saving transitions can create gaps or overlaps.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">final</span> <span class="kw">class</span> SubscriptionService <span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> Clock clock<span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">SubscriptionService</span><span class="op">(</span>Clock clock<span class="op">)</span> <span class="op">{</span> <span class="kw">this</span><span class="op">.</span><span class="fu">clock</span> <span class="op">=</span> clock<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> <span class="fu">expired</span><span class="op">(</span>Instant expiresAt<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> expiresAt<span class="op">.</span><span class="fu">isBefore</span><span class="op">(</span>clock<span class="op">.</span><span class="fu">instant</span><span class="op">());</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss database column semantics, daylight-saving rules, clock skew, and deterministic testing with Clock.fixed.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Storing local server time as a universal timestamp or using SimpleDateFormat as a shared singleton.</p>
+</blockquote></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="collections.html"><small>Previous</small>Collections</a><a class="next" href="multithreading.html"><small>Next</small>Multithreading</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

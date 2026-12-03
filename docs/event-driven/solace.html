@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solace PubSub+ – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
-<meta name="description" content="10 Solace PubSub+ interview questions with answers (Event-Driven &amp; Messaging).">
+<meta name="description" content="17 Solace PubSub+ interview questions with answers (Event-Driven &amp; Messaging).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html" class="active" aria-current="page">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html" class="active" aria-current="page">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Solace PubSub+</nav>
 <div class="page-head">
-  <div><h1>Solace PubSub+</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
+  <div><h1>Solace PubSub+</h1><p class="muted">17 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -195,7 +222,15 @@
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        billing<span class="op">.</span><span class="fu">createInvoice</span><span class="op">(</span>event<span class="op">);</span></span>
 <span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Publish to a topic with <code>jmsTemplate.setPubSubDomain(true)</code> and <code>jmsTemplate.convertAndSend("acme/orders/created/eu", event)</code>. The queue <code>q.billing.orders</code> would subscribe to <code>acme/orders/created/&gt;</code> on the broker.</p></div>
+<p>Publish to a topic with <code>jmsTemplate.setPubSubDomain(true)</code> and <code>jmsTemplate.convertAndSend("acme/orders/created/eu", event)</code>. The queue <code>q.billing.orders</code> would subscribe to <code>acme/orders/created/&gt;</code> on the broker.</p>
+<p><strong>In more depth:</strong></p>
+<p>Three common approaches are Spring JMS with the Solace JMS provider, Spring Cloud Stream with the Solace binder, and the native Solace Java API (JCSMP). JMS offers standard Jakarta Messaging concepts and works well when the application already uses Spring's JMS abstractions. JCSMP exposes Solace-native capabilities and detailed control. Spring Cloud Stream provides a broker abstraction, functional Supplier/Function/Consumer programming, binding configuration, error channels, metrics, and multi-binder support.</p>
+<p>Choose based on required features, portability, team skill, and operational model. Do not mix all three in one flow without a reason. Cloud Stream is not "annotation-free magic"; it maps function bindings and consumer groups to broker resources. The Solace binder commonly maps producer bindings to topics and consumer groups to queues subscribed to destination topics.</p>
+<p>Keep domain logic independent of the client API. Put transport mapping in adapters so a future binder, JMS, or native-client change does not rewrite the use case.</p>
+<p><strong>Key concepts:</strong> Solace JMS, Spring JMS, JCSMP, Spring Cloud Stream Solace binder, functional bindings</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Abstraction can hide broker-specific behavior. Still understand queues, subscriptions, acknowledgements, and redelivery.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-consume-solace-messages-with-spring-cloud-stream" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you consume Solace messages with Spring Cloud Stream?</span><a class="anchor" href="#how-do-you-consume-solace-messages-with-spring-cloud-stream" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
@@ -288,9 +323,110 @@
 <li><strong>Event Portal</strong> to design, catalogue and govern topics and schemas.</li>
 <li>Rich access control (client usernames, ACL profiles on topics) and TLS/OAuth authentication.</li>
 </ul></div>
+</details><details class="qa" id="explain-solace-topics-queues-subscriptions-and-topic-to-queue-mapping" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Explain Solace topics, queues, subscriptions, and topic-to-queue mapping.</span><a class="anchor" href="#explain-solace-topics-queues-subscriptions-and-topic-to-queue-mapping" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A Solace topic is a hierarchical routing address, commonly using slash-separated levels and wildcards. Publishers send to topics without knowing consumers. A queue is a durable endpoint that can spool Guaranteed messages and deliver them to one or more bound consumers. Topic subscriptions attached to a queue determine which published topic messages are attracted into that queue.</p>
+<p>This topic-to-queue mapping combines publish-subscribe fan-out with competing consumers. Each business capability can own a durable queue subscribed to the same event topics, so each capability receives a copy. Multiple consumers on one non-exclusive queue share that queue's messages for scale. An exclusive queue allows one active consumer at a time according to endpoint configuration.</p>
+<p>Use meaningful topic taxonomies such as domain/event/version or geography/domain/entity/action, but avoid encoding sensitive data. Queue names represent consumer ownership and lifecycle, not the event itself.</p>
+<p><strong>Key concepts:</strong> hierarchical topic, wildcard subscription, durable queue, exclusive/non-exclusive, topic-to-queue mapping</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Publishing a Guaranteed message to a topic does not guarantee a later subscriber can recover it unless a durable endpoint was already attracting and spooling it.</p>
+</blockquote>
+<p><strong>In more depth:</strong></p>
+<p>In Solace, publishers commonly publish to topics. A durable queue can have topic subscriptions and receives matching guaranteed messages for consumption. This separates routing by topic from durable storage and competing-consumer delivery through the queue.</p>
+<p>For Spring JMS, I receive with @JmsListener and publish with JmsTemplate. With Spring Cloud Stream, I define functional Consumer or Function beans and can publish dynamically with StreamBridge. The exact acknowledgement mode depends on the client and container configuration, but the design principle remains: acknowledge after the required local work succeeds, and make the handler idempotent for redelivery.</p>
+<p>I configure redelivery and a dead-message queue, monitor queue depth, oldest message age, redeliveries, rejected messages, and consumer connectivity, and preserve correlation and event IDs through the integration.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;SAP.ACCOUNT.EVENTS.Q&quot;</span><span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">receive</span><span class="op">(</span>AccountChanged event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    applicationService<span class="op">.</span><span class="fu">handleIdempotently</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">publish</span><span class="op">(</span>AccountSyncRequested event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    jmsTemplate<span class="op">.</span><span class="fu">convertAndSend</span><span class="op">(</span><span class="st">&quot;SALES.ACCOUNT.SYNC.TOPIC&quot;</span><span class="op">,</span> event<span class="op">);</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co">// Spring Cloud Stream functional style</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>Consumer<span class="op">&lt;</span>Message<span class="op">&lt;</span>AccountChanged<span class="op">&gt;&gt;</span> <span class="fu">accountChangedConsumer</span><span class="op">(</span>AccountService service<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> message <span class="op">-&gt;</span> service<span class="op">.</span><span class="fu">handleIdempotently</span><span class="op">(</span>message<span class="op">.</span><span class="fu">getPayload</span><span class="op">());</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between a topic and a queue in Solace?</li>
+<li>How can multiple applications receive the same published topic event?</li>
+<li>When would you use JMS versus Spring Cloud Stream?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use your real Solace experience confidently and map it to generic messaging principles without pretending all brokers are identical.</p>
+</blockquote></div>
+</details><details class="qa" id="which-annotations-and-apis-receive-and-publish-solace-messages-in-spri" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">Which annotations and APIs receive and publish Solace messages in Spring?</span><a class="anchor" href="#which-annotations-and-apis-receive-and-publish-solace-messages-in-spri" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>With Spring JMS, use @JmsListener(destination = "...") on a Spring bean method to receive through a configured listener container, and use JmsTemplate.convertAndSend() or send() to publish. The destination may be resolved through JNDI or application configuration depending on the deployment.</p>
+<p>With Spring Cloud Stream, the preferred modern model is a @Bean of type Consumer&lt;T&gt; to receive, Function&lt;I,O&gt; to transform and publish through an output binding, or Supplier&lt;T&gt; to produce. Use StreamBridge.send(bindingName, payload) for imperative publication to a binding or dynamic destination. There is no Solace-specific @SolaceListener in this standard path.</p>
+<p>With JCSMP, create a session and flow receiver or direct-message receiver and register native callbacks; publishing uses the producer API. Select one model and state it clearly in an interview.</p>
+<p><strong>Key concepts:</strong> @JmsListener, JmsTemplate, @Bean Consumer, Function, StreamBridge, JCSMP producer/consumer</p>
+<blockquote>
+<p><strong>Interview trap:</strong> @KafkaListener and KafkaTemplate are Kafka-specific and are not used for Solace merely because both are event brokers.</p>
+</blockquote>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Spring JMS option</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;Q.USER.SIGNUP&quot;</span><span class="op">)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">receive</span><span class="op">(</span>UserSignedUp event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    signupService<span class="op">.</span><span class="fu">handle</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Spring Cloud Stream option</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>Consumer<span class="op">&lt;</span>Message<span class="op">&lt;</span>UserSignedUp<span class="op">&gt;&gt;</span> <span class="fu">userSignedUp</span><span class="op">(</span>SignupService service<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> message <span class="op">-&gt;</span> service<span class="op">.</span><span class="fu">handle</span><span class="op">(</span>message<span class="op">.</span><span class="fu">getPayload</span><span class="op">());</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="compare-solace-direct-and-guaranteed-messaging-including-acknowledgeme" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">Compare Solace Direct and Guaranteed messaging, including acknowledgements.</span><a class="anchor" href="#compare-solace-direct-and-guaranteed-messaging-including-acknowledgeme" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Direct messaging is optimized for low latency and high throughput without broker spooling for later delivery. It is appropriate when occasional loss during disconnection or congestion is acceptable and fresh data replaces old data, such as some telemetry or market-display updates.</p>
+<p>Guaranteed messaging spools accepted messages to durable endpoints and uses acknowledgements. Producers receive acknowledgement that the broker accepted and spooled the message. Consumers provide an application acknowledgement after successful processing so the broker can remove it from the endpoint. If a client disconnects or a flow closes before acknowledgement, the message can be redelivered, so handlers must be idempotent.</p>
+<p>Transport acknowledgements and application acknowledgements are different: transport flow control confirms API delivery mechanics, while application acknowledgement represents processing completion. Choose auto or client acknowledgement deliberately; auto acknowledgement can occur when the callback returns, so exceptions and transaction integration matter.</p>
+<p><strong>Key concepts:</strong> Direct messaging, Guaranteed messaging, spool, producer ACK, application ACK, redelivery</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Guaranteed delivery does not mean exactly-once business effects. Acknowledge-after-side-effect still has a duplicate failure window.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-durable-and-temporary-endpoints-selectors-and-wildcard-subscrip" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How do durable and temporary endpoints, selectors, and wildcard subscriptions affect Solace design?</span><a class="anchor" href="#how-do-durable-and-temporary-endpoints-selectors-and-wildcard-subscrip" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A durable queue survives client disconnects and is appropriate for production consumers that must catch up. An anonymous Spring Cloud Stream consumer group typically maps to a temporary queue and is suitable for non-durable, live-only subscriptions. Named consumer groups map to durable queues in the usual binder model.</p>
+<p>Topic subscriptions can use Solace wildcard syntax to attract a family of events. Design subscriptions narrowly enough to enforce ownership and avoid accidental high-volume fan-in. JMS selectors filter using message properties after routing to the endpoint and can be useful, but heavy or complex filtering can increase operational complexity. Prefer topic taxonomy for primary routing and selectors for bounded secondary criteria.</p>
+<p>Provisioning strategy matters. Auto-provisioning is convenient in development; controlled pre-provisioning is often preferred in production for quotas, permissions, dead-message settings, access type, and change management.</p>
+<p><strong>Key concepts:</strong> durable queue, temporary queue, consumer group, wildcard topic subscription, JMS selector</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A broad wildcard can silently subscribe a service to new event families introduced later.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-handle-retries-redelivery-and-dead-messages-with-solace" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">How do you handle retries, redelivery, and dead messages with Solace?</span><a class="anchor" href="#how-do-you-handle-retries-redelivery-and-dead-messages-with-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A failed Guaranteed message can be negatively acknowledged or left unacknowledged according to the API and container behavior, causing redelivery. Configure a bounded maximum redelivery count on the endpoint and a dead-message queue or binder error queue so a poison message does not block or churn forever. Preserve original destination, message ID, correlation data, delivery count, and exception classification for diagnosis.</p>
+<p>With Spring Cloud Stream, distinguish framework retry attempts from broker redelivery and binder error-queue handling. Configure them as one intentional policy rather than stacking large retry counts at every layer. With JMS, listener-container transaction and acknowledgement mode determine whether an exception rolls back or causes redelivery.</p>
+<p>Transient errors may deserve short in-process retries; malformed or unsupported payloads should go directly to quarantine. Alert on DMQ/error-queue depth and age, provide a secured replay process, and make the consumer idempotent.</p>
+<p><strong>Key concepts:</strong> negative acknowledgement, redelivery count, DMQ, binder error queue, JMS transaction/ack mode</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Replaying dead messages without fixing the cause or preserving idempotency can recreate the incident.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-request-reply-transactions-and-ordering-work-in-solace-applicat" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">How do request-reply, transactions, and ordering work in Solace applications?</span><a class="anchor" href="#how-do-request-reply-transactions-and-ordering-work-in-solace-applicat" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Solace supports request-reply through JMS and native APIs by placing a reply destination and correlation identifier on a request. It is useful for messaging-native integrations but creates synchronous coupling, timeout handling, late replies, and temporary endpoint management. Use an asynchronous event or command flow when the caller does not truly need an immediate reply.</p>
+<p>JMS transacted sessions can atomically group sends and receives within the messaging session, and Solace supports transacted producer options in relevant APIs and binder configurations. This does not automatically include a relational database transaction. Use outbox or reconciliation for database plus broker consistency.</p>
+<p>Guaranteed messages are delivered in publish order through the relevant ordered path, but multiple publishers, non-exclusive consumers, parallel processing, retries, and selector/routing choices affect observed business order. Use an entity key or sequence and serialize where order is a requirement.</p>
+<p><strong>Key concepts:</strong> reply-to, correlation ID, transacted session, messaging transaction, sequence</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A JMS transaction and a JDBC transaction are separate unless a true coordinated transaction manager and supported resources are deliberately configured.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-scale-secure-and-monitor-a-solace-based-service" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">How do you scale, secure, and monitor a Solace-based service?</span><a class="anchor" href="#how-do-you-scale-secure-and-monitor-a-solace-based-service" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Scale consumption with multiple flows on a non-exclusive queue, while ensuring the listener and downstream systems can handle parallelism. A single exclusive queue intentionally limits active consumption. Monitor queue depth and oldest-message age, ingress and egress rates, redelivery and discard counts, spool utilization, rejected messages, client connections, flow state, and publisher acknowledgements.</p>
+<p>Secure connections with TLS and an appropriate authentication method such as basic credentials, client certificates, or OAuth where supported. Apply least-privilege client-profile, ACL, queue ownership, topic publish/subscribe, and consume permissions. Rotate credentials and protect the management plane separately from data-plane clients.</p>
+<p>Design high availability according to the broker deployment and test disconnect/reconnect, failover, spool pressure, slow consumers, queue shutdown, and permission failure. Publisher acknowledgement must be observed; a successful API call is not enough if the broker rejects or discards the message.</p>
+<p><strong>Key concepts:</strong> non-exclusive queue scaling, TLS, authentication, ACL, spool metrics, redelivery, publisher confirmation</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Adding consumers cannot overcome an exclusive endpoint, one slow downstream dependency, or a single serialized business key.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
-<nav class="pager"><a class="prev" href="rabbitmq.html"><small>Previous</small>RabbitMQ with Spring AMQP</a><a class="next" href="idempotency-reliability.html"><small>Next</small>Idempotency, Retries &amp; Reliability</a></nav>
+<nav class="pager"><a class="prev" href="aws-sqs.html"><small>Previous</small>AWS SQS with Spring Cloud AWS</a><a class="next" href="spring-boot-consumers.html"><small>Next</small>Consuming in Spring Boot: Comparison</a></nav>
 </main>
 </div>
 <div class="scrim" id="scrim" hidden></div>

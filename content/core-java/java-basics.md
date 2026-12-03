@@ -917,6 +917,27 @@ A final is a keyword in java. If final keyword is applied to a variable, then th
 
 When assigning an object to a variable, we are actually assigning the memory address of that object to the variable. So the value passed is actually the memory location of the object. This results in object aliasing, meaning you can have many variables referring to the same object on the heap.
 
+**In more depth:**
+
+Java is always pass-by-value. For an object variable, the value being copied is the reference value. Both caller and callee may therefore refer to the same object and observe mutations to that object, but reassigning the parameter changes only the callee's local copy of the reference.
+
+This distinction matters when designing APIs. Mutating a supplied collection creates aliasing and hidden side effects. Defensive copies or immutable value objects make ownership explicit.
+
+```java
+static void update(StringBuilder b) {
+    b.append("-changed"); // caller observes mutation
+    b = new StringBuilder("new"); // caller does not observe reassignment
+}
+
+StringBuilder value = new StringBuilder("original");
+update(value);
+System.out.println(value); // original-changed
+```
+
+> **Senior signal:** Connect the rule to aliasing, defensive copying, and why an immutable parameter is easier to reason about across threads.
+
+> **Common trap:** Saying objects are passed by reference because their state can be mutated inside a method.
+
 ## What is JIT?
 
 <!-- source: MyCoreJavaQuestion.doc -->
@@ -958,3 +979,185 @@ The Hotspot VM is a collection of techniques, the most important of which is cal
 <!-- source: MyCoreJavaQuestion.doc -->
 
 Assert keyword validates certain expressions. It replaces the if block effectively and throws an AssertionError on failure. The assert keyword should be used only for critical arguments (means without that the method does nothing).
+
+## Explain Java generics, PECS, and type erasure.
+
+Generics provide compile-time type safety. PECS means producer extends, consumer super: if a method only reads values as T, accept ? extends T; if it writes T values, accept ? super T. An invariant List\<Dog\> is not a List\<Animal\>, because otherwise someone could insert a Cat into it.
+
+Java implements generics with type erasure, so most generic type parameters are not available as concrete runtime types. That is why I cannot create new T(), use instanceof List\<String\>, or create a generic array safely. Frameworks recover generic information from declared fields, methods, signatures, or explicit TypeReference-style tokens where metadata is still available.
+
+I keep public generic APIs simple. Excessive wildcards can make code correct but unreadable, so I place variance at method boundaries and use clear domain types internally.
+
+**Likely follow-up questions:**
+
+- Why can List\<Integer\> be passed to List\<? extends Number\> but not modified?
+- What is a bridge method?
+- How do JSON libraries deserialize List\<MyType\> despite erasure?
+
+> **Senior signal:** Use a concrete read/write example. The interviewer is checking reasoning, not memorized syntax.
+
+## What are the equals and hashCode rules, and why do they matter for JPA entities?
+
+The equals contract is reflexive, symmetric, transitive, consistent, and false for null. Equal objects must have the same hash code. Fields used by equals and hashCode should not change while an object is stored in a HashMap or HashSet, otherwise the object may become unreachable in the expected bucket.
+
+For JPA entities, generated database IDs are null before persistence and assigned later, so basing hashCode directly on a mutable generated ID can break sets. Options include using an immutable natural business key when one truly exists, using identity semantics for entities, or following a carefully tested Hibernate-compatible pattern. I do not include lazy collections in equality because it can trigger queries, recursion, and unstable behavior.
+
+Value objects are different: all immutable value fields normally participate in equality.
+
+**Likely follow-up questions:**
+
+- Why can a mutable key disappear from a HashMap?
+- Should two transient JPA entities with null IDs be equal?
+- What problems can Lombok @Data cause on entities?
+
+> **Senior signal:** Separate entity identity from value-object equality. That distinction is more important than presenting one universal code recipe.
+
+## What exactly does final mean for variables, methods, and classes?
+
+A final variable can be assigned once. For a reference, final prevents reassignment but does not make the referenced object immutable. A final method cannot be overridden. A final class cannot be subclassed. Blank final fields can be assigned in every constructor or initializer path.
+
+Final fields also participate in the Java Memory Model's initialization-safety guarantees when the object is properly constructed and does not leak during construction. This is one reason immutable objects with final fields are easier to publish safely.
+
+```java
+final List<String> names = new ArrayList<>();
+names.add("A"); // valid: the list is still mutable
+// names = new ArrayList<>(); // compile error: reference cannot change
+```
+
+> **Senior signal:** Separate final reference semantics from immutability and mention safe construction rather than claiming final alone makes an object thread-safe.
+
+> **Common trap:** Saying a final collection cannot be modified.
+
+## Why use an enum instead of integer or string constants, and how can an enum implement behavior?
+
+Enums are type-safe singleton instances with identity, ordering, names, and compiler-checked switch support. They prevent invalid arbitrary values and can own fields, constructors, methods, and constant-specific behavior. EnumSet and EnumMap provide compact, efficient collections keyed by enum values.
+
+Do not persist ordinal values because reordering constants changes meaning. Persist a stable external code and map it explicitly. Also avoid using an enum when the set of values must be extended independently by plugins or configuration.
+
+```java
+enum DiscountType {
+    NONE { Money apply(Money m) { return m; } },
+    TEN_PERCENT { Money apply(Money m) { return m.multiply(0.90); } };
+
+    abstract Money apply(Money amount);
+}
+```
+
+> **Senior signal:** Discuss stable persistence codes, EnumSet/EnumMap, and when Strategy objects are more extensible than an enum.
+
+> **Common trap:** Persisting ordinal() or assuming enum constants can be dynamically added at runtime.
+
+## What is the difference between == and equals, and when is identity comparison correct?
+
+For primitives, == compares values after numeric promotion rules. For references, == compares whether both references denote the same object or are both null. equals is a virtual method intended for logical equality; Object.equals defaults to identity unless overridden.
+
+Identity comparison is correct for enum constants, sentinel objects deliberately defined by identity, or when checking whether two references point to the same instance for synchronization or graph algorithms. For value objects, use a well-defined equals contract and be explicit about which fields represent identity.
+
+```java
+String a = new String("java");
+String b = new String("java");
+System.out.println(a == b); // false
+System.out.println(a.equals(b)); // true
+```
+
+> **Senior signal:** Explain entity identity versus value equality and why equality rules should remain stable while an object is used as a map key.
+
+> **Common trap:** Using == for strings because literals sometimes appear to work due to interning.
+
+## Explain the equals and hashCode contract and what breaks when a mutable key changes.
+
+equals must be reflexive, symmetric, transitive, consistent, and false for null. Equal objects must produce equal hash codes, although unequal objects may collide. Hash-based collections first choose a bucket from the hash and then use equality to identify the entry.
+
+If fields used by equals or hashCode change after insertion, the key may reside in a bucket that no longer matches its current hash. A lookup can fail even though iteration still shows the key. Prefer immutable keys and base equality on stable identity or immutable value state.
+
+```java
+record CustomerId(String value) {
+    CustomerId {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException("value is required");
+        }
+    }
+}
+
+Map<CustomerId, String> customers = new HashMap<>();
+customers.put(new CustomerId("C-42"), "Kundan");
+```
+
+> **Senior signal:** Mention symmetry problems with inheritance and consider composition, final value types, or canEqual-style designs for equality-sensitive hierarchies.
+
+> **Common trap:** Overriding equals without hashCode or including a database-generated identifier that changes after persistence.
+
+## What autoboxing and wrapper-caching bugs appear in production code?
+
+Autoboxing converts between primitives and wrappers, but wrappers can be null and unboxing null throws NullPointerException. Wrapper equality with == compares references. Some boxed values are cached, so small integers may appear identical while larger ones do not. The exact permitted cache range is an implementation detail beyond the required minimums.
+
+Boxing in hot loops, generic collections, streams, or varargs can create allocation and GC pressure. Prefer primitive types and primitive-specialized streams or collections where profiling shows it matters. Use equals or primitive comparison for numeric content.
+
+```java
+Integer a = 127;
+Integer b = 127;
+Integer x = 1000;
+Integer y = 1000;
+System.out.println(a == b); // often true because of cache
+System.out.println(x == y); // typically false
+System.out.println(x.equals(y)); // true
+```
+
+> **Senior signal:** Mention nullable database columns and APIs where Integer is necessary, then isolate null handling at boundaries.
+
+> **Common trap:** Depending on wrapper identity or forgetting that unboxing a null Boolean in an if statement fails.
+
+## Explain generic invariance and the PECS rule.
+
+Java generics are invariant: List\<Integer\> is not a subtype of List\<Number\>, because adding a Double through a List\<Number\> reference would corrupt the integer list. Wildcards express variance at use sites. ? extends T is a producer you can safely read as T but generally cannot add to. ? super T is a consumer to which you can add T, while reads are only known as Object.
+
+PECS means Producer Extends, Consumer Super. Use the least restrictive signature that remains type-safe, but avoid wildcards in return types when they make callers harder to use.
+
+```java
+static <T> void copy(
+    List<? extends T> source,
+    List<? super T> destination) {
+    for (T item : source) {
+        destination.add(item);
+    }
+}
+```
+
+> **Senior signal:** Explain that variance is about how a reference is used, not an intrinsic property of List itself.
+
+> **Common trap:** Trying to add a value to List\<? extends Number\> or saying ? means Object.
+
+## What is type erasure, and what limitations or heap-pollution risks does it create?
+
+Most generic type information is erased from runtime class representations. The compiler inserts casts, may generate bridge methods, and checks generic correctness at compile time. As a result, you cannot create new T(), test instanceof List\<String\>, create generic arrays directly, or overload methods whose signatures erase to the same form.
+
+Heap pollution occurs when a variable of a parameterized type refers to data that violates its type promise, commonly through raw types, unchecked casts, or generic varargs. The failure may appear far from the unsafe operation. Confine unavoidable unchecked code, validate it, and annotate only when the implementation is genuinely safe.
+
+```java
+@SafeVarargs
+static <T> List<T> immutableList(T... values) {
+    // Safe only because the array is not exposed or written with another type.
+    return List.of(values);
+}
+```
+
+> **Senior signal:** Mention bridge methods, reifiable types, raw-type migration, and why @SafeVarargs is a promise requiring review.
+
+> **Common trap:** Claiming all generic information disappears from reflection or suppressing unchecked warnings across an entire class.
+
+## How do reflection, annotations, and dynamic proxies work, and what are their trade-offs?
+
+Reflection inspects classes, members, annotations, and generic metadata and can invoke operations dynamically. Annotations are metadata whose retention determines whether they exist in source, class files, or runtime reflection. JDK dynamic proxies implement interfaces through an InvocationHandler; bytecode-generation libraries can proxy classes with additional constraints.
+
+Frameworks use these mechanisms for dependency injection, serialization, ORM, interception, and testing. Costs include startup scanning, access restrictions, harder static analysis, proxy self-invocation surprises, and less obvious call stacks. Modern JVMs can optimize repeated reflective paths, but generated accessors or MethodHandle-based designs may be preferable for hot code.
+
+```java
+PaymentGateway proxy = (PaymentGateway) Proxy.newProxyInstance(
+    PaymentGateway.class.getClassLoader(),
+    new Class<?>[]{PaymentGateway.class},
+    (obj, method, args) -> timed(method, () -> method.invoke(target, args)));
+```
+
+> **Senior signal:** Explain proxy boundaries, interface versus subclass proxies, metadata caching, module access, and how exceptions are wrapped.
+
+> **Common trap:** Blaming reflection for all framework overhead or assuming an internal method call always passes through a proxy.

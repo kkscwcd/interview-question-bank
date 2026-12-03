@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&#x27;s New in Spring Boot 3 &amp; 4 – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="12 What&#x27;s New in Spring Boot 3 &amp; 4 interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html" class="active" aria-current="page">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>What&#x27;s New in Spring Boot 3 &amp; 4</nav>
+<div class="page-head">
+  <div><h1>What&#x27;s New in Spring Boot 3 &amp; 4</h1><p class="muted">12 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-new-in-spring-boot-4-at-a-glance" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">What is new in Spring Boot 4 at a glance?</span><a class="anchor" href="#what-is-new-in-spring-boot-4-at-a-glance" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Boot 4.0 (November 2025) is a major release built on <strong>Spring Framework 7</strong>. Spring Boot 4.1 followed in 2026.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Spring Boot 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>Java 17+ (Java 21/25 recommended), <strong>Jakarta EE 11</strong>, Servlet 6.1, Kotlin 2.2+, GraalVM 25+</td>
+</tr>
+<tr>
+<td>Codebase</td>
+<td><strong>Modularised</strong>: the big <code>spring-boot-autoconfigure</code> jar is split into focused modules such as <code>spring-boot-webmvc</code> and <code>spring-boot-data-jpa</code>, each with its own starter <strong>and test starter</strong></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><strong>Jackson 3</strong> by default (<code>tools.jackson</code> packages); Jackson 2 support is deprecated</td>
+</tr>
+<tr>
+<td>Null safety</td>
+<td><strong>JSpecify</strong> annotations (<code>org.jspecify.annotations.Nullable</code>) across the Spring portfolio</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>Built-in <strong>API versioning</strong>; <strong>HTTP service clients</strong> auto-configured with <code>@ImportHttpServices</code></td>
+</tr>
+<tr>
+<td>Resilience</td>
+<td><code>@Retryable</code> and <code>@ConcurrencyLimit</code> in core Spring Framework, which replaces Spring Retry</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>New <code>JmsClient</code>; Spring for Apache Kafka 4, Spring AMQP 4, a dedicated <code>spring-boot-starter-kafka</code></td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>New <code>spring-boot-starter-opentelemetry</code>; liveness/readiness probes enabled by default</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td><code>@MockBean</code>/<code>@SpyBean</code> <strong>removed</strong> (use <code>@MockitoBean</code>/<code>@MockitoSpyBean</code>); new <code>RestTestClient</code>; <code>@SpringBootTest</code> no longer auto-configures MockMvc</td>
+</tr>
+<tr>
+<td>Removed</td>
+<td>Undertow, embedded launch scripts, the classic uber-jar loader, Spock (restored in 4.1) and everything deprecated in 3.x</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Spring Security 7, Spring Data 2025.1, Hibernate 7, Spring Batch 6, Tomcat 11, Jetty 12.1, Testcontainers 2</td>
+</tr>
+</tbody>
+</table>
+<p>Spring Boot <strong>4.1</strong> added <strong>Spring gRPC</strong> support (server and client), SSRF protection for HTTP clients (<code>InetAddressFilter</code>), context propagation into <code>@Async</code> methods and more OpenTelemetry properties.</p></div>
+</details><details class="qa" id="what-does-modularisation-mean-in-spring-boot-4-and-how-does-it-change" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What does &quot;modularisation&quot; mean in Spring Boot 4, and how does it change your dependencies?</span><a class="anchor" href="#what-does-modularisation-mean-in-spring-boot-4-and-how-does-it-change" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Up to 3.x, almost all auto-configuration lived in one large <code>spring-boot-autoconfigure</code> jar. Spring Boot 4 splits it into small modules with a consistent naming convention:</p>
+<ul>
+<li>Module: <code>spring-boot-&lt;technology&gt;</code>, root package <code>org.springframework.boot.&lt;technology&gt;</code></li>
+<li>Starter: <code>spring-boot-starter-&lt;technology&gt;</code></li>
+<li>Test starter: <code>spring-boot-starter-&lt;technology&gt;-test</code></li>
+</ul>
+<p>Practical consequences:</p>
+<ul>
+<li>Smaller classpaths, faster startup, clearer IDE auto-completion and native images with less to analyse.</li>
+<li><strong>Some starters were renamed</strong>:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Spring Boot 3</th>
+<th>Spring Boot 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spring-boot-starter-web</code></td>
+<td><code>spring-boot-starter-webmvc</code></td>
+</tr>
+<tr>
+<td><code>spring-boot-starter-aop</code></td>
+<td><code>spring-boot-starter-aspectj</code></td>
+</tr>
+<tr>
+<td><code>spring-boot-starter-oauth2-resource-server</code></td>
+<td><code>spring-boot-starter-security-oauth2-resource-server</code></td>
+</tr>
+<tr>
+<td><code>spring-boot-starter-oauth2-client</code></td>
+<td><code>spring-boot-starter-security-oauth2-client</code></td>
+</tr>
+<tr>
+<td><code>spring-boot-starter-web-services</code></td>
+<td><code>spring-boot-starter-webservices</code></td>
+</tr>
+<tr>
+<td><code>spring-kafka</code> (no starter)</td>
+<td><code>spring-boot-starter-kafka</code></td>
+</tr>
+<tr>
+<td><code>flyway-core</code> alone</td>
+<td><code>spring-boot-starter-flyway</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Test dependencies follow the same pattern</strong>: instead of only <code>spring-boot-starter-test</code>, list the test starters of the technologies under test (<code>spring-boot-starter-webmvc-test</code>, <code>spring-boot-starter-data-jpa-test</code>, <code>spring-boot-starter-security-test</code>).</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dependency</span>&gt;</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">groupId</span>&gt;org.springframework.boot&lt;/<span class="kw">groupId</span>&gt;</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">artifactId</span>&gt;spring-boot-starter-webmvc&lt;/<span class="kw">artifactId</span>&gt;</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">dependency</span>&gt;</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dependency</span>&gt;</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">groupId</span>&gt;org.springframework.boot&lt;/<span class="kw">groupId</span>&gt;</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">artifactId</span>&gt;spring-boot-starter-webmvc-test&lt;/<span class="kw">artifactId</span>&gt;</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">scope</span>&gt;test&lt;/<span class="kw">scope</span>&gt;</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">dependency</span>&gt;</span></code></pre></div>
+<p>For a quick upgrade, <code>spring-boot-starter-classic</code> and <code>spring-boot-starter-test-classic</code> bring back "all auto-configuration on the classpath". They are a temporary bridge, so migrate to the specific starters afterwards.</p></div>
+</details><details class="qa" id="how-do-you-migrate-an-application-from-spring-boot-3-to-spring-boot-4" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you migrate an application from Spring Boot 3 to Spring Boot 4?</span><a class="anchor" href="#how-do-you-migrate-an-application-from-spring-boot-3-to-spring-boot-4" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ol type="1">
+<li><strong>Upgrade to the latest 3.5.x first</strong> and remove every deprecation warning, because APIs deprecated in 3.x are deleted in 4.0.</li>
+<li>Check <strong>third-party compatibility</strong>: Spring Cloud release train, Spring Cloud AWS, Resilience4j, Solace starters, libraries still on Jackson 2 or <code>javax.*</code>.</li>
+<li>Bump the parent to 4.x. Optionally start with <code>spring-boot-starter-classic</code> to get compiling, then switch to the specific starters (renamed web, AOP and OAuth2 starters; add Flyway/Liquibase/Kafka starters).</li>
+<li>Add <code>spring-boot-properties-migrator</code> temporarily (runtime scope). It reports renamed properties at startup, e.g. <code>management.tracing.enabled</code> → <code>management.tracing.export.enabled</code> and <code>spring.dao.exceptiontranslation.enabled</code> → <code>spring.persistence.exceptiontranslation.enabled</code>.</li>
+<li><strong>Jackson 3</strong>: change <code>com.fasterxml.jackson</code> imports to <code>tools.jackson</code> (annotations keep the old package), replace <code>Jackson2ObjectMapperBuilderCustomizer</code> with <code>JsonMapperBuilderCustomizer</code>, and define a <code>JsonMapper</code> bean instead of an <code>ObjectMapper</code> bean. As a bridge, <code>spring.jackson.use-jackson2-defaults=true</code> or the deprecated <code>spring-boot-jackson2</code> module.</li>
+<li><strong>Tests</strong>: replace <code>@MockBean</code>/<code>@SpyBean</code> with <code>@MockitoBean</code>/<code>@MockitoSpyBean</code>; add <code>@AutoConfigureMockMvc</code> / <code>@AutoConfigureTestRestTemplate</code> (or switch to <code>RestTestClient</code>) to <code>@SpringBootTest</code> classes that need them.</li>
+<li>Replace <strong>Spring Retry</strong> with core <code>@Retryable</code> (Spring Boot no longer manages the Spring Retry version). Kafka's <code>spring.kafka.retry.topic.backoff.random</code> becomes <code>...backoff.jitter</code>.</li>
+<li>Review Hibernate 7, Spring Security 7 and Spring Batch 6 notes. For example, <code>spring-boot-starter-batch</code> now runs <strong>in memory</strong>; use <code>spring-boot-starter-batch-jdbc</code> to keep job metadata in the database.</li>
+<li>Run integration tests against real infrastructure (Testcontainers 2), then canary the release while watching error rates, latency and serialized payloads. Jackson 3 changes some defaults.</li>
+</ol>
+<p>OpenRewrite has recipes that automate most of the mechanical changes (<code>org.openrewrite.java.spring.boot4</code>).</p></div>
+</details><details class="qa" id="what-changed-with-jackson-3-in-spring-boot-4" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">What changed with Jackson 3 in Spring Boot 4?</span><a class="anchor" href="#what-changed-with-jackson-3-in-spring-boot-4" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li>Jackson 3 is the default. Group IDs and packages change from <code>com.fasterxml.jackson</code> to <strong><code>tools.jackson</code></strong>. The exception is <code>jackson-annotations</code> (<code>@JsonProperty</code>, <code>@JsonIgnore</code>), which keeps <code>com.fasterxml.jackson.annotation</code>.</li>
+<li>Boot auto-configures format-specific mappers: a <strong><code>JsonMapper</code></strong> (and <code>XmlMapper</code>). To replace the default, declare a <code>JsonMapper</code> bean. An <code>ObjectMapper</code> bean is no longer enough.</li>
+<li>Renames: <code>Jackson2ObjectMapperBuilderCustomizer</code> → <code>JsonMapperBuilderCustomizer</code>, <code>@JsonComponent</code> → <code>@JacksonComponent</code>, <code>@JsonMixin</code> → <code>@JacksonMixin</code>.</li>
+<li>Properties <code>spring.jackson.read.*</code> / <code>write.*</code> (JSON-specific features) moved to <code>spring.jackson.json.read.*</code> / <code>spring.jackson.json.write.*</code>.</li>
+<li>All Jackson modules found on the classpath are registered automatically (<code>spring.jackson.find-and-add-modules=false</code> turns it off).</li>
+<li>Jackson 3 throws <strong>unchecked</strong> exceptions (<code>JacksonException</code> extends <code>RuntimeException</code>), so <code>throws JsonProcessingException</code> boilerplate disappears.</li>
+</ul>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>JsonMapperBuilderCustomizer <span class="fu">jsonCustomizer</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> builder <span class="op">-&gt;</span> builder</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">disable</span><span class="op">(</span>DeserializationFeature<span class="op">.</span><span class="fu">FAIL_ON_UNKNOWN_PROPERTIES</span><span class="op">)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">changeDefaultPropertyInclusion</span><span class="op">(</span>incl <span class="op">-&gt;</span> incl<span class="op">.</span><span class="fu">withValueInclusion</span><span class="op">(</span>JsonInclude<span class="op">.</span><span class="fu">Include</span><span class="op">.</span><span class="fu">NON_NULL</span><span class="op">));</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-does-api-versioning-work-in-spring-boot-4" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How does API versioning work in Spring Boot 4?</span><a class="anchor" href="#how-does-api-versioning-work-in-spring-boot-4" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Framework 7 adds first-class API versioning. You map the same path to different handler methods with the <code>version</code> attribute, then tell Spring where to read the version from: a header, query parameter, path segment or media-type parameter.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">mvc</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">apiversion</span><span class="kw">:</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">use</span><span class="kw">:</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">header</span><span class="kw">:</span><span class="at"> X-API-Version</span><span class="co">     # or query-parameter / path-segment / media-type-parameter</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">default</span><span class="kw">:</span><span class="at"> </span><span class="fl">1.0</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestController</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequestMapping</span><span class="op">(</span><span class="st">&quot;/api/accounts&quot;</span><span class="op">)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AccountController <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GetMapping</span><span class="op">(</span>path <span class="op">=</span> <span class="st">&quot;/{id}&quot;</span><span class="op">,</span> version <span class="op">=</span> <span class="st">&quot;1.0&quot;</span><span class="op">)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    AccountV1 <span class="fu">getV1</span><span class="op">(</span><span class="at">@PathVariable</span> <span class="bu">String</span> id<span class="op">)</span> <span class="op">{</span> <span class="kw">...</span> <span class="op">}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GetMapping</span><span class="op">(</span>path <span class="op">=</span> <span class="st">&quot;/{id}&quot;</span><span class="op">,</span> version <span class="op">=</span> <span class="st">&quot;2.0+&quot;</span><span class="op">)</span>   <span class="co">// 2.0 and any later version</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    AccountV2 <span class="fu">getV2</span><span class="op">(</span><span class="at">@PathVariable</span> <span class="bu">String</span> id<span class="op">)</span> <span class="op">{</span> <span class="kw">...</span> <span class="op">}</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li>Unsupported versions are rejected with <strong>400 Bad Request</strong>.</li>
+<li>For full control, define <code>ApiVersionResolver</code>, <code>ApiVersionParser</code> or <code>ApiVersionDeprecationHandler</code> beans (the last one can add <code>Deprecation</code>/<code>Sunset</code> headers), or override <code>WebMvcConfigurer.configureApiVersioning</code>.</li>
+<li>WebFlux uses <code>spring.webflux.apiversion.*</code>. <code>RestClient</code>, <code>WebClient</code> and HTTP service clients can <strong>send</strong> a version too.</li>
+</ul></div>
+</details><details class="qa" id="what-are-http-service-clients-httpexchange-importhttpservices-in-sprin" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">What are HTTP service clients (@HttpExchange + @ImportHttpServices) in Spring Boot 4?</span><a class="anchor" href="#what-are-http-service-clients-httpexchange-importhttpservices-in-sprin" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>You declare a Java interface, and Spring generates the HTTP client, much like Feign but built into the framework. Spring Boot 4 auto-configures these clients and lets you group them and configure each group with properties.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> SalesClient <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">@GetExchange</span><span class="op">(</span><span class="st">&quot;/leads/{id}&quot;</span><span class="op">)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    Lead <span class="fu">get</span><span class="op">(</span><span class="at">@PathVariable</span> <span class="bu">String</span> id<span class="op">);</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PostExchange</span><span class="op">(</span><span class="st">&quot;/leads&quot;</span><span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    Lead <span class="fu">create</span><span class="op">(</span><span class="at">@RequestBody</span> NewLead lead<span class="op">);</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="at">@SpringBootApplication</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">@ImportHttpServices</span><span class="op">(</span>group <span class="op">=</span> <span class="st">&quot;sales&quot;</span><span class="op">,</span> types <span class="op">=</span> SalesClient<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> App <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<pre class="properties"><code>spring.http.serviceclient.sales.base-url=https://sales.example.com
+spring.http.serviceclient.sales.connect-timeout=2s
+spring.http.serviceclient.sales.read-timeout=5s</code></pre>
+<p>Inject <code>SalesClient</code> like any bean. Clients are backed by <code>RestClient</code> by default (or <code>WebClient</code>), and you customise a group with a <code>RestClientHttpServiceGroupConfigurer</code> bean, for example to add auth headers. This replaces the manual <code>HttpServiceProxyFactory</code> setup needed in Boot 3.</p></div>
+</details><details class="qa" id="what-resilience-features-are-built-into-spring-framework-7-spring-boot" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">What resilience features are built into Spring Framework 7 / Spring Boot 4?</span><a class="anchor" href="#what-resilience-features-are-built-into-spring-framework-7-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Retry and concurrency limiting moved into the core framework (package <code>org.springframework.resilience</code>), replacing the separate Spring Retry project:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableResilientMethods</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ResilienceConfig <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> PricingClient <span class="op">{</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Retryable</span><span class="op">(</span>includes <span class="op">=</span> HttpServerErrorException<span class="op">.</span><span class="fu">class</span><span class="op">,</span> maxAttempts <span class="op">=</span> <span class="dv">3</span><span class="op">,</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>               delay <span class="op">=</span> <span class="dv">200</span><span class="op">,</span> multiplier <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> jitter <span class="op">=</span> <span class="dv">50</span><span class="op">)</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Price <span class="fu">fetch</span><span class="op">(</span><span class="bu">String</span> sku<span class="op">)</span> <span class="op">{</span> <span class="kw">...</span> <span class="op">}</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">@ConcurrencyLimit</span><span class="op">(</span><span class="dv">10</span><span class="op">)</span>            <span class="co">// at most 10 concurrent calls (a simple bulkhead)</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Report <span class="fu">heavyReport</span><span class="op">()</span> <span class="op">{</span> <span class="kw">...</span> <span class="op">}</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><code>maxAttempts</code> counts <strong>retries only</strong> (Spring Retry counted the first call too).</li>
+<li>Retry advice always runs <strong>outside</strong> <code>@Transactional</code>, so each attempt gets a fresh transaction.</li>
+<li>It works with reactive return types too, and there is a programmatic <code>RetryTemplate</code> in <code>org.springframework.core.retry</code>.</li>
+<li>Circuit breakers and rate limiters still come from <strong>Resilience4j</strong>.</li>
+</ul></div>
+</details><details class="qa" id="what-changed-for-testing-in-spring-boot-4" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What changed for testing in Spring Boot 4?</span><a class="anchor" href="#what-changed-for-testing-in-spring-boot-4" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><code>@MockBean</code> and <code>@SpyBean</code> are <strong>removed</strong>: use <code>@MockitoBean</code> and <code>@MockitoSpyBean</code> (from Spring Framework). They can't be fields in <code>@Configuration</code> classes, but they can be declared on the test class: <code>@MockitoBean(types = {OrderService.class, UserService.class})</code>.</li>
+<li><code>@SpringBootTest</code> no longer auto-configures <strong>MockMvc</strong>: add <code>@AutoConfigureMockMvc</code>.</li>
+<li><code>@SpringBootTest</code> no longer provides <code>TestRestTemplate</code>/<code>WebTestClient</code>: add <code>@AutoConfigureTestRestTemplate</code>, or use the new <strong><code>RestTestClient</code></strong> (<code>@AutoConfigureRestTestClient</code>), which works both against MockMvc and a running server.</li>
+<li>Use per-technology test starters, e.g. <code>spring-boot-starter-webmvc-test</code> for <code>@WebMvcTest</code>, and <code>spring-boot-starter-security-test</code> for <code>@WithMockUser</code>.</li>
+<li>Testcontainers 2 and JUnit 6 baseline. <code>@ServiceConnection</code> still wires containers automatically.</li>
+</ul>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@SpringBootTest</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">@AutoConfigureRestTestClient</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AccountApiTest <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Autowired</span> RestTestClient client<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@MockitoBean</span> SalesClient salesClient<span class="op">;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Test</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">returnsAccount</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        client<span class="op">.</span><span class="fu">get</span><span class="op">().</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/api/accounts/42&quot;</span><span class="op">).</span><span class="fu">exchange</span><span class="op">()</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>              <span class="op">.</span><span class="fu">expectStatus</span><span class="op">().</span><span class="fu">isOk</span><span class="op">()</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>              <span class="op">.</span><span class="fu">expectBody</span><span class="op">().</span><span class="fu">jsonPath</span><span class="op">(</span><span class="st">&quot;$.id&quot;</span><span class="op">).</span><span class="fu">isEqualTo</span><span class="op">(</span><span class="st">&quot;42&quot;</span><span class="op">);</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-jspecify-null-safety-and-why-does-it-matter-in-spring-boot-4" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">What is JSpecify null safety and why does it matter in Spring Boot 4?</span><a class="anchor" href="#what-is-jspecify-null-safety-and-why-does-it-matter-in-spring-boot-4" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Framework 7 and Boot 4 annotate their APIs with <strong>JSpecify</strong> (<code>@NullMarked</code> packages, <code>@Nullable</code> on what may be null) instead of the old <code>org.springframework.lang.Nullable</code>.</p>
+<ul>
+<li>Kotlin reads these annotations, so Spring APIs now have accurate nullable/non-null Kotlin types. Code that compiled before may now need <code>?</code> or null checks.</li>
+<li>Java builds can enforce them with NullAway / Error Prone to catch NPEs at compile time.</li>
+<li>Actuator endpoint parameters must use <code>org.jspecify.annotations.Nullable</code> to be optional.</li>
+</ul></div>
+</details><details class="qa" id="which-features-were-removed-in-spring-boot-4" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">Which features were removed in Spring Boot 4?</span><a class="anchor" href="#which-features-were-removed-in-spring-boot-4" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Undertow</strong> (not compatible with Servlet 6.1). Use Tomcat or Jetty.</li>
+<li><code>@MockBean</code>/<code>@SpyBean</code>, and everything else deprecated during 3.x.</li>
+<li>Embedded "fully executable" jar <strong>launch scripts</strong> and the classic uber-jar loader.</li>
+<li>Dependency management for <strong>Spring Retry</strong> (use core <code>@Retryable</code>) and for reactive Pulsar.</li>
+<li>Built-in Spring Session Hazelcast/MongoDB support (now maintained by those vendors).</li>
+<li>Jackson 2 is still available only as a <strong>deprecated</strong> bridge (<code>spring-boot-jackson2</code>).</li>
+</ul></div>
+</details><details class="qa" id="which-notable-changes-landed-in-spring-boot-4-1" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Which notable changes landed in Spring Boot 4.1?</span><a class="anchor" href="#which-notable-changes-landed-in-spring-boot-4-1" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Spring gRPC</strong>: write and test gRPC servers (stand-alone on Netty, or over HTTP/2 in the servlet container) and clients.</li>
+<li><strong>SSRF protection</strong>: HTTP clients can use an <code>InetAddressFilter</code> to block calls to internal addresses.</li>
+<li><strong>Observability</strong>: context (trace IDs, MDC) propagates into <code>@Async</code> methods; new OpenTelemetry properties (<code>management.opentelemetry.enabled</code>, sampler and limits); Kafka/Rabbit observation conventions are applied automatically.</li>
+<li><strong>Jackson</strong>: common read/write features under <code>spring.jackson.read.*</code> / <code>write.*</code>, and factory customizers.</li>
+<li><code>spring.config.import</code> can set the file encoding: <code>classpath:import.properties[encoding=utf-8]</code>.</li>
+<li>Spring Batch MongoDB support, <code>@RedisListener</code> auto-configuration, Docker Compose improvements and restored Spock support.</li>
+</ul></div>
+</details><details class="qa" id="what-changed-when-moving-from-spring-boot-2-to-spring-boot-3" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">What changed when moving from Spring Boot 2 to Spring Boot 3?</span><a class="anchor" href="#what-changed-when-moving-from-spring-boot-2-to-spring-boot-3" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring Boot 3 moved to Spring Framework 6 and the Jakarta EE namespace, so imports such as javax.persistence and javax.validation become jakarta.persistence and jakarta.validation. It also raised the Java baseline, adopted newer dependency generations such as Hibernate 6 and Spring Security 6, and removed or changed deprecated configuration patterns.</p>
+<p>A migration is more than changing imports. I first upgrade to the latest compatible 2.7 release, remove deprecations, inventory third-party dependencies, migrate configuration properties, update security configuration to SecurityFilterChain, validate Hibernate query and type behavior, run integration tests against the real database, and compare metrics and latency in a canary.</p>
+<p>I keep the migration separate from unrelated feature changes and provide a rollback path because library upgrades can change defaults and generated SQL.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Spring Boot 3 / Jakarta imports</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">jakarta</span><span class="op">.</span><span class="im">persistence</span><span class="op">.</span><span class="im">Entity</span><span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">jakarta</span><span class="op">.</span><span class="im">persistence</span><span class="op">.</span><span class="im">Id</span><span class="op">;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">jakarta</span><span class="op">.</span><span class="im">persistence</span><span class="op">.</span><span class="im">Version</span><span class="op">;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="kw">import</span> <span class="im">jakarta</span><span class="op">.</span><span class="im">validation</span><span class="op">.</span><span class="im">constraints</span><span class="op">.</span><span class="im">NotBlank</span><span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="at">@Entity</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BillingAccount <span class="op">{</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Id</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">UUID</span> id<span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Version</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">long</span> version<span class="op">;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">@NotBlank</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">String</span> externalAccountId<span class="op">;</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why can Hibernate 6 change application behavior even when code compiles?</li>
+<li>What replaced WebSecurityConfigurerAdapter?</li>
+<li>How would you reduce risk in a Boot 2 to Boot 3 migration?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention Jakarta, dependency behavior, security configuration, integration tests, generated SQL, and canary validation.</p>
+</blockquote></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="next" href="auto-configuration.html"><small>Next</small>Auto-configuration &amp; Starters</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

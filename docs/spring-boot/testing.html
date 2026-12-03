@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testing – Spring Boot · Java Interview Question Bank</title>
-<meta name="description" content="6 Testing interview questions with answers (Spring Boot).">
+<meta name="description" content="13 Testing interview questions with answers (Spring Boot).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html" class="active" aria-current="page">Testing<span class="count">6</span></a></li>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html" class="active" aria-current="page">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Testing</nav>
 <div class="page-head">
-  <div><h1>Testing</h1><p class="muted">6 questions · Spring Boot</p></div>
+  <div><h1>Testing</h1><p class="muted">13 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -130,14 +157,27 @@
 </tr>
 </tbody>
 </table>
-<p>Slices start faster and keep tests focused. Use <code>@SpringBootTest</code> sparingly for real end-to-end paths.</p></div>
+<p>Slices start faster and keep tests focused. Use <code>@SpringBootTest</code> sparingly for real end-to-end paths.</p>
+<p><strong>In more depth:</strong></p>
+<p>@WebMvcTest loads the MVC slice and is useful for request mapping, validation, serialization, security filters, and error responses while mocking the application service. @DataJpaTest loads JPA components and a transactional test environment for mappings and repository queries; I configure the actual database through Testcontainers when vendor behavior matters.</p>
+<p>@SpringBootTest loads the full application context and is appropriate for wiring, transaction boundaries, listener containers, security integration, and full HTTP tests. With RANDOM_PORT, client and server run in separate threads and the server-side transaction is not rolled back by the test method's transaction.</p>
+<p>I do not combine unrelated slices. If the test needs multiple layers, I use a full integration test and keep the scope explicit.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why can an in-memory database hide MySQL issues?</li>
+<li>Does @Transactional roll back server work in a RANDOM_PORT test?</li>
+<li>How do you include Spring Security in a controller slice?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Know what context each annotation loads and what it cannot prove.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-test-a-rest-controller-with-mockmvc" open>
   <summary><span class="qnum">Q2</span><span class="qtext">How do you test a REST controller with MockMvc?</span><a class="anchor" href="#how-do-you-test-a-rest-controller-with-mockmvc" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@WebMvcTest</span><span class="op">(</span>OrderController<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderControllerTest <span class="op">{</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Autowired</span> MockMvc mvc<span class="op">;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@MockitoBean</span> OrderService service<span class="op">;</span>          <span class="co">// @MockBean before Spring Boot 3.4</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@MockitoBean</span> OrderService service<span class="op">;</span>          <span class="co">// @MockBean was removed in Spring Boot 4</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Test</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">returnsOrder</span><span class="op">()</span> <span class="kw">throws</span> <span class="bu">Exception</span> <span class="op">{</span></span>
@@ -156,7 +196,7 @@
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>           <span class="op">.</span><span class="fu">andExpect</span><span class="op">(</span><span class="fu">status</span><span class="op">().</span><span class="fu">isBadRequest</span><span class="op">());</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p><code>@MockitoBean</code> replaces the bean in the Spring context with a Mockito mock. Since Spring Boot 3.4 it replaces the deprecated <code>@MockBean</code>. For secured endpoints, add <code>spring-security-test</code> and use <code>@WithMockUser(roles = "ADMIN")</code> or <code>.with(jwt())</code>.</p></div>
+<p><code>@MockitoBean</code> replaces the bean in the Spring context with a Mockito mock. It replaced <code>@MockBean</code> (deprecated in 3.4, <strong>removed in Boot 4</strong>). In Boot 4, <code>@WebMvcTest</code> lives in <code>spring-boot-starter-webmvc-test</code>, and a full <code>@SpringBootTest</code> no longer gives you <code>MockMvc</code> unless you add <code>@AutoConfigureMockMvc</code>. For secured endpoints, add <code>spring-security-test</code> (in Boot 4, <code>spring-boot-starter-security-test</code>) and use <code>@WithMockUser(roles = "ADMIN")</code> or <code>.with(jwt())</code>.</p></div>
 </details><details class="qa" id="how-do-you-test-with-a-real-database-kafka-or-rabbitmq" open>
   <summary><span class="qnum">Q3</span><span class="qtext">How do you test with a real database, Kafka or RabbitMQ?</span><a class="anchor" href="#how-do-you-test-with-a-real-database-kafka-or-rabbitmq" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Use <strong>Testcontainers</strong> to start real services in Docker. Since Spring Boot 3.1, <code>@ServiceConnection</code> wires the connection details automatically:</p>
@@ -178,11 +218,11 @@
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">placesOrderAndPublishesEvent</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>This tests against the same database and broker type you use in production, which in-memory substitutes like H2 can't guarantee. <code>spring-kafka-test</code> also offers <code>@EmbeddedKafka</code> for lighter Kafka tests.</p></div>
-</details><details class="qa" id="what-is-the-difference-between-mock-and-mockitobean-or-mockbean" open>
-  <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between @Mock and @MockitoBean (or @MockBean)?</span><a class="anchor" href="#what-is-the-difference-between-mock-and-mockitobean-or-mockbean" aria-label="Link to this question" title="Copy link">#</a></summary>
+</details><details class="qa" id="what-is-the-difference-between-mock-and-mockitobean" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">What is the difference between @Mock and @MockitoBean?</span><a class="anchor" href="#what-is-the-difference-between-mock-and-mockitobean" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
 <li><code>@Mock</code> (Mockito) creates a mock in a <strong>plain unit test</strong>, with no Spring context. It's fast, so prefer it for service classes and use <code>@InjectMocks</code> or constructor injection.</li>
-<li><code>@MockitoBean</code> / <code>@MockBean</code> creates a mock and <strong>puts it into the Spring application context</strong>, replacing the real bean. Use it in slice or integration tests. Each different set of mocked beans creates a new context, which slows the test suite, so keep mocks consistent across test classes.</li>
+<li><code>@MockitoBean</code> (the replacement for the removed <code>@MockBean</code>) creates a mock and <strong>puts it into the Spring application context</strong>, replacing the real bean. Use it in slice or integration tests. Each different set of mocked beans creates a new context, which slows the test suite, so keep mocks consistent across test classes.</li>
 </ul></div>
 </details><details class="qa" id="how-do-you-test-a-transactional-service-method-do-tests-roll-back" open>
   <summary><span class="qnum">Q5</span><span class="qtext">How do you test a @Transactional service method? Do tests roll back?</span><a class="anchor" href="#how-do-you-test-a-transactional-service-method-do-tests-roll-back" aria-label="Link to this question" title="Copy link">#</a></summary>
@@ -200,9 +240,153 @@
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">await</span><span class="op">().</span><span class="fu">atMost</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">10</span><span class="op">))</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>       <span class="op">.</span><span class="fu">untilAsserted</span><span class="op">(()</span> <span class="op">-&gt;</span> <span class="fu">assertThat</span><span class="op">(</span>orderRepository<span class="op">.</span><span class="fu">findById</span><span class="op">(</span><span class="st">&quot;42&quot;</span><span class="op">)).</span><span class="fu">isPresent</span><span class="op">());</span></span></code></pre></div>
 <p>It polls until the assertion passes or the timeout expires, so tests are both fast and reliable.</p></div>
+</details><details class="qa" id="how-would-you-test-a-spring-boot-event-driven-service-across-http-data" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">How would you test a Spring Boot event-driven service across HTTP, database, Kafka, Solace, and SQS?</span><a class="anchor" href="#how-would-you-test-a-spring-boot-event-driven-service-across-http-data" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Build a test pyramid around behavior. Unit-test pure mapping, validation, retry classification, idempotency, and authorization policy. Use focused Spring tests for web, persistence, JSON, and security where they give fast feedback. Use @SpringBootTest only for scenarios that need the assembled application. Test both success and failure paths, including transaction rollback and duplicate input.</p>
+<p>Run integration tests against real protocol implementations where practical. Testcontainers can start databases and Kafka, and Spring Boot service connections can wire supported containers. Use an approved Solace broker container or test environment for broker semantics. LocalStack can support SQS development tests, but retain a smaller suite against AWS because emulator behavior, IAM, limits, and networking are not identical. Spring Kafka also provides embedded test-broker utilities for faster tests.</p>
+<p>Add consumer-driven contract and schema-compatibility tests, security tests for 401/403 and tenant isolation, and failure-window tests: database commit before publish, publish before acknowledgement, poison payload, broker redelivery, external API timeout after success, rebalance, visibility expiry, and DLQ replay. Assert observable outcomes, offsets/acknowledgements, and duplicate-free business state rather than merely verifying that a mock method was called.</p>
+<p><strong>Key concepts:</strong> unit, test slice, @SpringBootTest, Testcontainers, contract test, schema compatibility, failure injection</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Mocking KafkaTemplate, JmsTemplate, or SqsTemplate proves the Java call occurred; it does not prove serialization, routing, acknowledgement, or redelivery behavior.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-your-unit-and-integration-testing-strategy-for-a-spring-boot-s" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What is your unit and integration testing strategy for a Spring Boot service?</span><a class="anchor" href="#what-is-your-unit-and-integration-testing-strategy-for-a-spring-boot-s" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Most business rules are tested as fast unit tests without a Spring context. Repository queries, mappings, transactions, security wiring, serialization, messaging configuration, and external adapters require focused integration tests. A smaller number of end-to-end tests verify the deployed path.</p>
+<p>I test risks, not implementation lines: invalid state transitions, duplicate commands, optimistic conflicts, timeout and retry classification, schema compatibility, authorization, and recovery. Tests use deterministic clocks and IDs, explicit fixtures, and no arbitrary sleeps.</p>
+<p>@SpringBootTest is not the default for every class. I choose the narrowest test that proves the behavior, then add integration coverage where framework or infrastructure semantics matter.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Which behavior cannot be proved with a Mockito unit test?</li>
+<li>When is @SpringBootTest appropriate?</li>
+<li>How do you make time-based tests deterministic?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Map each test type to a specific risk. Fast tests and realistic tests complement each other.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-use-mockito-without-creating-brittle-tests" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you use Mockito without creating brittle tests?</span><a class="anchor" href="#how-do-you-use-mockito-without-creating-brittle-tests" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I mock external collaborators, not the class under test or every value object. I verify observable result and important interactions such as no external call on a duplicate event. I avoid overspecifying internal call order unless order is the behavior.</p>
+<p>ArgumentCaptor is useful for inspecting a command or event sent to a collaborator. A spy executes real behavior and should be rare; partial mocking often indicates a class with mixed responsibilities. Strict stubbing helps reveal unused or incorrect setup.</p>
+<p>For repository and transaction behavior, a real database test is stronger than mocking JpaRepository. Mockito cannot prove SQL constraints, optimistic locking, flush timing, or mapping correctness.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@ExtendWith</span><span class="op">(</span>MockitoExtension<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AccountEventHandlerTest <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Mock</span> InboxRepository inbox<span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Mock</span> SalesSyncPort salesSync<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@InjectMocks</span> AccountEventHandler handler<span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Test</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">duplicate_event_does_not_repeat_side_effect</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        <span class="fu">when</span><span class="op">(</span>inbox<span class="op">.</span><span class="fu">tryStart</span><span class="op">(</span><span class="st">&quot;evt-42&quot;</span><span class="op">)).</span><span class="fu">thenReturn</span><span class="op">(</span><span class="kw">false</span><span class="op">);</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        handler<span class="op">.</span><span class="fu">handle</span><span class="op">(</span><span class="kw">new</span> <span class="fu">AccountChanged</span><span class="op">(</span><span class="st">&quot;evt-42&quot;</span><span class="op">,</span> <span class="st">&quot;acct-7&quot;</span><span class="op">));</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="fu">verifyNoInteractions</span><span class="op">(</span>salesSync<span class="op">);</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between @Mock and @Spy?</li>
+<li>When should you verify no interaction?</li>
+<li>Why not mock EntityManager for an optimistic-lock test?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use Mockito to isolate business logic, then use real infrastructure to verify persistence and framework semantics.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-write-integration-tests-with-testcontainers" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you write integration tests with Testcontainers?</span><a class="anchor" href="#how-do-you-write-integration-tests-with-testcontainers" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Testcontainers starts real infrastructure in containers for the test lifecycle. I use the same database engine family as production, apply the real Flyway or Liquibase migrations, and inject the dynamic connection properties into Spring.</p>
+<p>A shared static container reduces startup cost for a test class or suite, while test data is isolated through cleanup, schemas, or unique identifiers. Tests should wait on service readiness, use the mapped host and port, and avoid depending on a developer's local installation.</p>
+<p>For messaging, I can run Kafka, RabbitMQ, or LocalStack-compatible services when their behavior is important. I keep container versions controlled and run the suite in CI with sufficient resources.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Testcontainers</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@SpringBootTest</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AccountRepositoryIT <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Container</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">static</span> <span class="dt">final</span> MySQLContainer<span class="op">&lt;?&gt;</span> MYSQL <span class="op">=</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> MySQLContainer<span class="op">&lt;&gt;(</span><span class="st">&quot;mysql:8.4&quot;</span><span class="op">)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">withDatabaseName</span><span class="op">(</span><span class="st">&quot;billing&quot;</span><span class="op">)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">withUsername</span><span class="op">(</span><span class="st">&quot;test&quot;</span><span class="op">)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">withPassword</span><span class="op">(</span><span class="st">&quot;test&quot;</span><span class="op">);</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">@DynamicPropertySource</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">static</span> <span class="dt">void</span> <span class="fu">databaseProperties</span><span class="op">(</span>DynamicPropertyRegistry registry<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        registry<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="st">&quot;spring.datasource.url&quot;</span><span class="op">,</span> MYSQL<span class="op">::</span>getJdbcUrl<span class="op">);</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        registry<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="st">&quot;spring.datasource.username&quot;</span><span class="op">,</span> MYSQL<span class="op">::</span>getUsername<span class="op">);</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        registry<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="st">&quot;spring.datasource.password&quot;</span><span class="op">,</span> MYSQL<span class="op">::</span>getPassword<span class="op">);</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Test</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">stale_update_throws_optimistic_lock_exception</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Load the same row in two independent transactions and commit both updates.</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why use MySQL Testcontainers instead of H2?</li>
+<li>How do you keep Testcontainers tests fast?</li>
+<li>How do you apply production migrations in the test?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use the real engine, real migrations, dynamic properties, controlled versions, and isolated data.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-run-integration-tests-against-a-live-environment-safely" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">How do you run integration tests against a live environment safely?</span><a class="anchor" href="#how-do-you-run-integration-tests-against-a-live-environment-safely" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Live tests are few, controlled, and designed not to corrupt real data. They run against a dedicated non-production environment or isolated tenant with synthetic identifiers. Credentials have minimum permission, created data is tagged and cleaned, and destructive operations require explicit safeguards.</p>
+<p>The suite verifies deployment-level concerns such as network policy, TLS, identity, real vendor protocol, schema version, observability, and asynchronous completion. It is not a substitute for deterministic container tests because live environments contain shared state and can be unavailable.</p>
+<p>For an external billing platform, I use a sandbox and no-charge product or account configuration. The pipeline separates required smoke gates from broader scheduled tests so a flaky dependency does not hide real regressions.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What prevents a live test from running against production?</li>
+<li>How do you clean data if the test fails halfway?</li>
+<li>Which live tests should block deployment?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss isolation, synthetic data, least privilege, cleanup, guardrails, and the purpose of live tests.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-test-asynchronous-events-idempotency-and-concurrency" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How do you test asynchronous events, idempotency, and concurrency?</span><a class="anchor" href="#how-do-you-test-asynchronous-events-idempotency-and-concurrency" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I assert eventual outcomes with a bounded poll such as Awaitility rather than sleeping for a fixed time. The test publishes an event, waits for the persisted state or outbound message, and verifies correlation and acknowledgement behavior.</p>
+<p>For idempotency, I deliver the same event concurrently and repeatedly, then assert one business effect, one unique inbox identity, and a successful no-op for duplicates. For optimistic locking, I load the same row in two independent transactions, commit competing updates, and assert that one detects the conflict.</p>
+<p>Failure-injection tests stop the consumer after commit but before acknowledgement, force external timeouts, exhaust retries, and replay from the DLQ. These tests prove recovery paths that happy-path coverage misses.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Test</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">duplicate_delivery_applies_business_effect_once</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    AccountChanged event <span class="op">=</span> <span class="fu">testEvent</span><span class="op">(</span><span class="st">&quot;evt-100&quot;</span><span class="op">,</span> <span class="st">&quot;acct-1&quot;</span><span class="op">);</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    IntStream<span class="op">.</span><span class="fu">range</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">10</span><span class="op">).</span><span class="fu">parallel</span><span class="op">()</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">forEach</span><span class="op">(</span>i <span class="op">-&gt;</span> messageGateway<span class="op">.</span><span class="fu">publish</span><span class="op">(</span>event<span class="op">));</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">await</span><span class="op">().</span><span class="fu">atMost</span><span class="op">(</span><span class="bu">Duration</span><span class="op">.</span><span class="fu">ofSeconds</span><span class="op">(</span><span class="dv">10</span><span class="op">)).</span><span class="fu">untilAsserted</span><span class="op">(()</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            <span class="fu">assertThat</span><span class="op">(</span>accountRepository<span class="op">.</span><span class="fu">findById</span><span class="op">(</span><span class="st">&quot;acct-1&quot;</span><span class="op">).</span><span class="fu">orElseThrow</span><span class="op">().</span><span class="fu">changeCount</span><span class="op">())</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">isEqualTo</span><span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>            <span class="fu">assertThat</span><span class="op">(</span>inboxRepository<span class="op">.</span><span class="fu">countByEventId</span><span class="op">(</span><span class="st">&quot;evt-100&quot;</span><span class="op">)).</span><span class="fu">isEqualTo</span><span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">});</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why is Thread.sleep a weak async test?</li>
+<li>How do you create two independent transactions in a test?</li>
+<li>What failure point proves the handler is safe after commit-before-ack crash?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Test duplicate and crash windows, not only one successful delivery.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-contract-tests-migration-tests-coverage-and-quality-gates-fit-t" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do contract tests, migration tests, coverage, and quality gates fit together?</span><a class="anchor" href="#how-do-contract-tests-migration-tests-coverage-and-quality-gates-fit-t" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>REST, GraphQL, event, and gRPC contracts are validated in CI against schemas and representative consumers. Provider tests verify that implementation matches the published contract, while consumer tests verify assumptions. Additive compatibility checks prevent accidental field removal or protobuf tag reuse.</p>
+<p>Migration tests start from representative old schema versions or production-like snapshots, run migrations, verify constraints and data, and test rollback or forward-fix strategy. They also run the new application against the expanded schema while old-compatible behavior still exists.</p>
+<p>Coverage is a signal, not proof. A threshold can prevent major gaps, but I also use branch coverage on critical logic, mutation testing selectively, static analysis, dependency scanning, and explicit tests for financial invariants. A quality gate should fail for meaningful risk, not encourage empty tests.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What can 90 percent line coverage still miss?</li>
+<li>How do you test backward-compatible events?</li>
+<li>What is a migration forward-fix plan?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Tie each gate to a failure class: contract break, schema break, untested invariant, vulnerable dependency, or production regression.</p>
+</blockquote>
+<p>SECTION 10 | QUESTIONS 93-100</p></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
-<nav class="pager"><a class="prev" href="actuator-production.html"><small>Previous</small>Actuator, Caching, Async &amp; Production</a></nav>
+<nav class="pager"><a class="prev" href="spring-batch.html"><small>Previous</small>Spring Batch</a></nav>
 </main>
 </div>
 <div class="scrim" id="scrim" hidden></div>

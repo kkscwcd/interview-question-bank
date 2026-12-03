@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strings &amp; Immutability – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="10 Strings &amp; Immutability interview questions with answers (Core Java).">
+<meta name="description" content="12 Strings &amp; Immutability interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html" class="active" aria-current="page">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html" class="active" aria-current="page">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Strings &amp; Immutability</nav>
 <div class="page-head">
-  <div><h1>Strings &amp; Immutability</h1><p class="muted">10 questions · Core Java</p></div>
+  <div><h1>Strings &amp; Immutability</h1><p class="muted">12 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -115,13 +142,68 @@
 Example:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">StringBuffer</span> strt <span class="op">=</span>”java” <span class="co">// address in memory is say 12345</span></span></code></pre></div>
 <p>And now if you assign a new value to the variable str then<br />
-Str = “core java”; then value in the address of memory will get replaced, a new memory address is not allocated in this case.</p></div>
+Str = “core java”; then value in the address of memory will get replaced, a new memory address is not allocated in this case.</p>
+<p><strong>In more depth:</strong></p>
+<p>String immutability supports safe sharing, pooling, stable hash codes, security-sensitive values, and thread safety. Operations that appear to modify a String create a new value. Compilers can optimize simple concatenation, but repeated concatenation inside a loop can allocate many intermediate objects.</p>
+<p>Use StringBuilder for mutable assembly confined to one thread. StringBuffer synchronizes its methods and is rarely the right choice; explicit confinement or higher-level coordination is usually clearer. Pre-size a builder when output size is predictable, but measure before micro-optimizing.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">StringBuilder</span> csv <span class="op">=</span> <span class="kw">new</span> <span class="bu">StringBuilder</span><span class="op">(</span><span class="dv">256</span><span class="op">);</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Order order <span class="op">:</span> orders<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>csv<span class="op">.</span><span class="fu">isEmpty</span><span class="op">())</span> csv<span class="op">.</span><span class="fu">append</span><span class="op">(</span><span class="ch">&#39;,&#39;</span><span class="op">);</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    csv<span class="op">.</span><span class="fu">append</span><span class="op">(</span>order<span class="op">.</span><span class="fu">id</span><span class="op">());</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> result <span class="op">=</span> csv<span class="op">.</span><span class="fu">toString</span><span class="op">();</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain allocation behavior and use profiling evidence rather than replacing readable concatenation everywhere.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Claiming the + operator is always slow or choosing StringBuffer simply because multiple application threads exist.</p>
+</blockquote></div>
 </details><details class="qa" id="what-will-be-the-result-if-you-compare-stringbuffer-with-string-if-bot" open>
   <summary><span class="qnum">Q9</span><span class="qtext">What will be the result if you compare StringBuffer with String if both have same values</span><a class="anchor" href="#what-will-be-the-result-if-you-compare-stringbuffer-with-string-if-bot" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It will return false as you cannot compare String with StringBuffer</p></div>
 </details><details class="qa" id="what-is-the-difference-between-string-and-stringbuffer-class" open>
   <summary><span class="qnum">Q10</span><span class="qtext">What is the difference between String and StringBuffer class?</span><a class="anchor" href="#what-is-the-difference-between-string-and-stringbuffer-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Strings are immutable (constant), their values cannot be changed after they are created. StringBuffer supports mutable objects.</p></div>
+</details><details class="qa" id="how-do-you-model-immutable-financial-values-correctly" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">How do you model immutable financial values correctly?</span><a class="anchor" href="#how-do-you-model-immutable-financial-values-correctly" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I model money as amount plus currency, use BigDecimal constructed from strings or integer minor units, and define rounding at the business boundary. I never use double for currency because binary floating-point cannot exactly represent many decimal values.</p>
+<p>The value type validates scale and currency, exposes operations that return new instances, and rejects mixed-currency arithmetic unless conversion is explicit. Equality semantics must be deliberate: BigDecimal.equals considers scale, while compareTo compares numeric value. For persisted values, I standardize scale and use a database DECIMAL or NUMERIC column with compatible precision and scale.</p>
+<p>Immutability makes values safe to share across threads and prevents a partially changed account balance. It does not by itself make a multi-step account update atomic; that still requires a transaction and concurrency control.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">Money</span><span class="op">(</span><span class="bu">BigDecimal</span> amount<span class="op">,</span> <span class="bu">Currency</span> currency<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Money <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        Objects<span class="op">.</span><span class="fu">requireNonNull</span><span class="op">(</span>amount<span class="op">);</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        Objects<span class="op">.</span><span class="fu">requireNonNull</span><span class="op">(</span>currency<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        amount <span class="op">=</span> amount<span class="op">.</span><span class="fu">setScale</span><span class="op">(</span>currency<span class="op">.</span><span class="fu">getDefaultFractionDigits</span><span class="op">(),</span> <span class="bu">RoundingMode</span><span class="op">.</span><span class="fu">HALF_EVEN</span><span class="op">);</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Money <span class="fu">add</span><span class="op">(</span>Money other<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>currency<span class="op">.</span><span class="fu">equals</span><span class="op">(</span>other<span class="op">.</span><span class="fu">currency</span><span class="op">()))</span> <span class="op">{</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;Currency mismatch&quot;</span><span class="op">);</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span>amount<span class="op">.</span><span class="fu">add</span><span class="op">(</span>other<span class="op">.</span><span class="fu">amount</span><span class="op">()),</span> currency<span class="op">);</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>Money charge <span class="op">=</span> <span class="kw">new</span> <span class="fu">Money</span><span class="op">(</span><span class="kw">new</span> <span class="bu">BigDecimal</span><span class="op">(</span><span class="st">&quot;19.99&quot;</span><span class="op">),</span> <span class="bu">Currency</span><span class="op">.</span><span class="fu">getInstance</span><span class="op">(</span><span class="st">&quot;USD&quot;</span><span class="op">));</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why is new BigDecimal(0.1) unsafe?</li>
+<li>What is the difference between HALF_UP and HALF_EVEN?</li>
+<li>How would you store money in MySQL or PostgreSQL?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Tie the Java type, database column, API representation, and rounding policy together. Financial correctness spans all four.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-the-string-pool-work-and-what-are-the-implications-of-intern" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How does the String pool work, and what are the implications of intern() and new String(...) ?</span><a class="anchor" href="#how-does-the-string-pool-work-and-what-are-the-implications-of-intern" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>String literals and certain compile-time constant expressions are interned so identical literals in the same runtime normally reference a canonical pooled instance. new String("x") creates a distinct String object whose content equals the pooled literal. intern() returns a canonical representation from the runtime pool.</p>
+<p>Interning may reduce duplicate storage for a bounded, repetitive vocabulary, but interning unbounded user data can create retention and contention. Do not rely on reference identity for text. Also remember that runtime concatenation usually creates new content, while compile-time constant concatenation may be folded into one literal.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss bounded dictionaries versus untrusted high-cardinality values and use equals for content regardless of pooling.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Assuming every equal String shares one object or using intern() as a universal memory optimization.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="oop-concepts.html"><small>Previous</small>OOP Concepts</a><a class="next" href="collections.html"><small>Next</small>Collections</a></nav>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hibernate · Java Interview Question Bank</title>
+<title>Hibernate &amp; JPA · Java Interview Question Bank</title>
 <meta name="description" content="ORM with Hibernate: mapping, sessions, HQL and caching.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,54 +50,80 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../hibernate/index.html" class="active">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat" open><summary><a href="../hibernate/index.html" class="active">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
-<nav class="crumbs"><a href="../index.html">Home</a><span>/</span>Hibernate</nav>
-<h1>Hibernate</h1>
-<p class="lead">ORM with Hibernate: mapping, sessions, HQL and caching. <span class="muted">51 questions in 5 topics.</span></p>
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span>Hibernate &amp; JPA</nav>
+<h1>Hibernate &amp; JPA</h1>
+<p class="lead">ORM with Hibernate: mapping, sessions, HQL and caching. <span class="muted">59 questions in 5 topics.</span></p>
 <div class="topics"><section class="topic">
   <h2><a href="hibernate-basics.html">Hibernate Basics</a> <span class="count">21</span></h2>
   <ol class="qlist"><li><a href="hibernate-basics.html#what-is-the-advantage-of-hibernate-over-jdbc">What is the advantage of Hibernate over JDBC?</a></li><li><a href="hibernate-basics.html#what-is-hibernate">What is Hibernate?</a></li><li><a href="hibernate-basics.html#what-is-orm">What is ORM?</a></li><li><a href="hibernate-basics.html#what-does-orm-consists-of">What does ORM consists of?</a></li><li><a href="hibernate-basics.html#what-are-the-orm-levels">What are the ORM levels?</a></li><li><a href="hibernate-basics.html#why-do-you-need-orm-tools-like-hibernate">Why do you need ORM tools like hibernate?</a></li><li><a href="hibernate-basics.html#what-does-hibernate-simplify">What Does Hibernate Simplify?</a></li><li><a href="hibernate-basics.html#what-is-the-main-difference-between-entity-beans-and-hibernate">What is the main difference between Entity Beans and Hibernate?</a></li></ol><a class="more" href="hibernate-basics.html">All 21 questions →</a>
 </section><section class="topic">
-  <h2><a href="configuration-mapping.html">Configuration &amp; Mapping</a> <span class="count">10</span></h2>
-  <ol class="qlist"><li><a href="configuration-mapping.html#what-is-the-need-for-hibernate-mapping-file">What is the need for Hibernate mapping file?</a></li><li><a href="configuration-mapping.html#what-are-the-important-tags-of-hibernate-cfg-xml">What are the important tags of hibernate.cfg.xml?</a></li><li><a href="configuration-mapping.html#what-are-the-most-common-ways-to-specify-the-hibernate-configuration-p">What are the most common ways to specify the Hibernate configuration properties?</a></li><li><a href="configuration-mapping.html#how-do-you-map-java-objects-with-database-tables">How do you map Java Objects with Database tables?</a></li><li><a href="configuration-mapping.html#how-do-you-define-sequence-generated-primary-key-algorithm-in-hibernat">How do you define sequence generated primary key algorithm in hibernate?</a></li><li><a href="configuration-mapping.html#what-is-component-mapping-in-hibernate">What is component mapping in Hibernate?</a></li><li><a href="configuration-mapping.html#what-are-the-types-of-inheritance-models-in-hibernate">What are the types of inheritance models in Hibernate?</a></li><li><a href="configuration-mapping.html#define-cascade-and-inverse-option-in-one-many-mapping">Define cascade and inverse option in one-many mapping?</a></li></ol><a class="more" href="configuration-mapping.html">All 10 questions →</a>
+  <h2><a href="configuration-mapping.html">Configuration &amp; Mapping</a> <span class="count">11</span></h2>
+  <ol class="qlist"><li><a href="configuration-mapping.html#what-is-the-need-for-hibernate-mapping-file">What is the need for Hibernate mapping file?</a></li><li><a href="configuration-mapping.html#what-are-the-important-tags-of-hibernate-cfg-xml">What are the important tags of hibernate.cfg.xml?</a></li><li><a href="configuration-mapping.html#what-are-the-most-common-ways-to-specify-the-hibernate-configuration-p">What are the most common ways to specify the Hibernate configuration properties?</a></li><li><a href="configuration-mapping.html#how-do-you-map-java-objects-with-database-tables">How do you map Java Objects with Database tables?</a></li><li><a href="configuration-mapping.html#how-do-you-define-sequence-generated-primary-key-algorithm-in-hibernat">How do you define sequence generated primary key algorithm in hibernate?</a></li><li><a href="configuration-mapping.html#what-is-component-mapping-in-hibernate">What is component mapping in Hibernate?</a></li><li><a href="configuration-mapping.html#what-are-the-types-of-inheritance-models-in-hibernate">What are the types of inheritance models in Hibernate?</a></li><li><a href="configuration-mapping.html#define-cascade-and-inverse-option-in-one-many-mapping">Define cascade and inverse option in one-many mapping?</a></li></ol><a class="more" href="configuration-mapping.html">All 11 questions →</a>
 </section><section class="topic">
-  <h2><a href="session-states.html">Session, Transactions &amp; Object States</a> <span class="count">13</span></h2>
-  <ol class="qlist"><li><a href="session-states.html#what-role-does-the-session-interface-play-in-hibernate">What role does the Session interface play in Hibernate?</a></li><li><a href="session-states.html#what-role-does-the-sessionfactory-interface-play-in-hibernate">What role does the SessionFactory interface play in Hibernate?</a></li><li><a href="session-states.html#difference-between-getcurrentsession-and-opensession-in-hibernate">Difference between getCurrentSession() and openSession() in Hibernate?</a></li><li><a href="session-states.html#what-are-the-types-of-hibernate-instance-states">What are the types of Hibernate instance states?</a></li><li><a href="session-states.html#transaction-with-plain-jdbc-in-hibernate">Transaction with plain JDBC in Hibernate?</a></li><li><a href="session-states.html#what-are-the-general-considerations-or-best-practices-for-defining-you">What are the general considerations or best practices for defining your Hibernate persistent classes?</a></li><li><a href="session-states.html#difference-between-session-update-and-session-lock-in-hibernate">Difference between session.update() and session.lock() in Hibernate?</a></li><li><a href="session-states.html#what-s-the-difference-between-load-and-get">What’s the difference between load() and get()?</a></li></ol><a class="more" href="session-states.html">All 13 questions →</a>
+  <h2><a href="session-states.html">Session, Transactions &amp; Object States</a> <span class="count">18</span></h2>
+  <ol class="qlist"><li><a href="session-states.html#what-role-does-the-session-interface-play-in-hibernate">What role does the Session interface play in Hibernate?</a></li><li><a href="session-states.html#what-role-does-the-sessionfactory-interface-play-in-hibernate">What role does the SessionFactory interface play in Hibernate?</a></li><li><a href="session-states.html#difference-between-getcurrentsession-and-opensession-in-hibernate">Difference between getCurrentSession() and openSession() in Hibernate?</a></li><li><a href="session-states.html#what-are-the-types-of-hibernate-instance-states">What are the types of Hibernate instance states?</a></li><li><a href="session-states.html#transaction-with-plain-jdbc-in-hibernate">Transaction with plain JDBC in Hibernate?</a></li><li><a href="session-states.html#what-are-the-general-considerations-or-best-practices-for-defining-you">What are the general considerations or best practices for defining your Hibernate persistent classes?</a></li><li><a href="session-states.html#difference-between-session-update-and-session-lock-in-hibernate">Difference between session.update() and session.lock() in Hibernate?</a></li><li><a href="session-states.html#what-s-the-difference-between-load-and-get">What’s the difference between load() and get()?</a></li></ol><a class="more" href="session-states.html">All 18 questions →</a>
 </section><section class="topic">
   <h2><a href="hql-criteria.html">HQL &amp; Criteria Queries</a> <span class="count">5</span></h2>
   <ol class="qlist"><li><a href="hql-criteria.html#what-is-hibernate-query-language-hql">What is Hibernate Query Language (HQL)?</a></li><li><a href="hql-criteria.html#what-are-the-ways-to-express-joins-in-hql">What are the ways to express joins in HQL?</a></li><li><a href="hql-criteria.html#what-do-you-mean-by-named-sql-query">What do you mean by Named – SQL query?</a></li><li><a href="hql-criteria.html#explain-criteria-api">Explain Criteria API</a></li><li><a href="hql-criteria.html#if-you-want-to-see-the-hibernate-generated-sql-statements-on-console-w">If you want to see the Hibernate generated SQL statements on console, what should we do?</a></li></ol><a class="more" href="hql-criteria.html">Open topic →</a>
 </section><section class="topic">
-  <h2><a href="caching-performance.html">Caching &amp; Performance</a> <span class="count">2</span></h2>
-  <ol class="qlist"><li><a href="caching-performance.html#what-is-automatic-dirty-checking">What is automatic dirty checking?</a></li><li><a href="caching-performance.html#explain-about-the-dirty-checking-feature-of-hibernate">Explain about the dirty checking feature of Hibernate?</a></li></ol><a class="more" href="caching-performance.html">Open topic →</a>
+  <h2><a href="caching-performance.html">Caching &amp; Performance</a> <span class="count">4</span></h2>
+  <ol class="qlist"><li><a href="caching-performance.html#what-is-automatic-dirty-checking">What is automatic dirty checking?</a></li><li><a href="caching-performance.html#explain-about-the-dirty-checking-feature-of-hibernate">Explain about the dirty checking feature of Hibernate?</a></li><li><a href="caching-performance.html#how-do-you-detect-and-solve-the-jpa-n-1-query-problem">How do you detect and solve the JPA N+1 query problem?</a></li><li><a href="caching-performance.html#how-do-you-perform-high-volume-jpa-inserts-or-updates-safely">How do you perform high-volume JPA inserts or updates safely?</a></li></ol><a class="more" href="caching-performance.html">Open topic →</a>
 </section></div>
 </main>
 </div>

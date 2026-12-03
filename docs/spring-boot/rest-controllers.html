@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>REST APIs &amp; Validation – Spring Boot · Java Interview Question Bank</title>
-<meta name="description" content="7 REST APIs &amp; Validation interview questions with answers (Spring Boot).">
+<meta name="description" content="14 REST APIs &amp; Validation interview questions with answers (Spring Boot).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html" class="active" aria-current="page">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html" class="active" aria-current="page">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>REST APIs &amp; Validation</nav>
 <div class="page-head">
-  <div><h1>REST APIs &amp; Validation</h1><p class="muted">7 questions · Spring Boot</p></div>
+  <div><h1>REST APIs &amp; Validation</h1><p class="muted">14 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -89,7 +116,15 @@
 </div>
 <div class="qas" id="qas"><details class="qa" id="what-is-the-difference-between-controller-and-restcontroller" open>
   <summary><span class="qnum">Q1</span><span class="qtext">What is the difference between @Controller and @RestController?</span><a class="anchor" href="#what-is-the-difference-between-controller-and-restcontroller" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p><code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code>. Every handler method's return value is written straight to the HTTP response body (usually as JSON via Jackson). With a plain <code>@Controller</code>, return values are treated as <strong>view names</strong> (Thymeleaf, JSP) unless the method is annotated <code>@ResponseBody</code>.</p></div>
+  <div class="answer"><p><code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code>. Every handler method's return value is written straight to the HTTP response body (usually as JSON via Jackson). With a plain <code>@Controller</code>, return values are treated as <strong>view names</strong> (Thymeleaf, JSP) unless the method is annotated <code>@ResponseBody</code>.</p>
+<p><strong>In more depth:</strong></p>
+<p>@Controller identifies an MVC controller. Its methods may return a logical view name, a ModelAndView, or a response body when @ResponseBody is added. @RestController is a composed annotation equivalent to @Controller plus @ResponseBody, so handler return values are normally serialized by an HttpMessageConverter into JSON, XML, text, or another negotiated representation.</p>
+<p>Use @RestController for JSON APIs. Use @Controller when serving server-rendered views or when only selected methods return bodies. Both are discovered as components; neither is a client-side annotation.</p>
+<p>For a senior answer, mention that the controller should remain thin: translate transport input into application commands, validate it, invoke a service, and map the result to an HTTP response. Transactions and broker publishing generally belong in service or integration components, not in request mapping methods.</p>
+<p><strong>Key concepts:</strong> @Controller, @RestController, @ResponseBody, HttpMessageConverter</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Returning a Java object from a plain @Controller does not automatically mean JSON unless response-body semantics are active.</p>
+</blockquote></div>
 </details><details class="qa" id="write-a-simple-rest-controller-with-the-common-annotations" open>
   <summary><span class="qnum">Q2</span><span class="qtext">Write a simple REST controller with the common annotations.</span><a class="anchor" href="#write-a-simple-rest-controller-with-the-common-annotations" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@RestController</span></span>
@@ -192,28 +227,178 @@
 <li><strong>PATCH</strong> updates only the fields sent.</li>
 <li><strong>POST</strong> creates a resource (not idempotent); <strong>DELETE</strong> removes one (idempotent).</li>
 </ul>
-<p>Common status codes: <code>200 OK</code>, <code>201 Created</code> (with a <code>Location</code> header), <code>204 No Content</code>, <code>400 Bad Request</code> (validation), <code>401 Unauthorized</code> (not logged in), <code>403 Forbidden</code> (no permission), <code>404 Not Found</code>, <code>409 Conflict</code> (duplicate or version conflict), <code>422 Unprocessable Entity</code>, <code>500 Internal Server Error</code>, <code>503 Service Unavailable</code>.</p></div>
+<p>Common status codes: <code>200 OK</code>, <code>201 Created</code> (with a <code>Location</code> header), <code>204 No Content</code>, <code>400 Bad Request</code> (validation), <code>401 Unauthorized</code> (not logged in), <code>403 Forbidden</code> (no permission), <code>404 Not Found</code>, <code>409 Conflict</code> (duplicate or version conflict), <code>422 Unprocessable Entity</code>, <code>500 Internal Server Error</code>, <code>503 Service Unavailable</code>.</p>
+<p><strong>In more depth:</strong></p>
+<p>PUT replaces the state of a resource at a known URI, or creates it there when the API permits. The client normally sends the complete representation. PUT is defined as idempotent: repeating the same request should have the same intended effect, even though audit timestamps or logs may differ.</p>
+<p>PATCH applies a partial modification. The payload must have defined semantics, such as JSON Merge Patch or JSON Patch, or an explicit domain-specific command. PATCH is not automatically idempotent; setting status=ACTIVE can be idempotent, while incrementBalanceBy=10 is not. Document null-versus-absent behavior carefully.</p>
+<p>For concurrent updates, use an entity version or ETag with If-Match, then return 412 or 409 when the precondition fails. For retrying non-idempotent operations such as payment or signup submission, accept an idempotency key and store the completed result against that key. Do not assume the HTTP method alone prevents duplicate side effects.</p>
+<p><strong>Key concepts:</strong> @PutMapping, @PatchMapping, ETag, If-Match, idempotency key</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Mapping a partial DTO with null fields onto an entity can accidentally erase data. Track field presence explicitly.</p>
+</blockquote>
+<p><strong>In more depth:</strong></p>
+<p>PUT replaces the representation at a known URI and is intended to be idempotent. PATCH applies a partial change; whether it is idempotent depends on the patch semantics. Setting status to CLOSED is idempotent, while incrementing a balance is not unless the operation has a unique identity.</p>
+<p>For a retried create or charge request, the client sends an idempotency key. The server stores the key with request fingerprint and result under a unique constraint. A repeated request with the same key and same payload returns the original result; the same key with a different payload is rejected.</p>
+<p>For lost-update protection, I expose an ETag derived from the entity version and require If-Match on mutation. A stale version returns 412 Precondition Failed or, by team convention, 409 Conflict. The database still enforces @Version because HTTP checks alone do not protect non-HTTP writers.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@PatchMapping</span><span class="op">(</span><span class="st">&quot;/billing-accounts/{id}&quot;</span><span class="op">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>ResponseEntity<span class="op">&lt;</span>AccountResponse<span class="op">&gt;</span> <span class="fu">update</span><span class="op">(</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PathVariable</span> <span class="bu">UUID</span> id<span class="op">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@RequestHeader</span><span class="op">(</span><span class="st">&quot;If-Match&quot;</span><span class="op">)</span> <span class="bu">String</span> etag<span class="op">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Valid</span> <span class="at">@RequestBody</span> UpdateAccountRequest request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> expectedVersion <span class="op">=</span> ETags<span class="op">.</span><span class="fu">parseVersion</span><span class="op">(</span>etag<span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    AccountResponse result <span class="op">=</span> service<span class="op">.</span><span class="fu">update</span><span class="op">(</span>id<span class="op">,</span> expectedVersion<span class="op">,</span> request<span class="op">);</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ResponseEntity<span class="op">.</span><span class="fu">ok</span><span class="op">()</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">eTag</span><span class="op">(</span>ETags<span class="op">.</span><span class="fu">fromVersion</span><span class="op">(</span>result<span class="op">.</span><span class="fu">version</span><span class="op">()))</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">body</span><span class="op">(</span>result<span class="op">);</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Where is an idempotency result stored and for how long?</li>
+<li>What should happen if the same key arrives with a different request body?</li>
+<li>Why use both ETag and database optimistic locking?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate HTTP idempotency, business idempotency, and optimistic concurrency. They solve related but different problems.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-enable-cors-in-a-spring-boot-rest-api" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you enable CORS in a Spring Boot REST API?</span><a class="anchor" href="#how-do-you-enable-cors-in-a-spring-boot-rest-api" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Per controller or method with <code>@CrossOrigin(origins = "https://app.example.com")</code>, or globally:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CorsConfig <span class="kw">implements</span> WebMvcConfigurer <span class="op">{</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">addCorsMappings</span><span class="op">(</span>CorsRegistry registry<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        registry<span class="op">.</span><span class="fu">addMapping</span><span class="op">(</span><span class="st">&quot;/api/**&quot;</span><span class="op">)</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">allowedOrigins</span><span class="op">(</span><span class="st">&quot;https://app.example.com&quot;</span><span class="op">)</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">allowedMethods</span><span class="op">(</span><span class="st">&quot;GET&quot;</span><span class="op">,</span> <span class="st">&quot;POST&quot;</span><span class="op">,</span> <span class="st">&quot;PUT&quot;</span><span class="op">,</span> <span class="st">&quot;DELETE&quot;</span><span class="op">)</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">allowCredentials</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> CorsConfig <span class="kw">implements</span> WebMvcConfigurer <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">addCorsMappings</span><span class="op">(</span>CorsRegistry registry<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        registry<span class="op">.</span><span class="fu">addMapping</span><span class="op">(</span><span class="st">&quot;/api/**&quot;</span><span class="op">)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">allowedOrigins</span><span class="op">(</span><span class="st">&quot;https://app.example.com&quot;</span><span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">allowedMethods</span><span class="op">(</span><span class="st">&quot;GET&quot;</span><span class="op">,</span> <span class="st">&quot;POST&quot;</span><span class="op">,</span> <span class="st">&quot;PUT&quot;</span><span class="op">,</span> <span class="st">&quot;DELETE&quot;</span><span class="op">)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">allowCredentials</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>If Spring Security is on the classpath, also enable it in the security chain with <code>http.cors(Customizer.withDefaults())</code>, otherwise the security filters reject the preflight <code>OPTIONS</code> request first.</p></div>
 </details><details class="qa" id="how-do-you-handle-file-uploads-in-spring-boot" open>
   <summary><span class="qnum">Q7</span><span class="qtext">How do you handle file uploads in Spring Boot?</span><a class="anchor" href="#how-do-you-handle-file-uploads-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@PostMapping</span><span class="op">(</span>path <span class="op">=</span> <span class="st">&quot;/documents&quot;</span><span class="op">,</span> consumes <span class="op">=</span> MediaType<span class="op">.</span><span class="fu">MULTIPART_FORM_DATA_VALUE</span><span class="op">)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="bu">String</span> <span class="fu">upload</span><span class="op">(</span><span class="at">@RequestParam</span><span class="op">(</span><span class="st">&quot;file&quot;</span><span class="op">)</span> MultipartFile file<span class="op">)</span> <span class="kw">throws</span> <span class="bu">IOException</span> <span class="op">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    storage<span class="op">.</span><span class="fu">save</span><span class="op">(</span>file<span class="op">.</span><span class="fu">getOriginalFilename</span><span class="op">(),</span> file<span class="op">.</span><span class="fu">getInputStream</span><span class="op">());</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;Uploaded &quot;</span> <span class="op">+</span> file<span class="op">.</span><span class="fu">getSize</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; bytes&quot;</span><span class="op">;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+  <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@PostMapping</span><span class="op">(</span>path <span class="op">=</span> <span class="st">&quot;/documents&quot;</span><span class="op">,</span> consumes <span class="op">=</span> MediaType<span class="op">.</span><span class="fu">MULTIPART_FORM_DATA_VALUE</span><span class="op">)</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="bu">String</span> <span class="fu">upload</span><span class="op">(</span><span class="at">@RequestParam</span><span class="op">(</span><span class="st">&quot;file&quot;</span><span class="op">)</span> MultipartFile file<span class="op">)</span> <span class="kw">throws</span> <span class="bu">IOException</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    storage<span class="op">.</span><span class="fu">save</span><span class="op">(</span>file<span class="op">.</span><span class="fu">getOriginalFilename</span><span class="op">(),</span> file<span class="op">.</span><span class="fu">getInputStream</span><span class="op">());</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="st">&quot;Uploaded &quot;</span> <span class="op">+</span> file<span class="op">.</span><span class="fu">getSize</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; bytes&quot;</span><span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Set limits with <code>spring.servlet.multipart.max-file-size=10MB</code> and <code>spring.servlet.multipart.max-request-size=20MB</code>. Never trust the original filename; sanitize it before using it as a path.</p></div>
+</details><details class="qa" id="compare-pathvariable-requestparam-jax-rs-pathparam-and-queryparam" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">Compare @PathVariable, @RequestParam, JAX-RS @PathParam, and @QueryParam.</span><a class="anchor" href="#compare-pathvariable-requestparam-jax-rs-pathparam-and-queryparam" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In Spring MVC, @PathVariable binds a URI template segment, such as /users/{userId}. Use it for resource identity or hierarchy. @RequestParam binds query-string or form parameters, such as /users?status=ACTIVE&amp;page=0; it is appropriate for filtering, sorting, pagination, and optional controls.</p>
+<p>@PathParam and @QueryParam belong to JAX-RS/Jakarta REST, not Spring MVC. Their concepts are similar, but mixing annotation families in one controller is a common interview mistake. Spring's modern HTTP service interface annotations can also use @PathVariable, @RequestParam, @RequestHeader, and @RequestBody on client interface methods.</p>
+<p>Avoid verbs and operational details in resource paths where a resource model works. Validate path and query inputs, define defaults explicitly, and cap pagination sizes to prevent expensive requests.</p>
+<p><strong>Key concepts:</strong> Spring MVC @PathVariable, @RequestParam; JAX-RS @PathParam, @QueryParam</p>
+<blockquote>
+<p><strong>Interview trap:</strong> @PathParam is not the Spring equivalent of @PathVariable; it is from a different API stack.</p>
+</blockquote>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@GetMapping</span><span class="op">(</span><span class="st">&quot;/users/{userId}&quot;</span><span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>UserResponse <span class="fu">getUser</span><span class="op">(</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PathVariable</span> <span class="bu">UUID</span> userId<span class="op">,</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@RequestParam</span><span class="op">(</span>defaultValue <span class="op">=</span> <span class="st">&quot;false&quot;</span><span class="op">)</span> <span class="dt">boolean</span> includeHistory<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> userQueryService<span class="op">.</span><span class="fu">get</span><span class="op">(</span>userId<span class="op">,</span> includeHistory<span class="op">);</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="explain-requestbody-responsebody-responseentity-and-content-negotiatio" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">Explain @RequestBody, @ResponseBody, ResponseEntity, and content negotiation.</span><a class="anchor" href="#explain-requestbody-responsebody-responseentity-and-content-negotiatio" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>@RequestBody asks Spring MVC to read the HTTP body and convert it to the declared Java type through configured message converters. @ResponseBody performs the reverse for a return value. @RestController applies response-body behavior at class level. ResponseEntity&lt;T&gt; additionally gives the handler explicit control over status, headers, and body.</p>
+<p>Content negotiation uses request metadata such as Content-Type and Accept to select converters and representations. A request with unsupported content can produce 415; an unacceptable response representation can produce 406. Define the API's supported media types deliberately rather than relying on accidental converter availability.</p>
+<p>Do not expose persistence entities directly. Use request and response DTOs so the HTTP contract is stable, validation is clear, sensitive fields are not leaked, and lazy-loading behavior does not affect serialization. For large downloads or streaming, choose a streaming response mechanism instead of loading the entire payload into memory.</p>
+<p><strong>Key concepts:</strong> @RequestBody, @ResponseBody, ResponseEntity, consumes, produces, message converters</p>
+<blockquote>
+<p><strong>Interview trap:</strong> @RequestBody does not itself validate the object. Add @Valid or @Validated where required.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-implement-request-validation-in-spring-boot-including-cross" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you implement request validation in Spring Boot, including cross-field rules?</span><a class="anchor" href="#how-do-you-implement-request-validation-in-spring-boot-including-cross" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Put Bean Validation constraints on a transport DTO and annotate the controller parameter with @Valid. Use @Validated when validation groups or method validation are needed. Common constraints include @NotNull, @NotBlank, @Size, @Email, @Pattern, @Positive, and nested @Valid.</p>
+<p>For a rule involving several fields, create a class-level custom constraint and validator, or validate inside the application service when the rule requires database or domain state. Keep syntax validation separate from business invariants. A valid email format does not prove the email is unique; enforce uniqueness with a database constraint and translate the resulting conflict.</p>
+<p>Return a stable error contract containing an error code, human-readable message, correlation ID, and field violations. Never return raw exception class names or stack traces. Also validate message payloads at event boundaries; Spring Kafka listeners, JMS listeners, and SQS handlers can invoke validation when correctly configured, but business validation still belongs in the domain flow.</p>
+<p><strong>Key concepts:</strong> @Valid, @Validated, Bean Validation constraints, custom constraint, method validation</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A pre-check such as existsByEmail() is race-prone without a database uniqueness constraint.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-the-http-status-codes-a-senior-backend-engineer-should-use-cor" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Explain the HTTP status codes a senior backend engineer should use correctly.</span><a class="anchor" href="#explain-the-http-status-codes-a-senior-backend-engineer-should-use-cor" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use 200 for a successful request with a representation, 201 for creation and preferably include a Location header, 202 when work is accepted but not complete, and 204 when success has no body. A conditional request may return 304.</p>
+<p>Use 400 for malformed input, 401 when authentication is missing or invalid, and 403 when an authenticated principal lacks permission. Use 404 when the target resource is not found, 405 for an unsupported method, 409 for a state conflict such as duplicate unique data or version conflict, 412 for a failed precondition, 415 for unsupported media type, 422 for syntactically valid but semantically unprocessable input when that convention is chosen, and 429 for rate limiting.</p>
+<p>Use 500 for an unexpected server fault, 502 when acting as a gateway received an invalid upstream response, 503 for temporary unavailability or overload, and 504 for an upstream timeout. Maintain a consistent policy; status codes alone are not enough, so include a stable error body and retry guidance where appropriate.</p>
+<p><strong>Key concepts:</strong> 201 plus Location, 202, 401 versus 403, 409, 429, 502, 503, 504</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Do not return 200 with { "success": false } for every failure. It breaks HTTP semantics and observability.</p>
+</blockquote></div>
+</details><details class="qa" id="implement-a-production-quality-saveemployee-flow-from-controller-to-re" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">Implement a production-quality saveEmployee() flow from controller to repository.</span><a class="anchor" href="#implement-a-production-quality-saveemployee-flow-from-controller-to-re" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use a request DTO with validation, a thin controller, a transactional service, a mapper, and a repository. Return 201 with the created resource location. Enforce business uniqueness in the database, not only with a prior lookup. Translate duplicate-key and domain exceptions into stable API errors.</p>
+<p>The transaction should cover the database state change. If an integration event must be emitted, write an outbox row in the same transaction and publish it asynchronously; do not perform an uncoordinated database write followed by a broker send and call that atomic.</p>
+<p><strong>Key concepts:</strong> @RestController, @PostMapping, @Valid, @Service, @Transactional, @Repository</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Avoid returning the JPA entity directly, and do not place @Transactional on the controller as the default design.</p>
+</blockquote>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">CreateEmployeeRequest</span><span class="op">(</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">@NotBlank</span> <span class="bu">String</span> name<span class="op">,</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Email</span> <span class="at">@NotBlank</span> <span class="bu">String</span> email<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">EmployeeResponse</span><span class="op">(</span><span class="bu">UUID</span> id<span class="op">,</span> <span class="bu">String</span> name<span class="op">,</span> <span class="bu">String</span> email<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="at">@RestController</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="at">@RequestMapping</span><span class="op">(</span><span class="st">&quot;/employees&quot;</span><span class="op">)</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EmployeeController <span class="op">{</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> EmployeeService service<span class="op">;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EmployeeController</span><span class="op">(</span>EmployeeService service<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">service</span> <span class="op">=</span> service<span class="op">;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PostMapping</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    ResponseEntity<span class="op">&lt;</span>EmployeeResponse<span class="op">&gt;</span> <span class="fu">create</span><span class="op">(</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>        <span class="at">@Valid</span> <span class="at">@RequestBody</span> CreateEmployeeRequest request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>        EmployeeResponse created <span class="op">=</span> service<span class="op">.</span><span class="fu">create</span><span class="op">(</span>request<span class="op">);</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>        <span class="bu">URI</span> location <span class="op">=</span> <span class="bu">URI</span><span class="op">.</span><span class="fu">create</span><span class="op">(</span><span class="st">&quot;/employees/&quot;</span> <span class="op">+</span> created<span class="op">.</span><span class="fu">id</span><span class="op">());</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ResponseEntity<span class="op">.</span><span class="fu">created</span><span class="op">(</span>location<span class="op">).</span><span class="fu">body</span><span class="op">(</span>created<span class="op">);</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EmployeeService <span class="op">{</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> EmployeeRepository repository<span class="op">;</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> OutboxRepository outboxRepository<span class="op">;</span></span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Transactional</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> EmployeeResponse <span class="fu">create</span><span class="op">(</span>CreateEmployeeRequest request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>        Employee employee <span class="op">=</span> repository<span class="op">.</span><span class="fu">save</span><span class="op">(</span></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>            Employee<span class="op">.</span><span class="fu">create</span><span class="op">(</span>request<span class="op">.</span><span class="fu">name</span><span class="op">(),</span> request<span class="op">.</span><span class="fu">email</span><span class="op">()));</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>        outboxRepository<span class="op">.</span><span class="fu">save</span><span class="op">(</span>OutboxEvent<span class="op">.</span><span class="fu">employeeCreated</span><span class="op">(</span>employee<span class="op">));</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> EmployeeMapper<span class="op">.</span><span class="fu">toResponse</span><span class="op">(</span>employee<span class="op">);</span></span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> EmployeeRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Employee<span class="op">,</span> <span class="bu">UUID</span><span class="op">&gt;</span> <span class="op">{}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-would-you-design-a-rest-api-for-billing-account-state" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How would you design a REST API for billing-account state?</span><a class="anchor" href="#how-would-you-design-a-rest-api-for-billing-account-state" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I start from resources and business transitions rather than database tables. A billing account might expose GET /billing-accounts/{id}, POST /billing-accounts for creation, PATCH for permitted partial updates, and explicit commands such as POST /billing-accounts/{id}/close when the action has domain rules and audit meaning.</p>
+<p>The request and response DTOs are versioned contracts, not JPA entities. Each mutation validates authorization, current state, idempotency key where needed, and expected version. Responses use appropriate status codes, a Location header for creation, and a stable problem-details error format. Sensitive fields are minimized and logs are redacted.</p>
+<p>For long-running external synchronization, I return 202 Accepted with an operation ID only if processing is genuinely asynchronous. The client can query operation status, while the backend persists the workflow state and emits events or outbox messages.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>When should an operation be modeled as a subresource or command?</li>
+<li>How would you expose asynchronous completion?</li>
+<li>Why should the API not return the JPA entity directly?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Describe contract, state transition, concurrency, idempotency, security, and asynchronous status - not only endpoint naming.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-evolve-rest-apis-without-breaking-consumers" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How do you evolve REST APIs without breaking consumers?</span><a class="anchor" href="#how-do-you-evolve-rest-apis-without-breaking-consumers" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I prefer additive changes: new optional fields, new endpoints, and tolerant readers. I avoid changing field meaning, narrowing accepted values, reusing enum values, or making an optional field required. Unknown fields should be ignored where appropriate, and consumers should not depend on undocumented ordering.</p>
+<p>Breaking changes require an explicit versioning and deprecation plan. I identify consumers, provide a compatibility window, publish examples and contract tests, measure old-version traffic, and remove the old path only after evidence shows it is safe. For internal APIs, versioning can be in path, header, media type, or schema governance; consistency across the organization matters more than one universal choice.</p>
+<p>Database and event changes must be coordinated with the API rollout. Expand the storage and readers first, then writers, then contract obsolete fields later.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Is adding an enum value always backward compatible?</li>
+<li>How do you identify active consumers?</li>
+<li>What is consumer-driven contract testing?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Compatibility is an operational process with telemetry and a rollout sequence, not only a version number in the URL.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="bean-loading.html"><small>Previous</small>Bean Loading &amp; Lifecycle</a><a class="next" href="exception-handling.html"><small>Next</small>Exception Handling</a></nav>

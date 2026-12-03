@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Java Basics – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="114 Java Basics interview questions with answers (Core Java).">
+<meta name="description" content="124 Java Basics interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html" class="active" aria-current="page">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html" class="active" aria-current="page">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Java Basics</nav>
 <div class="page-head">
-  <div><h1>Java Basics</h1><p class="muted">114 questions · Core Java</p></div>
+  <div><h1>Java Basics</h1><p class="muted">124 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -578,7 +605,24 @@ You cannot cast a boolean to any other type; you cannot cast any other type to a
   <div class="answer"><p>A final is a keyword in java. If final keyword is applied to a variable, then the variable will become a constant. If it applied to method, sub classes cannot override the method. If final keyword is applied to a class we cannot extend from that class.</p></div>
 </details><details class="qa" id="why-java-is-said-to-be-pass-by-value" open>
   <summary><span class="qnum">Q107</span><span class="qtext">Why java is said to be pass-by-value?</span><a class="anchor" href="#why-java-is-said-to-be-pass-by-value" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>When assigning an object to a variable, we are actually assigning the memory address of that object to the variable. So the value passed is actually the memory location of the object. This results in object aliasing, meaning you can have many variables referring to the same object on the heap.</p></div>
+  <div class="answer"><p>When assigning an object to a variable, we are actually assigning the memory address of that object to the variable. So the value passed is actually the memory location of the object. This results in object aliasing, meaning you can have many variables referring to the same object on the heap.</p>
+<p><strong>In more depth:</strong></p>
+<p>Java is always pass-by-value. For an object variable, the value being copied is the reference value. Both caller and callee may therefore refer to the same object and observe mutations to that object, but reassigning the parameter changes only the callee's local copy of the reference.</p>
+<p>This distinction matters when designing APIs. Mutating a supplied collection creates aliasing and hidden side effects. Defensive copies or immutable value objects make ownership explicit.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> <span class="fu">update</span><span class="op">(</span><span class="bu">StringBuilder</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    b<span class="op">.</span><span class="fu">append</span><span class="op">(</span><span class="st">&quot;-changed&quot;</span><span class="op">);</span> <span class="co">// caller observes mutation</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    b <span class="op">=</span> <span class="kw">new</span> <span class="bu">StringBuilder</span><span class="op">(</span><span class="st">&quot;new&quot;</span><span class="op">);</span> <span class="co">// caller does not observe reassignment</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="bu">StringBuilder</span> value <span class="op">=</span> <span class="kw">new</span> <span class="bu">StringBuilder</span><span class="op">(</span><span class="st">&quot;original&quot;</span><span class="op">);</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="fu">update</span><span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>value<span class="op">);</span> <span class="co">// original-changed</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Connect the rule to aliasing, defensive copying, and why an immutable parameter is easier to reason about across threads.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying objects are passed by reference because their state can be mutated inside a method.</p>
+</blockquote></div>
 </details><details class="qa" id="what-is-jit" open>
   <summary><span class="qnum">Q108</span><span class="qtext">What is JIT?</span><a class="anchor" href="#what-is-jit" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>JIT stands for Just In Time compiler. It compiles java byte code to native code.</p></div>
@@ -600,6 +644,160 @@ You cannot cast a boolean to any other type; you cannot cast any other type to a
 </details><details class="qa" id="what-is-the-use-of-assert-keyword" open>
   <summary><span class="qnum">Q114</span><span class="qtext">What is the use of assert keyword</span><a class="anchor" href="#what-is-the-use-of-assert-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Assert keyword validates certain expressions. It replaces the if block effectively and throws an AssertionError on failure. The assert keyword should be used only for critical arguments (means without that the method does nothing).</p></div>
+</details><details class="qa" id="explain-java-generics-pecs-and-type-erasure" open>
+  <summary><span class="qnum">Q115</span><span class="qtext">Explain Java generics, PECS, and type erasure.</span><a class="anchor" href="#explain-java-generics-pecs-and-type-erasure" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Generics provide compile-time type safety. PECS means producer extends, consumer super: if a method only reads values as T, accept ? extends T; if it writes T values, accept ? super T. An invariant List&lt;Dog&gt; is not a List&lt;Animal&gt;, because otherwise someone could insert a Cat into it.</p>
+<p>Java implements generics with type erasure, so most generic type parameters are not available as concrete runtime types. That is why I cannot create new T(), use instanceof List&lt;String&gt;, or create a generic array safely. Frameworks recover generic information from declared fields, methods, signatures, or explicit TypeReference-style tokens where metadata is still available.</p>
+<p>I keep public generic APIs simple. Excessive wildcards can make code correct but unreadable, so I place variance at method boundaries and use clear domain types internally.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why can List&lt;Integer&gt; be passed to List&lt;? extends Number&gt; but not modified?</li>
+<li>What is a bridge method?</li>
+<li>How do JSON libraries deserialize List&lt;MyType&gt; despite erasure?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use a concrete read/write example. The interviewer is checking reasoning, not memorized syntax.</p>
+</blockquote></div>
+</details><details class="qa" id="what-are-the-equals-and-hashcode-rules-and-why-do-they-matter-for-jpa" open>
+  <summary><span class="qnum">Q116</span><span class="qtext">What are the equals and hashCode rules, and why do they matter for JPA entities?</span><a class="anchor" href="#what-are-the-equals-and-hashcode-rules-and-why-do-they-matter-for-jpa" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The equals contract is reflexive, symmetric, transitive, consistent, and false for null. Equal objects must have the same hash code. Fields used by equals and hashCode should not change while an object is stored in a HashMap or HashSet, otherwise the object may become unreachable in the expected bucket.</p>
+<p>For JPA entities, generated database IDs are null before persistence and assigned later, so basing hashCode directly on a mutable generated ID can break sets. Options include using an immutable natural business key when one truly exists, using identity semantics for entities, or following a carefully tested Hibernate-compatible pattern. I do not include lazy collections in equality because it can trigger queries, recursion, and unstable behavior.</p>
+<p>Value objects are different: all immutable value fields normally participate in equality.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why can a mutable key disappear from a HashMap?</li>
+<li>Should two transient JPA entities with null IDs be equal?</li>
+<li>What problems can Lombok @Data cause on entities?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate entity identity from value-object equality. That distinction is more important than presenting one universal code recipe.</p>
+</blockquote></div>
+</details><details class="qa" id="what-exactly-does-final-mean-for-variables-methods-and-classes" open>
+  <summary><span class="qnum">Q117</span><span class="qtext">What exactly does final mean for variables, methods, and classes?</span><a class="anchor" href="#what-exactly-does-final-mean-for-variables-methods-and-classes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A final variable can be assigned once. For a reference, final prevents reassignment but does not make the referenced object immutable. A final method cannot be overridden. A final class cannot be subclassed. Blank final fields can be assigned in every constructor or initializer path.</p>
+<p>Final fields also participate in the Java Memory Model's initialization-safety guarantees when the object is properly constructed and does not leak during construction. This is one reason immutable objects with final fields are easier to publish safely.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="dt">final</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> names <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>names<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="st">&quot;A&quot;</span><span class="op">);</span> <span class="co">// valid: the list is still mutable</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">// names = new ArrayList&lt;&gt;(); // compile error: reference cannot change</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate final reference semantics from immutability and mention safe construction rather than claiming final alone makes an object thread-safe.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying a final collection cannot be modified.</p>
+</blockquote></div>
+</details><details class="qa" id="why-use-an-enum-instead-of-integer-or-string-constants-and-how-can-an" open>
+  <summary><span class="qnum">Q118</span><span class="qtext">Why use an enum instead of integer or string constants, and how can an enum implement behavior?</span><a class="anchor" href="#why-use-an-enum-instead-of-integer-or-string-constants-and-how-can-an" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Enums are type-safe singleton instances with identity, ordering, names, and compiler-checked switch support. They prevent invalid arbitrary values and can own fields, constructors, methods, and constant-specific behavior. EnumSet and EnumMap provide compact, efficient collections keyed by enum values.</p>
+<p>Do not persist ordinal values because reordering constants changes meaning. Persist a stable external code and map it explicitly. Also avoid using an enum when the set of values must be extended independently by plugins or configuration.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> DiscountType <span class="op">{</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    NONE <span class="op">{</span> Money <span class="fu">apply</span><span class="op">(</span>Money m<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> m<span class="op">;</span> <span class="op">}</span> <span class="op">},</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    TEN_PERCENT <span class="op">{</span> Money <span class="fu">apply</span><span class="op">(</span>Money m<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> m<span class="op">.</span><span class="fu">multiply</span><span class="op">(</span><span class="fl">0.90</span><span class="op">);</span> <span class="op">}</span> <span class="op">};</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">abstract</span> Money <span class="fu">apply</span><span class="op">(</span>Money amount<span class="op">);</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss stable persistence codes, EnumSet/EnumMap, and when Strategy objects are more extensible than an enum.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Persisting ordinal() or assuming enum constants can be dynamically added at runtime.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-the-difference-between-and-equals-and-when-is-identity-compari" open>
+  <summary><span class="qnum">Q119</span><span class="qtext">What is the difference between == and equals, and when is identity comparison correct?</span><a class="anchor" href="#what-is-the-difference-between-and-equals-and-when-is-identity-compari" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For primitives, == compares values after numeric promotion rules. For references, == compares whether both references denote the same object or are both null. equals is a virtual method intended for logical equality; Object.equals defaults to identity unless overridden.</p>
+<p>Identity comparison is correct for enum constants, sentinel objects deliberately defined by identity, or when checking whether two references point to the same instance for synchronization or graph algorithms. For value objects, use a well-defined equals contract and be explicit about which fields represent identity.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> a <span class="op">=</span> <span class="kw">new</span> <span class="bu">String</span><span class="op">(</span><span class="st">&quot;java&quot;</span><span class="op">);</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> b <span class="op">=</span> <span class="kw">new</span> <span class="bu">String</span><span class="op">(</span><span class="st">&quot;java&quot;</span><span class="op">);</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>a <span class="op">==</span> b<span class="op">);</span> <span class="co">// false</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>a<span class="op">.</span><span class="fu">equals</span><span class="op">(</span>b<span class="op">));</span> <span class="co">// true</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain entity identity versus value equality and why equality rules should remain stable while an object is used as a map key.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using == for strings because literals sometimes appear to work due to interning.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-the-equals-and-hashcode-contract-and-what-breaks-when-a-mutabl" open>
+  <summary><span class="qnum">Q120</span><span class="qtext">Explain the equals and hashCode contract and what breaks when a mutable key changes.</span><a class="anchor" href="#explain-the-equals-and-hashcode-contract-and-what-breaks-when-a-mutabl" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>equals must be reflexive, symmetric, transitive, consistent, and false for null. Equal objects must produce equal hash codes, although unequal objects may collide. Hash-based collections first choose a bucket from the hash and then use equality to identify the entry.</p>
+<p>If fields used by equals or hashCode change after insertion, the key may reside in a bucket that no longer matches its current hash. A lookup can fail even though iteration still shows the key. Prefer immutable keys and base equality on stable identity or immutable value state.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">CustomerId</span><span class="op">(</span><span class="bu">String</span> value<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    CustomerId <span class="op">{</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>value <span class="op">==</span> <span class="kw">null</span> <span class="op">||</span> value<span class="op">.</span><span class="fu">isBlank</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;value is required&quot;</span><span class="op">);</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span>CustomerId<span class="op">,</span> <span class="bu">String</span><span class="op">&gt;</span> customers <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>customers<span class="op">.</span><span class="fu">put</span><span class="op">(</span><span class="kw">new</span> <span class="fu">CustomerId</span><span class="op">(</span><span class="st">&quot;C-42&quot;</span><span class="op">),</span> <span class="st">&quot;Kundan&quot;</span><span class="op">);</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention symmetry problems with inheritance and consider composition, final value types, or canEqual-style designs for equality-sensitive hierarchies.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Overriding equals without hashCode or including a database-generated identifier that changes after persistence.</p>
+</blockquote></div>
+</details><details class="qa" id="what-autoboxing-and-wrapper-caching-bugs-appear-in-production-code" open>
+  <summary><span class="qnum">Q121</span><span class="qtext">What autoboxing and wrapper-caching bugs appear in production code?</span><a class="anchor" href="#what-autoboxing-and-wrapper-caching-bugs-appear-in-production-code" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Autoboxing converts between primitives and wrappers, but wrappers can be null and unboxing null throws NullPointerException. Wrapper equality with == compares references. Some boxed values are cached, so small integers may appear identical while larger ones do not. The exact permitted cache range is an implementation detail beyond the required minimums.</p>
+<p>Boxing in hot loops, generic collections, streams, or varargs can create allocation and GC pressure. Prefer primitive types and primitive-specialized streams or collections where profiling shows it matters. Use equals or primitive comparison for numeric content.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Integer</span> a <span class="op">=</span> <span class="dv">127</span><span class="op">;</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Integer</span> b <span class="op">=</span> <span class="dv">127</span><span class="op">;</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Integer</span> x <span class="op">=</span> <span class="dv">1000</span><span class="op">;</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Integer</span> y <span class="op">=</span> <span class="dv">1000</span><span class="op">;</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>a <span class="op">==</span> b<span class="op">);</span> <span class="co">// often true because of cache</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>x <span class="op">==</span> y<span class="op">);</span> <span class="co">// typically false</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>x<span class="op">.</span><span class="fu">equals</span><span class="op">(</span>y<span class="op">));</span> <span class="co">// true</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention nullable database columns and APIs where Integer is necessary, then isolate null handling at boundaries.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Depending on wrapper identity or forgetting that unboxing a null Boolean in an if statement fails.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-generic-invariance-and-the-pecs-rule" open>
+  <summary><span class="qnum">Q122</span><span class="qtext">Explain generic invariance and the PECS rule.</span><a class="anchor" href="#explain-generic-invariance-and-the-pecs-rule" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Java generics are invariant: List&lt;Integer&gt; is not a subtype of List&lt;Number&gt;, because adding a Double through a List&lt;Number&gt; reference would corrupt the integer list. Wildcards express variance at use sites. ? extends T is a producer you can safely read as T but generally cannot add to. ? super T is a consumer to which you can add T, while reads are only known as Object.</p>
+<p>PECS means Producer Extends, Consumer Super. Use the least restrictive signature that remains type-safe, but avoid wildcards in return types when they make callers harder to use.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="dt">void</span> <span class="fu">copy</span><span class="op">(</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;?</span> <span class="kw">extends</span> T<span class="op">&gt;</span> source<span class="op">,</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;?</span> <span class="kw">super</span> T<span class="op">&gt;</span> destination<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>T item <span class="op">:</span> source<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>        destination<span class="op">.</span><span class="fu">add</span><span class="op">(</span>item<span class="op">);</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain that variance is about how a reference is used, not an intrinsic property of List itself.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Trying to add a value to List&lt;? extends Number&gt; or saying ? means Object.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-type-erasure-and-what-limitations-or-heap-pollution-risks-does" open>
+  <summary><span class="qnum">Q123</span><span class="qtext">What is type erasure, and what limitations or heap-pollution risks does it create?</span><a class="anchor" href="#what-is-type-erasure-and-what-limitations-or-heap-pollution-risks-does" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Most generic type information is erased from runtime class representations. The compiler inserts casts, may generate bridge methods, and checks generic correctness at compile time. As a result, you cannot create new T(), test instanceof List&lt;String&gt;, create generic arrays directly, or overload methods whose signatures erase to the same form.</p>
+<p>Heap pollution occurs when a variable of a parameterized type refers to data that violates its type promise, commonly through raw types, unchecked casts, or generic varargs. The failure may appear far from the unsafe operation. Confine unavoidable unchecked code, validate it, and annotate only when the implementation is genuinely safe.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="at">@SafeVarargs</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="bu">List</span><span class="op">&lt;</span>T<span class="op">&gt;</span> <span class="fu">immutableList</span><span class="op">(</span>T<span class="kw">...</span> values<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Safe only because the array is not exposed or written with another type.</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span>values<span class="op">);</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention bridge methods, reifiable types, raw-type migration, and why @SafeVarargs is a promise requiring review.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Claiming all generic information disappears from reflection or suppressing unchecked warnings across an entire class.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-reflection-annotations-and-dynamic-proxies-work-and-what-are-th" open>
+  <summary><span class="qnum">Q124</span><span class="qtext">How do reflection, annotations, and dynamic proxies work, and what are their trade-offs?</span><a class="anchor" href="#how-do-reflection-annotations-and-dynamic-proxies-work-and-what-are-th" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Reflection inspects classes, members, annotations, and generic metadata and can invoke operations dynamically. Annotations are metadata whose retention determines whether they exist in source, class files, or runtime reflection. JDK dynamic proxies implement interfaces through an InvocationHandler; bytecode-generation libraries can proxy classes with additional constraints.</p>
+<p>Frameworks use these mechanisms for dependency injection, serialization, ORM, interception, and testing. Costs include startup scanning, access restrictions, harder static analysis, proxy self-invocation surprises, and less obvious call stacks. Modern JVMs can optimize repeated reflective paths, but generated accessors or MethodHandle-based designs may be preferable for hot code.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>PaymentGateway proxy <span class="op">=</span> <span class="op">(</span>PaymentGateway<span class="op">)</span> <span class="bu">Proxy</span><span class="op">.</span><span class="fu">newProxyInstance</span><span class="op">(</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    PaymentGateway<span class="op">.</span><span class="fu">class</span><span class="op">.</span><span class="fu">getClassLoader</span><span class="op">(),</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="bu">Class</span><span class="op">&lt;?&gt;[]{</span>PaymentGateway<span class="op">.</span><span class="fu">class</span><span class="op">},</span></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span>obj<span class="op">,</span> method<span class="op">,</span> args<span class="op">)</span> <span class="op">-&gt;</span> <span class="fu">timed</span><span class="op">(</span>method<span class="op">,</span> <span class="op">()</span> <span class="op">-&gt;</span> method<span class="op">.</span><span class="fu">invoke</span><span class="op">(</span>target<span class="op">,</span> args<span class="op">)));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain proxy boundaries, interface versus subclass proxies, metadata caching, module access, and how exceptions are wrapped.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Blaming reflection for all framework overhead or assuming an internal method call always passes through a proxy.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="next" href="oop-concepts.html"><small>Next</small>OOP Concepts</a></nav>

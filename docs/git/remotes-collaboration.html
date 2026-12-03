@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remotes &amp; Collaboration – Git · Java Interview Question Bank</title>
+<meta name="description" content="14 Remotes &amp; Collaboration interview questions with answers (Git).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html" class="active" aria-current="page">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Git</a><span>/</span>Remotes &amp; Collaboration</nav>
+<div class="page-head">
+  <div><h1>Remotes &amp; Collaboration</h1><p class="muted">14 questions · Git</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-a-remote-and-what-is-origin" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">What is a remote, and what is origin?</span><a class="anchor" href="#what-is-a-remote-and-what-is-origin" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>remote</strong> is a named URL of another copy of the repository, usually on GitHub, GitLab or Bitbucket. <strong>origin</strong> is simply the default name <code>git clone</code> gives to the repository you cloned from; nothing else about it is special.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote <span class="at">-v</span>                                   <span class="co"># list remotes with fetch/push URLs</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add upstream git@github.com:acme/shop.git</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote set-url origin git@github.com:me/shop.git   <span class="co"># e.g. switch HTTPS -&gt; SSH</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote rename origin old-origin</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote remove old-origin</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote show origin                          <span class="co"># branches, tracking info, stale refs</span></span></code></pre></div>
+<p>A fork workflow typically has two remotes: <code>origin</code> (your fork) and <code>upstream</code> (the original project).</p></div>
+</details><details class="qa" id="what-are-remote-tracking-branches-like-origin-main" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What are remote-tracking branches like origin/main?</span><a class="anchor" href="#what-are-remote-tracking-branches-like-origin-main" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Remote-tracking branches</strong> (<code>refs/remotes/origin/*</code>) are your local, read-only snapshot of where the branches on a remote were the <strong>last time you fetched</strong>. You do not commit to them; <code>git fetch</code> updates them.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-r</span>                     <span class="co"># list remote-tracking branches</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log main..origin/main         <span class="co"># commits on the remote you do not have yet</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff main origin/main</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--prune</span>                 <span class="co"># delete origin/* refs whose remote branch was deleted</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> fetch.prune true</span></code></pre></div>
+<p><code>origin/main</code> can be stale: it only changes when you fetch, pull or push.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-git-fetch-and-git-pull" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">What is the difference between git fetch and git pull?</span><a class="anchor" href="#what-is-the-difference-between-git-fetch-and-git-pull" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>git fetch</code></th>
+<th><code>git pull</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Downloads new commits</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Updates remote-tracking branches (<code>origin/*</code>)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Changes your current branch / working tree</td>
+<td><strong>No</strong></td>
+<td><strong>Yes</strong></td>
+</tr>
+<tr>
+<td>Equivalent to</td>
+<td></td>
+<td><code>git fetch</code> + <code>git merge</code> (or <code>git rebase</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin                 <span class="co"># safe: look before you integrate</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> main..origin/main</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge origin/main            <span class="co"># or: git rebase origin/main</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull                         <span class="co"># fetch + integrate the upstream into the current branch</span></span></code></pre></div>
+<p><code>fetch</code> is always safe; <code>pull</code> can produce merge commits or conflicts. Since Git 2.33.1, if your branch and its upstream have <strong>diverged</strong> and you have not configured a strategy, <code>git pull</code> stops with "Need to specify how to reconcile divergent branches". Choose one:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> pull.rebase true    <span class="co"># rebase local commits on top</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> pull.rebase false   <span class="co"># merge (classic behaviour)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> pull.ff only        <span class="co"># only fast-forward, otherwise fail</span></span></code></pre></div></div>
+</details><details class="qa" id="what-does-git-pull-rebase-do-and-why-prefer-it" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">What does git pull --rebase do, and why prefer it?</span><a class="anchor" href="#what-does-git-pull-rebase-do-and-why-prefer-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Instead of merging the upstream into your branch, it fetches and then <strong>replays your local, unpushed commits on top of</strong> the updated upstream.</p>
+<pre class="text"><code>git pull (merge)            git pull --rebase
+A---B---C origin/main       A---B---C---D&#39; main
+     \   \
+      D---M main</code></pre>
+<ul>
+<li>Avoids noisy "Merge branch 'main' of github.com:..." commits.</li>
+<li>Keeps history linear.</li>
+<li>It only rewrites your own unpushed commits, so it is safe.</li>
+</ul>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--rebase</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--rebase</span> <span class="at">--autostash</span>                <span class="co"># stash local edits, pull, re-apply them</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> pull.rebase true</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> rebase.autoStash true</span></code></pre></div>
+<p>On conflicts: fix files, <code>git add</code>, <code>git rebase --continue</code> (or <code>git rebase --abort</code>).</p></div>
+</details><details class="qa" id="what-does-git-push-u-do" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What does git push -u do?</span><a class="anchor" href="#what-does-git-push-u-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>-u</code> (<code>--set-upstream</code>) pushes the branch <strong>and</strong> records the remote branch as its upstream, so later <code>git push</code>, <code>git pull</code> and <code>git status</code> work without arguments.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feature/invoice</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin feature/invoice    <span class="co"># first push</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push                              <span class="co"># afterwards</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin HEAD                  <span class="co"># push the current branch to the same name</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> push.autoSetupRemote true   <span class="co"># Git 2.37+: plain &quot;git push&quot; sets upstream on first push</span></span></code></pre></div>
+<p><code>push.default=simple</code> (the default) pushes the current branch only to its upstream of the same name.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-git-push-force-and-force-with-lease" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">What is the difference between git push --force and --force-with-lease?</span><a class="anchor" href="#what-is-the-difference-between-git-push-force-and-force-with-lease" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both overwrite the remote branch with your local one, needed after rewriting history (rebase, amend, reset).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>--force</code> (<code>-f</code>)</th>
+<th><code>--force-with-lease</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check before overwriting</td>
+<td>None</td>
+<td>Remote branch must still be where your <code>origin/&lt;branch&gt;</code> says it is</td>
+</tr>
+<tr>
+<td>If a teammate pushed meanwhile</td>
+<td>Their commits are <strong>silently lost</strong></td>
+<td>Push is <strong>rejected</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span> <span class="at">--force-if-includes</span>   <span class="co"># Git 2.30+: also guards against background fetches</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--force-with-lease</span><span class="op">=</span>feature/x:3f9c2ab     <span class="co"># require an exact expected remote SHA</span></span></code></pre></div>
+<p>Caveat: if something (an IDE, a cron job) runs <code>git fetch</code> in the background, <code>origin/&lt;branch&gt;</code> is updated without you integrating it and the lease passes. <code>--force-if-includes</code> closes that gap by checking that the remote tip is in your reflog.</p>
+<p>Never force-push to <code>main</code> or other shared branches; protect them so the server rejects it.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-fork-and-a-clone" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">What is the difference between a fork and a clone?</span><a class="anchor" href="#what-is-the-difference-between-a-fork-and-a-clone" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>Clone</th>
+<th>Fork</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What</td>
+<td>A Git operation: copy a repository to your machine</td>
+<td>A hosting-platform feature: a server-side copy under your account</td>
+</tr>
+<tr>
+<td>Where</td>
+<td>Local</td>
+<td>On GitHub/GitLab/Bitbucket</td>
+</tr>
+<tr>
+<td>Purpose</td>
+<td>Work on code locally</td>
+<td>Contribute without write access to the original; experiment independently</td>
+</tr>
+<tr>
+<td>Linked to original</td>
+<td>Through the <code>origin</code> remote</td>
+<td>Platform keeps the relationship, so you can open PRs back to it</td>
+</tr>
+</tbody>
+</table>
+<p>Typical open-source flow: fork on the platform, clone <strong>your fork</strong>, add the original as <code>upstream</code>, push branches to your fork, open a pull request to upstream. Inside a company, teams usually skip forks and push branches to the shared repository.</p></div>
+</details><details class="qa" id="what-is-a-pull-request-and-what-makes-a-good-code-review" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What is a pull request, and what makes a good code review?</span><a class="anchor" href="#what-is-a-pull-request-and-what-makes-a-good-code-review" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>pull request</strong> (GitHub, Bitbucket) or <strong>merge request</strong> (GitLab) asks to merge a branch into another. It is the place for discussion, review, CI checks and approvals before the merge.</p>
+<p>Typical flow:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feature/order-limits</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># commit work</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin feature/order-limits</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr create <span class="at">--fill</span> <span class="at">--base</span> main      <span class="co"># or open it in the web UI</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co"># address feedback with more commits, then merge (merge / squash / rebase per policy)</span></span></code></pre></div>
+<p>A good PR:</p>
+<ul>
+<li>is <strong>small and focused</strong> (a few hundred lines at most), with a clear title and description: what, why, how to test, screenshots, linked ticket;</li>
+<li>passes CI (build, tests, lint, security scans) before review;</li>
+<li>is kept up to date with the target branch.</li>
+</ul>
+<p>A good review checks correctness, design, tests, security, readability and naming; comments are specific and kind, and distinguish blocking issues from nits. Automate style checks so humans focus on logic.</p></div>
+</details><details class="qa" id="how-do-you-keep-your-fork-in-sync-with-the-upstream-repository" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you keep your fork in sync with the upstream repository?</span><a class="anchor" href="#how-do-you-keep-your-fork-in-sync-with-the-upstream-repository" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add upstream https://github.com/original/project.git   <span class="co"># once</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch upstream</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> upstream/main      <span class="co"># or: git rebase upstream/main</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># bring a feature branch up to date</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature/x</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase main                        <span class="co"># then: git push --force-with-lease</span></span></code></pre></div>
+<p>Keep your fork's <code>main</code> as a clean mirror of upstream and do all work on feature branches; then syncing is always a fast-forward. GitHub also offers a "Sync fork" button and <code>gh repo sync</code>.</p></div>
+</details><details class="qa" id="your-push-is-rejected-as-non-fast-forward-what-happened-and-how-do-you" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">Your push is rejected as &quot;non-fast-forward&quot;. What happened, and how do you fix it?</span><a class="anchor" href="#your-push-is-rejected-as-non-fast-forward-what-happened-and-how-do-you" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><pre class="text"><code> ! [rejected]        main -&gt; main (non-fast-forward)
+error: failed to push some refs to &#39;github.com:acme/shop.git&#39;
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart.</code></pre>
+<p>Someone else pushed commits that you do not have. Pushing would discard them, so the server refuses. (The variant "(fetch first)" means the same thing: the remote has work you do not have locally.)</p>
+<p>Fix: integrate their work, then push.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull <span class="at">--rebase</span>        <span class="co"># or: git fetch &amp;&amp; git rebase origin/main  (or merge)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># resolve conflicts if any, run tests</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p>Do <strong>not</strong> "fix" it with <code>--force</code> on a shared branch. If the rejection is because <strong>you</strong> rewrote your own feature branch (rebase/amend), then <code>git push --force-with-lease</code> is correct.</p></div>
+</details><details class="qa" id="what-is-a-shallow-clone-and-when-would-you-use-it" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What is a shallow clone, and when would you use it?</span><a class="anchor" href="#what-is-a-shallow-clone-and-when-would-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>shallow clone</strong> fetches only the most recent part of history.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 https://github.com/acme/shop.git        <span class="co"># only the latest commit</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--depth</span> 1 <span class="at">--branch</span> v2.3.0 <span class="at">--single-branch</span> <span class="op">&lt;</span>url<span class="op">&gt;</span>    <span class="co"># one tag/branch only</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--depth</span><span class="op">=</span>50          <span class="co"># deepen later</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--unshallow</span>         <span class="co"># convert to a full clone</span></span></code></pre></div>
+<p>Use it in CI builds or when you only need the current code. Limits: <code>git log</code>, <code>blame</code>, <code>bisect</code> and <code>describe</code> see truncated history, and merges against old bases may fail.</p>
+<p>Alternatives for large repos:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--filter</span><span class="op">=</span>blob:none <span class="op">&lt;</span>url<span class="op">&gt;</span>   <span class="co"># partial (blobless) clone: full history, file contents fetched on demand</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> sparse-checkout set services/billing libs/common   <span class="co"># check out only some directories</span></span></code></pre></div></div>
+</details><details class="qa" id="submodules-vs-subtrees-what-is-the-difference" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">Submodules vs subtrees: what is the difference?</span><a class="anchor" href="#submodules-vs-subtrees-what-is-the-difference" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both embed another repository inside yours.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Submodule</th>
+<th>Subtree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores</td>
+<td>A pointer (commit SHA) to the other repo, plus <code>.gitmodules</code></td>
+<td>The other repo's files (and optionally history) copied into a directory</td>
+</tr>
+<tr>
+<td>Clone</td>
+<td>Needs <code>--recurse-submodules</code> or <code>git submodule update --init</code></td>
+<td>Nothing extra; it is just files</td>
+</tr>
+<tr>
+<td>Updating</td>
+<td>Explicit: bump the pinned commit</td>
+<td><code>git subtree pull</code></td>
+</tr>
+<tr>
+<td>Contributing back</td>
+<td>Commit inside the submodule and push it</td>
+<td><code>git subtree push</code> (more awkward)</td>
+</tr>
+<tr>
+<td>Pitfalls</td>
+<td>Detached HEADs, forgotten updates, confusing for newcomers</td>
+<td>Larger repo, mixed history</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> submodule add https://github.com/acme/ui-kit.git libs/ui-kit</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--recurse-submodules</span> <span class="op">&lt;</span>url<span class="op">&gt;</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> submodule update <span class="at">--init</span> <span class="at">--recursive</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> submodule update <span class="at">--remote</span>          <span class="co"># move to the latest commit of the tracked branch</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> subtree add <span class="at">--prefix</span><span class="op">=</span>libs/ui-kit https://github.com/acme/ui-kit.git main <span class="at">--squash</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> subtree pull <span class="at">--prefix</span><span class="op">=</span>libs/ui-kit https://github.com/acme/ui-kit.git main <span class="at">--squash</span></span></code></pre></div>
+<p>Often a package manager (Maven, npm) dependency is simpler than either.</p></div>
+</details><details class="qa" id="what-is-git-worktree-and-when-is-it-useful" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">What is git worktree, and when is it useful?</span><a class="anchor" href="#what-is-git-worktree-and-when-is-it-useful" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git worktree</code> lets one repository have <strong>several working directories</strong>, each with a different branch checked out, sharing the same object database.</p>
+<p>Scenario: you are mid-feature and need to fix a production bug, without stashing or cloning again.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree add ../shop-hotfix <span class="at">-b</span> hotfix/npe origin/main   <span class="co"># new dir on a new branch</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../shop-hotfix   <span class="co"># fix, commit, push</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree list</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree remove ../shop-hotfix</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> worktree prune     <span class="co"># clean up records of manually deleted worktrees</span></span></code></pre></div>
+<p>Benefits: no stash juggling, no second clone, fast to create. Also handy for reviewing a PR or running a long test suite on one branch while coding on another. A branch can be checked out in only one worktree at a time.</p></div>
+</details><details class="qa" id="how-do-you-check-out-a-colleague-s-branch-or-a-pull-request-locally" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How do you check out a colleague&#x27;s branch or a pull request locally?</span><a class="anchor" href="#how-do-you-check-out-a-colleague-s-branch-or-a-pull-request-locally" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature/login        <span class="co"># creates a local branch tracking origin/feature/login</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># explicit form:</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feature/login <span class="at">--track</span> origin/feature/login</span></code></pre></div>
+<p>For a pull request:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gh</span> pr checkout 123                             <span class="co"># GitHub CLI</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin pull/123/head:pr-123          <span class="co"># GitHub ref for a PR</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch pr-123</span></code></pre></div>
+<p>On GitLab the equivalent ref is <code>merge-requests/&lt;id&gt;/head</code>.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="undo-history.html"><small>Previous</small>Undoing Changes &amp; History</a><a class="next" href="workflows-best-practices.html"><small>Next</small>Workflows &amp; Best Practices</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

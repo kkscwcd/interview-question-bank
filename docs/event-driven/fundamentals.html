@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Event-Driven Fundamentals – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
-<meta name="description" content="10 Event-Driven Fundamentals interview questions with answers (Event-Driven &amp; Messaging).">
+<meta name="description" content="19 Event-Driven Fundamentals interview questions with answers (Event-Driven &amp; Messaging).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html" class="active" aria-current="page">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html" class="active" aria-current="page">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Event-Driven Fundamentals</nav>
 <div class="page-head">
-  <div><h1>Event-Driven Fundamentals</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
+  <div><h1>Event-Driven Fundamentals</h1><p class="muted">19 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -104,7 +131,15 @@
 <li><strong>Queue (point-to-point)</strong>: each message is delivered to <strong>one</strong> consumer. Several consumers on the same queue share the work (competing consumers). Example: an <code>email-jobs</code> queue.</li>
 <li><strong>Topic (publish/subscribe)</strong>: each message is delivered to <strong>every</strong> subscriber. Example: <code>order.placed</code> read by billing, shipping and analytics.</li>
 </ul>
-<p>Brokers combine both. In Kafka, each <strong>consumer group</strong> gets every message (pub/sub between groups), while consumers inside one group share partitions (queue-like). In RabbitMQ, an exchange fans messages out to several queues. In Solace, a queue can subscribe to topics, so topic messages are stored in a queue for its consumers.</p></div>
+<p>Brokers combine both. In Kafka, each <strong>consumer group</strong> gets every message (pub/sub between groups), while consumers inside one group share partitions (queue-like). In RabbitMQ, an exchange fans messages out to several queues. In Solace, a queue can subscribe to topics, so topic messages are stored in a queue for its consumers.</p>
+<p><strong>In more depth:</strong></p>
+<p>Use a work queue when one logical worker should process each task from a consumer group. Multiple consumers compete for messages to scale processing. Use publish-subscribe when several independent capabilities each need their own copy of an event. In Kafka, separate consumer groups provide independent subscriptions. In Solace, separate durable queues can subscribe to the same topic. With SQS, fan-out usually uses SNS or EventBridge to deliver copies into separate queues.</p>
+<p>The choice is about business ownership, not merely broker vocabulary. A topic can feed queues, and a log can support competing consumers through groups. Define failure isolation: one slow subscriber should not block unrelated subscribers. Give each consumer its own retry and dead-letter policy where possible.</p>
+<p>For commands, avoid broadcasting work that must be executed once unless every handler is intentionally part of the command. For events, avoid sharing one competing queue among unrelated consumers, because only one would receive each message.</p>
+<p><strong>Key concepts:</strong> competing consumers, consumer group, fan-out, durable subscription, queue per capability</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Multiple application instances in the same consumer group scale one logical subscriber; they do not create multiple business deliveries.</p>
+</blockquote></div>
 </details><details class="qa" id="compare-kafka-rabbitmq-and-solace" open>
   <summary><span class="qnum">Q3</span><span class="qtext">Compare Kafka, RabbitMQ and Solace.</span><a class="anchor" href="#compare-kafka-rabbitmq-and-solace" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><table>
@@ -167,7 +202,28 @@
 <li><strong>At-most-once</strong>: a message is delivered zero or one times. Acknowledge (commit) <strong>before</strong> processing. Fast, but messages can be lost if the consumer crashes.</li>
 <li><strong>At-least-once</strong>: a message is delivered one or more times. Acknowledge <strong>after</strong> processing. Nothing is lost, but a crash after processing and before acknowledging causes a <strong>redelivery</strong>. This is the most common choice.</li>
 <li><strong>Exactly-once</strong>: the effect happens once. Kafka offers exactly-once <strong>within Kafka</strong> (idempotent producer + transactions for read-process-write). Once there are external side effects (database writes, emails, payments), you get exactly-once only by combining at-least-once delivery with an <strong>idempotent consumer</strong>.</li>
-</ul></div>
+</ul>
+<p><strong>In more depth:</strong></p>
+<p>At-most-once means a message is processed zero or one time: failures may lose work, but duplicates are avoided by not retrying. At-least-once retries until acknowledgement, so work should eventually occur but duplicates are possible. Most durable brokers and real systems operate with at-least-once delivery at application boundaries.</p>
+<p>"Exactly once" must be scoped precisely. A broker may deduplicate producer retries or atomically commit input offsets and Kafka output records, but it cannot automatically make an arbitrary database, email system, and REST service participate in the same atomic transaction. End-to-end effects generally require idempotency, deduplication, transactional outbox/inbox records, or business reconciliation.</p>
+<p>In an interview, state the failure window. If processing succeeds but acknowledgement fails, the message is delivered again. If acknowledgement happens before the side effect, a crash can lose work. Choose the acknowledgement boundary based on the required trade-off and make the handler safe to repeat.</p>
+<p><strong>Key concepts:</strong> acknowledgement boundary, retry, deduplication, idempotent side effect, scoped exactly-once</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Never claim exactly-once end-to-end without naming the transaction boundary and every participating system.</p>
+</blockquote>
+<p><strong>In more depth:</strong></p>
+<p>At-most-once may lose a message but does not redeliver it. At-least-once retries until acknowledgement, so duplicates are possible. Most durable brokers and queue consumers should be treated as at-least-once at the application boundary.</p>
+<p>Exactly-once is always scoped. Kafka transactions can provide exactly-once processing for supported Kafka read-process-write pipelines when producers, consumers, topics, and isolation are configured correctly. That does not automatically make a MySQL update, email, or third-party billing call exactly once.</p>
+<p>For business correctness, I design an idempotent effect: stable operation ID, unique constraint or conditional write, transactional state transition, and replay-safe external integration. The question I answer is not only how many times the message was delivered, but how many times the business effect was applied.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Can SQS Standard deliver a message more than once?</li>
+<li>Does Kafka exactly-once cover an external REST call?</li>
+<li>What is the difference between duplicate delivery and duplicate business effect?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Always state the scope of exactly-once. Interviewers look for overclaims.</p>
+</blockquote></div>
 </details><details class="qa" id="what-is-an-event-vs-a-command-vs-a-query-message" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is an event vs a command vs a query message?</span><a class="anchor" href="#what-is-an-event-vs-a-command-vs-a-query-message" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
@@ -263,6 +319,138 @@
 <li>Put the trace ID in the logging MDC so log lines from all services can be joined.</li>
 <li>Send traces to Zipkin, Jaeger, Tempo or a commercial APM to see the whole flow.</li>
 </ul></div>
+</details><details class="qa" id="what-is-the-difference-between-an-event-and-a-command-compare-event-no" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What is the difference between an event and a command? Compare event notification and event-carried state transfer.</span><a class="anchor" href="#what-is-the-difference-between-an-event-and-a-command-compare-event-no" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A command is an instruction addressed to a capability, such as CreateSalesLead. It can be accepted or rejected and usually has one logical owner. An event is an immutable statement that something already happened, such as UserRegistered. Producers should not know which consumers will react.</p>
+<p>Event notification carries minimal data, often an entity ID, so consumers query the source for details. This keeps messages small but adds runtime coupling, extra calls, and failure modes. Event-carried state transfer includes the data consumers need, improving autonomy and replayability but increasing payload governance, privacy exposure, and schema evolution work.</p>
+<p>Name events in past tense and commands in imperative form. Do not publish a vague UserEvent with a mutable action field as the only contract. Model business meaning, ownership, versioning, and retention. A senior engineer also asks whether the message represents a fact, a work request, or a reply because that decision drives routing, retries, and authorization.</p>
+<p><strong>Key concepts:</strong> command, domain/integration event, event notification, event-carried state transfer</p>
+<blockquote>
+<p><strong>Interview trap:</strong> An event should not instruct every consumer how to behave; that turns choreography into hidden orchestration.</p>
+</blockquote></div>
+</details><details class="qa" id="what-should-a-production-event-envelope-contain-and-how-do-you-evolve" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">What should a production event envelope contain, and how do you evolve schemas safely?</span><a class="anchor" href="#what-should-a-production-event-envelope-contain-and-how-do-you-evolve" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A useful envelope commonly includes a unique event ID, event type, schema version, occurred-at timestamp, producer or source, correlation ID, causation ID, tenant or partition key where relevant, trace context, and payload. Put routing metadata in headers only when every required consumer preserves those headers; critical business meaning should not depend on fragile transport-specific metadata.</p>
+<p>Use Avro, Protobuf, JSON Schema, or governed JSON contracts. Define compatibility rules and test them in CI. Backward compatibility generally means new consumers can read old data or old consumers can read new producer data depending on the registry terminology; say which direction you mean. Add optional fields with defaults, avoid changing field meaning, and use a new event type for a fundamentally different fact.</p>
+<p>Treat sensitive data as a contract concern. Minimize personally identifiable information, define retention, encrypt where necessary, and avoid placing secrets in headers or logs. Version the schema, not every deployment.</p>
+<p><strong>Key concepts:</strong> event ID, type, version, timestamp, correlation/causation, schema registry, compatibility</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Renaming or repurposing a field is often more dangerous than adding a new optional field.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-preserve-event-ordering-while-still-scaling-consumers" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do you preserve event ordering while still scaling consumers?</span><a class="anchor" href="#how-do-you-preserve-event-ordering-while-still-scaling-consumers" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Global ordering is expensive and usually unnecessary. Identify the business entity that requires order, such as userId, orderId, or accountId, and route all messages for that key to the same Kafka partition, Solace queue flow strategy, or SQS FIFO message group. Different keys can then process in parallel.</p>
+<p>Ordering at the broker does not guarantee ordered business effects when the consumer uses multiple worker threads, asynchronous callbacks, retries, or remote calls. A failed earlier message can be bypassed by later work unless the retry design deliberately blocks or isolates that key. Include sequence numbers or aggregate versions when consumers must detect gaps or stale events.</p>
+<p>Adding Kafka partitions changes key-to-partition mapping for default hash partitioning and does not reorder records already stored, but it can affect future key placement. SQS FIFO ordering is within a message group, not across the queue. Solace ordering guarantees depend on delivery mode, endpoint, and consumer design.</p>
+<p><strong>Key concepts:</strong> partition key, message group ID, aggregate version, per-key serialization</p>
+<blockquote>
+<p><strong>Interview trap:</strong> "Kafka preserves order" is incomplete. Kafka preserves order within a partition, and the application can still violate it.</p>
+</blockquote></div>
+</details><details class="qa" id="compare-saga-choreography-saga-orchestration-transactional-outbox-and" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">Compare saga choreography, saga orchestration, transactional outbox, and inbox patterns.</span><a class="anchor" href="#compare-saga-choreography-saga-orchestration-transactional-outbox-and" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A saga coordinates a business transaction across services using local transactions and compensating actions. In choreography, services react to events and publish subsequent events. It is loosely coupled but the overall flow can become hard to visualize and change. In orchestration, a coordinator sends commands and records saga state. This makes timeouts, retries, and observability explicit but centralizes workflow logic.</p>
+<p>The transactional outbox reliably captures messages to publish from a local database transaction. The inbox or processed-event pattern makes a consumer idempotent. These patterns support a saga but are not themselves the saga. Compensation is also not a database rollback; it is a new business action, such as releasing inventory or issuing a refund, and it can fail.</p>
+<p>Persist workflow state, deadlines, correlation IDs, and attempted compensations. Design for late and duplicate messages. For long-running workflows, a durable orchestrator or workflow engine can be safer than a chain of in-memory callbacks.</p>
+<p><strong>Key concepts:</strong> choreography, orchestration, compensating action, outbox, inbox, workflow state</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Do not hold one database transaction open across several services to simulate a distributed transaction.</p>
+</blockquote></div>
+</details><details class="qa" id="scenario-a-user-signs-up-the-service-receives-an-event-saves-data-extr" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">Scenario: a user signs up, the service receives an event, saves data, extracts fields, and sends them to a Sales system. Which annotations and APIs do you use?</span><a class="anchor" href="#scenario-a-user-signs-up-the-service-receives-an-event-saves-data-extr" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>First identify the inbound transport. For HTTP signup, use @PostMapping. For Kafka, use @KafkaListener. For Solace through JMS, use @JmsListener; with Spring Cloud Stream, the preferred programming model is a @Bean Consumer&lt;Message&lt;UserSignedUp&gt;&gt;. For AWS SQS with Spring Cloud AWS, use @SqsListener. For an event only inside the same Spring process, use @EventListener or @TransactionalEventListener.</p>
+<p>Persist through a @Service method marked @Transactional, using a @Repository or Spring Data repository. Map the event to a domain command and validate it. Store a processed-event key and the user change atomically. If Sales is called by HTTP, use RestClient or WebClient, or a declarative @HttpExchange/@PostExchange interface; there is no @WebClient. If Sales receives Kafka, use KafkaTemplate; Solace JMS uses JmsTemplate, Cloud Stream uses StreamBridge or a function output; SQS uses SqsTemplate or the AWS SDK client.</p>
+<p>For reliability, avoid saving to the database and directly pushing to Sales as an uncoordinated dual write. Save an outbox record in the user transaction. A publisher sends it, retries transient failures, and records delivery. Make the Sales operation idempotent by event ID.</p>
+<p><strong>Key concepts:</strong> @PostMapping, @KafkaListener, @JmsListener, @SqsListener, @Bean Consumer, @Transactional, template/client APIs</p>
+<blockquote>
+<p><strong>Interview trap:</strong> The correct outbound answer is often an API object, not an annotation. @SendTo is optional listener reply routing, not the universal way to publish.</p>
+</blockquote>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;user.signed-up&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;sales-enricher&quot;</span><span class="op">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onUserSignedUp</span><span class="op">(</span>UserSignedUp event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    signupApplicationService<span class="op">.</span><span class="fu">handle</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SignupApplicationService <span class="op">{</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Transactional</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">handle</span><span class="op">(</span>UserSignedUp event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>inboxRepository<span class="op">.</span><span class="fu">tryInsert</span><span class="op">(</span>event<span class="op">.</span><span class="fu">eventId</span><span class="op">()))</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        User user <span class="op">=</span> userRepository<span class="op">.</span><span class="fu">save</span><span class="op">(</span>User<span class="op">.</span><span class="fu">from</span><span class="op">(</span>event<span class="op">));</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>        outboxRepository<span class="op">.</span><span class="fu">save</span><span class="op">(</span>SalesLeadRequested<span class="op">.</span><span class="fu">from</span><span class="op">(</span>user<span class="op">,</span> event<span class="op">.</span><span class="fu">eventId</span><span class="op">()));</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="when-should-a-workflow-be-event-driven-rather-than-synchronous" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">When should a workflow be event-driven rather than synchronous?</span><a class="anchor" href="#when-should-a-workflow-be-event-driven-rather-than-synchronous" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I choose synchronous communication when the caller needs an immediate authoritative result and the dependency can meet the latency and availability requirement. I choose an event-driven workflow when producers and consumers should be decoupled in time, when multiple consumers react independently, when buffering absorbs load spikes, or when the business process is naturally asynchronous.</p>
+<p>Event-driven does not mean simpler. It introduces at-least-once delivery, duplicates, ordering scope, eventual consistency, schema evolution, replay, and more operational state. I define the event owner, semantic meaning, key, version, retention, acknowledgement point, retry policy, and recovery path before implementation.</p>
+<p>A useful hybrid is a synchronous command that commits local state and an outbox record, then returns. Asynchronous consumers update external systems and notifications without holding the request open.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>When would asynchronous processing be a poor choice?</li>
+<li>How does a client learn that the asynchronous workflow completed?</li>
+<li>What state must be persisted before returning 202 Accepted?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain the business latency requirement and the extra consistency and operational costs of messaging.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-preserve-ordering-without-destroying-scalability" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">How do you preserve ordering without destroying scalability?</span><a class="anchor" href="#how-do-you-preserve-ordering-without-destroying-scalability" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I define the smallest required ordering scope. Billing-account events may need order per account, not globally. Kafka uses the same partition key for one account. SQS FIFO uses a message-group ID. RabbitMQ or Solace designs normally route related work to a queue or consumer model that preserves the required sequence.</p>
+<p>Even with broker ordering, retries, dead-letter replay, producer concurrency, and multiple upstream systems can create stale or out-of-order business versions. I include aggregate version, sequence, or effective time and reject, buffer, or reconcile invalid transitions.</p>
+<p>Global ordering creates a throughput bottleneck and a large failure domain. If events are independent, I allow parallelism. If strict order is essential, I explain the availability and latency trade-off.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Does Kafka guarantee order across partitions?</li>
+<li>How does an SQS FIFO message-group ID affect concurrency?</li>
+<li>What should a consumer do with version 12 if version 11 is missing?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> State the ordering scope and add application-level version validation. Broker order is not the whole answer.</p>
+</blockquote></div>
+</details><details class="qa" id="which-spring-annotations-or-apis-receive-and-send-data-for-http-kafka" open>
+  <summary><span class="qnum">Q18</span><span class="qtext">Which Spring annotations or APIs receive and send data for HTTP, Kafka, SQS, RabbitMQ, and Solace?</span><a class="anchor" href="#which-spring-annotations-or-apis-receive-and-send-data-for-http-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Receiving is usually annotation- or function-driven; sending is usually a template, client, or publisher API rather than an annotation. I answer the transport first, because there is no one generic push annotation.</p>
+<p>HTTP inbound uses @RestController with @PostMapping or another mapping annotation. Kafka receives with @KafkaListener and sends with KafkaTemplate. SQS with Spring Cloud AWS receives with @SqsListener and sends with SqsTemplate or AWS SDK v2 SqsClient. RabbitMQ receives with @RabbitListener and sends with RabbitTemplate. Solace through JMS receives with @JmsListener and sends with JmsTemplate; through Spring Cloud Stream it receives through a Consumer or Function bean and sends with StreamBridge or an output binding.</p>
+<p>For outbound HTTP, use RestClient, WebClient, an @HttpExchange interface, OpenFeign where adopted, or a vendor SDK. @WebClient does not exist.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@PostMapping</span><span class="op">(</span><span class="st">&quot;/events&quot;</span><span class="op">)</span> <span class="co">// HTTP</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;accounts&quot;</span><span class="op">)</span> <span class="co">// Kafka</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">@SqsListener</span><span class="op">(</span><span class="st">&quot;account-events&quot;</span><span class="op">)</span> <span class="co">// SQS via Spring Cloud AWS</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">@RabbitListener</span><span class="op">(</span>queues <span class="op">=</span> <span class="st">&quot;accounts.q&quot;</span><span class="op">)</span> <span class="co">// RabbitMQ</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;ACCOUNTS.Q&quot;</span><span class="op">)</span><span class="co">// JMS / Solace JMS</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Send</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>kafkaTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;accounts&quot;</span><span class="op">,</span> key<span class="op">,</span> event<span class="op">);</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>sqsTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;account-events&quot;</span><span class="op">,</span> event<span class="op">);</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>rabbitTemplate<span class="op">.</span><span class="fu">convertAndSend</span><span class="op">(</span><span class="st">&quot;billing.x&quot;</span><span class="op">,</span> <span class="st">&quot;account.changed&quot;</span><span class="op">,</span> event<span class="op">);</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>jmsTemplate<span class="op">.</span><span class="fu">convertAndSend</span><span class="op">(</span><span class="st">&quot;ACCOUNT.CHANGED.TOPIC&quot;</span><span class="op">,</span> event<span class="op">);</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>streamBridge<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;accountChanged-out-0&quot;</span><span class="op">,</span> event<span class="op">);</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>restClient<span class="op">.</span><span class="fu">post</span><span class="op">().</span><span class="fu">uri</span><span class="op">(</span><span class="st">&quot;/sales/accounts&quot;</span><span class="op">).</span><span class="fu">body</span><span class="op">(</span>request<span class="op">).</span><span class="fu">retrieve</span><span class="op">();</span></span></code></pre></div>
+<blockquote>
+<p><strong>Don't say:</strong> Do not invent a send annotation. Spring messaging sends are normally method calls on KafkaTemplate, SqsTemplate, RabbitTemplate, JmsTemplate, StreamBridge, or a broker SDK.</p>
+</blockquote>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Which library provides @SqsListener?</li>
+<li>What annotation is used to send with Kafka?</li>
+<li>How would you receive multiple payload types from one Kafka topic?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> First name the exact API. Then explain transaction, acknowledgement, retry, and idempotency semantics.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-evolve-event-schemas-and-choose-choreography-versus-orchest" open>
+  <summary><span class="qnum">Q19</span><span class="qtext">How do you evolve event schemas and choose choreography versus orchestration?</span><a class="anchor" href="#how-do-you-evolve-event-schemas-and-choose-choreography-versus-orchest" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Events are contracts. I use a schema registry or equivalent governance for Avro, Protobuf, or JSON Schema, define compatibility rules, and make changes additive where possible. Consumers tolerate unknown fields, producers do not remove required fields until all consumers migrate, and semantic changes use a new field or event version rather than silently changing meaning.</p>
+<p>Choreography lets services react to events without a central coordinator and is effective for simple, loosely coupled flows. As the workflow grows, implicit dependencies, debugging difficulty, and compensation logic can become hard to manage. Orchestration uses a stateful coordinator to issue commands and track each step, timeout, and compensation. It improves visibility for complex billing workflows but creates a coordinator that must be highly reliable.</p>
+<p>Notifications are treated as a workflow step with an outbox, idempotent provider key, delivery status, bounded retry, and reconciliation. A successfully committed billing change should not be rolled back because an email provider is temporarily down.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What schema changes are backward compatible?</li>
+<li>When does choreography become an accidental distributed monolith?</li>
+<li>How do you guarantee a notification is not silently lost?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Combine contract compatibility with workflow visibility and compensation. Avoid presenting choreography or orchestration as universally superior.</p>
+</blockquote>
+<p>SECTION 08 | QUESTIONS 78-85</p></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="next" href="kafka.html"><small>Next</small>Apache Kafka with Spring</a></nav>

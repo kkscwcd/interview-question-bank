@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branching &amp; Merging – Git · Java Interview Question Bank</title>
+<meta name="description" content="14 Branching &amp; Merging interview questions with answers (Git).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html" class="active" aria-current="page">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Git</a><span>/</span>Branching &amp; Merging</nav>
+<div class="page-head">
+  <div><h1>Branching &amp; Merging</h1><p class="muted">14 questions · Git</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-a-branch-in-git" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">What is a branch in Git?</span><a class="anchor" href="#what-is-a-branch-in-git" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>branch</strong> is a lightweight, movable <strong>pointer to a commit</strong>: a file under <code>.git/refs/heads/</code> (or in <code>packed-refs</code>) containing a commit ID. Creating a branch costs almost nothing; no files are copied.</p>
+<ul>
+<li>When you commit on a branch, the branch pointer moves to the new commit.</li>
+<li><strong>HEAD</strong> tells Git which branch is current.</li>
+<li>History is a graph of commits; branches are just names for some of its tips.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch                 <span class="co"># local branches, * marks current</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-a</span>              <span class="co"># include remote-tracking branches</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-vv</span>             <span class="co"># last commit and upstream for each branch</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">--merged</span> main   <span class="co"># branches whose work is already in main</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-create-and-switch-branches" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you create and switch branches?</span><a class="anchor" href="#how-do-you-create-and-switch-branches" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git switch</code> (Git 2.23+) is the dedicated command for changing branches; <code>git checkout</code> still works but also restores files, which makes it easy to misuse.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature/login            <span class="co"># switch to an existing branch</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feature/login         <span class="co"># create and switch (= git checkout -b feature/login)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> hotfix/42 v1.4.0      <span class="co"># create from a tag or commit</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feature/x origin/feature/x   <span class="co"># local branch tracking a remote one</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-</span>                        <span class="co"># back to the previous branch</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch feature/later            <span class="co"># create without switching</span></span></code></pre></div>
+<p>If you have uncommitted changes that conflict with the target branch, Git refuses to switch. Commit, stash (<code>git stash</code>), or carry the changes to a new branch with <code>git switch -c</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-fast-forward-merge-and-a-three-way-me" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">What is the difference between a fast-forward merge and a three-way merge?</span><a class="anchor" href="#what-is-the-difference-between-a-fast-forward-merge-and-a-three-way-me" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Fast-forward</strong>: the target branch has no commits of its own since the feature branched off, so Git just moves the pointer forward. No merge commit is created and history stays linear.</p>
+<pre class="text"><code>before:  A---B  main
+              \
+               C---D  feature
+after:   A---B---C---D  main, feature</code></pre>
+<p><strong>Three-way merge</strong>: both branches have new commits. Git uses three snapshots: the <strong>merge base</strong> (common ancestor), and the two tips. It combines the changes and creates a <strong>merge commit</strong> with two parents.</p>
+<pre class="text"><code>         A---B---E  main
+              \   \
+               C---D---M  (M = merge commit, parents E and D)</code></pre>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge feature            <span class="co"># fast-forwards if possible, otherwise three-way</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--ff-only</span> feature  <span class="co"># fail instead of creating a merge commit</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge-base main feature  <span class="co"># show the common ancestor</span></span></code></pre></div></div>
+</details><details class="qa" id="what-does-git-merge-no-ff-do-and-why-would-you-use-it" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">What does git merge --no-ff do, and why would you use it?</span><a class="anchor" href="#what-does-git-merge-no-ff-do-and-why-would-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>--no-ff</code> forces a <strong>merge commit</strong> even when a fast-forward is possible.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--no-ff</span> feature/payment <span class="at">-m</span> <span class="st">&quot;Merge feature/payment&quot;</span></span></code></pre></div>
+<p>Why:</p>
+<ul>
+<li>Preserves the fact that a group of commits was developed together as a feature.</li>
+<li>The whole feature can be reverted with a single <code>git revert -m 1 &lt;merge-commit&gt;</code>.</li>
+<li><code>git log --first-parent main</code> then shows one entry per merged feature.</li>
+</ul>
+<p>Downside: more merge commits and a busier graph. Git Flow uses <code>--no-ff</code>; teams that prefer linear history use rebase or squash merges instead.</p></div>
+</details><details class="qa" id="how-does-a-merge-conflict-happen-and-how-do-you-resolve-it" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How does a merge conflict happen, and how do you resolve it?</span><a class="anchor" href="#how-does-a-merge-conflict-happen-and-how-do-you-resolve-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A conflict happens when both sides changed the <strong>same lines</strong> of a file (or one side edited a file the other deleted or renamed) and Git cannot decide automatically. Git pauses the merge and marks the file:</p>
+<pre class="text"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+int timeoutSeconds = 30;
+=======
+int timeoutSeconds = 60;
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/retry</code></pre>
+<ul>
+<li>Between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> and <code>=======</code>: your current branch's version ("ours").</li>
+<li>Between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>: the incoming branch's version ("theirs").</li>
+</ul>
+<p>Resolution steps:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status                                  <span class="co"># lists &quot;both modified&quot; files</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--name-only</span> <span class="at">--diff-filter</span><span class="op">=</span>U        <span class="co"># only the conflicted paths</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># edit each file: keep the right code, delete ALL markers</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add src/Config.java                     <span class="co"># mark resolved</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--continue</span>                        <span class="co"># or: git commit</span></span></code></pre></div>
+<p>Useful helpers:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--ours</span>  path/file   <span class="co"># take our version entirely (git restore --ours also works)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--theirs</span> path/file  <span class="co"># take their version entirely</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> mergetool                    <span class="co"># open a configured merge tool</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> merge.conflictStyle zdiff3   <span class="co"># also show the base version in markers</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> rerere.enabled true          <span class="co"># reuse recorded resolutions</span></span></code></pre></div>
+<p>After resolving, build and run tests: a textually clean merge can still be semantically wrong. Note that during a <strong>rebase</strong>, "ours" is the branch being rebased onto and "theirs" is your commit being replayed.</p></div>
+</details><details class="qa" id="how-do-you-abort-a-merge-rebase-or-cherry-pick-that-is-in-progress" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you abort a merge, rebase or cherry-pick that is in progress?</span><a class="anchor" href="#how-do-you-abort-a-merge-rebase-or-cherry-pick-that-is-in-progress" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--abort</span>         <span class="co"># restore the pre-merge state</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">--abort</span>        <span class="co"># return the branch to where it was before the rebase</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">--abort</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert <span class="at">--abort</span></span></code></pre></div>
+<p><code>--abort</code> tries to restore your pre-operation state, so commit or stash unrelated local edits before starting a merge.</p>
+<p>If the merge was already <strong>committed</strong> but not pushed: <code>git reset --hard ORIG_HEAD</code> (or <code>HEAD~1</code>). If it was pushed, revert it instead: <code>git revert -m 1 &lt;merge-sha&gt;</code>.</p></div>
+</details><details class="qa" id="merge-vs-rebase-what-is-the-difference-and-when-would-you-use-each" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">Merge vs rebase: what is the difference, and when would you use each?</span><a class="anchor" href="#merge-vs-rebase-what-is-the-difference-and-when-would-you-use-each" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both integrate changes from one branch into another.</p>
+<ul>
+<li><strong>Merge</strong> joins histories with a merge commit; existing commits are untouched.</li>
+<li><strong>Rebase</strong> replays your commits on top of another base, creating <strong>new commits</strong> with new IDs and a linear history.</li>
+</ul>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># merge main into feature</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature <span class="kw">&amp;&amp;</span> <span class="fu">git</span> merge main</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># rebase feature onto main</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature <span class="kw">&amp;&amp;</span> <span class="fu">git</span> rebase main</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">--onto</span> main old-base feature   <span class="co"># move only commits after old-base onto main</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Merge</th>
+<th>Rebase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>History</td>
+<td>True record, includes merge commits</td>
+<td>Linear, easier to read and bisect</td>
+</tr>
+<tr>
+<td>Rewrites commits</td>
+<td>No</td>
+<td>Yes (new SHAs)</td>
+</tr>
+<tr>
+<td>Safe on shared branches</td>
+<td>Yes</td>
+<td>Only on branches nobody else uses</td>
+</tr>
+<tr>
+<td>Conflicts</td>
+<td>Resolved once, in the merge commit</td>
+<td>May need resolving per replayed commit</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Shows when integration happened</td>
+<td>Loses the original branching point</td>
+</tr>
+</tbody>
+</table>
+<p>Common team practice: rebase your <strong>private</strong> feature branch on <code>main</code> to keep it current and clean, then merge it via a pull request (merge commit, squash or rebase merge, per team policy).</p></div>
+</details><details class="qa" id="what-is-the-golden-rule-of-rebasing" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What is the golden rule of rebasing?</span><a class="anchor" href="#what-is-the-golden-rule-of-rebasing" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Never rebase commits that exist outside your repository and that others may have based work on.</strong></p>
+<p>Rebasing rewrites commits. If you rebase a shared branch and force-push, collaborators still have the old commits; their next pull duplicates commits or produces confusing conflicts, and work can be lost.</p>
+<ul>
+<li>Rebasing your own unpushed commits: always fine.</li>
+<li>Rebasing your own pushed feature branch that only you use: fine, then <code>git push --force-with-lease</code>.</li>
+<li>Rebasing <code>main</code>, <code>develop</code> or a branch teammates commit to: do not.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-use-interactive-rebase-to-squash-reword-fixup-or-drop-commi" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">How do you use interactive rebase to squash, reword, fixup or drop commits?</span><a class="anchor" href="#how-do-you-use-interactive-rebase-to-squash-reword-fixup-or-drop-commi" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">-i</span> HEAD~4        <span class="co"># edit the last 4 commits</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">-i</span> main          <span class="co"># edit everything on this branch since main</span></span></code></pre></div>
+<p>Git opens a todo list, <strong>oldest commit first</strong>:</p>
+<pre class="text"><code>pick 1a2b3c4 Add order endpoint
+pick 5d6e7f8 Fix typo
+pick 9a0b1c2 WIP
+pick 3d4e5f6 Add tests</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pick</code> (p)</td>
+<td>Keep the commit as is</td>
+</tr>
+<tr>
+<td><code>reword</code> (r)</td>
+<td>Keep the changes, edit the message</td>
+</tr>
+<tr>
+<td><code>edit</code> (e)</td>
+<td>Stop after this commit to amend or split it</td>
+</tr>
+<tr>
+<td><code>squash</code> (s)</td>
+<td>Meld into the previous commit and combine both messages</td>
+</tr>
+<tr>
+<td><code>fixup</code> (f)</td>
+<td>Meld into the previous commit and discard this message</td>
+</tr>
+<tr>
+<td><code>drop</code> (d)</td>
+<td>Remove the commit (or delete the line)</td>
+</tr>
+<tr>
+<td><code>exec</code> (x)</td>
+<td>Run a shell command, e.g. tests</td>
+</tr>
+</tbody>
+</table>
+<p>Reorder by moving lines. Save and close to run; resolve conflicts with <code>git add</code> + <code>git rebase --continue</code>, or <code>git rebase --abort</code>.</p>
+<p>Autosquash workflow:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--fixup</span><span class="op">=</span>1a2b3c4            <span class="co"># creates &quot;fixup! Add order endpoint&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">-i</span> <span class="at">--autosquash</span> main       <span class="co"># fixup commits are moved and marked automatically</span></span></code></pre></div>
+<p>Only rewrite commits that are not shared, then push with <code>--force-with-lease</code>.</p></div>
+</details><details class="qa" id="what-is-a-squash-merge-and-how-does-it-compare-with-a-merge-commit-and" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">What is a squash merge, and how does it compare with a merge commit and a rebase merge?</span><a class="anchor" href="#what-is-a-squash-merge-and-how-does-it-compare-with-a-merge-commit-and" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>squash merge</strong> takes all the changes from a branch and applies them as <strong>one new commit</strong> on the target, with no merge commit and no link to the original commits.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--squash</span> feature/search   <span class="co"># stages the combined changes, does not commit</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;feat(search): add full-text search&quot;</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Strategy (as on GitHub/GitLab)</th>
+<th>Result on main</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Merge commit</strong></td>
+<td>All feature commits plus a merge commit</td>
+</tr>
+<tr>
+<td><strong>Squash and merge</strong></td>
+<td>One commit per PR; clean, easy to revert</td>
+</tr>
+<tr>
+<td><strong>Rebase and merge</strong></td>
+<td>Feature commits replayed linearly, no merge commit</td>
+</tr>
+</tbody>
+</table>
+<p>Caveat: after a squash merge, Git does not see the branch as merged, so <code>git branch -d</code> refuses and you need <code>git branch -D</code>. Do not keep committing on a branch after it was squash-merged; start a new branch from <code>main</code>.</p></div>
+</details><details class="qa" id="what-does-git-cherry-pick-do-and-when-would-you-use-it" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What does git cherry-pick do, and when would you use it?</span><a class="anchor" href="#what-does-git-cherry-pick-do-and-when-would-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git cherry-pick</code> applies the changes of one or more existing commits as <strong>new commits</strong> on the current branch.</p>
+<p>Typical uses: backporting a bug fix to a release branch, or rescuing a commit made on the wrong branch.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch release/2.3</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> 4f1e2d3          <span class="co"># -x appends &quot;(cherry picked from commit ...)&quot;</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick a1b2c3d^..f6e5d4c   <span class="co"># a range, inclusive of a1b2c3d</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-n</span> 4f1e2d3          <span class="co"># apply without committing</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-m</span> 1 <span class="op">&lt;</span>merge-sha<span class="op">&gt;</span>    <span class="co"># pick a merge commit relative to its first parent</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">--continue</span>          <span class="co"># after resolving conflicts (or --skip / --abort)</span></span></code></pre></div>
+<p>Overusing cherry-pick between long-lived branches creates duplicate commits with different IDs; prefer merging when whole branches should converge.</p></div>
+</details><details class="qa" id="how-do-you-delete-local-and-remote-branches" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How do you delete local and remote branches?</span><a class="anchor" href="#how-do-you-delete-local-and-remote-branches" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-d</span> feature/login        <span class="co"># safe: refuses if not merged</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-D</span> feature/login        <span class="co"># force delete (unmerged work becomes reachable only via reflog)</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="at">--delete</span> feature/login   <span class="co"># delete on the remote (older form: git push origin :feature/login)</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch <span class="at">--prune</span>                  <span class="co"># remove stale origin/* refs for branches deleted on the remote</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> fetch.prune true</span></code></pre></div>
+<p>You cannot delete the branch you are currently on; switch away first. Cleaning up merged branches:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">--merged</span> main <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-vE</span> <span class="st">&#39;^\*|^[[:space:]]*(main|develop)$&#39;</span> <span class="kw">|</span> <span class="fu">xargs</span> git branch <span class="at">-d</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-rename-a-branch-locally-and-on-the-remote" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do you rename a branch, locally and on the remote?</span><a class="anchor" href="#how-do-you-rename-a-branch-locally-and-on-the-remote" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-m</span> new-name               <span class="co"># rename the current branch</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-m</span> old-name new-name      <span class="co"># rename another branch</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># remotes cannot rename: push the new name, delete the old one</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin new-name</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="at">--delete</span> old-name</span></code></pre></div>
+<p>For a default branch (for example <code>master</code> to <code>main</code>), also change the default branch in the hosting settings, update branch protection and CI, and have teammates run:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> fetch origin <span class="at">--prune</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-m</span> master main</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-u</span> origin/main main</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote set-head origin <span class="at">-a</span></span></code></pre></div></div>
+</details><details class="qa" id="what-are-tracking-upstream-branches" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">What are tracking (upstream) branches?</span><a class="anchor" href="#what-are-tracking-upstream-branches" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A local branch can have an <strong>upstream</strong>: a remote-tracking branch such as <code>origin/feature/login</code>. Then:</p>
+<ul>
+<li><code>git pull</code> and <code>git push</code> with no arguments know where to go.</li>
+<li><code>git status</code> shows "ahead 2, behind 1".</li>
+<li><code>@{u}</code> (or <code>@{upstream}</code>) refers to it.</li>
+</ul>
+<div class="sourceCode" id="cb21"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">-u</span> origin feature/login                   <span class="co"># push and set upstream</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-u</span> origin/feature/login                 <span class="co"># set upstream for the current branch</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-vv</span>                                     <span class="co"># show upstreams and ahead/behind</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log @{u}..                                     <span class="co"># commits not yet pushed</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">--unset-upstream</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> push.autoSetupRemote true      <span class="co"># Git 2.37+: plain &quot;git push&quot; sets upstream automatically</span></span></code></pre></div>
+<p>Checking out a branch that exists only on the remote (<code>git switch feature/login</code>) creates a local branch that tracks <code>origin/feature/login</code> automatically, as long as only one remote has that name.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="git-basics.html"><small>Previous</small>Git Basics</a><a class="next" href="undo-history.html"><small>Next</small>Undoing Changes &amp; History</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

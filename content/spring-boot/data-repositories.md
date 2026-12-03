@@ -76,6 +76,24 @@ In a controller, accept a `Pageable` parameter and Spring builds it from `?page=
 
 For very large tables, keyset pagination ("give me 20 orders after id X", or Spring Data's `ScrollPosition`/`Window` API) is faster than deep offset pages.
 
+**In more depth:**
+
+Pass a Pageable to a Spring Data repository method. Page\<T\> returns content plus total-count metadata, which usually requires an additional count query. Slice\<T\> only determines whether another slice exists, avoiding the full count and often performing better for feeds or infinite scrolling. Always define a deterministic sort, ideally ending with a unique column.
+
+Offset pagination becomes slow and unstable at deep pages because the database must skip many rows and concurrent inserts can shift results. For large, ordered datasets, prefer keyset or cursor pagination: request records after the last seen (createdAt, id) pair. This uses an indexed range predicate and is stable when designed correctly.
+
+Cap page size, whitelist sortable fields, and create matching indexes. Do not expose raw Page\<Entity\> as a public API contract; map it to a stable response model.
+
+**Key concepts:** Pageable, PageRequest, Page, Slice, Sort, keyset/cursor pagination
+
+> **Interview trap:** Spring page indexes are commonly zero-based. Make the external API convention explicit.
+
+```java
+Pageable pageable = PageRequest.of(page, size,
+    Sort.by(Sort.Order.desc("createdAt"), Sort.Order.desc("id")));
+Page<Employee> result = employeeRepository.findAll(pageable);
+```
+
 ## What are projections in Spring Data?
 
 Projections fetch only the fields you need instead of whole entities:
@@ -120,6 +138,18 @@ List<Order> findByStatus(OrderStatus status);
 
 Detect it by enabling SQL logging (`spring.jpa.show-sql=true` or `logging.level.org.hibernate.SQL=debug`) in development.
 
+**In more depth:**
+
+N+1 occurs when one query loads a list of parent records and later access to a lazy association triggers one query per parent. It can also appear with eager mappings because eager does not guarantee a single SQL join. Symptoms are high query counts, latency growth proportional to result size, and connection-pool pressure.
+
+Fix it for the specific use case: use a fetch join, @EntityGraph, DTO projection, batch fetching, or a dedicated query. Do not globally change every association to eager. Collection fetch joins combined with pagination can produce duplicates, in-memory pagination, or invalid results; a common solution is a two-step query for page IDs followed by a fetch query.
+
+Detect N+1 with SQL statistics, datasource proxies, APM traces, integration tests that assert query counts, and load testing. Keep Open Session in View disabled or tightly understood in APIs so lazy queries do not occur unpredictably during serialization.
+
+**Key concepts:** fetch join, @EntityGraph, DTO projection, batch fetch, query-count testing
+
+> **Interview trap:** FetchType.EAGER is not a universal N+1 fix and often creates larger, less controllable queries.
+
 ## What is the difference between save() and saveAndFlush()? How does save() decide between insert and update?
 
 - `save()` puts the change in the persistence context; SQL is sent at flush time (usually when the transaction commits).
@@ -159,6 +189,18 @@ Optional<Product> findForUpdate(@Param("id") Long id);
 ```
 
 Use optimistic locking for most web apps (no locks held, scales well). Use pessimistic locking when conflicts are frequent and retries would be expensive, such as decrementing a hot stock counter, but keep those transactions short.
+
+**In more depth:**
+
+Optimistic locking uses a version column annotated with @Version. An update includes the expected version; if another transaction changed the row first, no row matches and JPA raises an optimistic-lock exception. It works well when conflicts are rare and avoids holding database locks during user or network think time. The application should return a conflict, retry a bounded number of times when safe, or ask the user to refresh.
+
+Pessimistic locking asks the database to lock rows, commonly through @Lock(LockModeType.PESSIMISTIC_WRITE) or an entity-manager lock. It is appropriate for short, high-contention critical sections where serialization is required. It reduces concurrency and can create deadlocks, so use a consistent lock order and a timeout.
+
+Neither approach replaces domain invariants and database constraints. For counters, inventory, or balances, atomic SQL updates and carefully designed transactions may be better than loading and saving an entity.
+
+**Key concepts:** @Version, @Lock, LockModeType.PESSIMISTIC_WRITE, optimistic conflict
+
+> **Interview trap:** Never keep a pessimistic database lock while making a remote HTTP or broker call.
 
 ## How do you enable auditing (created/modified dates and users)?
 
@@ -214,3 +256,15 @@ Use a migration tool, not `spring.jpa.hibernate.ddl-auto=update`, in real enviro
 - **Liquibase**: changelogs in XML/YAML/SQL with rollback support.
 
 Set `spring.jpa.hibernate.ddl-auto=validate` so Hibernate checks that entities match the schema without changing it. `create-drop` is fine for tests; `update` is risky because it never drops or renames safely.
+
+## When should you use derived queries, @Query, specifications, and projections?
+
+Derived query methods are concise for simple, stable predicates such as findByStatusAndCreatedAtAfter. Use @Query when JPQL or native SQL is clearer, when fetching must be controlled, or when the method name becomes unreadable. Use JpaSpecificationExecutor or another criteria abstraction for composable dynamic filters. For complex reporting, consider a dedicated query repository, JDBC, jOOQ, or database-native SQL rather than forcing everything through an entity model.
+
+Interface, record, or DTO projections reduce selected columns and avoid serializing full entities. They are useful for read models, but verify generated SQL and avoid accidental N+1 access from projection methods. Native queries increase database coupling and require careful result mapping, yet they are appropriate when a database feature materially improves correctness or performance.
+
+A senior answer includes testability and indexing: inspect execution plans, bind parameters rather than concatenating SQL, paginate deterministic queries, and keep transaction boundaries in the service layer.
+
+**Key concepts:** derived query, @Query, JpaSpecificationExecutor, projection, dedicated read repository
+
+> **Interview trap:** A repository method name that encodes ten optional predicates is not maintainable. Use a composable query model.

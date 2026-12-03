@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bean Loading &amp; Lifecycle – Spring Boot · Java Interview Question Bank</title>
-<meta name="description" content="13 Bean Loading &amp; Lifecycle interview questions with answers (Spring Boot).">
+<meta name="description" content="18 Bean Loading &amp; Lifecycle interview questions with answers (Spring Boot).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html" class="active" aria-current="page">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html" class="active" aria-current="page">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Bean Loading &amp; Lifecycle</nav>
 <div class="page-head">
-  <div><h1>Bean Loading &amp; Lifecycle</h1><p class="muted">13 questions · Spring Boot</p></div>
+  <div><h1>Bean Loading &amp; Lifecycle</h1><p class="muted">18 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -251,7 +278,15 @@
 <li><strong>Redesign</strong>: move the shared logic into a third bean, or use events.</li>
 <li>Inject one side lazily: <code>@Lazy</code> on a constructor parameter or <code>ObjectProvider&lt;B&gt;</code>.</li>
 <li>Last resort: <code>spring.main.allow-circular-references=true</code> (works only for setter/field injection).</li>
-</ol></div>
+</ol>
+<p><strong>In more depth:</strong></p>
+<p>A constructor cycle means the object graph is architecturally circular: service A requires B to exist, while B requires A. The best solution is to redesign the responsibilities. Extract the shared operation into a third service, introduce a domain interface, publish an internal event, or move orchestration to an application service that depends on both lower-level components.</p>
+<p>@Lazy or ObjectProvider can break initialization by injecting a proxy or deferred lookup, but they should be treated as deliberate exceptions rather than the standard fix. Setter injection can also make a cycle constructible, yet it leaves objects mutable and can mask poor boundaries. Enabling global circular-reference support is an operational workaround, not a design improvement.</p>
+<p>In an interview, draw the dependency graph and explain why the proposed extraction removes the cycle. This demonstrates architecture skill rather than knowledge of a single flag.</p>
+<p><strong>Key concepts:</strong> constructor injection, @Lazy, ObjectProvider, dependency inversion</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A circular dependency often signals mixed orchestration and domain responsibilities. Fix the boundary before changing container settings.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-inject-a-prototype-bean-into-a-singleton-bean" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you inject a prototype bean into a singleton bean?</span><a class="anchor" href="#how-do-you-inject-a-prototype-bean-into-a-singleton-bean" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A singleton is created once, so a prototype injected into it is also created only once. To get a new instance each time:</p>
@@ -267,7 +302,15 @@
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        ReportBuilder builder <span class="op">=</span> reportBuilders<span class="op">.</span><span class="fu">getObject</span><span class="op">();</span>   <span class="co">// new prototype instance</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Alternatives are a <code>@Lookup</code> method or a scoped proxy (<code>@Scope(value = "prototype", proxyMode = ScopedProxyMode.TARGET_CLASS)</code>).</p></div>
+<p>Alternatives are a <code>@Lookup</code> method or a scoped proxy (<code>@Scope(value = "prototype", proxyMode = ScopedProxyMode.TARGET_CLASS)</code>).</p>
+<p><strong>In more depth:</strong></p>
+<p>The default scope is singleton per ApplicationContext, not one object for the entire JVM. Other scopes include prototype and web-aware scopes such as request, session, and application. A prototype bean is created each time the container is asked for it, but Spring does not manage its full destruction lifecycle after handing it to the caller.</p>
+<p>If a prototype is injected directly into a singleton constructor, that prototype is resolved once while the singleton is created. To obtain a fresh instance for each operation, inject ObjectProvider&lt;PrototypeType&gt; and call getObject(), use a scoped proxy, or use method injection with @Lookup. ObjectProvider is usually explicit and testable.</p>
+<p>Question whether prototype scope is needed at all. Most services should be stateless singletons. Per-request state belongs in method-local variables or explicit request-scoped objects, not mutable fields on shared beans.</p>
+<p><strong>Key concepts:</strong> @Scope, ConfigurableBeanFactory.SCOPE_PROTOTYPE, ObjectProvider, @Lookup, scoped proxy</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Singleton beans must be thread-safe. Never keep request-specific mutable state in singleton fields.</p>
+</blockquote></div>
 </details><details class="qa" id="how-can-you-control-the-order-in-which-beans-are-created-or-run" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How can you control the order in which beans are created or run?</span><a class="anchor" href="#how-can-you-control-the-order-in-which-beans-are-created-or-run" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
@@ -282,6 +325,77 @@
 </details><details class="qa" id="what-are-configuration-proxybeanmethods-and-lite-mode" open>
   <summary><span class="qnum">Q13</span><span class="qtext">What are @Configuration proxyBeanMethods and &quot;lite&quot; mode?</span><a class="anchor" href="#what-are-configuration-proxybeanmethods-and-lite-mode" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In a <code>@Configuration</code> class, Spring proxies the class with CGLIB so that calling one <code>@Bean</code> method from another returns the <strong>same singleton</strong> instead of creating a new object. With <code>@Configuration(proxyBeanMethods = false)</code> ("lite" mode) there is no proxy, so startup is faster, but inter-bean method calls create new instances. Spring Boot's own auto-configurations use <code>proxyBeanMethods = false</code> and pass dependencies as method parameters instead.</p></div>
+</details><details class="qa" id="explain-component-service-repository-controller-and-restcontroller-can" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">Explain @Component, @Service, @Repository, @Controller, and @RestController. Can they be interchanged?</span><a class="anchor" href="#explain-component-service-repository-controller-and-restcontroller-can" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All are stereotypes used to register Spring-managed components, but they communicate different architectural intent. @Component is generic. @Service marks application or domain service logic. @Repository marks a persistence component and participates in Spring's persistence exception translation, converting supported provider exceptions into the DataAccessException hierarchy. @Controller marks an MVC controller. @RestController is effectively @Controller plus @ResponseBody, so return values are written to the HTTP response through message converters by default.</p>
+<p>They may be discovered by component scanning, but using them interchangeably is poor design. Layer-specific stereotypes improve readability, architecture tests, AOP pointcuts, and tooling. A repository class should not be labeled as a controller merely because both become beans.</p>
+<p>Also distinguish bean registration from behavior. Annotation presence alone may rely on framework infrastructure. For example, exception translation requires the relevant persistence post-processor, which Boot normally configures when the stack is present.</p>
+<p><strong>Key concepts:</strong> @Component, @Service, @Repository, @Controller, @RestController, DataAccessException</p>
+<blockquote>
+<p><strong>Interview trap:</strong> @Controller does not automatically serialize every return value; use @ResponseBody or @RestController for response bodies.</p>
+</blockquote>
+<p><strong>In more depth:</strong></p>
+<p>They are stereotype annotations used for component scanning. @Service communicates application or domain-service intent. @Repository communicates persistence intent and participates in Spring persistence-exception translation. @Controller marks an MVC controller, while @RestController combines @Controller and @ResponseBody so return values are written through HTTP message converters.</p>
+<p>They are technically related through @Component, but I do not use them interchangeably because semantics matter to maintainers, tooling, pointcuts, and framework behavior. A controller should remain thin, a service owns a use-case transaction, and a repository abstracts persistence access.</p>
+<p>I also avoid placing business logic in a controller or returning JPA entities directly, because that couples the API contract to persistence and can trigger lazy-loading or data-exposure problems.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What exception translation does @Repository provide?</li>
+<li>What is the difference between @Controller and @RestController?</li>
+<li>Why should a controller not be the transaction boundary?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Answer the exact annotation question first, then explain architectural boundaries.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-the-difference-between-configuration-bean-and-component-scanni" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">What is the difference between @Configuration, @Bean, and component scanning? What does proxyBeanMethods change?</span><a class="anchor" href="#what-is-the-difference-between-configuration-bean-and-component-scanni" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Component scanning discovers annotated classes such as @Service and creates bean definitions automatically. @Bean is used on a factory method when you want explicit construction, need to configure a third-party class, or want precise control over the bean name and dependencies. @Configuration declares a class containing bean definitions and is itself a component stereotype.</p>
+<p>With @Configuration(proxyBeanMethods = true), Spring can proxy the configuration class so a direct Java call from one @Bean method to another returns the container-managed bean rather than constructing a second object. With proxyBeanMethods = false, the class uses "lite" configuration semantics: direct method calls are normal Java calls. This avoids proxy overhead and is appropriate when bean methods receive dependencies as parameters and do not call one another.</p>
+<p>The senior design preference is explicit constructor or method-parameter dependency injection rather than inter-bean method calls. That makes proxyBeanMethods = false safe, easier to understand, and friendly to ahead-of-time processing.</p>
+<p><strong>Key concepts:</strong> @Configuration, @Bean, proxyBeanMethods, component scanning</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Calling a @Bean method directly in lite mode can create an unmanaged extra instance.</p>
+</blockquote>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span><span class="op">(</span>proxyBeanMethods <span class="op">=</span> <span class="kw">false</span><span class="op">)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ClientConfiguration <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    RestClient <span class="fu">salesRestClient</span><span class="op">(</span>RestClient<span class="op">.</span><span class="fu">Builder</span> builder<span class="op">,</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        SalesClientProperties properties<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> builder<span class="op">.</span><span class="fu">baseUrl</span><span class="op">(</span>properties<span class="op">.</span><span class="fu">baseUrl</span><span class="op">()).</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-the-preferred-dependency-injection-style-and-when-do-autowired" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">What is the preferred dependency injection style, and when do @Autowired, @Qualifier, and @Primary matter?</span><a class="anchor" href="#what-is-the-preferred-dependency-injection-style-and-when-do-autowired" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Prefer constructor injection for mandatory dependencies. It makes dependencies visible, supports immutability, enables simple unit tests, and prevents partially initialized objects. If a Spring bean has one constructor, @Autowired is normally unnecessary. Field injection hides dependencies and makes testing and object construction harder, so it should not be the default in production code.</p>
+<p>When multiple beans implement the same type, use @Qualifier at the injection point for an explicit selection or @Primary on the common default. Injecting a collection such as List&lt;NotificationSender&gt; is useful for strategy patterns. Optional dependencies can use ObjectProvider&lt;T&gt; or an optional constructor parameter, but optionality should be deliberate.</p>
+<p>@Resource primarily resolves by name and jakarta.inject.Inject is a standard alternative, but Spring's constructor injection plus qualifiers is usually clearer. Avoid resolving dependencies manually from ApplicationContext; that turns the container into a service locator and obscures design.</p>
+<p><strong>Key concepts:</strong> constructor injection, @Autowired, @Qualifier, @Primary, ObjectProvider</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Adding @Primary everywhere hides ambiguity. Qualify infrastructure clients explicitly when several brokers or data sources exist.</p>
+</blockquote></div>
+</details><details class="qa" id="describe-the-spring-bean-lifecycle-and-the-roles-of-postconstruct-pred" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">Describe the Spring bean lifecycle and the roles of @PostConstruct, @PreDestroy, and bean post-processors.</span><a class="anchor" href="#describe-the-spring-bean-lifecycle-and-the-roles-of-postconstruct-pred" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>After a bean definition is selected, Spring instantiates the object, populates dependencies, invokes awareness callbacks, and applies BeanPostProcessor callbacks before and after initialization. Initialization mechanisms include @PostConstruct, InitializingBean, and a configured init method. Before context shutdown, singleton destruction callbacks include @PreDestroy, DisposableBean, and configured destroy methods.</p>
+<p>Many Spring features are implemented by post-processors. Annotation injection, validation, configuration class handling, persistence exception translation, and AOP proxy creation all depend on container infrastructure. This is why manually constructing an annotated class with new bypasses Spring behavior.</p>
+<p>Avoid long network calls in @PostConstruct; they can block startup and make failure behavior hard to control. Prefer lifecycle components, readiness checks, application runners, or explicit initialization services. @PreDestroy is best effort during graceful shutdown and is not guaranteed after a hard kill.</p>
+<p><strong>Key concepts:</strong> @PostConstruct, @PreDestroy, BeanPostProcessor, SmartLifecycle, graceful shutdown</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Calling an AOP-annotated method from @PostConstruct can occur before the proxy is usable as expected.</p>
+</blockquote></div>
+</details><details class="qa" id="why-prefer-constructor-injection-and-how-do-spring-bean-scopes-affect" open>
+  <summary><span class="qnum">Q18</span><span class="qtext">Why prefer constructor injection, and how do Spring bean scopes affect thread safety?</span><a class="anchor" href="#why-prefer-constructor-injection-and-how-do-spring-bean-scopes-affect" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Constructor injection makes required dependencies explicit, supports immutability, fails fast, and allows unit tests to instantiate the class without Spring. Field injection hides dependencies and makes the class harder to construct and reason about.</p>
+<p>A singleton bean is one instance per application context, not one per JVM or cluster. It is shared by many request threads, so it should normally be stateless or protect mutable state correctly. Prototype scope creates a new instance when requested from the container, but injecting it directly into a singleton resolves it only during singleton construction. For a fresh instance each time, use ObjectProvider, a scoped proxy, or redesign the state as a local object.</p>
+<p>Request and session scopes are web-context concepts and should not be used to hide business state in a horizontally scaled service.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How do you resolve a circular constructor dependency?</li>
+<li>Why is a singleton service with a mutable HashMap dangerous?</li>
+<li>How do you obtain a new prototype instance from a singleton?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Connect bean scope to concurrency and horizontal scaling, not only dependency-injection syntax.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="configuration-profiles.html"><small>Previous</small>Configuration &amp; Profiles</a><a class="next" href="rest-controllers.html"><small>Next</small>REST APIs &amp; Validation</a></nav>

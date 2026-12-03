@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL · Java Interview Question Bank</title>
+<meta name="description" content="SQL theory and the practical queries interviewers ask: joins, Nth highest salary, duplicates, window functions, indexes and transactions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../sql/index.html" class="active">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span>SQL</nav>
+<h1>SQL</h1>
+<p class="lead">SQL theory and the practical queries interviewers ask: joins, Nth highest salary, duplicates, window functions, indexes and transactions. <span class="muted">113 questions in 4 topics.</span></p>
+<div class="topics"><section class="topic">
+  <h2><a href="sql-basics.html">SQL Basics &amp; Theory</a> <span class="count">29</span></h2>
+  <ol class="qlist"><li><a href="sql-basics.html#what-are-ddl-dml-dcl-and-tcl-commands">What are DDL, DML, DCL and TCL commands?</a></li><li><a href="sql-basics.html#what-is-the-difference-between-a-primary-key-and-a-unique-key">What is the difference between a primary key and a unique key?</a></li><li><a href="sql-basics.html#what-is-a-foreign-key-and-what-does-on-delete-cascade-do">What is a foreign key, and what does ON DELETE CASCADE do?</a></li><li><a href="sql-basics.html#define-candidate-composite-alternate-and-surrogate-keys-with-an-exampl">Define candidate, composite, alternate and surrogate keys with an example.</a></li><li><a href="sql-basics.html#what-constraints-can-you-define-on-a-table">What constraints can you define on a table?</a></li><li><a href="sql-basics.html#what-is-the-difference-between-char-and-varchar">What is the difference between CHAR and VARCHAR?</a></li><li><a href="sql-basics.html#which-functions-help-you-handle-null-values">Which functions help you handle NULL values?</a></li><li><a href="sql-basics.html#what-is-a-view-and-can-you-update-data-through-it">What is a view, and can you update data through it?</a></li></ol><a class="more" href="sql-basics.html">All 29 questions →</a>
+</section><section class="topic">
+  <h2><a href="practical-queries.html">Practical SQL Queries</a> <span class="count">48</span></h2>
+  <ol class="qlist"><li><a href="practical-queries.html#what-sample-tables-are-used-in-these-query-questions">What sample tables are used in these query questions?</a></li><li><a href="practical-queries.html#find-the-second-highest-salary">Find the second highest salary.</a></li><li><a href="practical-queries.html#find-the-nth-e-g-3rd-highest-salary-show-several-methods">Find the Nth (e.g. 3rd) highest salary. Show several methods.</a></li><li><a href="practical-queries.html#how-should-an-nth-highest-salary-query-handle-ties-and-a-missing-nth-v">How should an Nth highest salary query handle ties and a missing Nth value?</a></li><li><a href="practical-queries.html#find-the-third-highest-salary-in-each-department">Find the third highest salary in each department.</a></li><li><a href="practical-queries.html#find-the-highest-salary-in-each-department-along-with-the-employee-s-n">Find the highest salary in each department along with the employee&#x27;s name.</a></li><li><a href="practical-queries.html#find-employees-who-earn-more-than-their-manager">Find employees who earn more than their manager.</a></li><li><a href="practical-queries.html#find-employees-who-earn-more-than-the-average-salary-of-their-departme">Find employees who earn more than the average salary of their department.</a></li></ol><a class="more" href="practical-queries.html">All 48 questions →</a>
+</section><section class="topic">
+  <h2><a href="querying-analytics.html">Querying, Joins &amp; Data Modeling</a> <span class="count">17</span></h2>
+  <ol class="qlist"><li><a href="querying-analytics.html#write-sql-to-return-the-latest-status-for-each-billing-account">Write SQL to return the latest status for each billing account.</a></li><li><a href="querying-analytics.html#how-do-you-detect-duplicate-events-and-reconcile-two-systems-with-sql">How do you detect duplicate events and reconcile two systems with SQL?</a></li><li><a href="querying-analytics.html#what-is-the-logical-processing-order-of-a-select-query-and-why-does-it">What is the logical processing order of a SELECT query, and why does it matter?</a></li><li><a href="querying-analytics.html#explain-inner-left-right-full-cross-and-self-joins-with-common-correct">Explain INNER, LEFT, RIGHT, FULL, CROSS, and self joins with common correctness traps.</a></li><li><a href="querying-analytics.html#how-does-sql-null-and-three-valued-logic-affect-predicates-and-aggrega">How does SQL NULL and three-valued logic affect predicates and aggregates?</a></li><li><a href="querying-analytics.html#where-versus-having-when-does-each-apply">WHERE versus HAVING: when does each apply?</a></li><li><a href="querying-analytics.html#what-group-by-and-aggregate-function-rules-should-a-senior-engineer-kn">What GROUP BY and aggregate-function rules should a senior engineer know?</a></li><li><a href="querying-analytics.html#exists-in-join-or-correlated-subquery-how-do-you-choose">EXISTS, IN, JOIN, or correlated subquery: how do you choose?</a></li></ol><a class="more" href="querying-analytics.html">All 17 questions →</a>
+</section><section class="topic">
+  <h2><a href="transactions-indexing.html">Transactions, Indexing &amp; Performance</a> <span class="count">19</span></h2>
+  <ol class="qlist"><li><a href="transactions-indexing.html#explain-transaction-isolation-and-mvcc-for-mysql-or-postgresql">Explain transaction isolation and MVCC for MySQL or PostgreSQL.</a></li><li><a href="transactions-indexing.html#why-is-keyset-pagination-better-than-large-offset-pagination">Why is keyset pagination better than large OFFSET pagination?</a></li><li><a href="transactions-indexing.html#how-do-you-design-indexes-and-read-an-execution-plan">How do you design indexes and read an execution plan?</a></li><li><a href="transactions-indexing.html#how-do-database-deadlocks-happen-and-how-do-you-handle-them">How do database deadlocks happen, and how do you handle them?</a></li><li><a href="transactions-indexing.html#what-production-differences-matter-among-mysql-aurora-mysql-and-postgr">What production differences matter among MySQL, Aurora MySQL, and PostgreSQL, and how do you size the connection pool?</a></li><li><a href="transactions-indexing.html#how-do-you-execute-a-zero-or-low-downtime-schema-migration">How do you execute a zero- or low-downtime schema migration?</a></li><li><a href="transactions-indexing.html#explain-acid-using-a-money-transfer-example">Explain ACID using a money-transfer example.</a></li><li><a href="transactions-indexing.html#what-anomalies-do-transaction-isolation-levels-address">What anomalies do transaction isolation levels address?</a></li></ol><a class="more" href="transactions-indexing.html">All 19 questions →</a>
+</section></div>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

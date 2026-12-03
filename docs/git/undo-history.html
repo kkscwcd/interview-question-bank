@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undoing Changes &amp; History – Git · Java Interview Question Bank</title>
+<meta name="description" content="14 Undoing Changes &amp; History interview questions with answers (Git).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html" class="active" aria-current="page">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Git</a><span>/</span>Undoing Changes &amp; History</nav>
+<div class="page-head">
+  <div><h1>Undoing Changes &amp; History</h1><p class="muted">14 questions · Git</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="explain-git-reset-soft-mixed-and-hard" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Explain git reset --soft, --mixed and --hard.</span><a class="anchor" href="#explain-git-reset-soft-mixed-and-hard" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git reset &lt;commit&gt;</code> moves the <strong>current branch</strong> (and HEAD) to <code>&lt;commit&gt;</code>. The mode decides what happens to the index and working tree:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Branch / HEAD</th>
+<th>Index (staging)</th>
+<th>Working tree</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--soft</code></td>
+<td>Moved</td>
+<td>Unchanged</td>
+<td>Unchanged</td>
+<td>Redo the last commits: changes stay <strong>staged</strong></td>
+</tr>
+<tr>
+<td><code>--mixed</code> (default)</td>
+<td>Moved</td>
+<td>Reset to target</td>
+<td>Unchanged</td>
+<td>Uncommit and unstage: changes stay as <strong>unstaged edits</strong></td>
+</tr>
+<tr>
+<td><code>--hard</code></td>
+<td>Moved</td>
+<td>Reset to target</td>
+<td>Reset to target</td>
+<td>Throw away commits <strong>and</strong> uncommitted changes</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--soft</span> HEAD~1    <span class="co"># undo last commit, keep it staged (e.g. to recommit differently)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset HEAD~3           <span class="co"># squash-by-hand: uncommit 3 commits, then re-add and commit</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> origin/main   <span class="co"># make the branch identical to the remote</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--keep</span> HEAD~1    <span class="co"># like --hard but aborts instead of losing uncommitted edits</span></span></code></pre></div>
+<p><code>--hard</code> deletes uncommitted work permanently (committed work can still be found with <code>git reflog</code>). Resetting commits that were already pushed rewrites shared history; use <code>git revert</code> there.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-git-revert-and-git-reset" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between git revert and git reset?</span><a class="anchor" href="#what-is-the-difference-between-git-revert-and-git-reset" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>git revert &lt;sha&gt;</code></th>
+<th><code>git reset &lt;sha&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How</td>
+<td>Adds a <strong>new commit</strong> that applies the inverse change</td>
+<td>Moves the branch pointer backwards</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Preserved, append-only</td>
+<td>Rewritten: commits disappear from the branch</td>
+</tr>
+<tr>
+<td>Safe for pushed/shared branches</td>
+<td><strong>Yes</strong></td>
+<td>No (needs a force push)</td>
+</tr>
+<tr>
+<td>Granularity</td>
+<td>Any commit(s) anywhere in history</td>
+<td>Everything after the target</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert 4f1e2d3              <span class="co"># opens editor for the revert message</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert <span class="at">--no-edit</span> HEAD       <span class="co"># revert the last commit</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert <span class="at">-n</span> a1b2c3d e5f6a7b   <span class="co"># stage several reverts, then commit once</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert HEAD~3..HEAD         <span class="co"># revert the last 3 commits (one revert commit each)</span></span></code></pre></div>
+<p>Rule of thumb: <strong>reset</strong> for local, unpublished commits; <strong>revert</strong> for anything others may have pulled.</p></div>
+</details><details class="qa" id="how-do-you-discard-local-changes-to-a-file-or-restore-a-file-from-an-o" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you discard local changes to a file, or restore a file from an older commit?</span><a class="anchor" href="#how-do-you-discard-local-changes-to-a-file-or-restore-a-file-from-an-o" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git restore</code> (Git 2.23+) is the dedicated command; <code>git checkout -- &lt;file&gt;</code> is the older equivalent.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore src/App.java                    <span class="co"># discard unstaged edits (back to the index version)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--staged</span> <span class="at">--worktree</span> src/App.java   <span class="co"># discard staged and unstaged edits (back to HEAD)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--source</span><span class="op">=</span>3f9c2ab src/App.java   <span class="co"># take the file as it was in a given commit</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--source</span><span class="op">=</span>main~5 <span class="at">--</span> docs/         <span class="co"># a whole directory</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore .                               <span class="co"># discard all unstaged changes</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># older equivalents</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout <span class="at">--</span> src/App.java</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 3f9c2ab <span class="at">--</span> src/App.java        <span class="co"># also stages the result</span></span></code></pre></div>
+<p>Discarded uncommitted changes cannot be recovered by Git, so check with <code>git diff</code> first. To remove untracked files, use <code>git clean</code>.</p></div>
+</details><details class="qa" id="how-do-you-unstage-a-file" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How do you unstage a file?</span><a class="anchor" href="#how-do-you-unstage-a-file" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--staged</span> src/App.java   <span class="co"># modern</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset HEAD src/App.java         <span class="co"># older equivalent (or simply: git reset src/App.java)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--staged</span> .              <span class="co"># unstage everything</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">-p</span>                        <span class="co"># unstage individual hunks</span></span></code></pre></div>
+<p>The edits stay in your working tree; only the index entry is reset to the HEAD version. In a brand-new repository with no commits yet, use <code>git rm --cached &lt;file&gt;</code>.</p></div>
+</details><details class="qa" id="how-do-you-change-the-last-commit-message-or-content" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you change the last commit (message or content)?</span><a class="anchor" href="#how-do-you-change-the-last-commit-message-or-content" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">-m</span> <span class="st">&quot;Fix: validate order quantity&quot;</span>   <span class="co"># change the message</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add forgotten-file.java</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span>       <span class="co"># add changes, keep the message</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--reset-author</span> <span class="at">--no-edit</span>   <span class="co"># fix author after changing user.email</span></span></code></pre></div>
+<p><code>--amend</code> does not edit the commit in place: it creates a <strong>new commit</strong> with a new SHA that replaces the old one on the branch. If the old commit was already pushed, you must <code>git push --force-with-lease</code>, so only amend pushed commits on branches that are yours alone. To change older commits, use <code>git rebase -i</code> with <code>reword</code> or <code>edit</code>.</p></div>
+</details><details class="qa" id="you-pushed-a-bad-commit-to-a-shared-branch-how-do-you-undo-it-safely" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">You pushed a bad commit to a shared branch. How do you undo it safely?</span><a class="anchor" href="#you-pushed-a-bad-commit-to-a-shared-branch-how-do-you-undo-it-safely" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use <strong>revert</strong>, which adds a new commit and does not rewrite history:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> pull</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert <span class="op">&lt;</span>bad-sha<span class="op">&gt;</span>      <span class="co"># creates &quot;Revert &#39;...&#39;&quot;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push</span></code></pre></div>
+<p>For a bad <strong>merge commit</strong>, say which parent is the mainline (usually 1, the branch you merged into):</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> revert <span class="at">-m</span> 1 <span class="op">&lt;</span>merge-sha<span class="op">&gt;</span></span></code></pre></div>
+<p>Note: after reverting a merge, merging the same branch again will not bring back the reverted changes, because Git considers those commits already merged. Revert the revert (<code>git revert &lt;revert-sha&gt;</code>) first, then merge the new fixes.</p>
+<p>Only use <code>reset</code> + force push when the branch is yours alone or the team explicitly agrees, and even then prefer <code>--force-with-lease</code>.</p></div>
+</details><details class="qa" id="you-ran-git-reset-hard-and-lost-commits-how-do-you-get-them-back" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">You ran git reset --hard and lost commits. How do you get them back?</span><a class="anchor" href="#you-ran-git-reset-hard-and-lost-commits-how-do-you-get-them-back" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use the <strong>reflog</strong>, a local log of every position HEAD and each branch has had:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reflog</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 3f9c2ab HEAD@{0}: reset: moving to HEAD~3</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># 8d7e6f5 HEAD@{1}: commit: Add invoice export</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># ...</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> HEAD@{1}       <span class="co"># move the branch back</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># or, more cautiously, put a branch on it first:</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch rescue 8d7e6f5</span></code></pre></div>
+<p>Other helpers:</p>
+<ul>
+<li><code>ORIG_HEAD</code> is set by reset, merge and rebase to the previous tip: <code>git reset --hard ORIG_HEAD</code>.</li>
+<li><code>git reflog show feature/x</code> shows one branch's history.</li>
+<li><code>git fsck --lost-found</code> lists dangling commits, for example a dropped stash.</li>
+</ul>
+<p>Limits: the reflog is <strong>local only</strong> (not pushed or cloned), and entries expire (by default 90 days, 30 days for unreachable commits) before <code>git gc</code> can prune the objects. <strong>Uncommitted</strong> changes discarded by <code>--hard</code> are not in the reflog.</p></div>
+</details><details class="qa" id="how-do-you-recover-a-deleted-branch" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you recover a deleted branch?</span><a class="anchor" href="#how-do-you-recover-a-deleted-branch" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>When you delete a branch, Git prints its last commit:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-D</span> feature/search</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Deleted branch feature/search (was 1a2b3c4).</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch feature/search 1a2b3c4        <span class="co"># recreate it</span></span></code></pre></div>
+<p>If that output is gone:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reflog <span class="kw">|</span> <span class="fu">grep</span> <span class="st">&quot;feature/search&quot;</span>       <span class="co"># e.g. &quot;checkout: moving from feature/search to main&quot;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> feature/search <span class="op">&lt;</span>sha<span class="op">&gt;</span></span></code></pre></div>
+<p>If the branch had been pushed, it may still exist on the remote or as a remote-tracking ref: <code>git switch -c feature/search origin/feature/search</code>. Hosting platforms also often offer "Restore branch" on a merged or closed pull request.</p></div>
+</details><details class="qa" id="how-does-git-stash-work" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">How does git stash work?</span><a class="anchor" href="#how-does-git-stash-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git stash</code> saves uncommitted changes (staged and unstaged) on a stack and returns you to a clean working tree, for example to switch branches quickly.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash                         <span class="co"># same as: git stash push</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash push <span class="at">-m</span> <span class="st">&quot;wip: retry logic&quot;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash <span class="at">-u</span>                      <span class="co"># include untracked files (--include-untracked)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash <span class="at">-a</span>                      <span class="co"># include untracked and ignored files (--all)</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash push <span class="at">--</span> src/Retry.java  <span class="co"># stash only specific paths</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash push <span class="at">--staged</span>           <span class="co"># stash only what is staged (Git 2.35+)</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash push <span class="at">--keep-index</span>       <span class="co"># stash but leave staged changes in place</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash list                    <span class="co"># stash@{0}: On main: wip: retry logic</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash show <span class="at">-p</span> stash@{1}       <span class="co"># see what is inside</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash pop                     <span class="co"># apply the latest stash and remove it</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash apply stash@{1}         <span class="co"># apply but keep it on the stack</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash drop stash@{1}</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash clear                   <span class="co"># remove all stashes</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> stash branch fix/retry stash@{0}   <span class="co"># new branch from the stash&#39;s base, then apply it</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>pop</code></th>
+<th><code>apply</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Applies changes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Removes the stash</td>
+<td>Yes, if it applied cleanly</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>If <code>pop</code> hits a conflict, the stash is <strong>not</strong> dropped: resolve, then <code>git stash drop</code>. Stashes are local and easy to forget; for anything longer-lived, a WIP commit on a branch is safer.</p></div>
+</details><details class="qa" id="how-do-you-remove-a-file-for-example-a-large-binary-from-the-entire-hi" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you remove a file (for example a large binary) from the entire history?</span><a class="anchor" href="#how-do-you-remove-a-file-for-example-a-large-binary-from-the-entire-hi" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use <strong>git filter-repo</strong> (the officially recommended replacement for the deprecated <code>git filter-branch</code>; installed separately, e.g. <code>pip install git-filter-repo</code> or <code>brew install git-filter-repo</code>).</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:acme/shop.git shop-clean   <span class="co"># work on a fresh clone</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> shop-clean</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> filter-repo <span class="at">--path</span> assets/video.mp4 <span class="at">--invert-paths</span>   <span class="co"># drop one file everywhere</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> filter-repo <span class="at">--strip-blobs-bigger-than</span> 50M            <span class="co"># or drop all large blobs</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="co"># filter-repo removes &quot;origin&quot; as a safety measure; add it back and force-push everything</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin git@github.com:acme/shop.git</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="at">--force</span> <span class="at">--all</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="at">--force</span> <span class="at">--tags</span></span></code></pre></div>
+<p>Consequences:</p>
+<ul>
+<li><strong>Every commit ID changes</strong> from the first affected commit onwards.</li>
+<li>Collaborators must re-clone (or carefully rebase onto the new history); old clones and forks still contain the file.</li>
+<li>Temporarily lift branch protection to allow the force push, and coordinate a freeze.</li>
+</ul>
+<p>An alternative is <strong>BFG Repo-Cleaner</strong> (<code>bfg --delete-files video.mp4</code>, <code>bfg --strip-blobs-bigger-than 50M</code>), followed by <code>git reflog expire --expire=now --all &amp;&amp; git gc --prune=now --aggressive</code>.</p></div>
+</details><details class="qa" id="you-accidentally-committed-an-api-key-what-do-you-do" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">You accidentally committed an API key. What do you do?</span><a class="anchor" href="#you-accidentally-committed-an-api-key-what-do-you-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>1. Treat it as compromised: revoke or rotate the secret first.</strong> Once pushed, assume it has been copied (bots scan public repositories within minutes). Rewriting history does not undo exposure.</p>
+<p><strong>2. Clean it up depending on how far it went:</strong></p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># not pushed yet, last commit</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rm <span class="at">--cached</span> .env <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">&quot;.env&quot;</span> <span class="op">&gt;&gt;</span> .gitignore</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitignore</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="co"># not pushed yet, older commit: edit it with interactive rebase</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">-i</span> <span class="op">&lt;</span>sha<span class="op">&gt;</span>^              <span class="co"># mark the commit as &quot;edit&quot;, fix, then:</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">--amend</span> <span class="at">--no-edit</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> rebase <span class="at">--continue</span></span></code></pre></div>
+<p>If it was pushed, purge it from all history with filter-repo and force-push:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># replace the literal value everywhere (file: one secret per line)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&#39;sk_live_abc123==&gt;REDACTED&#39;</span> <span class="op">&gt;</span> replacements.txt</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> filter-repo <span class="at">--replace-text</span> replacements.txt</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># or remove the file entirely</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> filter-repo <span class="at">--path</span> .env <span class="at">--invert-paths</span></span></code></pre></div>
+<p><strong>3.</strong> Ask the hosting provider to purge cached views and pull request refs if needed, have collaborators re-clone, and add prevention: <code>.gitignore</code>, secret scanning with push protection, and a pre-commit scanner such as gitleaks.</p></div>
+</details><details class="qa" id="what-does-git-clean-do" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">What does git clean do?</span><a class="anchor" href="#what-does-git-clean-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git clean</code> deletes <strong>untracked</strong> files from the working tree. It is irreversible, so always dry-run first.</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clean <span class="at">-n</span>        <span class="co"># dry run: show what would be removed</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clean <span class="at">-f</span>        <span class="co"># remove untracked files (-f is required by default)</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clean <span class="at">-fd</span>       <span class="co"># also untracked directories</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clean <span class="at">-fdx</span>      <span class="co"># also ignored files (build output, .env): a &quot;factory reset&quot;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clean <span class="at">-fX</span>       <span class="co"># remove ONLY ignored files</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clean <span class="at">-i</span>        <span class="co"># interactive</span></span></code></pre></div>
+<p>A full reset to the last commit: <code>git reset --hard &amp;&amp; git clean -fd</code>.</p></div>
+</details><details class="qa" id="how-do-you-find-the-commit-that-introduced-a-bug" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do you find the commit that introduced a bug?</span><a class="anchor" href="#how-do-you-find-the-commit-that-introduced-a-bug" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use <strong>git bisect</strong>, a binary search through history. With 1,000 commits you need about 10 tests.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect start</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect bad                 <span class="co"># current commit is broken</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect good v2.3.0         <span class="co"># this release was fine</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Git checks out a commit in the middle; test it, then:</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect good                <span class="co"># or: git bisect bad, or git bisect skip (cannot test)</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ...repeat until Git prints &quot;&lt;sha&gt; is the first bad commit&quot;</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect reset               <span class="co"># return to where you started</span></span></code></pre></div>
+<p>Automate it with a script or test command:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect start HEAD v2.3.0</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> bisect run ./mvnw <span class="at">-q</span> test <span class="at">-Dtest</span><span class="op">=</span>InvoiceTest</span></code></pre></div>
+<p>Exit code 0 means good, 125 means skip, any other code from 1 to 127 means bad. Bisect works best with small commits that each build and pass tests.</p></div>
+</details><details class="qa" id="how-do-you-find-who-changed-a-line-and-why" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How do you find who changed a line, and why?</span><a class="anchor" href="#how-do-you-find-who-changed-a-line-and-why" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> blame src/Billing.java              <span class="co"># last commit, author and date for every line</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> blame <span class="at">-L</span> 40,60 src/Billing.java     <span class="co"># only lines 40-60</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> blame <span class="at">-w</span> <span class="at">-C</span> src/Billing.java        <span class="co"># ignore whitespace, detect lines moved/copied from other files</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> blame <span class="at">--ignore-revs-file</span> .git-blame-ignore-revs src/Billing.java   <span class="co"># skip formatting commits</span></span></code></pre></div>
+<p>Then read the commit with <code>git show &lt;sha&gt;</code> for the full context (and linked ticket or PR).</p>
+<p>Related history searches:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-S</span> <span class="st">&quot;applyDiscount&quot;</span> <span class="at">--oneline</span>     <span class="co"># commits that added or removed the string</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-G</span> <span class="st">&quot;timeout[[:space:]]*=&quot;</span> <span class="at">--oneline</span>   <span class="co"># commits whose diff matches a regex</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-L</span> :applyDiscount:src/Billing.java   <span class="co"># evolution of one function</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--follow</span> <span class="at">-p</span> <span class="at">--</span> src/Billing.java  <span class="co"># file history across renames</span></span></code></pre></div>
+<p>Set <code>git config blame.ignoreRevsFile .git-blame-ignore-revs</code> so bulk reformatting commits do not hide the real authors. Use blame to find context, not to assign fault.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="branching-merging.html"><small>Previous</small>Branching &amp; Merging</a><a class="next" href="remotes-collaboration.html"><small>Next</small>Remotes &amp; Collaboration</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

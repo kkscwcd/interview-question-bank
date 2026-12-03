@@ -206,3 +206,67 @@ Spring supports both, but `org.springframework.transaction.annotation.Transactio
 ## How do you set a transaction timeout?
 
 `@Transactional(timeout = 5)` rolls the transaction back if it runs longer than 5 seconds; Spring passes the remaining time to JDBC statements as a query timeout. Set a default with `spring.transaction.default-timeout=30s`. Timeouts protect the connection pool from long-running or stuck transactions.
+
+## What are the default semantics of @Transactional, and how do rollback, propagation, and isolation work?
+
+@Transactional is declarative metadata applied through transaction infrastructure. Common defaults are propagation REQUIRED, database-default isolation, read-write mode, and rollback for unchecked RuntimeException and Error but not checked exceptions. Customize rollback with rollbackFor when the domain uses checked exceptions, or adopt a consistent project-wide rollback policy supported by the framework version.
+
+REQUIRED joins an existing transaction or creates one. REQUIRES_NEW suspends the current transaction and creates an independent one; it needs another connection and can exhaust a small pool under concurrency. MANDATORY requires a transaction, SUPPORTS participates if one exists, and NOT_SUPPORTED suspends one. Isolation controls anomalies such as dirty, non-repeatable, and phantom reads, but actual behavior depends on the database.
+
+Keep transactions short, place them at an application-service boundary, and avoid remote calls inside them. An exception must propagate out of the proxied method, or the transaction must be explicitly marked rollback-only.
+
+**Key concepts:** @Transactional, Propagation.REQUIRED, REQUIRES_NEW, isolation, rollbackFor
+
+> **Interview trap:** Catching an exception and returning success can commit the transaction unless you rethrow or mark rollback-only.
+
+**In more depth:**
+
+REQUIRED joins an existing transaction or creates one and is the usual service boundary. REQUIRES_NEW suspends the outer transaction and creates an independent one; it is useful for carefully isolated work but can surprise callers and consume another database connection. NESTED depends on savepoint support and is not the same as a fully independent transaction.
+
+By default, Spring rolls back for unchecked exceptions and Error, not every checked exception. rollbackFor can change that, but exception policy should be deliberate. Catching an exception and returning normally can cause the transaction to commit unless it has been marked rollback-only.
+
+Because the annotation is normally applied through a proxy, self-invocation can bypass it. I place the transaction around one application use case and avoid long transactions containing external calls.
+
+**Likely follow-up questions:**
+
+- Why can REQUIRES_NEW exhaust a small connection pool?
+- What causes UnexpectedRollbackException?
+- How do checked exceptions affect rollback?
+
+> **Senior signal:** Mention connection usage, rollback-only state, self-invocation, and the outer use-case boundary.
+
+## What does @Transactional(readOnly = true) really do, and where should transaction boundaries live?
+
+readOnly = true expresses intent and can enable optimizations in the transaction manager, ORM flush behavior, or database connection. It is not a universal security guarantee that prevents every write on every database. Treat it as a performance and documentation hint whose exact effect depends on the stack.
+
+Put transaction boundaries around complete application use cases in the service layer. Repository methods are individually transactional in many Spring Data configurations, but several repository calls must share one service transaction when they form one invariant. Controllers should not normally own transactions, because serialization and remote calls can extend them unexpectedly.
+
+Understand flush versus commit. JPA may flush SQL before commit, including before executing a query, but the database transaction can still roll back. save() does not necessarily mean data is committed. Keep entities inside the persistence boundary and map to DTOs before returning.
+
+**Key concepts:** @Transactional(readOnly = true), service-layer boundary, flush versus commit
+
+> **Interview trap:** A read-only transaction does not make an unsafe query endpoint harmless. Authorization and database permissions still matter.
+
+## Why are @Transactional and @Async difficult to combine, and what are common REQUIRES_NEW traps?
+
+A transaction is normally bound to the executing thread. @Async runs the target method on another executor thread, so it does not automatically inherit the caller's transaction. The asynchronous method can start its own transaction if the call passes through its proxy, but the caller may commit before that work begins. Exceptions are returned through Future or CompletableFuture rather than thrown synchronously.
+
+Self-invocation can bypass both annotations. In addition, placing @Transactional(REQUIRES_NEW) on a method called within the same class does not create a new transaction because the proxy is skipped. Even when it works, REQUIRES_NEW consumes a second connection while the outer transaction holds its connection, which can deadlock the pool under load.
+
+Prefer explicit components: commit the main use case, publish an outbox or post-commit signal, and let a separate worker process it with its own transaction. Use @Async for bounded, non-critical in-process work, not as a durability mechanism.
+
+**Key concepts:** @Async, @EnableAsync, thread-bound transaction, REQUIRES_NEW, proxy boundary
+
+> **Interview trap:** Thread-local transaction, security, and logging context do not automatically propagate to arbitrary executor threads.
+
+## How do @EventListener, @TransactionalEventListener, and the transactional outbox pattern differ?
+
+@EventListener handles an in-process Spring application event. Publication is synchronous in the caller thread by default unless the event multicaster or listener is made asynchronous. It is useful for decoupling modules inside one process, but it is not a durable broker and the event disappears if the process fails.
+
+@TransactionalEventListener binds handling to a transaction phase. The default is after successful commit; other phases include before commit, after rollback, and after completion. It is useful when an in-process side effect must occur only after commit, but a process crash immediately after commit can still lose an external notification.
+
+The transactional outbox solves the database-plus-broker dual-write problem. In the same database transaction as the aggregate change, insert an outbox record. A separate publisher reads or streams committed outbox rows, publishes them, and marks or compacts them. Consumers still need idempotency because publish acknowledgement and outbox marking can fail independently.
+
+**Key concepts:** ApplicationEventPublisher, @EventListener, @TransactionalEventListener, transactional outbox, CDC
+
+> **Interview trap:** @TransactionalEventListener(AFTER_COMMIT) is not equivalent to a durable outbox.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Idempotency, Retries &amp; Reliability – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
-<meta name="description" content="10 Idempotency, Retries &amp; Reliability interview questions with answers (Event-Driven &amp; Messaging).">
+<meta name="description" content="14 Idempotency, Retries &amp; Reliability interview questions with answers (Event-Driven &amp; Messaging).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html" class="active" aria-current="page">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html" class="active" aria-current="page">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Idempotency, Retries &amp; Reliability</nav>
 <div class="page-head">
-  <div><h1>Idempotency, Retries &amp; Reliability</h1><p class="muted">10 questions · Event-Driven &amp; Messaging</p></div>
+  <div><h1>Idempotency, Retries &amp; Reliability</h1><p class="muted">14 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -143,7 +170,15 @@
 <li>The unique constraint, not the <code>existsById</code> check, is what guarantees correctness under concurrency. The check is only a fast path.</li>
 <li>Because the dedupe record and the business change commit together, a crash can never leave one without the other.</li>
 <li>Clean up old rows after the broker's maximum redelivery or replay window.</li>
-</ul></div>
+</ul>
+<p><strong>In more depth:</strong></p>
+<p>Choose a stable idempotency key, normally the producer-generated event ID or a business operation key. Within the same local database transaction as the business update, insert that key into an inbox or processed-event table with a unique constraint. If the insert conflicts, treat the event as already processed and return success. The unique constraint closes the race between concurrent deliveries.</p>
+<p>Alternatively, make the state transition inherently conditional, such as UPDATE orders SET status='PAID' WHERE id=? AND status='PENDING', and check the affected row count. For external side effects, pass an idempotency key to the downstream API when supported or persist an outbound operation record and reconcile it.</p>
+<p>Do not use an in-memory set or short-lived cache as the only deduplication mechanism for durable messages. Define how long keys are retained, considering broker redelivery and replay windows. Idempotency means repeating the same operation has the same intended effect; it does not mean the handler is side-effect free.</p>
+<p><strong>Key concepts:</strong> inbox table, unique constraint, event ID, conditional update, downstream idempotency key</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A SELECT followed by INSERT without a unique constraint still has a race condition.</p>
+</blockquote></div>
 </details><details class="qa" id="what-other-techniques-make-message-processing-idempotent" open>
   <summary><span class="qnum">Q3</span><span class="qtext">What other techniques make message processing idempotent?</span><a class="anchor" href="#what-other-techniques-make-message-processing-idempotent" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
@@ -172,7 +207,39 @@
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                                <span class="st">&quot;OrderPlaced&quot;</span><span class="op">,</span> <span class="fu">json</span><span class="op">(</span>order<span class="op">)));</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> order<span class="op">;</span>                <span class="co">// both rows commit together, or neither does</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>The relay may publish an event more than once (for example, it crashes after publishing but before marking the row), so consumers must still be idempotent. The outbox guarantees <strong>no lost events</strong>, and idempotency handles <strong>duplicates</strong>.</p></div>
+<p>The relay may publish an event more than once (for example, it crashes after publishing but before marking the row), so consumers must still be idempotent. The outbox guarantees <strong>no lost events</strong>, and idempotency handles <strong>duplicates</strong>.</p>
+<p><strong>In more depth:</strong></p>
+<p>The dual-write problem occurs when one use case must update a database and publish a message. Publishing first can produce an event for a transaction that later rolls back. Committing first and publishing second can lose the event if the process crashes between the two operations.</p>
+<p>The outbox pattern writes business state and an outbox row in the same database transaction. A separate publisher claims unsent rows, publishes them, and records success. Publishing is still at-least-once, so consumers remain idempotent. Rows use stable event IDs, a status or claim token, attempt count, and timestamps. Multiple publisher instances coordinate through locking or claim updates.</p>
+<p>Change data capture can publish outbox rows from the database log, or an application poller can do it. I monitor oldest unpublished age, publish failures, backlog, and replay operations.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> BillingAccount <span class="fu">createAccount</span><span class="op">(</span>CreateAccount command<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    BillingAccount account <span class="op">=</span> repository<span class="op">.</span><span class="fu">save</span><span class="op">(</span>BillingAccount<span class="op">.</span><span class="fu">create</span><span class="op">(</span>command<span class="op">));</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    outbox<span class="op">.</span><span class="fu">save</span><span class="op">(</span><span class="kw">new</span> <span class="fu">OutboxEvent</span><span class="op">(</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>            <span class="bu">UUID</span><span class="op">.</span><span class="fu">randomUUID</span><span class="op">(),</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;BillingAccount&quot;</span><span class="op">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>            account<span class="op">.</span><span class="fu">getId</span><span class="op">().</span><span class="fu">toString</span><span class="op">(),</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;BillingAccountCreated&quot;</span><span class="op">,</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>            json<span class="op">.</span><span class="fu">write</span><span class="op">(</span>account<span class="op">.</span><span class="fu">toEvent</span><span class="op">()),</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            Instant<span class="op">.</span><span class="fu">now</span><span class="op">()));</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> account<span class="op">;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Claim a bounded batch without two workers taking the same rows</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> outbox_event</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> published_at <span class="kw">IS</span> <span class="kw">NULL</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> created_at, <span class="kw">id</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">FOR</span> <span class="kw">UPDATE</span> <span class="kw">SKIP</span> <span class="kw">LOCKED</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">100</span>;</span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Can the outbox publisher send the same event twice?</li>
+<li>How do multiple publisher instances coordinate?</li>
+<li>What metric reveals a stuck outbox before customers report it?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Say atomic local write, separate at-least-once publisher, idempotent consumers, claim coordination, and oldest-event monitoring.</p>
+</blockquote></div>
 </details><details class="qa" id="what-is-a-dead-letter-queue-topic-and-how-should-you-use-it" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What is a dead letter queue/topic and how should you use it?</span><a class="anchor" href="#what-is-a-dead-letter-queue-topic-and-how-should-you-use-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A DLQ (or DLT in Kafka) holds messages that failed after all retries, so one bad message doesn't block or slow the rest.</p>
@@ -183,7 +250,20 @@
 <li>Include diagnostic headers: original topic/queue, partition/offset, exception class and message, timestamp, attempt count.</li>
 <li><strong>Alert</strong> when messages land in the DLQ, and have a tool or runbook to inspect, fix and <strong>replay</strong> them.</li>
 <li>Keep the DLQ consumer idempotent too, because replays create duplicates by design.</li>
-</ul></div>
+</ul>
+<p><strong>In more depth:</strong></p>
+<p>A poison message repeatedly fails because of invalid content, incompatible schema, deterministic code behavior, or a permanent dependency rejection. It must not block a partition or cycle indefinitely.</p>
+<p>The dead-letter record should preserve original payload, headers, event ID, source destination, timestamp, failure category, stack or diagnostic reference, and attempt count. Sensitive data is protected. Alerts are based on rate and age, not only total count.</p>
+<p>Replay is an operational feature, not a manual copy-paste. The operator corrects the cause, selects messages with authorization, records who initiated replay, preserves or deliberately creates an operation ID, sends through the normal validation and idempotency path, and observes the result. Some messages require a compensating business decision rather than replay.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Should every exception go directly to the DLQ?</li>
+<li>How do you stop one Kafka poison pill from blocking a partition?</li>
+<li>What audit data is required for replay?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Include diagnosis, security, operator workflow, idempotency, and the possibility that replay is not the correct remediation.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-design-retries-in-message-consumers" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you design retries in message consumers?</span><a class="anchor" href="#how-do-you-design-retries-in-message-consumers" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
@@ -233,9 +313,78 @@
 <li><strong>Observability</strong>: lag/queue-depth metrics, tracing headers propagated, correlation IDs in logs.</li>
 <li><strong>Security</strong>: TLS, authentication (SASL/OAuth/certificates) and topic-level ACLs.</li>
 </ul></div>
+</details><details class="qa" id="how-do-you-distinguish-transient-failures-poison-messages-and-business" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">How do you distinguish transient failures, poison messages, and business rejections?</span><a class="anchor" href="#how-do-you-distinguish-transient-failures-poison-messages-and-business" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A transient failure may succeed later: timeout, throttling, temporary database unavailability, or broker disconnect. Retry it with bounded exponential backoff, jitter, and an overall deadline. A poison message cannot be parsed or validated because its bytes or schema are incompatible; repeated business execution will not fix it. Route it to quarantine or a dead-letter destination with diagnostic metadata.</p>
+<p>A business rejection is a valid message that violates a domain rule, such as an already-closed account. Retrying unchanged input may be pointless. Record the rejection, publish a compensating or failure event when the workflow requires it, and acknowledge the original to prevent an infinite loop.</p>
+<p>Retry ownership must be clear. Layered retries in the HTTP client, listener container, broker redelivery, and orchestrator can multiply into a retry storm. Define one primary retry policy per boundary, classify exceptions, cap attempts and elapsed time, and alert on dead-letter growth.</p>
+<p><strong>Key concepts:</strong> transient classification, exponential backoff, jitter, quarantine, DLQ/DMQ, retry budget</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A dead-letter queue is not a trash bin. It needs ownership, alarms, diagnosis, and controlled replay.</p>
+</blockquote></div>
+</details><details class="qa" id="give-a-concrete-production-example-of-an-idempotent-event-handler" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">Give a concrete production example of an idempotent event handler.</span><a class="anchor" href="#give-a-concrete-production-example-of-an-idempotent-event-handler" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A credible answer based on a Solace integration is: SAP published a business event through a Solace queue and our Spring Boot connector processed it before updating a downstream AEM or Sales system. Because broker delivery and retries can repeat an event, I used the upstream event ID as the idempotency key.</p>
+<p>The handler first attempted to insert that ID into a processed-event or inbox table protected by a unique constraint. In the same local database transaction, it validated the payload and applied the required state change. If the insert failed with a duplicate-key condition, the handler treated the message as already processed and returned success without repeating the business update. The message was acknowledged only after the transaction completed.</p>
+<p>For the downstream call, the safest design is to persist an outbox or integration job in that same transaction and invoke the external system separately with its own idempotency key. Metrics tracked processed, duplicate, retried, and dead-letter outcomes. Adapt the exact persistence and acknowledgement details to what your project actually used.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why is an in-memory Set not sufficient?</li>
+<li>What happens if the service commits and crashes before acknowledgement?</li>
+<li>How do you make the downstream Sales call idempotent?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> The answer needs a durable unique key, atomic local update, acknowledgement after commit, and a separate plan for external side effects.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-implement-the-inbox-pattern" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do you implement the inbox pattern?</span><a class="anchor" href="#how-do-you-implement-the-inbox-pattern" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The inbox table records consumed message identities under a unique key, usually tenant plus consumer plus event ID. The handler inserts the inbox record and changes business state in one local transaction. A duplicate insert proves the effect was already committed or is being handled according to a deliberate status model.</p>
+<p>A simple processed marker is enough when the entire effect is local and atomic. A richer inbox can record status, payload hash, attempt count, timestamps, and error information. I compare a payload fingerprint so the same ID with different content is treated as a contract violation rather than silently ignored.</p>
+<p>Cleanup follows retention and replay requirements. The unique key must remain at least as long as the broker or operator can replay the event.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> event_inbox (</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    consumer_name <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    event_id <span class="dt">VARCHAR</span>(<span class="dv">120</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    payload_hash <span class="dt">CHAR</span>(<span class="dv">64</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    processed_at <span class="dt">TIMESTAMP</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="fu">CURRENT_TIMESTAMP</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (consumer_name, event_id)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Transactional</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">handle</span><span class="op">(</span>AccountChanged event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        inboxRepository<span class="op">.</span><span class="fu">insert</span><span class="op">(</span><span class="st">&quot;sales-sync&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">id</span><span class="op">(),</span> <span class="fu">sha256</span><span class="op">(</span>event<span class="op">));</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span>DuplicateKeyException duplicate<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        inboxRepository<span class="op">.</span><span class="fu">verifySamePayload</span><span class="op">(</span><span class="st">&quot;sales-sync&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">id</span><span class="op">(),</span> <span class="fu">sha256</span><span class="op">(</span>event<span class="op">));</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    accountService<span class="op">.</span><span class="fu">apply</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    outboxRepository<span class="op">.</span><span class="fu">add</span><span class="op">(</span>SalesSyncRequested<span class="op">.</span><span class="fu">from</span><span class="op">(</span>event<span class="op">));</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How long should inbox rows be retained?</li>
+<li>What if the same event ID arrives with a different payload?</li>
+<li>Why must inbox insert and business update share a transaction?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention payload fingerprint and retention. These show you have thought beyond the basic unique-key diagram.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-design-retry-with-exponential-backoff-and-jitter" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How do you design retry with exponential backoff and jitter?</span><a class="anchor" href="#how-do-you-design-retry-with-exponential-backoff-and-jitter" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I first classify errors. Validation, authorization, unsupported schema, and permanent business rejection are not retried. Timeouts, rate limits, temporary unavailability, and selected connection failures may be retried if the operation is idempotent.</p>
+<p>Exponential backoff spaces attempts, and jitter prevents many consumers from retrying simultaneously. The policy has a maximum attempts or elapsed-time budget and respects broker visibility, HTTP Retry-After, and the business deadline. Retries at multiple layers are coordinated so a client, service, SDK, and broker do not multiply attempts unexpectedly.</p>
+<p>Every attempt carries the same operation ID, and metrics distinguish first attempts from retries. After the retry budget is exhausted, the message goes to a dead-letter or investigation workflow rather than looping forever.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is a retry storm?</li>
+<li>Should a 400 response be retried?</li>
+<li>How do nested retry layers multiply load?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Classification before retry is the key. Backoff alone does not make a retry safe.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
-<nav class="pager"><a class="prev" href="solace.html"><small>Previous</small>Solace PubSub+</a></nav>
+<nav class="pager"><a class="prev" href="spring-boot-consumers.html"><small>Previous</small>Consuming in Spring Boot: Comparison</a><a class="next" href="runtime-challenges.html"><small>Next</small>Runtime Challenges &amp; Troubleshooting</a></nav>
 </main>
 </div>
 <div class="scrim" id="scrim" hidden></div>

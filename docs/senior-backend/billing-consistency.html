@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billing Correctness &amp; Data Consistency – Senior Backend &amp; System Design · Java Interview Question Bank</title>
+<meta name="description" content="8 Billing Correctness &amp; Data Consistency interview questions with answers (Senior Backend &amp; System Design).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html" class="active" aria-current="page">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Senior Backend &amp; System Design</a><span>/</span>Billing Correctness &amp; Data Consistency</nav>
+<div class="page-head">
+  <div><h1>Billing Correctness &amp; Data Consistency</h1><p class="muted">8 questions · Senior Backend &amp; System Design</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="how-do-you-define-the-source-of-truth-and-state-machine-for-a-billing" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">How do you define the source of truth and state machine for a billing account?</span><a class="anchor" href="#how-do-you-define-the-source-of-truth-and-state-machine-for-a-billing" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I assign ownership for each field and transition. One service is authoritative for the billing-account lifecycle, while external platforms may be authoritative for a subset such as invoice or subscription status. Replicated copies are projections, not competing masters.</p>
+<p>I model legal transitions explicitly, for example PENDING -&gt; ACTIVE -&gt; SUSPENDED -&gt; CLOSED, with rules for who can trigger them and what side effects follow. Each command checks current state and expected version. Events describe completed facts and include account ID, version, timestamp, actor or source, and schema version.</p>
+<p>When sources disagree, a documented precedence and reconciliation workflow decides whether to repair the projection, compensate a local change, or escalate. Last writer wins is usually not an acceptable financial conflict policy.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Can two services both own different fields in the same logical account?</li>
+<li>How do you handle an illegal out-of-order transition?</li>
+<li>Why is last writer wins risky for billing state?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Ownership must be field- and transition-specific. Replication without authority rules creates silent divergence.</p>
+</blockquote></div>
+</details><details class="qa" id="what-special-rules-apply-to-money-currency-rounding-and-financial-even" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What special rules apply to money, currency, rounding, and financial events?</span><a class="anchor" href="#what-special-rules-apply-to-money-currency-rounding-and-financial-even" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Money is represented with decimal precision and an explicit currency. Rounding mode and scale are business rules applied at a defined boundary, not incidental formatting. I avoid floating point, preserve original values needed for audit, and separate monetary amount from tax, discount, or exchange-rate calculations.</p>
+<p>A financial command carries a unique operation ID. A ledger entry is append-only or corrected through compensating entries rather than silent mutation. Events include enough identity and version information to reject duplicates and stale updates, while sensitive payment details are tokenized or excluded.</p>
+<p>I test boundary values, negative amounts, zero, large precision, currency mismatch, rounding accumulation, timezone cutoffs, and retry behavior. Reconciliation verifies totals and individual records.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Where should rounding occur in a multi-step calculation?</li>
+<li>Why use compensating ledger entries instead of updating history?</li>
+<li>How do you test cumulative rounding error?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Treat money as a domain concept with audit and operation identity, not merely a BigDecimal field.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-maintain-consistency-between-a-local-database-and-an-extern" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you maintain consistency between a local database and an external billing platform?</span><a class="anchor" href="#how-do-you-maintain-consistency-between-a-local-database-and-an-extern" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I avoid a database transaction that remains open during the external call. The local transaction records the intended state change and an outbox or workflow step. A worker calls the platform with a stable idempotency key, stores the external request ID and response, and advances the local state machine.</p>
+<p>A timeout after sending is an ambiguous outcome. Before retrying, the worker queries the external system by idempotency key or operation ID when supported. If the platform does not provide idempotency, I create a local operation record, serialize operations for the same account where needed, and reconcile carefully.</p>
+<p>The workflow has retryable and terminal states, compensation rules, age-based alerts, and an operator repair path. Reconciliation compares the local source of truth with external snapshots and records every correction.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What happens if the remote call succeeds but the response is lost?</li>
+<li>Would you roll back the local account change because the remote system is unavailable?</li>
+<li>How do you prevent two workers from sending the same external operation?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use persisted workflow state and idempotency. Never promise atomic commit across your database and an unrelated SaaS API.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-reconciliation-audit-logging-and-compliance-controls-work-toget" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How do reconciliation, audit logging, and compliance controls work together?</span><a class="anchor" href="#how-do-reconciliation-audit-logging-and-compliance-controls-work-toget" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Audit logging records who or what changed a business object, when, from which source, the correlation and operation IDs, and the meaningful before-and-after state. It is append-only, access controlled, retained according to policy, and separate from noisy diagnostic logs.</p>
+<p>Reconciliation independently compares authoritative records with projections or external systems at a defined cutoff. Results are classified as missing, extra, mismatched, or in-flight. Each discrepancy has an owner, remediation action, and evidence trail. Aggregate controls compare counts and monetary totals, while record-level controls locate the exact accounts.</p>
+<p>Compliance also requires data minimization, masking, access reviews, retention and deletion policy, encryption, and tested recovery. A complete audit trail is useful only if it can be queried, protected, and connected to a production change.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between an audit event and an application log?</li>
+<li>How do you avoid false reconciliation alerts from in-flight updates?</li>
+<li>Who is allowed to repair a mismatch?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Reconciliation is an independent control, not the same code path that performed the original write.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-implement-optimistic-concurrency-and-idempotency-in-dynamod" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you implement optimistic concurrency and idempotency in DynamoDB with AWS SDK v2?</span><a class="anchor" href="#how-do-you-implement-optimistic-concurrency-and-idempotency-in-dynamod" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>DynamoDB conditional expressions make the write itself enforce the invariant. For an idempotent create, I use attribute_not_exists on the key. For an update, I include the expected version in the condition and increment the version atomically. A ConditionalCheckFailedException represents a duplicate or concurrency conflict, not an infrastructure retry by default.</p>
+<p>The Enhanced Client maps Java objects and supports extensions, but I still understand the generated condition and consistency behavior. Transactions can atomically change multiple items within DynamoDB limits, but they do not include MySQL or an external API.</p>
+<p>Partition-key design must distribute load. A single hot billing account or tenant key can throttle even when total table capacity is available. I monitor throttles, consumed capacity, latency, and conditional failures separately.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> AttributeValue<span class="op">&gt;</span> values <span class="op">=</span> <span class="bu">Map</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;:expected&quot;</span><span class="op">,</span> AttributeValue<span class="op">.</span><span class="fu">fromN</span><span class="op">(</span><span class="bu">Long</span><span class="op">.</span><span class="fu">toString</span><span class="op">(</span>expectedVersion<span class="op">)),</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;:next&quot;</span><span class="op">,</span> AttributeValue<span class="op">.</span><span class="fu">fromN</span><span class="op">(</span><span class="bu">Long</span><span class="op">.</span><span class="fu">toString</span><span class="op">(</span>expectedVersion <span class="op">+</span> <span class="dv">1</span><span class="op">)),</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;:status&quot;</span><span class="op">,</span> AttributeValue<span class="op">.</span><span class="fu">fromS</span><span class="op">(</span>newStatus<span class="op">));</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>sqsSafeDynamoClient<span class="op">.</span><span class="fu">updateItem</span><span class="op">(</span>UpdateItemRequest<span class="op">.</span><span class="fu">builder</span><span class="op">()</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">tableName</span><span class="op">(</span><span class="st">&quot;billing-account&quot;</span><span class="op">)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">key</span><span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="st">&quot;accountId&quot;</span><span class="op">,</span> AttributeValue<span class="op">.</span><span class="fu">fromS</span><span class="op">(</span>accountId<span class="op">)))</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">updateExpression</span><span class="op">(</span><span class="st">&quot;SET #s = :status, #v = :next&quot;</span><span class="op">)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">conditionExpression</span><span class="op">(</span><span class="st">&quot;#v = :expected&quot;</span><span class="op">)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">expressionAttributeNames</span><span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="st">&quot;#s&quot;</span><span class="op">,</span> <span class="st">&quot;status&quot;</span><span class="op">,</span> <span class="st">&quot;#v&quot;</span><span class="op">,</span> <span class="st">&quot;version&quot;</span><span class="op">))</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">expressionAttributeValues</span><span class="op">(</span>values<span class="op">)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">build</span><span class="op">());</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What does a ConditionalCheckFailedException mean?</li>
+<li>When do you need a strongly consistent read?</li>
+<li>How do you avoid a hot partition?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Describe conditional write, version increment, conflict classification, and key distribution.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-optimistic-locking-and-transactions-work-in-mongodb-with-spring" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">How do optimistic locking and transactions work in MongoDB with Spring Data?</span><a class="anchor" href="#how-do-optimistic-locking-and-transactions-work-in-mongodb-with-spring" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A Spring Data MongoDB document can use @Version. The version participates in the update condition, and a stale write raises an optimistic-locking failure. This is useful for whole-document aggregate updates, but application design should avoid replacing unrelated fields from an old snapshot.</p>
+<p>Single-document updates are atomic. Multi-document transactions are available on supported replica-set or sharded deployments, but they add cost and should not replace a model that keeps strongly consistent data together. I use atomic update operators and conditional predicates where possible.</p>
+<p>Indexes are declared and verified deliberately, write concern matches durability requirements, and document growth and unbounded arrays are avoided. A Mongo transaction still cannot atomically include MySQL, Kafka, or a third-party API.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Document</span><span class="op">(</span><span class="st">&quot;billing_account_projection&quot;</span><span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> BillingAccountDocument <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Id</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">String</span> id<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Version</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">Long</span> version<span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Indexed</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">String</span> tenantId<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="bu">String</span> status<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> Instant updatedAt<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is atomic without a MongoDB transaction?</li>
+<li>Why can replacing a whole stale document lose unrelated changes?</li>
+<li>When should data be embedded rather than referenced?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use document atomicity and conditional updates first; do not treat multi-document transactions as a default design.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-design-consistency-across-mysql-dynamodb-mongodb-and-messag" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">How do you design consistency across MySQL, DynamoDB, MongoDB, and message brokers?</span><a class="anchor" href="#how-do-you-design-consistency-across-mysql-dynamodb-mongodb-and-messag" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I avoid pretending polyglot persistence is one transaction. One datastore owns each invariant. Other stores are projections, caches, search views, or workflow state with explicit freshness and recovery rules.</p>
+<p>The source transaction emits an outbox event. Consumers update projections idempotently and record checkpoints or inbox entries. Each projection exposes last-updated or source-version metadata so stale data can be detected. Reconciliation and replay rebuild projections when needed.</p>
+<p>For a multi-step business process, a saga tracks state and compensation. Compensation is a new business action, not a technical rollback of history. The design documents which reads require authoritative data and which can tolerate eventual consistency.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Which datastore owns the account status?</li>
+<li>How do you rebuild a corrupted MongoDB projection?</li>
+<li>What does compensation mean for a financial transaction?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Assign one owner per invariant and make projection lag, replay, and reconciliation explicit.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-integrate-safely-with-zuora-or-another-billing-sdk-or-rest" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you integrate safely with Zuora or another billing SDK or REST platform?</span><a class="anchor" href="#how-do-you-integrate-safely-with-zuora-or-another-billing-sdk-or-rest" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I place an anti-corruption adapter between the domain and vendor contract. The adapter maps our commands and results, normalizes errors, handles authentication and pagination, records vendor request IDs, and prevents SDK models from leaking into the service core.</p>
+<p>I verify the platform's idempotency, rate limits, timeout semantics, webhook signature validation, retry behavior, and API version policy. Webhooks are authenticated, deduplicated, ordered by account or version where necessary, and reconciled because webhooks can be delayed or missing.</p>
+<p>Contract tests use a sandbox or mock server, while a small set of controlled live-environment tests verifies credentials and real protocol behavior. Feature flags and canary deployment limit blast radius. Vendor outages move operations into a persisted retry or manual-review state rather than losing them.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How do you verify a webhook signature?</li>
+<li>What if the SDK retries internally and your code also retries?</li>
+<li>How do you test a vendor API without creating real charges?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use an adapter, understand vendor idempotency and rate limits, validate webhooks, and provide reconciliation and operational repair.</p>
+</blockquote>
+<p>SECTION 09 | QUESTIONS 86-92</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="ownership-behavioural.html"><small>Previous</small>Ownership &amp; Behavioural</a><a class="next" href="delivery-operations.html"><small>Next</small>CI/CD, Kubernetes &amp; Observability</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

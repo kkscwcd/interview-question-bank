@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apache Kafka with Spring – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
-<meta name="description" content="19 Apache Kafka with Spring interview questions with answers (Event-Driven &amp; Messaging).">
+<meta name="description" content="40 Apache Kafka with Spring interview questions with answers (Event-Driven &amp; Messaging).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html" class="active" aria-current="page">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html" class="active" aria-current="page">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Apache Kafka with Spring</nav>
 <div class="page-head">
-  <div><h1>Apache Kafka with Spring</h1><p class="muted">19 questions · Event-Driven &amp; Messaging</p></div>
+  <div><h1>Apache Kafka with Spring</h1><p class="muted">40 questions · Event-Driven &amp; Messaging</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -192,7 +219,15 @@
 <li>On the consumer, process a partition's records <strong>sequentially</strong>. Don't hand them to a thread pool unless you keep per-key ordering yourself.</li>
 <li>Don't change the number of partitions on a keyed topic casually: adding partitions changes which partition a key maps to.</li>
 </ol>
-<p>Records with different keys in different partitions have no ordering relative to each other.</p></div>
+<p>Records with different keys in different partitions have no ordering relative to each other.</p>
+<p><strong>In more depth:</strong></p>
+<p>A producer can specify a partition directly, provide a key for the partitioner, or send an unkeyed record. The common design is to key by the business aggregate that needs ordering, such as orderId or userId, so records for that key map to one partition. Unkeyed records can be distributed for throughput but should not be assumed to preserve entity order.</p>
+<p>Kafka preserves append order within a partition. It does not provide global topic ordering across partitions. The consumer can still break order by handing records from one partition to an unordered executor, by using asynchronous callbacks, or by routing failed records to retry topics that later rejoin the stream.</p>
+<p>Choose keys carefully to avoid hot partitions. A key with very low cardinality can concentrate traffic. Adding partitions increases capacity but may change future key-to-partition mapping under the default hash strategy, so consumers should rely on aggregate sequence or version when strict continuity matters.</p>
+<p><strong>Key concepts:</strong> record key, partitioner, per-partition ordering, hot partition, aggregate sequence</p>
+<blockquote>
+<p><strong>Interview trap:</strong> The same key is ordered only when the producer uses a stable serialization and partitioning strategy for the topic.</p>
+</blockquote></div>
 </details><details class="qa" id="what-acknowledgment-commit-modes-are-available-in-spring-kafka" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What acknowledgment (commit) modes are available in Spring Kafka?</span><a class="anchor" href="#what-acknowledgment-commit-modes-are-available-in-spring-kafka" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>With <code>enable.auto.commit=false</code> (Spring's default), the listener container commits offsets according to <code>AckMode</code>:</p>
@@ -239,7 +274,15 @@
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">process</span><span class="op">(</span>event<span class="op">);</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    ack<span class="op">.</span><span class="fu">acknowledge</span><span class="op">();</span>             <span class="co">// commit only after successful processing</span></span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Committing after processing gives <strong>at-least-once</strong> delivery, so make the processing idempotent.</p></div>
+<p>Committing after processing gives <strong>at-least-once</strong> delivery, so make the processing idempotent.</p>
+<p><strong>In more depth:</strong></p>
+<p>An offset represents the next position a consumer group should read. Committing before processing risks loss; committing after processing gives at-least-once behavior because a crash after the side effect but before commit causes redelivery. Spring listener containers manage commits according to an AckMode, such as record-oriented, batch-oriented, time/count variants in supported versions, or manual modes.</p>
+<p>RECORD commits after each successfully handled record for record listeners. BATCH commits offsets after all records returned by a poll are processed and is a common default. MANUAL lets the listener acknowledge and the container applies the commit semantics; MANUAL_IMMEDIATE can commit immediately when called on the consumer thread. Exact behavior should be verified for the Spring Kafka version and transaction configuration.</p>
+<p>Manual acknowledgement is not automatically more reliable. It adds control and complexity. Prefer container-managed offsets with idempotent handlers unless a clear use case requires selective acknowledgement.</p>
+<p><strong>Key concepts:</strong> consumer offset, ContainerProperties.AckMode, Acknowledgment, at-least-once</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Kafka's legacy enable.auto.commit should not be confused with Spring container-managed commits.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-handle-errors-and-retries-in-a-kafka-consumer" open>
   <summary><span class="qnum">Q8</span><span class="qtext">How do you handle errors and retries in a Kafka consumer?</span><a class="anchor" href="#how-do-you-handle-errors-and-retries-in-a-kafka-consumer" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Spring Kafka's <strong><code>DefaultErrorHandler</code></strong> retries a failed record in place (re-seeking it) with a back-off, then calls a recoverer, typically <strong><code>DeadLetterPublishingRecoverer</code></strong>, which sends the record to <code>&lt;topic&gt;.DLT</code>:</p>
@@ -272,10 +315,26 @@
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onDeadLetter</span><span class="op">(</span>PaymentRequested event<span class="op">,</span> <span class="at">@Header</span><span class="op">(</span>KafkaHeaders<span class="op">.</span><span class="fu">DLT_EXCEPTION_MESSAGE</span><span class="op">)</span> <span class="bu">String</span> error<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    alerting<span class="op">.</span><span class="fu">notify</span><span class="op">(</span><span class="st">&quot;Payment &quot;</span> <span class="op">+</span> event<span class="op">.</span><span class="fu">id</span><span class="op">()</span> <span class="op">+</span> <span class="st">&quot; failed permanently: &quot;</span> <span class="op">+</span> error<span class="op">);</span></span>
 <span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Spring creates topics such as <code>payments-retry-0</code>, <code>payments-retry-1</code> and <code>payments-dlt</code>. The trade-off: a retried record can be processed <strong>after</strong> newer records with the same key, so <strong>ordering is lost</strong> for retried messages. Use blocking retries when strict per-key order matters.</p></div>
+<p>Spring creates topics such as <code>payments-retry-0</code>, <code>payments-retry-1</code> and <code>payments-dlt</code>. The trade-off: a retried record can be processed <strong>after</strong> newer records with the same key, so <strong>ordering is lost</strong> for retried messages. Use blocking retries when strict per-key order matters.</p>
+<p><strong>In more depth:</strong></p>
+<p>@RetryableTopic configures a retry-topic topology around a @KafkaListener. On failure, the record is forwarded to one or more retry topics associated with delay intervals; retry consumers pause the relevant partition until the due time, and exhausted records can go to a DLT. The original consumer can continue with later records instead of sleeping through a long backoff.</p>
+<p>This improves throughput isolation for slow retries but adds topics, consumers, storage, observability, and operational complexity. Moving a failed record to a retry topic breaks the original topic's ordering relative to later records. Non-blocking retries are not supported with batch listeners and cannot be combined with container transactions in the standard Spring Kafka model.</p>
+<p>Use it when delayed retries are acceptable and per-key order is not strict, or design a key-isolated retry flow. For brief transient failures, a small blocking retry in DefaultErrorHandler may be simpler.</p>
+<p><strong>Key concepts:</strong> @RetryableTopic, retry topics, DLT, delayed retry, ordering trade-off</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Do not add blocking client retries plus listener retries plus retry topics without calculating the total attempts and elapsed time.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you handle &quot;poison pill&quot; messages that can&#x27;t be deserialized?</span><a class="anchor" href="#how-do-you-handle-poison-pill-messages-that-can-t-be-deserialized" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>Without protection, a record that can't be deserialized fails on every <code>poll()</code>, and the consumer is stuck forever. Wrap the real deserializer in <strong><code>ErrorHandlingDeserializer</code></strong> (shown in the configuration above). The failure is then passed to the error handler as a <code>DeserializationException</code>, which is not retryable by default, and the <code>DeadLetterPublishingRecoverer</code> sends the raw bytes to the DLT so the consumer moves on.</p></div>
+  <div class="answer"><p>Without protection, a record that can't be deserialized fails on every <code>poll()</code>, and the consumer is stuck forever. Wrap the real deserializer in <strong><code>ErrorHandlingDeserializer</code></strong> (shown in the configuration above). The failure is then passed to the error handler as a <code>DeserializationException</code>, which is not retryable by default, and the <code>DeadLetterPublishingRecoverer</code> sends the raw bytes to the DLT so the consumer moves on.</p>
+<p><strong>In more depth:</strong></p>
+<p>A deserialization error occurs before a normal typed listener can process the value, so repeatedly seeking to the same offset can block the partition. Configure ErrorHandlingDeserializer around the real key and value deserializers. It catches the failure, makes exception information available in headers, and allows container error handling or recovery logic to route the original record.</p>
+<p>Classify deserialization and conversion errors as non-retryable unless an external schema dependency can genuinely recover. Publish the raw bytes, topic, partition, offset, key if available, exception category, and relevant headers to a secured quarantine or DLT. Be careful not to leak sensitive payload data into logs.</p>
+<p>Fix the producer or schema, then replay through a controlled tool after validating the payload. Skipping the offset without preserving the record may restore flow but loses business data.</p>
+<p><strong>Key concepts:</strong> ErrorHandlingDeserializer, DeserializationException, DLT/quarantine, raw record metadata</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Catching JSON exceptions inside a typed @KafkaListener is too late when deserialization failed before method invocation.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-consume-records-in-batches" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How do you consume records in batches?</span><a class="anchor" href="#how-do-you-consume-records-in-batches" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;clicks&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;analytics&quot;</span><span class="op">,</span> batch <span class="op">=</span> <span class="st">&quot;true&quot;</span><span class="op">,</span></span>
@@ -303,7 +362,15 @@
 <li>Keep <code>retries</code> at its high default and bound total time with <code>delivery.timeout.ms</code>.</li>
 <li>Handle the send result (callback or <code>CompletableFuture</code>). Fire-and-forget hides failures.</li>
 </ul>
-<p>The idempotent producer prevents duplicates caused by <strong>producer retries only</strong>. If your application calls <code>send()</code> twice for the same business event, consumers still need their own idempotency.</p></div>
+<p>The idempotent producer prevents duplicates caused by <strong>producer retries only</strong>. If your application calls <code>send()</code> twice for the same business event, consumers still need their own idempotency.</p>
+<p><strong>In more depth:</strong></p>
+<p>Producer idempotence assigns producer identity and sequence information so broker-side retries do not append duplicate copies for the same producer session and partition. Modern Kafka clients enable idempotence by default when compatible settings are used. It requires strong acknowledgement and limits unsafe in-flight behavior internally.</p>
+<p>This protects against duplicates caused by producer retries, not against an application calling send() twice with two business events, restarting after losing local state, or repeating an upstream command. It also does not make a database update and Kafka publish atomic. Use an event ID, transactional outbox, and idempotent consumers for those boundaries.</p>
+<p>Configure a delivery timeout, request timeout, retry behavior, and error handling coherently. A send future can fail after the outcome is uncertain; blindly creating a new event ID on retry can create a business duplicate. Preserve the logical event ID and make downstream effects repeat-safe.</p>
+<p><strong>Key concepts:</strong> enable.idempotence, producer ID, sequence number, retry deduplication, logical event ID</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Idempotent producer is not the same as an idempotent business operation or Kafka transaction.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring" open>
   <summary><span class="qnum">Q14</span><span class="qtext">How do Kafka transactions and exactly-once semantics work in Spring?</span><a class="anchor" href="#how-do-kafka-transactions-and-exactly-once-semantics-work-in-spring" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Set <code>spring.kafka.producer.transaction-id-prefix=order-tx-</code>. Spring then creates transactional producers, and you can send atomically:</p>
@@ -312,7 +379,15 @@
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    events<span class="op">.</span><span class="fu">forEach</span><span class="op">(</span>e <span class="op">-&gt;</span> kafkaTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">,</span> e<span class="op">.</span><span class="fu">orderId</span><span class="op">(),</span> e<span class="op">));</span>   <span class="co">// all or nothing</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>For a <strong>consume → process → produce</strong> flow, the listener container runs each record in a Kafka transaction and sends the consumer offsets in the same transaction, so the output records and the offset commit succeed or fail together. Consumers must use <code>isolation.level=read_committed</code> to skip records from aborted transactions.</p>
-<p>This is exactly-once <strong>inside Kafka</strong>. A database write in the same flow is a separate transaction; use the outbox pattern or idempotent writes to cover it.</p></div>
+<p>This is exactly-once <strong>inside Kafka</strong>. A database write in the same flow is a separate transaction; use the outbox pattern or idempotent writes to cover it.</p>
+<p><strong>In more depth:</strong></p>
+<p>A transactional producer can atomically publish records to multiple Kafka partitions and commit consumed offsets as part of the same Kafka transaction. Consumers configured with isolation.level=read_committed do not expose aborted transactional records. In Spring Kafka, a transaction-aware listener container can start the Kafka transaction before invoking the listener; KafkaTemplate sends participate, and offsets are sent to the transaction before commit.</p>
+<p>This provides exactly-once semantics for a Kafka read-process-write pipeline within Kafka. The processing code may execute more than once after failures, but only one committed output and offset result becomes visible. It does not atomically include an unrelated relational database merely because both operations are in one Java method.</p>
+<p>For Kafka plus database, choose a clear strategy: database transaction plus outbox/CDC, Kafka-first with an idempotent database consumer, or a deliberately chained best-effort design with reconciliation. Explain failure windows rather than saying @Transactional solves distributed transactions.</p>
+<p><strong>Key concepts:</strong> transactional producer, read_committed, KafkaTransactionManager, container transaction, EOS</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A local JDBC transaction manager and Kafka transaction manager do not create a universal two-phase commit by default.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime" open>
   <summary><span class="qnum">Q15</span><span class="qtext">How do you pause, resume or stop a Kafka listener at runtime?</span><a class="anchor" href="#how-do-you-pause-resume-or-stop-a-kafka-listener-at-runtime" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Look up the container by its <code>id</code> in the <code>KafkaListenerEndpointRegistry</code>:</p>
@@ -408,7 +483,253 @@
   <div class="answer"><p>With <code>cleanup.policy=compact</code>, Kafka keeps at least the <strong>latest record for each key</strong> instead of deleting by age. Sending a record with a null value (a <strong>tombstone</strong>) eventually removes the key. Compacted topics act like a durable key-value changelog: current customer profiles, product prices, or configuration. New consumers can rebuild the latest state by reading the topic from the beginning. Kafka Streams state stores use them internally.</p></div>
 </details><details class="qa" id="what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer" open>
   <summary><span class="qnum">Q19</span><span class="qtext">What is Kafka Streams and how does it differ from a plain consumer?</span><a class="anchor" href="#what-is-kafka-streams-and-how-does-it-differ-from-a-plain-consumer" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>Kafka Streams is a Java library for stateful stream processing on top of Kafka: filtering, mapping, joins, windowed aggregations ("orders per minute") and tables (<code>KTable</code>), with local state stores backed by compacted changelog topics and exactly-once processing. A plain <code>@KafkaListener</code> processes one record at a time with no built-in state or windowing. Spring Boot supports Streams with <code>@EnableKafkaStreams</code> and a <code>StreamsBuilder</code> bean, or the Spring Cloud Stream Kafka Streams binder.</p></div>
+  <div class="answer"><p>Kafka Streams is a Java library for stateful stream processing on top of Kafka: filtering, mapping, joins, windowed aggregations ("orders per minute") and tables (<code>KTable</code>), with local state stores backed by compacted changelog topics and exactly-once processing. A plain <code>@KafkaListener</code> processes one record at a time with no built-in state or windowing. Spring Boot supports Streams with <code>@EnableKafkaStreams</code> and a <code>StreamsBuilder</code> bean, or the Spring Cloud Stream Kafka Streams binder.</p>
+<p><strong>In more depth:</strong></p>
+<p>Use @KafkaListener for imperative message handling, integration with services or databases, and custom acknowledgement or retry flows. Use Kafka Streams for continuous transformations and stateful stream processing: filtering, joins, aggregations, windows, tables, repartitioning, and local state stores backed by changelog topics.</p>
+<p>Kafka Streams manages partition-parallel tasks, state restoration, rebalancing, and Kafka-native exactly-once processing modes. It works best when input and output are Kafka and the computation can be expressed as a topology. It is not a general workflow engine, and remote side effects inside stream operators complicate retries and determinism.</p>
+<p>Select based on the problem, not familiarity. A projection that joins two event streams and maintains rolling totals is a Streams use case. A listener that validates a command and calls a domain service may be simpler. Test topology logic with the Streams test utilities and plan state-store disk and restoration time.</p>
+<p><strong>Key concepts:</strong> Kafka Streams DSL, KStream, KTable, state store, window, topology</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Calling a slow REST API inside a Streams processor can block stream threads and undermine the processing model.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-kafka-s-architecture-and-the-role-of-kraft" open>
+  <summary><span class="qnum">Q20</span><span class="qtext">Explain Kafka&#x27;s architecture and the role of KRaft.</span><a class="anchor" href="#explain-kafka-s-architecture-and-the-role-of-kraft" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Kafka stores records in named topics divided into ordered partitions. Each partition has a leader replica that serves reads and writes and follower replicas that copy the log. Brokers host partitions; producers write records; consumers read by offset. Consumer groups coordinate partition ownership so one member in a group processes a partition at a time.</p>
+<p>KRaft is Kafka's built-in metadata quorum based on Raft and replaces the former external ZooKeeper dependency in modern Kafka. Dedicated or combined controller nodes maintain cluster metadata, elect an active controller, and require a majority of controllers for availability. Production controller quorums commonly use three or five controllers according to failure tolerance.</p>
+<p>A senior explanation connects architecture to design: partitions determine parallelism and ordering, replication determines durability and availability, retention makes Kafka a replayable log rather than a traditional delete-on-read queue, and controller health affects metadata operations. Capacity planning includes partition count, record rate and size, retention, replication, disk throughput, network, consumer lag, and recovery time.</p>
+<p><strong>Key concepts:</strong> broker, topic, partition, leader/follower, offset, consumer group, KRaft controller quorum</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Do not describe Kafka as a simple queue. Records remain according to retention even after consumers read them.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-replication-factor-isr-leader-election-and-the-risk-of-unclean" open>
+  <summary><span class="qnum">Q21</span><span class="qtext">Explain replication factor, ISR, leader election, and the risk of unclean leader election.</span><a class="anchor" href="#explain-replication-factor-isr-leader-election-and-the-risk-of-unclean" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A partition's replication factor is the number of replicas assigned across brokers. One replica is leader; followers fetch from it. The in-sync replica set, or ISR, contains replicas sufficiently caught up to be eligible under normal leader election. Kafka advances the high watermark based on replicated progress, which determines what consumers can safely read.</p>
+<p>If the leader fails, the controller elects another eligible replica. With unclean leader election disabled, Kafka prefers unavailability over electing a stale replica that can lose acknowledged data. Enabling unclean election can restore availability when no safe replica remains, but it explicitly accepts possible data loss. Newer Kafka releases also have eligible-leader-replica improvements; interview answers should still explain the consistency-versus-availability trade-off.</p>
+<p>Spread replicas across failure domains, monitor under-replicated or offline partitions, and size recovery bandwidth. A replication factor of three is common but not automatically sufficient; durability also depends on producer acknowledgements, minimum ISR, disk configuration, and operational discipline.</p>
+<p><strong>Key concepts:</strong> replication factor, leader, follower, ISR, high watermark, leader election</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Replication does not protect against an application publishing incorrect data or deleting a topic. Backups and governance are separate concerns.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-acks-and-min-insync-replicas-interact" open>
+  <summary><span class="qnum">Q22</span><span class="qtext">How do acks and min.insync.replicas interact?</span><a class="anchor" href="#how-do-acks-and-min-insync-replicas-interact" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>acks=0 does not wait for broker acknowledgement and can lose records without the producer knowing. acks=1 waits for the leader only; a leader failure before followers copy the record can lose an acknowledged write. acks=all waits for all replicas currently required by the ISR rules and provides the strongest producer acknowledgement.</p>
+<p>min.insync.replicas defines the minimum number of in-sync replicas required for a successful acks=all write. A common durability posture is replication factor three, minimum ISR two, and acks=all. If ISR falls below the minimum, the broker rejects new writes rather than accepting a write with insufficient redundancy. That favors consistency and durability over write availability.</p>
+<p>The setting is not "number of followers plus leader" configured at the producer. It is a broker or topic constraint combined with the producer's acknowledgement mode. Monitor ISR shrink events and producer errors; do not silently fall back to weaker acknowledgements during an incident.</p>
+<p><strong>Key concepts:</strong> acks=all, min.insync.replicas, replication factor, NotEnoughReplicasException</p>
+<blockquote>
+<p><strong>Interview trap:</strong> acks=all alone is not a fixed replica count; its durability depends on ISR and the minimum-ISR policy.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-tune-a-kafka-producer-for-throughput-versus-latency" open>
+  <summary><span class="qnum">Q23</span><span class="qtext">How do you tune a Kafka producer for throughput versus latency?</span><a class="anchor" href="#how-do-you-tune-a-kafka-producer-for-throughput-versus-latency" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Throughput improves when more records share each request. Increase batch.size, allow a small linger.ms, and use compression such as lz4 or zstd based on CPU and network trade-offs. Ensure buffer.memory and delivery.timeout.ms support the expected burst. Larger batches and compression reduce request and network overhead but can increase memory use and tail latency.</p>
+<p>Partition count and key distribution must provide enough parallelism. A single hot partition limits producer and consumer throughput regardless of instance count. Measure record size, compression ratio, request rate, broker produce latency, batch fill ratio, and error rate before changing settings.</p>
+<p>Do not optimize by weakening durability unless the business explicitly accepts it. Keep acks=all and idempotence for critical events, then tune batching. Kafka 4.x changed some producer defaults, including nonzero linger, so quote behavior from the actual client version instead of memorizing old defaults.</p>
+<p><strong>Key concepts:</strong> batch.size, linger.ms, compression.type, buffer.memory, delivery.timeout.ms</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Very large batches can increase latency and memory pressure, and a batch is per partition rather than global.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-kafka-consumer-groups-provide-scaling-and-failover" open>
+  <summary><span class="qnum">Q24</span><span class="qtext">How do Kafka consumer groups provide scaling and failover?</span><a class="anchor" href="#how-do-kafka-consumer-groups-provide-scaling-and-failover" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Each consumer group is an independent logical subscription. Within a group, partitions are assigned so a partition is processed by at most one group member at a time. If a topic has twelve partitions, a group can use up to twelve active consumers for that topic; additional consumers are idle for those partitions. A second group receives its own copy of the topic's records and maintains independent offsets.</p>
+<p>When members join, leave, or fail, the group reassigns partitions. This provides failover but causes movement and potentially a processing pause depending on the protocol and assignor. Consumers should be stateless or store recoverable state, commit offsets only after the intended processing boundary, and handle duplicate delivery.</p>
+<p>Scale by measuring lag and processing time, not by adding instances blindly. If all partitions are occupied, more consumers do not help until partitions are added or processing becomes faster. Partition increases also affect ordering and operational overhead.</p>
+<p><strong>Key concepts:</strong> group.id, partition assignment, independent offsets, active versus idle consumers, rebalance</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Consumer concurrency greater than partition count does not create more partition-level parallelism.</p>
+</blockquote></div>
+</details><details class="qa" id="what-exactly-does-kafkalistener-do-and-what-can-its-method-receive" open>
+  <summary><span class="qnum">Q25</span><span class="qtext">What exactly does @KafkaListener do, and what can its method receive?</span><a class="anchor" href="#what-exactly-does-kafkalistener-do-and-what-can-its-method-receive" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>@KafkaListener marks a Spring bean method or class as an endpoint managed by a Kafka listener container. The container polls Kafka, converts records when configured, invokes the method, applies acknowledgement and error-handling rules, and participates in metrics, transactions, and lifecycle management.</p>
+<p>The method can receive a converted payload, ConsumerRecord&lt;K,V&gt;, selected headers through @Header, Acknowledgment for compatible manual ack modes, and in advanced cases the consumer object. A batch listener can receive lists or ConsumerRecords. Use topics, topicPattern, or explicit partition assignments; configure groupId, containerFactory, concurrency, and properties deliberately.</p>
+<p>Keep the listener thin. Validate and translate the integration event, then call an application service. Do not store mutable per-message state in listener fields because one bean may be invoked concurrently. Set an explicit listener ID for lifecycle control and observability.</p>
+<p><strong>Key concepts:</strong> @KafkaListener, ConsumerRecord, @Header, Acknowledgment, containerFactory</p>
+<blockquote>
+<p><strong>Interview trap:</strong> The annotation creates an endpoint only on a Spring-managed bean. A manually constructed class is not registered.</p>
+</blockquote>
+<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    id <span class="op">=</span> <span class="st">&quot;user-signup-consumer&quot;</span><span class="op">,</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    topics <span class="op">=</span> <span class="st">&quot;user.signed-up&quot;</span><span class="op">,</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    groupId <span class="op">=</span> <span class="st">&quot;crm-sync&quot;</span><span class="op">,</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    concurrency <span class="op">=</span> <span class="st">&quot;${app.kafka.signup-concurrency:3}&quot;</span><span class="op">)</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">consume</span><span class="op">(</span>UserSignedUp event<span class="op">,</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Header</span><span class="op">(</span>KafkaHeaders<span class="op">.</span><span class="fu">RECEIVED_KEY</span><span class="op">)</span> <span class="bu">String</span> key<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    signupService<span class="op">.</span><span class="fu">handle</span><span class="op">(</span>event<span class="op">,</span> key<span class="op">);</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-should-kafkalistener-concurrency-be-configured-and-what-thread-saf" open>
+  <summary><span class="qnum">Q26</span><span class="qtext">How should @KafkaListener concurrency be configured, and what thread-safety issues arise?</span><a class="anchor" href="#how-should-kafkalistener-concurrency-be-configured-and-what-thread-saf" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For a concurrent container, the concurrency value creates multiple child consumer containers and consumer threads. Useful concurrency is bounded by assigned partitions. Across replicas, total consumer instances in the group should be compared with topic partitions and with the application's downstream capacity.</p>
+<p>A singleton listener bean can be called by several consumer threads. Keep it stateless, use thread-safe collaborators, and avoid mutable fields such as a reusable non-thread-safe formatter or accumulation list. JPA entity managers are transaction-bound and should be obtained through Spring-managed repositories rather than cached in fields.</p>
+<p>More concurrency can overload the database or downstream service, increase connection-pool contention, and amplify retries. Size it from measured service time and capacity. Preserve per-partition ordering by processing synchronously on the consumer thread or by using a partition-aware ordered handoff; an arbitrary executor can reorder records.</p>
+<p><strong>Key concepts:</strong> listener concurrency, ConcurrentMessageListenerContainer, partitions, stateless listener</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Multiplying pod count by listener concurrency may create far more consumers and downstream calls than expected.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-publish-with-kafkatemplate-handle-results-and-choose-keys-a" open>
+  <summary><span class="qnum">Q27</span><span class="qtext">How do you publish with KafkaTemplate, handle results, and choose keys and headers?</span><a class="anchor" href="#how-do-you-publish-with-kafkatemplate-handle-results-and-choose-keys-a" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>KafkaTemplate is Spring Kafka's primary programmatic producer abstraction. Call send(topic, key, value) or send a ProducerRecord/Spring Message when explicit partition, timestamp, or headers are needed. The result is asynchronous; observe the returned CompletableFuture, propagate failure to the owning workflow, or let a transactional boundary decide commit.</p>
+<p>Choose the key from ordering and distribution requirements. Include event identity, type/version, correlation and causation IDs, and trace context through a governed envelope or headers. Avoid Java-class-specific type metadata as the only cross-language contract.</p>
+<p>A successful send result means Kafka acknowledged according to producer settings, not that a consumer completed the business operation. For critical publication from a database use case, use an outbox. Add metrics for send latency, errors, record size, and producer buffer pressure.</p>
+<p><strong>Key concepts:</strong> KafkaTemplate, ProducerRecord, Message, key, headers, CompletableFuture</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Fire-and-forget without observing the send future can hide serialization, authorization, timeout, and broker errors.</p>
+</blockquote>
+<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span>SendResult<span class="op">&lt;</span><span class="bu">String</span><span class="op">,</span> UserSignedUp<span class="op">&gt;&gt;</span> future <span class="op">=</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>kafkaTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;user.signed-up&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">userId</span><span class="op">().</span><span class="fu">toString</span><span class="op">(),</span> event<span class="op">);</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>future<span class="op">.</span><span class="fu">whenComplete</span><span class="op">((</span>result<span class="op">,</span> error<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>error <span class="op">!=</span> <span class="kw">null</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>            publicationFailureRecorder<span class="op">.</span><span class="fu">record</span><span class="op">(</span>event<span class="op">.</span><span class="fu">eventId</span><span class="op">(),</span> error<span class="op">);</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="op">});</span></span></code></pre></div></div>
+</details><details class="qa" id="when-should-you-use-sendto-for-kafka-request-reply-and-when-should-you" open>
+  <summary><span class="qnum">Q28</span><span class="qtext">When should you use @SendTo for Kafka request-reply, and when should you avoid request-reply over Kafka?</span><a class="anchor" href="#when-should-you-use-sendto-for-kafka-request-reply-and-when-should-you" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A listener method can return a value and use @SendTo so Spring publishes the result to a configured reply topic. With ReplyingKafkaTemplate, a caller can send a request carrying correlation and reply metadata and wait asynchronously for a matching response. This is useful for specific integration protocols where broker-based request-reply is intentional.</p>
+<p>It does not turn Kafka into HTTP. You must define timeout, correlation ID, reply topic strategy, consumer group behavior, duplicate replies, late replies, and failure messages. Waiting synchronously for a reply couples availability and can waste the benefits of asynchronous architecture.</p>
+<p>For a normal event flow, explicitly publish a new event with KafkaTemplate or return a value from a Spring Cloud Stream function. Use request-reply only when the caller truly requires a response and the operational trade-offs are accepted.</p>
+<p><strong>Key concepts:</strong> @SendTo, ReplyingKafkaTemplate, reply topic, correlation ID</p>
+<blockquote>
+<p><strong>Interview trap:</strong> @SendTo is not the general annotation for every Kafka publish. KafkaTemplate is the normal explicit producer API.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-class-level-kafkalistener-and-kafkahandler-route-multiple-paylo" open>
+  <summary><span class="qnum">Q29</span><span class="qtext">How do class-level @KafkaListener and @KafkaHandler route multiple payload types?</span><a class="anchor" href="#how-do-class-level-kafkalistener-and-kafkahandler-route-multiple-paylo" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Place @KafkaListener on a class and annotate overloaded handler methods with @KafkaHandler. Spring resolves the handler based primarily on the converted payload type, and a default handler can catch unmatched payloads. This can be convenient when one topic intentionally contains several event types and the deserializer or message converter can determine the target class.</p>
+<p>In cross-language or long-lived event platforms, an explicit event envelope with eventType and schema version is often easier to govern than Java type headers. Another option is one listener receiving a generic envelope and dispatching through a registry of domain handlers. That gives explicit unknown-type behavior and clearer metrics.</p>
+<p>Do not overload one topic with unrelated events merely to demonstrate @KafkaHandler. Topic design, retention, authorization, throughput, and consumer ownership should drive the choice.</p>
+<p><strong>Key concepts:</strong> class-level @KafkaListener, @KafkaHandler, payload conversion, default handler</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Method dispatch cannot work reliably if every record is deserialized only as an untyped map without a stable type discriminator.</p>
+</blockquote>
+<div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="at">@KafkaListener</span><span class="op">(</span>topics <span class="op">=</span> <span class="st">&quot;user-events&quot;</span><span class="op">,</span> groupId <span class="op">=</span> <span class="st">&quot;user-projection&quot;</span><span class="op">)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> UserEventListener <span class="op">{</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@KafkaHandler</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">handle</span><span class="op">(</span>UserRegistered event<span class="op">)</span> <span class="op">{</span> <span class="co">/* ... */</span> <span class="op">}</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@KafkaHandler</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">handle</span><span class="op">(</span>UserEmailChanged event<span class="op">)</span> <span class="op">{</span> <span class="co">/* ... */</span> <span class="op">}</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@KafkaHandler</span><span class="op">(</span>isDefault <span class="op">=</span> <span class="kw">true</span><span class="op">)</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">handleUnknown</span><span class="op">(</span><span class="bu">Object</span> event<span class="op">)</span> <span class="op">{</span> <span class="co">/* quarantine or alert */</span> <span class="op">}</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-should-kafka-serialization-deserialization-and-spring-message-conv" open>
+  <summary><span class="qnum">Q30</span><span class="qtext">How should Kafka serialization, deserialization, and Spring message conversion be designed?</span><a class="anchor" href="#how-should-kafka-serialization-deserialization-and-spring-message-conv" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Kafka serializers convert keys and values to bytes; deserializers perform the reverse before listener invocation. Keep the wire contract independent of internal entity classes. Use stable schemas and deterministic key serialization. JSON is approachable but needs explicit type and compatibility governance; Avro and Protobuf provide stronger schema tooling.</p>
+<p>Spring Kafka can use JSON serializers, converters, and type headers, but trusting arbitrary inbound type names is unsafe and tightly couples producers and consumers to Java packages. Configure trusted packages narrowly or, preferably, map known event types explicitly. A consumer upgrade must be able to read records already retained in the topic.</p>
+<p>Separate deserialization failures from business failures. If a raw record cannot become the target object, the normal listener method may never run. Use an error-handling deserializer or byte-oriented listener path so the framework can capture the failure and route it safely.</p>
+<p><strong>Key concepts:</strong> Serializer, Deserializer, JsonSerializer, JsonDeserializer, message converter, trusted types</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Renaming a Java package can break consumers when class-name type headers are treated as the contract.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-a-schema-registry-help-with-kafka-schema-evolution" open>
+  <summary><span class="qnum">Q31</span><span class="qtext">How does a schema registry help with Kafka schema evolution?</span><a class="anchor" href="#how-does-a-schema-registry-help-with-kafka-schema-evolution" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A schema registry stores schemas under governed subjects or artifacts, assigns identifiers, and enforces compatibility rules when producers register a new version. Records commonly carry a compact schema identifier, allowing consumers to retrieve or cache the writer schema and decode historical data.</p>
+<p>Choose a compatibility mode that matches deployment order. Backward, forward, and full compatibility have precise meanings that vary slightly by product terminology, so explain them with producer and consumer versions rather than only naming the mode. Test schema evolution in CI and deploy consumers that tolerate the new data before producers require them where appropriate.</p>
+<p>Safe changes often include adding an optional field with a default. Breaking changes include changing field meaning, narrowing a type, removing required data, or reusing an enum value semantically. A new business fact may deserve a new event type rather than another version of an overloaded schema.</p>
+<p><strong>Key concepts:</strong> schema registry, schema ID, compatibility rule, writer/reader schema, CI contract check</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A registry prevents certain structural incompatibilities; it cannot detect a semantically breaking change with the same field type.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-defaulterrorhandler-and-deadletterpublishingrecoverer-work" open>
+  <summary><span class="qnum">Q32</span><span class="qtext">How do DefaultErrorHandler and DeadLetterPublishingRecoverer work?</span><a class="anchor" href="#how-do-defaulterrorhandler-and-deadletterpublishingrecoverer-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>DefaultErrorHandler handles listener exceptions for record or batch containers according to an exception classifier and BackOff. It can retry by seeking or retaining records according to configuration, then invoke a recoverer when attempts are exhausted. DeadLetterPublishingRecoverer is a common recoverer that publishes the failed record to a dead-letter topic, with destination resolution and diagnostic headers.</p>
+<p>Mark non-transient exceptions as not retryable: malformed payload, unsupported event type, and many validation failures should not consume a retry budget. Transient database or network failures may receive short blocking retries. With Kafka transactions, after-rollback processing is used for related recovery behavior; understand the chosen container mode.</p>
+<p>Design the DLT contract, retention, access controls, alerting, replay procedure, and offset-commit behavior. Verify whether a recovered record's offset is committed so it does not loop forever.</p>
+<p><strong>Key concepts:</strong> DefaultErrorHandler, FixedBackOff or exponential backoff, exception classification, DeadLetterPublishingRecoverer</p>
+<blockquote>
+<p><strong>Interview trap:</strong> The default recoverer can merely log. A production DLT requires explicit publication and operations.</p>
+</blockquote>
+<div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>DefaultErrorHandler <span class="fu">kafkaErrorHandler</span><span class="op">(</span>KafkaTemplate<span class="op">&lt;</span><span class="bu">Object</span><span class="op">,</span> <span class="bu">Object</span><span class="op">&gt;</span> template<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    DeadLetterPublishingRecoverer recoverer <span class="op">=</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">DeadLetterPublishingRecoverer</span><span class="op">(</span>template<span class="op">);</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    DefaultErrorHandler handler <span class="op">=</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">DefaultErrorHandler</span><span class="op">(</span>recoverer<span class="op">,</span> <span class="kw">new</span> <span class="fu">FixedBackOff</span><span class="op">(</span><span class="dv">1_000L</span><span class="op">,</span> <span class="dv">2L</span><span class="op">));</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    handler<span class="op">.</span><span class="fu">addNotRetryableExceptions</span><span class="op">(</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>        <span class="bu">IllegalArgumentException</span><span class="op">.</span><span class="fu">class</span><span class="op">,</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        UnsupportedEventVersionException<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> handler<span class="op">;</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="what-happens-during-a-consumer-rebalance-and-how-do-cooperative-assign" open>
+  <summary><span class="qnum">Q33</span><span class="qtext">What happens during a consumer rebalance, and how do cooperative assignment and static membership help?</span><a class="anchor" href="#what-happens-during-a-consumer-rebalance-and-how-do-cooperative-assign" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A rebalance changes partition ownership when group membership or subscribed topics change. Consumers revoke and receive assignments, and processing can pause. Frequent rebalances increase latency and can duplicate work around offset boundaries. Causes include deployments, crashes, slow polling, unstable networks, or excessive autoscaling.</p>
+<p>The cooperative sticky assignor moves only partitions that need reassignment over incremental rounds rather than revoking everything at once, reducing disruption. Static membership with group.instance.id can avoid rebalances for short restarts by preserving a member identity, but every live instance must have a unique stable ID and stale members can delay reassignment until timeout.</p>
+<p>Use graceful shutdown, readiness that stops traffic before termination, appropriate session and poll settings, stable instance identity where practical, and rebalance listeners when state must be flushed. Do not perform long blocking work in revoke callbacks.</p>
+<p><strong>Key concepts:</strong> rebalance, CooperativeStickyAssignor, group.instance.id, graceful shutdown, revoke/assign callbacks</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Cooperative rebalancing reduces partition movement; it does not remove the need for idempotent processing.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-diagnose-and-reduce-high-kafka-consumer-lag" open>
+  <summary><span class="qnum">Q34</span><span class="qtext">How do you diagnose and reduce high Kafka consumer lag?</span><a class="anchor" href="#how-do-you-diagnose-and-reduce-high-kafka-consumer-lag" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Lag is the difference between the log end offset and the group's committed or current position. Start by determining whether lag is growing, stable, or recovering and whether it is isolated to particular partitions. Compare input record rate with processing rate, then inspect processing latency, error and retry rates, pauses, rebalances, garbage collection, CPU, downstream latency, database pool saturation, and record-size changes.</p>
+<p>If unassigned capacity exists, add consumers up to the partition count. If every partition has a consumer, optimize the handler, batch safe operations, increase partitions with design review, or reduce upstream pressure. A single hot key may require key redesign rather than more partitions. Increasing max.poll.records can improve throughput only if the batch can finish within max.poll.interval.ms and memory limits.</p>
+<p>Alert on lag age as well as record count because ten large or slow records may matter more than thousands of tiny ones. Establish an SLO for how quickly events must be processed.</p>
+<p><strong>Key concepts:</strong> log end offset, committed/current offset, lag rate, partition skew, downstream saturation</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Resetting offsets hides lag by discarding or replaying data; it is not a performance fix.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-prevent-long-running-kafka-processing-from-triggering-max-p" open>
+  <summary><span class="qnum">Q35</span><span class="qtext">How do you prevent long-running Kafka processing from triggering max.poll.interval.ms rebalances?</span><a class="anchor" href="#how-do-you-prevent-long-running-kafka-processing-from-triggering-max-p" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>max.poll.interval.ms bounds the delay between consumer poll() calls. If processing the records returned by a poll takes longer, the group can consider the consumer failed and reassign partitions. Reduce max.poll.records, speed up or batch the work, increase the interval based on a defensible worst case, or redesign long jobs as asynchronous work with explicit completion tracking.</p>
+<p>Do not hand records to an unlimited executor and commit immediately. That can lose work and reorder offsets. Spring Kafka's asynchronous acknowledgement and pause features support advanced patterns, but they need bounded in-flight work and careful ordering. Listener containers can pause while continuing to poll, avoiding a rebalance while temporarily stopping record delivery.</p>
+<p>For multi-minute or multi-hour business tasks, publish a task to a dedicated work system or persist job state rather than occupying a Kafka consumer callback. The listener should validate, durably hand off, and acknowledge at the right boundary.</p>
+<p><strong>Key concepts:</strong> max.poll.interval.ms, max.poll.records, container pause/resume, bounded in-flight processing</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Raising the poll interval to a very large value delays detection and recovery from truly stuck consumers.</p>
+</blockquote></div>
+</details><details class="qa" id="when-should-you-use-a-kafka-batch-listener-and-how-do-you-handle-parti" open>
+  <summary><span class="qnum">Q36</span><span class="qtext">When should you use a Kafka batch listener, and how do you handle partial failure?</span><a class="anchor" href="#when-should-you-use-a-kafka-batch-listener-and-how-do-you-handle-parti" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A batch listener receives multiple records from one poll and can improve throughput for database batch writes, vectorized transformations, or downstream bulk APIs. Configure a batch-enabled listener container and receive a list of payloads, messages, records, or ConsumerRecords. Ensure the operation is bounded by memory and poll interval.</p>
+<p>Partial failure is difficult because offsets are ordered per partition. Spring Kafka supports BatchListenerFailedException to identify the failed record so the error handler can recover or replay appropriately. If the listener throws a generic exception, the framework may retry the whole in-memory batch, and a redelivered poll is not guaranteed to have exactly the same shape. Every successfully repeated item must therefore be idempotent.</p>
+<p>Non-blocking @RetryableTopic is not supported for batch listeners. Decide whether throughput gain outweighs recovery complexity. For independent expensive items, a record listener with controlled concurrency can be clearer.</p>
+<p><strong>Key concepts:</strong> batch listener, setBatchListener(true), BatchListenerFailedException, idempotent batch write</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A database batch is not automatically one Kafka atomic unit unless transactions and offsets are configured for that scope.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-kafka-retention-log-compaction-and-tombstone-records" open>
+  <summary><span class="qnum">Q37</span><span class="qtext">Explain Kafka retention, log compaction, and tombstone records.</span><a class="anchor" href="#explain-kafka-retention-log-compaction-and-tombstone-records" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Delete retention removes old log segments based on time or size; consumption does not delete records. Log compaction retains the latest record for each non-null key, eventually removing older values. A topic can use delete, compact, or both policies. Compaction is asynchronous and does not guarantee that only one version exists at every instant.</p>
+<p>A null value with a key is a tombstone. In a compacted topic it represents deletion of that key; the tombstone is retained for a configured period so consumers rebuilding state can observe the deletion, then it may be removed. Consumers and serializers must intentionally support null payloads.</p>
+<p>Compacted topics suit changelogs, reference data, and rebuilding a latest-state table. They do not replace a fully audited history if every intermediate event must be retained. Use stable keys, adequate segment and compaction settings, and monitor disk and cleaner health.</p>
+<p><strong>Key concepts:</strong> cleanup.policy=delete, compact, tombstone, key, retention</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Compaction is by exact serialized key and is eventual, not an immediate database-style update.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-production-harden-kafka-for-security-observability-and-capa" open>
+  <summary><span class="qnum">Q38</span><span class="qtext">How do you production-harden Kafka for security, observability, and capacity?</span><a class="anchor" href="#how-do-you-production-harden-kafka-for-security-observability-and-capa" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Encrypt client-broker traffic with TLS and authenticate with a supported SASL mechanism or mutual TLS. Apply least-privilege ACLs for topic read/write, group use, transactional IDs, and cluster operations. Separate application identities, rotate credentials, protect schema registry and admin endpoints, and avoid secrets in application properties or logs.</p>
+<p>Monitor broker and client metrics: request latency and errors, under-replicated/offline partitions, ISR changes, controller quorum, disk usage and I/O, network, produce/fetch throughput, consumer lag and rebalance rate, JVM health, DLT volume, and end-to-end event age. Propagate trace and correlation context, but do not create unbounded high-cardinality metrics.</p>
+<p>Capacity-plan from peak bytes per second, record size, partition count, retention, replication factor, compression, and recovery headroom. Test broker loss, credential failure, slow consumers, poison records, and replay. Create topics with explicit partition, replication, retention, and minimum-ISR settings rather than relying on unsafe defaults.</p>
+<p><strong>Key concepts:</strong> TLS, SASL, ACL, controller quorum, lag, ISR metrics, retention capacity, chaos testing</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Broker availability is only one part of reliability. Schema registry, DNS, identity provider, network, and downstream databases can be critical dependencies.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-kafka-partitions-consumer-groups-replication-and-producer-ackn" open>
+  <summary><span class="qnum">Q39</span><span class="qtext">Explain Kafka partitions, consumer groups, replication, and producer acknowledgements.</span><a class="anchor" href="#explain-kafka-partitions-consumer-groups-replication-and-producer-ackn" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A topic is divided into partitions. Records within one partition are ordered, and the producer selects a partition commonly from the key. Within a consumer group, each partition is assigned to at most one consumer at a time, so useful consumer parallelism is limited by partition count.</p>
+<p>Each partition has a leader and replicas. Producers write to the leader. With acks=all and an appropriate min.insync.replicas, the leader acknowledges only after the required in-sync replicas have the record. This improves durability but can reject writes when insufficient replicas are available.</p>
+<p>I choose the key from the ordering and distribution requirement, monitor skew, consumer lag, under-replicated partitions, produce errors, and end-to-end processing latency. Adding consumers beyond partitions does not increase throughput for that group.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What happens when consumers outnumber partitions?</li>
+<li>How do acks=all and min.insync.replicas interact?</li>
+<li>What causes a hot partition?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Connect the key to ordering, partition distribution, parallelism, and durability settings.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-kafka-transactions-idempotent-producers-rebalancing-and-consume" open>
+  <summary><span class="qnum">Q40</span><span class="qtext">How do Kafka transactions, idempotent producers, rebalancing, and consumer lag affect design?</span><a class="anchor" href="#how-do-kafka-transactions-idempotent-producers-rebalancing-and-consume" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An idempotent producer prevents duplicates caused by producer retries within its supported session semantics. Kafka transactions can atomically publish records to multiple Kafka partitions and commit consumed offsets with produced records. Consumers using read_committed do not see aborted transactional records. This is powerful for Kafka-to-Kafka processing but does not include an unrelated database or REST API.</p>
+<p>A rebalance changes partition ownership. Processing must stop or complete safely for revoked partitions, offsets must reflect completed work, and long processing must not exceed poll constraints. Cooperative assignment can reduce disruption, but the listener still needs correct revocation behavior.</p>
+<p>Lag is a symptom. I compare input rate, processing time, partition count, consumer concurrency, downstream latency, pauses, and failures. The fix may be optimization or dependency protection, not simply more consumers.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What does isolation.level=read_committed do?</li>
+<li>Why can a long listener cause a rebalance?</li>
+<li>When does adding partitions create compatibility or ordering concerns?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Scope Kafka exactly-once to Kafka, and explain lag through capacity rather than a single metric.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="fundamentals.html"><small>Previous</small>Event-Driven Fundamentals</a><a class="next" href="rabbitmq.html"><small>Next</small>RabbitMQ with Spring AMQP</a></nav>

@@ -124,3 +124,67 @@ server:
 ```
 
 Or at runtime: `java -jar app.jar --server.port=8081`.
+
+## Compare @ConfigurationProperties and @Value. How do you change the server port and validate configuration?
+
+Use @ConfigurationProperties for a cohesive, typed group of settings. It supports relaxed binding, nested objects, metadata, constructor or record binding, and Bean Validation. Use @Value for an occasional simple value or expression, not for a large configuration surface. Typed properties fail earlier and are easier to test and refactor.
+
+Externalized configuration can come from properties or YAML files, environment variables, command-line arguments, configuration trees, and other property sources. Exact precedence is version-specific, so do not claim that one source always wins without checking the Boot reference. In containerized systems, keep secrets outside source control and inject them through a secrets manager or mounted configuration.
+
+Change the HTTP port with server.port, for example server.port=8081. Use server.address only when binding to a specific interface is required. For management endpoints, a separate management.server.port may be configured. Validate mandatory values with @Validated and constraints.
+
+**Key concepts:** @ConfigurationProperties, @ConfigurationPropertiesScan, @Validated, server.port, management.server.port
+
+> **Interview trap:** Do not use SpEL-heavy @Value expressions for business configuration; they are difficult to validate and operate.
+
+```java
+@ConfigurationProperties(prefix = "clients.sales")
+@Validated
+public record SalesClientProperties(
+    @NotBlank String baseUrl,
+    @NotNull Duration connectTimeout,
+    @NotNull Duration readTimeout) {
+}
+```
+
+## What is the difference between @Profile and the @Conditional... annotations?
+
+@Profile activates a bean or configuration for named environment profiles such as dev, test, or prod. It is convenient for coarse environment differences, but excessive profile combinations become difficult to reason about. Prefer properties and feature-specific conditions when behavior is not truly an environment identity.
+
+Boot's conditional annotations make registration depend on runtime facts. Common examples are @ConditionalOnClass, @ConditionalOnMissingBean, @ConditionalOnBean, @ConditionalOnProperty, @ConditionalOnResource, and web application conditions. These are the foundation of auto-configuration. A starter can configure a default client only when its library is present and can back off when the application supplies a custom bean.
+
+A strong answer distinguishes activation from runtime branching. Conditions decide whether bean definitions exist during context construction. They are not a substitute for business feature flags that must change without restarting an application.
+
+**Key concepts:** @Profile, @ConditionalOnClass, @ConditionalOnMissingBean, @ConditionalOnProperty
+
+> **Interview trap:** Avoid using @Profile("prod") as a security control. Profiles are configuration selection, not authorization.
+
+## How do you manage type-safe configuration, profiles, and secrets?
+
+I bind related configuration into validated @ConfigurationProperties classes or records rather than scattering @Value strings. This provides type conversion, metadata, validation, and one place to define defaults. I use profiles sparingly for broad environment behavior and prefer external properties for values.
+
+Secrets do not belong in source control, container images, or ordinary logs. They are supplied through the deployment platform or a secret manager, exposed with least privilege, rotated, and redacted. I fail startup for missing required configuration instead of discovering it on the first production request.
+
+For a third-party integration, I configure base URL, connect and read timeouts, retry budget, credentials reference, and feature flags separately. The configuration object is immutable and validated.
+
+```java
+@Validated
+@ConfigurationProperties(prefix = "sales.client")
+public record SalesClientProperties(
+    @NotBlank String baseUrl,
+    @NotNull Duration connectTimeout,
+    @NotNull Duration responseTimeout,
+    @Min(0) int maxRetries) {}
+
+@Configuration
+@EnableConfigurationProperties(SalesClientProperties.class)
+class SalesClientConfiguration {}
+```
+
+**Likely follow-up questions:**
+
+- What is the difference between @Value and @ConfigurationProperties?
+- How would you rotate a client secret without downtime?
+- What configuration should be immutable after startup?
+
+> **Senior signal:** Treat configuration as a validated contract. Mention secret rotation and redaction, not just application.yml.

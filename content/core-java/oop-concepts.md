@@ -672,6 +672,18 @@ Math class is final class and hence cannot be extended
 
 An abstract class can have concrete method, which is not allowed in an interface. Abstract class can have private or protected methods and variables and only public methods and variables are allowed in interface. We can implement more than one interface , but we can extend only one abstract class. Interfaces provides loose coupling where as abstract class provides tight coupling.
 
+**In more depth:**
+
+Use an interface to define a capability or role that unrelated types can implement. Interfaces support multiple inheritance of type and can provide default methods, static helpers, private helper methods, and sealed hierarchies. They are ideal at module boundaries because they do not impose instance layout or constructor rules.
+
+Use an abstract class when implementations share protected state, constructor-enforced invariants, a non-public extension protocol, or a template algorithm with carefully controlled hooks. A class can extend only one superclass, so choosing an abstract class consumes the inheritance slot and creates stronger coupling than implementing an interface.
+
+Default methods are primarily an interface-evolution tool. They should not become a substitute for cohesive stateful base classes, and conflicts between unrelated defaults must be resolved explicitly.
+
+> **Senior signal:** Mention binary compatibility, default-method conflicts, state ownership, and whether third parties are expected to implement the contract.
+
+> **Common trap:** Saying interfaces cannot contain implementation or that abstract classes always provide better reuse.
+
 ## How can you call a constructor from another constructor?
 
 <!-- source: MyCoreJavaQuestion.doc -->
@@ -714,6 +726,16 @@ An abstract class is an incomplete class. It is declared with the modifier abstr
 
 When a constructor of a class is executed it will automatically call the default constructor of the super class (if no explicit call to any of the super class constructor) till the root of the hierarchy.
 
+**In more depth:**
+
+An instance constructor must invoke another constructor in the same class with this(...) or a superclass constructor with super(...); that call is the first constructor statement. If omitted, the compiler inserts super() when available. Before the subclass constructor body runs, superclass instance fields and initializer blocks complete, followed by subclass fields and initializers, then the subclass constructor body.
+
+Static initialization occurs once per class initialization in textual order. Calling overridable methods from constructors is dangerous because subtype fields may not yet be initialized, allowing partially constructed state to escape.
+
+> **Senior signal:** Explain safe publication and why starting a thread, registering a listener, or calling an overridable method from a constructor can leak this.
+
+> **Common trap:** Assuming subclass fields are fully initialized when a superclass constructor executes.
+
 ## Why we cannot override static methods?
 
 <!-- source: MyCoreJavaQuestion.doc -->
@@ -751,3 +773,109 @@ Variables declared within a method are local variables. Variables declared withi
 <!-- source: MyCoreJavaQuestion.doc -->
 
 Since inheritance inherits everything from the super class and interface, it may make the subclass too clustering and sometimes error-prone when dynamic overriding or dynamic overloading in some situation. In addition, the inheritance may make peers hardly understand your code if they don't know how your super-class acts.
+
+## Explain encapsulation, abstraction, inheritance, and polymorphism without giving textbook-only definitions.
+
+Encapsulation protects invariants by controlling how state changes. Abstraction exposes a stable capability while hiding replaceable details. Inheritance creates an is-a relationship and reuses behavior through a subtype hierarchy. Polymorphism lets callers depend on a contract and select behavior at runtime without branching on concrete types.
+
+A senior answer emphasizes that these are design tools, not goals. Encapsulation is weakened when entities expose setters for every field. Abstraction is poor when an interface merely mirrors one implementation. Inheritance creates coupling to superclass behavior and should be used only when substitutability is real; composition is usually safer. Polymorphism should remove conditional complexity, not create dozens of tiny interfaces with no meaningful variation.
+
+```java
+interface PricingPolicy {
+    Money price(Order order);
+}
+
+final class CheckoutService {
+    private final PricingPolicy policy;
+
+    CheckoutService(PricingPolicy policy) {
+        this.policy = policy;
+    }
+
+    Money total(Order order) {
+        return policy.price(order);
+    }
+}
+```
+
+> **Senior signal:** Give a domain example and discuss invariants, substitutability, and the cost of changing an abstraction after many clients depend on it.
+
+> **Common trap:** Repeating the four definitions without explaining when inheritance or polymorphism would be a bad choice.
+
+## When do you prefer composition over inheritance, and when is inheritance still appropriate?
+
+Prefer composition when one object needs another object's capability but is not a true subtype. Composition keeps dependencies explicit, allows behavior to be replaced at runtime, avoids fragile-base-class problems, and prevents accidental exposure of protected superclass state. Delegation also lets a class combine several capabilities instead of being locked into one inheritance chain.
+
+Inheritance is appropriate when the subtype can satisfy the Liskov Substitution Principle: every operation valid for the base remains semantically valid for the subtype. It also makes sense for framework extension points designed for subclassing, sealed domain hierarchies, and carefully controlled template-method designs. Even then, keep the hierarchy shallow and document extension contracts.
+
+```java
+final class AuditedPaymentGateway implements PaymentGateway {
+    private final PaymentGateway delegate;
+    private final AuditSink audit;
+
+    AuditedPaymentGateway(PaymentGateway delegate, AuditSink audit) {
+        this.delegate = delegate;
+        this.audit = audit;
+    }
+
+    public Receipt pay(Payment payment) {
+        Receipt receipt = delegate.pay(payment);
+        audit.record(payment, receipt);
+        return receipt;
+    }
+}
+```
+
+> **Senior signal:** Discuss behavioral substitutability and how composition supports testing, decorators, and runtime configuration.
+
+> **Common trap:** Saying inheritance is always bad or using it merely to reuse a few lines of code.
+
+## Explain SOLID principles using decisions you would make in a real Java service.
+
+Single Responsibility means a class has one reason to change, not one method. Open/Closed means stable policy can be extended through a deliberate abstraction rather than repeatedly editing a central switch. Liskov Substitution means a subtype preserves the contract, including exceptional behavior and invariants. Interface Segregation keeps clients from depending on operations they do not use. Dependency Inversion makes high-level policy depend on contracts owned near the policy rather than concrete infrastructure.
+
+SOLID is not a request to create an interface for every class. Excess abstraction increases navigation cost and hides behavior. Apply it where variation, test seams, ownership boundaries, or independent rates of change justify the extra indirection.
+
+- Example: split order validation, pricing, persistence, and notification because they change for different reasons.
+- Example: inject a Clock or ExchangeRateProvider instead of reading system time or calling a vendor directly.
+- Example: prefer a small PaymentAuthorizer interface over a large PaymentPlatform interface used by every caller.
+
+> **Senior signal:** Explain which principle you would intentionally bend in a small stable module and what signal would trigger refactoring.
+
+> **Common trap:** Treating SOLID as a checklist that forces dozens of one-method interfaces and an anemic domain model.
+
+## Differentiate method overloading, overriding, hiding, and covariant return types.
+
+Overloading is resolved at compile time from the declared argument types; methods share a name but differ in parameter lists. Overriding is runtime dispatch of an instance method with a compatible signature in a subtype. Static methods are hidden, not overridden, so selection is based on the reference type. Private methods are not inherited and final methods cannot be overridden.
+
+A covariant return allows an overriding method to return a subtype of the original return type. Checked exceptions may be narrowed or removed by an override but cannot be broadened. Visibility cannot be reduced.
+
+```java
+class Base {
+    Number value() { return 1; }
+    static String type() { return "base"; }
+}
+
+class Child extends Base {
+    @Override Integer value() { return 2; } // covariant return
+    static String type() { return "child"; } // hides Base.type()
+}
+
+Base ref = new Child();
+System.out.println(ref.value()); // 2: runtime dispatch
+System.out.println(ref.type()); // base: selected from reference type
+```
+
+> **Senior signal:** Explain that overload selection happens before runtime dispatch, which can make overloaded APIs surprising with null or broad reference types.
+
+> **Common trap:** Calling static method hiding polymorphism or claiming return type alone can distinguish overloaded methods.
+
+## Explain Java access modifiers and the difference between package design and merely using public everywhere.
+
+private limits access to the declaring top-level class or nest. Package-private, the default, exposes a member only within the package. protected allows same-package access plus subclass access under Java's protected rules. public exposes the member wherever the type is accessible.
+
+A strong package design keeps implementation types package-private, exposes a small public surface, and prevents callers from depending on construction details. This reduces compatibility obligations and makes refactoring safer. Modules add another boundary: a public type in a non-exported package is not available to other modules.
+
+> **Senior signal:** Discuss API surface as a long-term compatibility contract and use package-private types to protect internal invariants.
+
+> **Common trap:** Describing modifiers only as syntax and ignoring protected's package behavior or module exports.

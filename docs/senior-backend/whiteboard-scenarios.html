@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiteboard Scenarios – Senior Backend &amp; System Design · Java Interview Question Bank</title>
+<meta name="description" content="11 Whiteboard Scenarios interview questions with answers (Senior Backend &amp; System Design).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html" class="active" aria-current="page">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Senior Backend &amp; System Design</a><span>/</span>Whiteboard Scenarios</nav>
+<div class="page-head">
+  <div><h1>Whiteboard Scenarios</h1><p class="muted">11 questions · Senior Backend &amp; System Design</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="capstone-design-and-defend-a-production-user-signup-pipeline-that-send" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Capstone: Design and defend a production user-signup pipeline that sends data to a Sales system.</span><a class="anchor" href="#capstone-design-and-defend-a-production-user-signup-pipeline-that-send" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Begin with the entry point. An HTTP signup request reaches @PostMapping; validate the DTO with @Valid, authenticate and authorize through the SecurityFilterChain, and call a public application-service method. The service uses @Transactional to create the user and an outbox record with a stable eventId, aggregate ID, event type/version, occurred time, correlation/trace identifiers, tenant, and minimal required data. Return 201 after the local transaction commits; do not keep the user waiting for Sales unless the business contract requires synchronous completion.</p>
+<p>A publisher reads committed outbox rows and sends through the selected adapter: KafkaTemplate, JmsTemplate or StreamBridge for Solace, or SqsTemplate for SQS. The Sales integration service receives through @KafkaListener, @JmsListener or a Cloud Stream Consumer bean, or @SqsListener. There is no generic @WebClient receive/send annotation. If Sales exposes HTTP, call it through RestClient for synchronous code, WebClient for a reactive pipeline, or a declarative interface annotated with @HttpExchange/@PostExchange and created by HttpServiceProxyFactory.</p>
+<p>The consumer validates event type/version, reserves the event ID in an inbox table, maps to the Sales contract, and calls Sales with the same idempotency key. Store the Sales lead ID and mark the inbox complete in a clear local transaction. Acknowledge or commit the broker position only after the intended durable boundary. If the remote call succeeds but local recording fails, redelivery must retrieve or recreate the same Sales result through the idempotency key or reconciliation.</p>
+<p>Choose delivery and ordering deliberately. Kafka provides ordered records per partition and consumer-group scaling; key by user or account only when that ordering is required. Solace Guaranteed messaging uses durable queues and acknowledgements. SQS Standard is at-least-once with best-effort order; FIFO orders per message group. In every case, design idempotent handlers and assume duplicate execution.</p>
+<p>Classify failures and bound retries. Retry transient network, throttling, or 5xx outcomes within a total deadline and with jitter. Quarantine malformed or unsupported events. Configure Kafka DLT handling, Solace DMQ/error queues, or SQS DLQ/redrive; preserve diagnostic headers and provide secured, rate-controlled replay. Do not stack large retries in the HTTP client, framework, listener, and broker.</p>
+<p>Secure each hop with TLS, OAuth2 client credentials or mTLS for HTTP, broker ACLs for Kafka/Solace, and IAM for SQS. Minimize personal data, encrypt where required, and redact logs and DLQs. Observe signup success, outbox age, publish failures, consumer lag or queue age, processing latency, duplicate suppression, Sales response codes, retry count, and dead-letter depth. Define SLOs, alerts, dashboards, runbooks, reconciliation, schema ownership, deployment compatibility, and capacity limits.</p>
+<p>A senior answer ends with trade-offs: the outbox adds eventual consistency and operational components but removes the database-to-broker dual-write loss window; the exact broker depends on ordering, replay, routing, throughput, team operations, and cloud constraints; and no annotation replaces explicit delivery semantics, transaction boundaries, idempotency, security, and observability.</p>
+<p><strong>Key concepts:</strong> @PostMapping, @Valid, @Transactional, outbox, transport-specific receive/send API, inbox, idempotency, DLQ, security, observability</p>
+<blockquote>
+<p><strong>Interview trap:</strong> The strongest answer is not a list of annotations. It explains what each annotation starts, where its guarantee ends, and how failures are recovered.</p>
+</blockquote></div>
+</details><details class="qa" id="scenario-user-signup-must-reach-the-sales-platform" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">Scenario: User signup must reach the Sales platform</span><a class="anchor" href="#scenario-user-signup-must-reach-the-sales-platform" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Receive through @PostMapping or a broker listener and validate the contract.</li>
+<li>In one transaction, save the user/account and an outbox record with operation ID.</li>
+<li>A worker calls Sales with an idempotency key and records external request ID and status.</li>
+<li>Retry transient failures with backoff; route terminal failures to manual review.</li>
+<li>Expose workflow status, metrics, tracing, and reconciliation.</li>
+</ul></div>
+</details><details class="qa" id="scenario-the-same-sqs-message-arrives-twice-after-a-pod-restart" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">Scenario: The same SQS message arrives twice after a pod restart</span><a class="anchor" href="#scenario-the-same-sqs-message-arrives-twice-after-a-pod-restart" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Treat Standard SQS as at-least-once.</li>
+<li>Insert event ID into an inbox table with a unique constraint in the business transaction.</li>
+<li>A duplicate becomes a successful no-op; delete the message after successful handling.</li>
+<li>Test commit followed by crash before delete and verify only one business effect.</li>
+</ul></div>
+</details><details class="qa" id="scenario-two-requests-update-one-billing-account-simultaneously" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">Scenario: Two requests update one billing account simultaneously</span><a class="anchor" href="#scenario-two-requests-update-one-billing-account-simultaneously" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Use @Version and require the caller expected version or If-Match ETag.</li>
+<li>Let one transaction commit and convert the stale update to 409 or 412.</li>
+<li>Retry only a recalculable idempotent operation in a new transaction.</li>
+<li>Track conflict rate; high conflict may require a different workflow or locking strategy.</li>
+</ul></div>
+</details><details class="qa" id="scenario-add-a-required-external-status-column-to-a-500-million-row-ta" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">Scenario: Add a required external_status column to a 500-million-row table</span><a class="anchor" href="#scenario-add-a-required-external-status-column-to-a-500-million-row-ta" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Expand with a nullable column and compatible index strategy.</li>
+<li>Deploy code that writes both old and new representation or supplies the new value.</li>
+<li>Backfill by primary-key ranges with small commits, throttling, checkpoints, and metrics.</li>
+<li>Validate counts and nulls, switch reads, then enforce NOT NULL and remove old logic later.</li>
+</ul></div>
+</details><details class="qa" id="scenario-external-billing-call-times-out-after-the-request-was-sent" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">Scenario: External billing call times out after the request was sent</span><a class="anchor" href="#scenario-external-billing-call-times-out-after-the-request-was-sent" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Classify the outcome as unknown, not failed.</li>
+<li>Query the vendor by idempotency key or operation ID before retrying.</li>
+<li>Persist workflow state and vendor request IDs; never hold the database transaction open.</li>
+<li>Escalate or reconcile if the vendor cannot provide idempotent lookup.</li>
+</ul></div>
+</details><details class="qa" id="scenario-graphql-endpoint-becomes-slow-after-adding-nested-account-fie" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">Scenario: GraphQL endpoint becomes slow after adding nested account fields</span><a class="anchor" href="#scenario-graphql-endpoint-becomes-slow-after-adding-nested-account-fie" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Trace resolver count and inspect database and downstream calls.</li>
+<li>Use child data fetchers only for requested fields and batch them with DataLoader.</li>
+<li>Add pagination and query cost or depth limits.</li>
+<li>Load-test representative queries and monitor latency by operation name.</li>
+</ul></div>
+</details><details class="qa" id="scenario-kafka-consumer-lag-grows-rapidly" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">Scenario: Kafka consumer lag grows rapidly</span><a class="anchor" href="#scenario-kafka-consumer-lag-grows-rapidly" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Compare input rate, processing latency, partition count, active consumers, rebalances, and dependency latency.</li>
+<li>Protect the dependency and optimize the slow stage before blindly adding consumers.</li>
+<li>Scale only up to useful partition parallelism; add partitions after reviewing key distribution and ordering.</li>
+<li>Alert on lag age and business completion time, not only record count.</li>
+</ul></div>
+</details><details class="qa" id="scenario-datadog-gate-blocks-a-canary-deployment" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">Scenario: Datadog gate blocks a canary deployment</span><a class="anchor" href="#scenario-datadog-gate-blocks-a-canary-deployment" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Keep the canary isolated and stop promotion.</li>
+<li>Inspect the exact monitor, trace, logs, deployment tag, and stable-version comparison.</li>
+<li>Rollback automatically for a clear regression; investigate NO DATA separately.</li>
+<li>Record evidence and fix the application or the gate only after proving which is wrong.</li>
+</ul></div>
+</details><details class="qa" id="scenario-mongo-projection-disagrees-with-the-mysql-source-of-truth" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">Scenario: Mongo projection disagrees with the MySQL source of truth</span><a class="anchor" href="#scenario-mongo-projection-disagrees-with-the-mysql-source-of-truth" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Confirm ownership: MySQL is authoritative and Mongo is a projection.</li>
+<li>Use source version and event ID to identify missing or out-of-order updates.</li>
+<li>Replay from the outbox or rebuild the projection idempotently.</li>
+<li>Run reconciliation and add lag or checkpoint monitors to detect recurrence.</li>
+</ul></div>
+</details><details class="qa" id="scenario-kubernetes-terminates-a-pod-while-it-is-processing-messages" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Scenario: Kubernetes terminates a pod while it is processing messages</span><a class="anchor" href="#scenario-kubernetes-terminates-a-pod-while-it-is-processing-messages" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Answer using: contract → state and transaction → failure behaviour → observability → testing → rollout.</p>
+<ul>
+<li>Mark the pod unready and stop fetching new messages.</li>
+<li>Allow bounded completion within the termination grace period.</li>
+<li>Acknowledge only completed work; unfinished work remains visible or is redelivered.</li>
+<li>Close executors and connections in order and test SIGTERM under load.</li>
+</ul></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="delivery-operations.html"><small>Previous</small>CI/CD, Kubernetes &amp; Observability</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git · Java Interview Question Bank</title>
+<meta name="description" content="Common Git interview questions: basics, branching, merge vs rebase, undoing changes, remotes, workflows and troubleshooting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../git/index.html" class="active">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span>Git</nav>
+<h1>Git</h1>
+<p class="lead">Common Git interview questions: basics, branching, merge vs rebase, undoing changes, remotes, workflows and troubleshooting. <span class="muted">69 questions in 5 topics.</span></p>
+<div class="topics"><section class="topic">
+  <h2><a href="git-basics.html">Git Basics</a> <span class="count">13</span></h2>
+  <ol class="qlist"><li><a href="git-basics.html#what-is-git-and-how-does-a-distributed-version-control-system-differ-f">What is Git, and how does a distributed version control system differ from a centralized one?</a></li><li><a href="git-basics.html#explain-the-working-tree-the-staging-area-index-and-the-repository">Explain the working tree, the staging area (index) and the repository.</a></li><li><a href="git-basics.html#what-is-a-commit-and-what-is-the-sha">What is a commit, and what is the SHA?</a></li><li><a href="git-basics.html#what-are-git-s-object-types-blob-tree-commit-tag">What are Git&#x27;s object types (blob, tree, commit, tag)?</a></li><li><a href="git-basics.html#what-is-head-what-is-a-detached-head-and-how-do-you-get-out-of-it">What is HEAD? What is a detached HEAD, and how do you get out of it?</a></li><li><a href="git-basics.html#what-is-the-difference-between-git-init-and-git-clone">What is the difference between git init and git clone?</a></li><li><a href="git-basics.html#walk-through-the-basic-add-commit-and-status-workflow-what-is-the-diff">Walk through the basic add, commit and status workflow. What is the difference between git add ., git add -A and git add -u?</a></li><li><a href="git-basics.html#what-is-the-difference-between-git-diff-and-git-diff-staged">What is the difference between git diff and git diff --staged?</a></li></ol><a class="more" href="git-basics.html">All 13 questions →</a>
+</section><section class="topic">
+  <h2><a href="branching-merging.html">Branching &amp; Merging</a> <span class="count">14</span></h2>
+  <ol class="qlist"><li><a href="branching-merging.html#what-is-a-branch-in-git">What is a branch in Git?</a></li><li><a href="branching-merging.html#how-do-you-create-and-switch-branches">How do you create and switch branches?</a></li><li><a href="branching-merging.html#what-is-the-difference-between-a-fast-forward-merge-and-a-three-way-me">What is the difference between a fast-forward merge and a three-way merge?</a></li><li><a href="branching-merging.html#what-does-git-merge-no-ff-do-and-why-would-you-use-it">What does git merge --no-ff do, and why would you use it?</a></li><li><a href="branching-merging.html#how-does-a-merge-conflict-happen-and-how-do-you-resolve-it">How does a merge conflict happen, and how do you resolve it?</a></li><li><a href="branching-merging.html#how-do-you-abort-a-merge-rebase-or-cherry-pick-that-is-in-progress">How do you abort a merge, rebase or cherry-pick that is in progress?</a></li><li><a href="branching-merging.html#merge-vs-rebase-what-is-the-difference-and-when-would-you-use-each">Merge vs rebase: what is the difference, and when would you use each?</a></li><li><a href="branching-merging.html#what-is-the-golden-rule-of-rebasing">What is the golden rule of rebasing?</a></li></ol><a class="more" href="branching-merging.html">All 14 questions →</a>
+</section><section class="topic">
+  <h2><a href="undo-history.html">Undoing Changes &amp; History</a> <span class="count">14</span></h2>
+  <ol class="qlist"><li><a href="undo-history.html#explain-git-reset-soft-mixed-and-hard">Explain git reset --soft, --mixed and --hard.</a></li><li><a href="undo-history.html#what-is-the-difference-between-git-revert-and-git-reset">What is the difference between git revert and git reset?</a></li><li><a href="undo-history.html#how-do-you-discard-local-changes-to-a-file-or-restore-a-file-from-an-o">How do you discard local changes to a file, or restore a file from an older commit?</a></li><li><a href="undo-history.html#how-do-you-unstage-a-file">How do you unstage a file?</a></li><li><a href="undo-history.html#how-do-you-change-the-last-commit-message-or-content">How do you change the last commit (message or content)?</a></li><li><a href="undo-history.html#you-pushed-a-bad-commit-to-a-shared-branch-how-do-you-undo-it-safely">You pushed a bad commit to a shared branch. How do you undo it safely?</a></li><li><a href="undo-history.html#you-ran-git-reset-hard-and-lost-commits-how-do-you-get-them-back">You ran git reset --hard and lost commits. How do you get them back?</a></li><li><a href="undo-history.html#how-do-you-recover-a-deleted-branch">How do you recover a deleted branch?</a></li></ol><a class="more" href="undo-history.html">All 14 questions →</a>
+</section><section class="topic">
+  <h2><a href="remotes-collaboration.html">Remotes &amp; Collaboration</a> <span class="count">14</span></h2>
+  <ol class="qlist"><li><a href="remotes-collaboration.html#what-is-a-remote-and-what-is-origin">What is a remote, and what is origin?</a></li><li><a href="remotes-collaboration.html#what-are-remote-tracking-branches-like-origin-main">What are remote-tracking branches like origin/main?</a></li><li><a href="remotes-collaboration.html#what-is-the-difference-between-git-fetch-and-git-pull">What is the difference between git fetch and git pull?</a></li><li><a href="remotes-collaboration.html#what-does-git-pull-rebase-do-and-why-prefer-it">What does git pull --rebase do, and why prefer it?</a></li><li><a href="remotes-collaboration.html#what-does-git-push-u-do">What does git push -u do?</a></li><li><a href="remotes-collaboration.html#what-is-the-difference-between-git-push-force-and-force-with-lease">What is the difference between git push --force and --force-with-lease?</a></li><li><a href="remotes-collaboration.html#what-is-the-difference-between-a-fork-and-a-clone">What is the difference between a fork and a clone?</a></li><li><a href="remotes-collaboration.html#what-is-a-pull-request-and-what-makes-a-good-code-review">What is a pull request, and what makes a good code review?</a></li></ol><a class="more" href="remotes-collaboration.html">All 14 questions →</a>
+</section><section class="topic">
+  <h2><a href="workflows-best-practices.html">Workflows &amp; Best Practices</a> <span class="count">14</span></h2>
+  <ol class="qlist"><li><a href="workflows-best-practices.html#compare-git-flow-github-flow-and-trunk-based-development">Compare Git Flow, GitHub Flow and trunk-based development.</a></li><li><a href="workflows-best-practices.html#how-do-release-branches-and-hotfixes-work">How do release branches and hotfixes work?</a></li><li><a href="workflows-best-practices.html#how-do-you-use-semantic-versioning-with-git-tags">How do you use semantic versioning with Git tags?</a></li><li><a href="workflows-best-practices.html#what-makes-a-good-commit-message-what-are-conventional-commits">What makes a good commit message? What are Conventional Commits?</a></li><li><a href="workflows-best-practices.html#what-should-you-keep-out-of-a-git-repository">What should you keep out of a Git repository?</a></li><li><a href="workflows-best-practices.html#how-do-you-handle-large-files-what-is-git-lfs">How do you handle large files? What is Git LFS?</a></li><li><a href="workflows-best-practices.html#what-are-git-hooks-and-how-do-you-share-them-with-a-team">What are Git hooks, and how do you share them with a team?</a></li><li><a href="workflows-best-practices.html#what-are-signed-commits-and-why-use-them">What are signed commits, and why use them?</a></li></ol><a class="more" href="workflows-best-practices.html">All 14 questions →</a>
+</section></div>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

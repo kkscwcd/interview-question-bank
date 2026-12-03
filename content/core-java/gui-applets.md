@@ -1,6 +1,6 @@
 ---
 title: AWT, Swing & Applets
-order: 12
+order: 13
 ---
 
 ## Can you write a Java class that could be used both as an applet as well as an application?

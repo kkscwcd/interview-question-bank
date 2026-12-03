@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ActiveMQ (Classic &amp; Artemis) with Spring JMS – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
+<meta name="description" content="12 ActiveMQ (Classic &amp; Artemis) with Spring JMS interview questions with answers (Event-Driven &amp; Messaging).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html" class="active" aria-current="page">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>ActiveMQ (Classic &amp; Artemis) with Spring JMS</nav>
+<div class="page-head">
+  <div><h1>ActiveMQ (Classic &amp; Artemis) with Spring JMS</h1><p class="muted">12 questions · Event-Driven &amp; Messaging</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-activemq-and-what-is-the-difference-between-activemq-classic-a" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">What is ActiveMQ, and what is the difference between ActiveMQ Classic and Artemis?</span><a class="anchor" href="#what-is-activemq-and-what-is-the-difference-between-activemq-classic-a" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Apache ActiveMQ is an open-source, JMS-compliant message broker. There are two brokers under the ActiveMQ name:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ActiveMQ Classic</th>
+<th>ActiveMQ Artemis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origin</td>
+<td>The original ActiveMQ 5.x line (6.x adds Jakarta JMS)</td>
+<td>Built from the HornetQ code base; the <strong>next-generation</strong> broker</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>Thread-per-connection heritage; KahaDB / JDBC storage</td>
+<td>Non-blocking I/O, append-only <strong>journal</strong>, built for high throughput</td>
+</tr>
+<tr>
+<td>Addressing model</td>
+<td>JMS queues and topics, plus <strong>virtual topics</strong></td>
+<td><strong>Addresses</strong> with <strong>anycast</strong> (queue) or <strong>multicast</strong> (topic) routing, and queues under each address</td>
+</tr>
+<tr>
+<td>Protocols</td>
+<td>OpenWire, AMQP, STOMP, MQTT</td>
+<td>Core, AMQP 1.0, OpenWire, STOMP, MQTT</td>
+</tr>
+<tr>
+<td>Flow control</td>
+<td>Producer flow control, memory/store limits</td>
+<td><strong>Paging</strong> to disk when an address is full</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Existing installations, Amazon MQ for ActiveMQ</td>
+<td>New deployments, Red Hat AMQ Broker, embedded brokers in tests</td>
+</tr>
+</tbody>
+</table>
+<p>Both speak JMS, so the Spring code (<code>JmsTemplate</code>, <code>@JmsListener</code>) is the same. Only the connection factory, the starter and broker-side settings differ.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-jms-queues-and-topics-and-between-durab" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between JMS queues and topics, and between durable and shared subscriptions?</span><a class="anchor" href="#what-is-the-difference-between-jms-queues-and-topics-and-between-durab" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Queue</strong> (point-to-point): each message goes to <strong>one</strong> consumer. Several consumers compete for messages.</li>
+<li><strong>Topic</strong> (publish/subscribe): each message goes to <strong>every active subscriber</strong>. A plain (non-durable) subscriber misses messages published while it is offline.</li>
+<li><strong>Durable subscription</strong>: the broker keeps topic messages for a named subscription while the subscriber is offline. In JMS 1.1 it is identified by <strong>client ID + subscription name</strong>, so only one connection can use it at a time.</li>
+<li><strong>Shared subscription</strong> (JMS 2.0): several consumers share one subscription and the messages are <strong>load-balanced</strong> between them, like a queue fed by a topic. No client ID is needed. A subscription can be <strong>shared and durable</strong>, which is the usual choice for scaling a topic consumer across instances.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>DefaultJmsListenerContainerFactory <span class="fu">topicFactory</span><span class="op">(</span>DefaultJmsListenerContainerFactoryConfigurer configurer<span class="op">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                                                ConnectionFactory connectionFactory<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> factory <span class="op">=</span> <span class="kw">new</span> <span class="fu">DefaultJmsListenerContainerFactory</span><span class="op">();</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    configurer<span class="op">.</span><span class="fu">configure</span><span class="op">(</span>factory<span class="op">,</span> connectionFactory<span class="op">);</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setPubSubDomain</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>            <span class="co">// destinations are topics</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setSubscriptionDurable</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>     <span class="co">// keep messages while offline</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setSubscriptionShared</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>      <span class="co">// JMS 2.0: all instances share the subscription</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> factory<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;orders.events&quot;</span><span class="op">,</span> subscription <span class="op">=</span> <span class="st">&quot;billing&quot;</span><span class="op">,</span> containerFactory <span class="op">=</span> <span class="st">&quot;topicFactory&quot;</span><span class="op">)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onOrderEvent</span><span class="op">(</span>OrderCreated event<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-set-up-activemq-artemis-or-classic-in-spring-boot" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you set up ActiveMQ Artemis or Classic in Spring Boot?</span><a class="anchor" href="#how-do-you-set-up-activemq-artemis-or-classic-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For <strong>Artemis</strong>, add <code>org.springframework.boot:spring-boot-starter-artemis</code>. For <strong>Classic</strong>, add <code>org.springframework.boot:spring-boot-starter-activemq</code> (supported again since Boot 3.1). Boot auto-configures the <code>ConnectionFactory</code>, <code>JmsTemplate</code>, <code>JmsMessagingTemplate</code> and the default listener container factory.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">artemis</span><span class="kw">:</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">mode</span><span class="kw">:</span><span class="at"> native</span><span class="co">                     # connect to an external broker (embedded = in-process)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">broker-url</span><span class="kw">:</span><span class="at"> tcp://artemis:61616</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> order-service</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${ARTEMIS_PASSWORD}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pool</span><span class="kw">:</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">                  # pooled-jms (org.messaginghub:pooled-jms) connection pool</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">max-connections</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">jms</span><span class="kw">:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pub-sub-domain</span><span class="kw">:</span><span class="at"> </span><span class="ch">false</span><span class="co">            # default destination type: queues</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">template</span><span class="kw">:</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">receive-timeout</span><span class="kw">:</span><span class="at"> 5s</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">activemq</span><span class="kw">:</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">broker-url</span><span class="kw">:</span><span class="at"> failover:(tcp://amq1:61616,tcp://amq2:61616)</span><span class="co">   # Classic failover transport</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">user</span><span class="kw">:</span><span class="at"> order-service</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">password</span><span class="kw">:</span><span class="at"> ${AMQ_PASSWORD}</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">packages</span><span class="kw">:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">trusted</span><span class="kw">:</span><span class="at"> com.acme.events</span><span class="co">       # only needed for ObjectMessage; prefer JSON</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pool</span><span class="kw">:</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">enabled</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">max-connections</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span></code></pre></div>
+<p>For tests, Artemis can run <strong>embedded</strong> (<code>spring.artemis.mode: embedded</code> with <code>org.apache.activemq:artemis-jakarta-server</code> on the classpath), or you can use a Testcontainers broker.</p></div>
+</details><details class="qa" id="how-do-you-consume-messages-with-jmslistener-do-you-need-enablejms" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How do you consume messages with @JmsListener? Do you need @EnableJms?</span><a class="anchor" href="#how-do-you-consume-messages-with-jmslistener-do-you-need-enablejms" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>In Spring Boot, <code>@EnableJms</code> is <strong>optional</strong>: the auto-configuration enables <code>@JmsListener</code> processing. You only add it in a plain Spring application.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Slf4j</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderListener <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@JmsListener</span><span class="op">(</span>id <span class="op">=</span> <span class="st">&quot;order-listener&quot;</span><span class="op">,</span> destination <span class="op">=</span> <span class="st">&quot;orders&quot;</span><span class="op">,</span> concurrency <span class="op">=</span> <span class="st">&quot;3-10&quot;</span><span class="op">)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">onOrder</span><span class="op">(</span>OrderCreated event<span class="op">,</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>JmsHeaders<span class="op">.</span><span class="fu">MESSAGE_ID</span><span class="op">)</span> <span class="bu">String</span> messageId<span class="op">,</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                        <span class="at">@Header</span><span class="op">(</span>JmsHeaders<span class="op">.</span><span class="fu">REDELIVERED</span><span class="op">)</span> <span class="dt">boolean</span> redelivered<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        log<span class="op">.</span><span class="fu">info</span><span class="op">(</span><span class="st">&quot;Order {} (message {}, redelivered {})&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">orderId</span><span class="op">(),</span> messageId<span class="op">,</span> redelivered<span class="op">);</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        billing<span class="op">.</span><span class="fu">createInvoice</span><span class="op">(</span>event<span class="op">);</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><code>concurrency = "3-10"</code> starts 3 consumers and scales up to 10 under load (<code>DefaultMessageListenerContainer</code>). A single number (<code>"5"</code>) means a fixed count. On a topic without a shared subscription, use <code>"1"</code>, otherwise each consumer gets a copy.</li>
+<li>Other attributes: <code>containerFactory</code>, <code>subscription</code> (durable/shared name), <code>selector</code>.</li>
+<li>The method can take the converted payload, <code>@Header</code>/<code>@Headers</code>, the raw <code>jakarta.jms.Message</code>, a <code>Session</code>, or a Spring <code>Message&lt;T&gt;</code>.</li>
+<li>If the method throws, the outcome depends on the session's acknowledge mode (next question).</li>
+<li>Start, stop or inspect listeners at runtime through <code>JmsListenerEndpointRegistry</code>.</li>
+</ul></div>
+</details><details class="qa" id="how-do-you-customise-the-listener-container-factory-and-how-do-jms-ack" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you customise the listener container factory, and how do JMS acknowledge modes behave in Spring?</span><a class="anchor" href="#how-do-you-customise-the-listener-container-factory-and-how-do-jms-ack" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Define your own <code>DefaultJmsListenerContainerFactory</code>, using Boot's configurer so <code>spring.jms.*</code> settings and the message converter still apply:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>DefaultJmsListenerContainerFactory <span class="fu">clientAckFactory</span><span class="op">(</span>DefaultJmsListenerContainerFactoryConfigurer configurer<span class="op">,</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                                                    ConnectionFactory connectionFactory<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> factory <span class="op">=</span> <span class="kw">new</span> <span class="fu">DefaultJmsListenerContainerFactory</span><span class="op">();</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    configurer<span class="op">.</span><span class="fu">configure</span><span class="op">(</span>factory<span class="op">,</span> connectionFactory<span class="op">);</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setSessionTransacted</span><span class="op">(</span><span class="kw">false</span><span class="op">);</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setSessionAcknowledgeMode</span><span class="op">(</span>Session<span class="op">.</span><span class="fu">CLIENT_ACKNOWLEDGE</span><span class="op">);</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setConcurrency</span><span class="op">(</span><span class="st">&quot;3-10&quot;</span><span class="op">);</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    factory<span class="op">.</span><span class="fu">setErrorHandler</span><span class="op">(</span>ex <span class="op">-&gt;</span> log<span class="op">.</span><span class="fu">error</span><span class="op">(</span><span class="st">&quot;JMS listener failed&quot;</span><span class="op">,</span> ex<span class="op">));</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> factory<span class="op">;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>How each mode behaves with Spring's <code>DefaultMessageListenerContainer</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Acknowledged</th>
+<th>On listener exception</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTO_ACKNOWLEDGE</code> (JMS default)</td>
+<td><strong>Before</strong> the listener runs (on receive)</td>
+<td><strong>Message lost</strong>: no redelivery</td>
+</tr>
+<tr>
+<td><code>CLIENT_ACKNOWLEDGE</code></td>
+<td>After the listener returns successfully</td>
+<td>Best-effort redelivery</td>
+</tr>
+<tr>
+<td><code>DUPS_OK_ACKNOWLEDGE</code></td>
+<td>Lazily, during processing</td>
+<td>No redelivery; duplicates possible after a crash</td>
+</tr>
+<tr>
+<td><code>sessionTransacted = true</code></td>
+<td>Session commit after the listener returns</td>
+<td><strong>Rollback and guaranteed redelivery</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Prefer <strong>transacted sessions</strong> for at-least-once processing. Boot's auto-configured factory already uses transacted sessions when no JTA transaction manager is present, but a hand-built factory doesn't unless you set it. With <code>sessionTransacted = true</code> the acknowledge mode is ignored.</p>
+<p>A transacted JMS session doesn't cover your database. A database commit followed by a failed JMS commit leads to a redelivery, so the listener must be idempotent (see Idempotency, Retries &amp; Reliability).</p></div>
+</details><details class="qa" id="how-do-you-send-messages-with-jmstemplate-convert-json-and-use-selecto" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you send messages with JmsTemplate, convert JSON and use selectors?</span><a class="anchor" href="#how-do-you-send-messages-with-jmstemplate-convert-json-and-use-selecto" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@RequiredArgsConstructor</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderPublisher <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> JmsTemplate jmsTemplate<span class="op">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">publish</span><span class="op">(</span>OrderCreated event<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        jmsTemplate<span class="op">.</span><span class="fu">convertAndSend</span><span class="op">(</span><span class="st">&quot;orders&quot;</span><span class="op">,</span> event<span class="op">,</span> message <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            message<span class="op">.</span><span class="fu">setStringProperty</span><span class="op">(</span><span class="st">&quot;region&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">region</span><span class="op">());</span>        <span class="co">// usable in selectors</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            message<span class="op">.</span><span class="fu">setStringProperty</span><span class="op">(</span><span class="st">&quot;JMSXGroupID&quot;</span><span class="op">,</span> event<span class="op">.</span><span class="fu">orderId</span><span class="op">());</span>  <span class="co">// message group (ordering)</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> message<span class="op">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">});</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="fu">publishRaw</span><span class="op">(</span><span class="bu">String</span> json<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        jmsTemplate<span class="op">.</span><span class="fu">send</span><span class="op">(</span><span class="st">&quot;audit&quot;</span><span class="op">,</span> session <span class="op">-&gt;</span> session<span class="op">.</span><span class="fu">createTextMessage</span><span class="op">(</span>json<span class="op">));</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ul>
+<li><code>send(destination, MessageCreator)</code> gives full control over the JMS message. <code>convertAndSend(destination, payload, postProcessor)</code> uses the message converter and lets you add properties.</li>
+<li><code>JmsTemplate</code> sends to <strong>queues</strong> by default. Use <code>setPubSubDomain(true)</code> (or a second template) for topics.</li>
+<li>For JSON, register <strong>the Jackson JSON message converter</strong> as a bean; Boot applies it to <code>JmsTemplate</code> and the listener factory. In Boot 3 that is <code>MappingJackson2MessageConverter</code>. Boot 4 (Spring Framework 7, Jackson 3) adds a Jackson 3 based converter and deprecates the Jackson 2 one.</li>
+</ul>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>MessageConverter <span class="fu">jacksonJmsMessageConverter</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">var</span> converter <span class="op">=</span> <span class="kw">new</span> <span class="fu">MappingJackson2MessageConverter</span><span class="op">();</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    converter<span class="op">.</span><span class="fu">setTargetType</span><span class="op">(</span>MessageType<span class="op">.</span><span class="fu">TEXT</span><span class="op">);</span>                         <span class="co">// TextMessage with JSON</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    converter<span class="op">.</span><span class="fu">setTypeIdPropertyName</span><span class="op">(</span><span class="st">&quot;_type&quot;</span><span class="op">);</span>                          <span class="co">// header naming the payload type</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    converter<span class="op">.</span><span class="fu">setTypeIdMappings</span><span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="st">&quot;orderCreated&quot;</span><span class="op">,</span> OrderCreated<span class="op">.</span><span class="fu">class</span><span class="op">));</span> <span class="co">// logical names, not class names</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> converter<span class="op">;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Selectors</strong> filter messages on headers and properties (SQL-92 syntax) on the broker:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;orders&quot;</span><span class="op">,</span> selector <span class="op">=</span> <span class="st">&quot;region = &#39;EU&#39;&quot;</span><span class="op">)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">onEuOrder</span><span class="op">(</span>OrderCreated event<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<p>Selectors on deep queues are expensive, and messages that match no consumer stay on the queue forever. Separate destinations are often the better choice.</p></div>
+</details><details class="qa" id="how-do-redelivery-and-dead-letter-queues-work-in-activemq-classic-and" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">How do redelivery and dead letter queues work in ActiveMQ Classic and Artemis?</span><a class="anchor" href="#how-do-redelivery-and-dead-letter-queues-work-in-activemq-classic-and" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>ActiveMQ Classic</strong> handles redelivery on the <strong>client</strong> by default through a <code>RedeliveryPolicy</code>: 6 redeliveries starting after 1 second. After that, the message goes to the shared <strong><code>ActiveMQ.DLQ</code></strong> queue.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ActiveMQConnectionFactoryCustomizer <span class="fu">redeliveryPolicy</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> factory <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        RedeliveryPolicy policy <span class="op">=</span> factory<span class="op">.</span><span class="fu">getRedeliveryPolicy</span><span class="op">();</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        policy<span class="op">.</span><span class="fu">setMaximumRedeliveries</span><span class="op">(</span><span class="dv">5</span><span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        policy<span class="op">.</span><span class="fu">setInitialRedeliveryDelay</span><span class="op">(</span><span class="dv">1_000</span><span class="op">);</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        policy<span class="op">.</span><span class="fu">setUseExponentialBackOff</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        policy<span class="op">.</span><span class="fu">setBackOffMultiplier</span><span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        policy<span class="op">.</span><span class="fu">setMaximumRedeliveryDelay</span><span class="op">(</span><span class="dv">60_000</span><span class="op">);</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Use an <strong>individual dead-letter strategy</strong> in <code>activemq.xml</code> so each queue gets its own DLQ (<code>DLQ.orders</code>) instead of everything going to one queue. Non-persistent messages are not dead-lettered by default.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">policyEntry</span> <span class="ot">queue=</span><span class="st">&quot;&gt;&quot;</span>&gt;</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">deadLetterStrategy</span>&gt;</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">individualDeadLetterStrategy</span> <span class="ot">queuePrefix=</span><span class="st">&quot;DLQ.&quot;</span> <span class="ot">useQueueForQueueMessages=</span><span class="st">&quot;true&quot;</span>/&gt;</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">deadLetterStrategy</span>&gt;</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">policyEntry</span>&gt;</span></code></pre></div>
+<p><strong>Artemis</strong> handles redelivery on the <strong>broker</strong>, configured per address pattern with <code>address-settings</code> in <code>broker.xml</code>. The default is 10 delivery attempts, then the message goes to the <code>dead-letter-address</code>:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">address-settings</span>&gt;</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">address-setting</span> <span class="ot">match=</span><span class="st">&quot;orders.#&quot;</span>&gt;</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">dead-letter-address</span>&gt;DLQ&lt;/<span class="kw">dead-letter-address</span>&gt;</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">auto-create-dead-letter-resources</span>&gt;true&lt;/<span class="kw">auto-create-dead-letter-resources</span>&gt; <span class="co">&lt;!-- DLQ.&lt;queue&gt; per queue --&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">max-delivery-attempts</span>&gt;5&lt;/<span class="kw">max-delivery-attempts</span>&gt;</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">redelivery-delay</span>&gt;1000&lt;/<span class="kw">redelivery-delay</span>&gt;</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">redelivery-delay-multiplier</span>&gt;2.0&lt;/<span class="kw">redelivery-delay-multiplier</span>&gt;</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">max-redelivery-delay</span>&gt;60000&lt;/<span class="kw">max-redelivery-delay</span>&gt;</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">expiry-address</span>&gt;ExpiryQueue&lt;/<span class="kw">expiry-address</span>&gt;</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">address-setting</span>&gt;</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">address-settings</span>&gt;</span></code></pre></div>
+<p>In both brokers, the listener can read the <code>JMSRedelivered</code> header and the <code>JMSXDeliveryCount</code> property (from the raw <code>jakarta.jms.Message</code>). Use them for logging, or to park obviously bad messages straight away instead of burning through every attempt.</p></div>
+</details><details class="qa" id="how-do-you-keep-messages-in-order-with-activemq-message-groups" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you keep messages in order with ActiveMQ (message groups)?</span><a class="anchor" href="#how-do-you-keep-messages-in-order-with-activemq-message-groups" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A queue is FIFO, but with several consumers (<code>concurrency &gt; 1</code>) messages are processed in parallel and out of order. <strong>Message groups</strong> fix this per key:</p>
+<ul>
+<li>The producer sets the <code>JMSXGroupID</code> property (e.g. the order ID).</li>
+<li>The broker delivers all messages of one group to the <strong>same consumer</strong> while it is alive, so they are processed in order. Different groups are spread across consumers.</li>
+<li>If that consumer closes, the group moves to another consumer.</li>
+</ul>
+<p>Caveats: a few hot groups lead to uneven load; redelivery with a delay can still reorder messages; and in Classic, client-side redelivery blocks the session during the delay. For strict ordering of everything, use a single consumer (<code>concurrency = "1"</code>) or an exclusive consumer/queue.</p></div>
+</details><details class="qa" id="what-are-virtual-topics-in-classic-and-multicast-addresses-in-artemis" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">What are virtual topics in Classic and multicast addresses in Artemis?</span><a class="anchor" href="#what-are-virtual-topics-in-classic-and-multicast-addresses-in-artemis" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both solve the same problem: <strong>every service gets each event (topic semantics), but each service can scale out with competing consumers and keep messages while offline (queue semantics)</strong>.</p>
+<p><strong>Classic virtual topics</strong>: producers send to a topic named <code>VirtualTopic.Orders</code>. Each service consumes from a queue named <code>Consumer.&lt;Service&gt;.VirtualTopic.Orders</code> (e.g. <code>Consumer.Billing.VirtualTopic.Orders</code>). The broker copies each topic message into every such queue, and consumers on one queue share the work.</p>
+<p><strong>Artemis</strong> builds this into the address model. An address with <strong>multicast</strong> routing copies each message to every queue under it. Several consumers on the same queue then compete for messages, so each queue behaves like a load-balanced work queue:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">addresses</span>&gt;</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">address</span> <span class="ot">name=</span><span class="st">&quot;orders.events&quot;</span>&gt;</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    &lt;<span class="kw">multicast</span>&gt;</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">queue</span> <span class="ot">name=</span><span class="st">&quot;billing&quot;</span>/&gt;</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>      &lt;<span class="kw">queue</span> <span class="ot">name=</span><span class="st">&quot;shipping&quot;</span>/&gt;</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    &lt;/<span class="kw">multicast</span>&gt;</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  &lt;/<span class="kw">address</span>&gt;</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">addresses</span>&gt;</span></code></pre></div>
+<p>Consumers attach to a specific queue with its <strong>fully qualified queue name</strong>, <code>orders.events::billing</code>. A JMS shared durable subscription on the topic <code>orders.events</code> gives the same result: Artemis creates a multicast queue for the subscription. An address with <strong>anycast</strong> routing is a plain point-to-point queue.</p></div>
+</details><details class="qa" id="how-do-you-implement-request-reply-with-jms" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">How do you implement request-reply with JMS?</span><a class="anchor" href="#how-do-you-implement-request-reply-with-jms" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The requester sends a message with a <code>JMSReplyTo</code> destination (often a temporary queue) and waits for the answer. The replier sends its result to that destination, copying the correlation ID.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Replier: a non-void return value is sent to JMSReplyTo,</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">// or to @SendTo when the request has no JMSReplyTo</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">@JmsListener</span><span class="op">(</span>destination <span class="op">=</span> <span class="st">&quot;price.requests&quot;</span><span class="op">)</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">@SendTo</span><span class="op">(</span><span class="st">&quot;price.replies&quot;</span><span class="op">)</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> PriceQuote <span class="fu">quote</span><span class="op">(</span>PriceRequest request<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pricing<span class="op">.</span><span class="fu">quote</span><span class="op">(</span>request<span class="op">);</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Requester: creates a temporary reply queue, sets JMSReplyTo and waits (spring.jms.template.receive-timeout)</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>PriceQuote quote <span class="op">=</span> jmsMessagingTemplate<span class="op">.</span><span class="fu">convertSendAndReceive</span><span class="op">(</span><span class="st">&quot;price.requests&quot;</span><span class="op">,</span> request<span class="op">,</span> PriceQuote<span class="op">.</span><span class="fu">class</span><span class="op">);</span></span></code></pre></div>
+<p><code>convertSendAndReceive</code> returns <code>null</code> on timeout, so handle that case. For high volume, use a fixed reply queue and match replies by <code>JMSCorrelationID</code> instead of creating a temporary queue per request. If you need request-reply a lot, consider whether a synchronous API is simpler.</p></div>
+</details><details class="qa" id="what-is-prefetch-consumer-window-and-why-does-it-matter" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What is prefetch (consumer window) and why does it matter?</span><a class="anchor" href="#what-is-prefetch-consumer-window-and-why-does-it-matter" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The broker pushes messages to a consumer <strong>ahead of time</strong> so it never waits for the network:</p>
+<ul>
+<li><strong>Classic</strong>: <code>prefetchPolicy</code>, 1000 messages per queue consumer by default. Set it on the broker URL: <code>tcp://amq:61616?jms.prefetchPolicy.queuePrefetch=10</code>.</li>
+<li><strong>Artemis</strong>: <code>consumerWindowSize</code> in bytes, 1 MiB by default. Use <code>tcp://artemis:61616?consumerWindowSize=0</code> to disable buffering for slow consumers.</li>
+</ul>
+<p>A large prefetch gives high throughput for fast, small messages. But with slow consumers, one consumer can <strong>hoard</strong> hundreds of messages while other consumers sit idle, and those messages look "stuck" (in flight but not processed). Use a small prefetch (1–10) for slow or uneven work, and a large one for fast streams. Also avoid caching idle consumers in a <code>CachingConnectionFactory</code>, because a cached consumer can hold prefetched messages that nobody processes.</p></div>
+</details><details class="qa" id="when-would-you-choose-activemq-over-kafka-or-rabbitmq" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">When would you choose ActiveMQ over Kafka or RabbitMQ?</span><a class="anchor" href="#when-would-you-choose-activemq-over-kafka-or-rabbitmq" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Choose <strong>ActiveMQ (preferably Artemis)</strong> when:</p>
+<ul>
+<li>the application is built on <strong>JMS / Jakarta Messaging</strong> (application servers, legacy integration, Apache Camel routes), or you need JMS features such as XA transactions, selectors and durable subscriptions;</li>
+<li>you want a broker that can be <strong>embedded</strong> in a Java application or test;</li>
+<li>you need several protocols (AMQP, MQTT, STOMP, OpenWire) on one broker;</li>
+<li>you run on <strong>Amazon MQ</strong> and want a managed JMS broker.</li>
+</ul>
+<p>Choose <strong>RabbitMQ</strong> for flexible routing (exchanges), a large non-Java ecosystem and quorum queues. Choose <strong>Kafka</strong> for high-volume event streaming, long retention, replay and per-partition ordering at scale.</p>
+<p>ActiveMQ, like RabbitMQ, deletes a message once it is acknowledged, so it isn't a replayable event log. It also scales by adding consumers on a queue rather than by partitioning, so very high throughput needs careful broker clustering.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="rabbitmq.html"><small>Previous</small>RabbitMQ with Spring AMQP</a><a class="next" href="aws-sqs.html"><small>Next</small>AWS SQS with Spring Cloud AWS</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

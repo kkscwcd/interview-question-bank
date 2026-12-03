@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime Challenges &amp; Troubleshooting – Event-Driven &amp; Messaging · Java Interview Question Bank</title>
+<meta name="description" content="15 Runtime Challenges &amp; Troubleshooting interview questions with answers (Event-Driven &amp; Messaging).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html" class="active" aria-current="page">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Event-Driven &amp; Messaging</a><span>/</span>Runtime Challenges &amp; Troubleshooting</nav>
+<div class="page-head">
+  <div><h1>Runtime Challenges &amp; Troubleshooting</h1><p class="muted">15 questions · Event-Driven &amp; Messaging</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="consumer-lag-or-queue-depth-keeps-growing-how-do-you-troubleshoot-it" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Consumer lag or queue depth keeps growing. How do you troubleshoot it?</span><a class="anchor" href="#consumer-lag-or-queue-depth-keeps-growing-how-do-you-troubleshoot-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: Kafka lag, queue depth or the age of the oldest message rises steadily, and end-to-end latency grows.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>Processing per message is too slow: a slow database, HTTP calls, or a lock.</li>
+<li>The consumer is stuck <strong>retrying</strong> one message (blocking back-off) while everything behind it waits.</li>
+<li>Too few consumers. In Kafka, <code>concurrency</code> × instances is lower than the partition count, or more consumers than partitions leaves some idle.</li>
+<li><strong>Hot partition / hot key</strong>: one partition lags while the others are fine.</li>
+<li>Frequent rebalances, so consumers spend their time rejoining instead of working.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Check first whether the lag is on <strong>all</strong> partitions or queues (capacity problem) or <strong>one</strong> (hot key or stuck message).</li>
+<li>Look at listener error logs and redelivery counts before scaling, because scaling a consumer stuck on a poison message doesn't help.</li>
+<li>Speed up processing (batching, bulk inserts, caching, async I/O for independent work), then scale out up to the partition count. Add partitions or use a partitioned queue if needed.</li>
+<li>Alert on lag <strong>trend</strong> and age of oldest message, not just absolute depth, and well before retention (Kafka) or message retention (SQS) deletes unprocessed data.</li>
+</ul></div>
+</details><details class="qa" id="why-do-we-see-duplicate-messages-after-a-restart-deployment-or-rebalan" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">Why do we see duplicate messages after a restart, deployment or rebalance?</span><a class="anchor" href="#why-do-we-see-duplicate-messages-after-a-restart-deployment-or-rebalan" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: the same event is processed twice, usually around deployments, scaling or crashes.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>Offsets or acks are sent <strong>after</strong> processing (at-least-once). A crash between "processed" and "committed" leads to a redelivery. With Kafka's default <code>BATCH</code> ack mode, a whole poll's worth of records can be replayed.</li>
+<li>A Kafka <strong>rebalance</strong> revoked partitions before offsets were committed, or processing exceeded <code>max.poll.interval.ms</code>.</li>
+<li>RabbitMQ/JMS: unacked messages are <strong>requeued</strong> when the channel or connection closes.</li>
+<li>SQS: processing took longer than the <strong>visibility timeout</strong>, so another consumer received the message.</li>
+<li>Producer retries, outbox relays and manual replays publish the same event again.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Make consumers <strong>idempotent</strong>: a dedupe table in the same transaction, upserts, version checks (see Idempotency, Retries &amp; Reliability). This is the real fix; everything else only reduces frequency.</li>
+<li>Shrink the replay window: <code>AckMode.RECORD</code> or manual acks, and smaller <code>max.poll.records</code>.</li>
+<li>Use <strong>graceful shutdown</strong> so in-flight messages finish and offsets are committed before the pod stops.</li>
+<li>Use Kafka static membership and cooperative rebalancing to reduce revocations.</li>
+</ul></div>
+</details><details class="qa" id="why-are-messages-being-lost" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">Why are messages being lost?</span><a class="anchor" href="#why-are-messages-being-lost" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: events the producer "sent" never reach the consumer, or are skipped.</p>
+<p><strong>Causes and fixes</strong>:</p>
+<ul>
+<li><strong>Auto-commit or ack before processing</strong>: Kafka <code>enable.auto.commit=true</code> commits in the background regardless of success; RabbitMQ <code>acknowledge-mode: none</code>; a JMS listener container with <code>AUTO_ACKNOWLEDGE</code> (Spring's <code>DefaultMessageListenerContainer</code> acks <strong>before</strong> the listener runs). Fix: commit or ack after processing; use transacted JMS sessions.</li>
+<li><strong>Async handoff</strong>: the listener passes the message to a thread pool and returns, so the ack happens before the work. Fix: process synchronously, or ack only when the async work completes.</li>
+<li><strong>Weak producer durability</strong>: Kafka <code>acks=0/1</code> (the leader dies before replicating); not checking the <code>send()</code> future. Fix: <code>acks=all</code>, idempotence, <code>min.insync.replicas=2</code>, and handle send failures.</li>
+<li><strong>Unconfirmed publishes</strong>: RabbitMQ without publisher confirms, or unroutable messages without <code>mandatory</code> are silently dropped. Fix: publisher confirms and returns, durable or quorum queues, persistent messages.</li>
+<li><strong>Dual write</strong>: the database commits but the publish fails. Fix: transactional outbox.</li>
+<li><strong>Retention</strong>: Kafka retention or SQS message retention expires while consumers lag; a DLQ shorter-lived than the source queue. Fix: alert on lag and age of oldest message.</li>
+</ul></div>
+</details><details class="qa" id="a-poison-message-keeps-failing-in-an-infinite-loop-what-causes-it-and" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">A poison message keeps failing in an infinite loop. What causes it and how do you stop it?</span><a class="anchor" href="#a-poison-message-keeps-failing-in-an-infinite-loop-what-causes-it-and" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: the same message fails over and over, logs fill with one stack trace, and the partition or queue makes no progress.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li><strong>Deserialization failure</strong> in Kafka: the record fails on every <code>poll()</code> before your listener even runs.</li>
+<li>RabbitMQ requeues rejected messages by default (<code>default-requeue-rejected: true</code>), or code calls <code>basicNack(..., requeue = true)</code> for a permanent error.</li>
+<li>No redelivery limit: no DLX, no quorum <code>x-delivery-limit</code>, no SQS redrive policy, no JMS maximum redelivery.</li>
+<li>Retrying a <strong>non-retryable</strong> error such as a validation failure or a missing reference.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Kafka: <code>ErrorHandlingDeserializer</code> plus <code>DefaultErrorHandler</code> with <code>DeadLetterPublishingRecoverer</code>, and mark validation exceptions as not retryable.</li>
+<li>RabbitMQ: <code>spring.rabbitmq.listener.simple.default-requeue-rejected: false</code>, a dead-letter exchange, and <code>AmqpRejectAndDontRequeueException</code> for permanent errors. Quorum queues also cap redeliveries with a delivery limit (20 by default since RabbitMQ 4.0).</li>
+<li>SQS: a redrive policy with a sensible <code>maxReceiveCount</code>. JMS: a redelivery policy and DLQ. Solace: queue max redelivery count and a DMQ.</li>
+<li>Classify exceptions: retry transient ones with back-off; dead-letter permanent ones immediately.</li>
+</ul></div>
+</details><details class="qa" id="what-causes-kafka-rebalance-storms-and-how-do-you-fix-them" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What causes Kafka rebalance storms and how do you fix them?</span><a class="anchor" href="#what-causes-kafka-rebalance-storms-and-how-do-you-fix-them" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: logs full of "partitions revoked/assigned", consumers repeatedly leaving and rejoining, lag spikes and duplicates, often during deployments or under load.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>Processing one poll's records takes longer than <strong><code>max.poll.interval.ms</code></strong> (default 5 minutes), so the consumer is evicted and rejoins, causing another rebalance.</li>
+<li>Missed heartbeats (long GC pauses, CPU throttling in Kubernetes) exceed <strong><code>session.timeout.ms</code></strong>.</li>
+<li>Rolling deployments: each restarting pod triggers two rebalances (leave and join).</li>
+<li>The eager assignor stops <strong>all</strong> consumers on every rebalance.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Lower <code>max.poll.records</code>, speed up processing, or raise <code>max.poll.interval.ms</code> to match real batch processing time.</li>
+<li><strong>Static membership</strong>: set a stable <code>group.instance.id</code> per pod (e.g. the StatefulSet pod name) so a restart within <code>session.timeout.ms</code> doesn't trigger a rebalance.</li>
+<li><strong>Cooperative rebalancing</strong>: <code>partition.assignment.strategy=org.apache.kafka.clients.consumer.CooperativeStickyAssignor</code>, so only moved partitions are revoked. On Kafka 4.0+ clusters and clients, the new consumer group protocol (<code>group.protocol=consumer</code>) moves assignment to the broker and avoids stop-the-world rebalances.</li>
+<li>Avoid long pauses: tune the JVM and CPU limits, and don't do blocking retries of minutes inside the poll loop. Use <code>@RetryableTopic</code> or pause the container instead.</li>
+</ul></div>
+</details><details class="qa" id="why-are-events-processed-out-of-order-after-retries" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">Why are events processed out of order after retries?</span><a class="anchor" href="#why-are-events-processed-out-of-order-after-retries" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: an "OrderCancelled" is applied before "OrderCreated", or an older update overwrites a newer one.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li><strong>Non-blocking retries</strong> (Kafka retry topics, RabbitMQ TTL/delay queues, SQS visibility-timeout redelivery): the failed message comes back after newer ones.</li>
+<li>Several consumers on one queue (RabbitMQ, JMS, non-exclusive Solace queue) or a high prefetch with requeues.</li>
+<li>SQS <strong>Standard</strong> queues give no ordering at all.</li>
+<li>The listener hands records to a thread pool, losing per-partition order.</li>
+<li>The producer used no key, or a different key, for related events.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Choose an ordering lane per entity: Kafka key, SQS FIFO message group ID, JMS <code>JMSXGroupID</code>, Solace partition key, or a single active consumer.</li>
+<li>Use <strong>blocking</strong> retries for flows that need strict order, and accept that the lane stalls while retrying.</li>
+<li>Put a <strong>version or sequence number</strong> in events and ignore stale ones (see Idempotency, Retries &amp; Reliability).</li>
+</ul></div>
+</details><details class="qa" id="the-dlq-is-filling-up-silently-how-do-you-prevent-that" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">The DLQ is filling up silently. How do you prevent that?</span><a class="anchor" href="#the-dlq-is-filling-up-silently-how-do-you-prevent-that" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: weeks later someone notices thousands of messages in a DLQ, and some have already expired.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>No alerting on DLQ depth, and no owner or runbook for it.</li>
+<li>A downstream outage sends <strong>everything</strong> to the DLQ because retries are short and there is no circuit breaker.</li>
+<li>DLQ retention is shorter than the time to notice: Kafka DLT retention expires; for SQS Standard queues the DLQ keeps the message's <strong>original enqueue timestamp</strong>, so set the DLQ retention period longer than the source queue's.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Alert on <strong>any</strong> arrival or a small threshold (DLQ depth &gt; 0, DLT end-offset growth), and on DLQ message age.</li>
+<li>Store diagnostic headers (original destination, exception, attempt count) and build a <strong>replay</strong> tool or procedure. Replays create duplicates, so keep consumers idempotent.</li>
+<li>During a downstream outage, <strong>pause</strong> consumers or open a circuit breaker instead of dead-lettering the whole stream.</li>
+</ul></div>
+</details><details class="qa" id="rabbitmq-why-are-unacked-messages-piling-up-or-why-are-publishers-bloc" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">RabbitMQ: why are unacked messages piling up, or why are publishers blocked?</span><a class="anchor" href="#rabbitmq-why-are-unacked-messages-piling-up-or-why-are-publishers-bloc" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Unacked messages piling up</strong></p>
+<ul>
+<li><strong>Symptom</strong>: <code>messages_unacknowledged</code> is high, some consumers are idle, and memory usage grows.</li>
+<li><strong>Causes</strong>: prefetch too high for slow work (one consumer hoards messages); manual ack mode where some code path never calls <code>basicAck</code>/<code>basicNack</code>; a consumer stuck on a slow call.</li>
+<li><strong>Fixes</strong>: lower <code>spring.rabbitmq.listener.simple.prefetch</code> (1–10 for slow tasks); make sure every path acks or nacks (<code>try/finally</code>); add timeouts to downstream calls. RabbitMQ also enforces a delivery acknowledgement timeout (<code>consumer_timeout</code>, 30 minutes by default) and closes the channel of a consumer that holds a message longer.</li>
+</ul>
+<p><strong>Publishers blocked</strong></p>
+<ul>
+<li><strong>Symptom</strong>: <code>RabbitTemplate.send</code> hangs, and the management UI shows connections as <strong>blocked</strong>/blocking.</li>
+<li><strong>Causes</strong>: the broker hit its <strong>memory high watermark</strong> or <strong>disk free limit</strong> and blocks all publishing connections until it recovers, usually because consumers are slow or down and queues grow.</li>
+<li><strong>Fixes</strong>: fix the consumers first; set queue length limits (<code>x-max-length</code>, with <code>overflow: reject-publish</code> or dead-lettering); give publishers a <strong>separate connection</strong> from consumers (<code>rabbitTemplate.setUsePublisherConnection(true)</code>) so blocked publishing doesn't stop consumers from acking; alert on memory and disk alarms.</li>
+</ul></div>
+</details><details class="qa" id="sqs-why-do-messages-reappear-or-get-processed-twice-and-why-is-my-fifo" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">SQS: why do messages reappear or get processed twice, and why is my FIFO queue slow?</span><a class="anchor" href="#sqs-why-do-messages-reappear-or-get-processed-twice-and-why-is-my-fifo" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Messages reappearing</strong></p>
+<ul>
+<li><strong>Symptom</strong>: the same message is processed by two consumers, or <code>ApproximateReceiveCount</code> grows, and messages end up in the DLQ even though processing "worked".</li>
+<li><strong>Cause</strong>: processing (plus waiting in the listener's buffer) took longer than the <strong>visibility timeout</strong>, so the message became visible again before it was deleted. Or the listener threw and never acknowledged.</li>
+<li><strong>Fixes</strong>: set the visibility timeout above the worst-case processing time (<code>messageVisibilitySeconds</code> on <code>@SqsListener</code>, or the queue attribute); extend it for long work through the <code>Visibility</code> listener argument (<code>changeTo(...)</code>); don't prefetch more than you can process; keep consumers idempotent.</li>
+</ul>
+<p><strong>FIFO throughput limits</strong></p>
+<ul>
+<li><strong>Symptom</strong>: a FIFO queue tops out at a few hundred messages per second, or one customer's messages hold up everyone.</li>
+<li><strong>Causes</strong>: FIFO queues have per-API-action throughput quotas (much lower without batching or high-throughput mode); while messages of a <strong>message group</strong> are in flight, the next ones in that group aren't delivered, so few or hot groups serialize the work.</li>
+<li><strong>Fixes</strong>: use batching and <strong>high-throughput FIFO</strong>; choose a fine-grained message group ID (per order or account, not one global value); use a Standard queue plus idempotency when strict ordering isn't required.</li>
+</ul></div>
+</details><details class="qa" id="activemq-artemis-why-does-throughput-collapse-with-paging-or-slow-cons" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">ActiveMQ / Artemis: why does throughput collapse with paging or slow consumers?</span><a class="anchor" href="#activemq-artemis-why-does-throughput-collapse-with-paging-or-slow-cons" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: send latency jumps, producers block, the broker logs "paging" (Artemis) or producer flow control (Classic), and disk usage climbs.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>Consumers are slower than producers, so an address fills up. Artemis then <strong>pages</strong> messages to disk (<code>address-full-policy</code> <code>PAGE</code>), or <code>BLOCK</code>s producers; Classic applies <strong>producer flow control</strong> when memory or store limits are reached.</li>
+<li>A large prefetch (<code>queuePrefetch</code> in Classic, <code>consumerWindowSize</code> in Artemis) lets one slow consumer hoard messages while others are idle.</li>
+<li>Durable topic subscriptions with nobody consuming accumulate messages forever.</li>
+<li>Selectors on deep queues force the broker to scan many messages.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Add consumers or speed them up; reduce prefetch for slow consumers.</li>
+<li>Set <code>max-size-bytes</code> and the address-full policy deliberately per address; Artemis can also detect slow consumers (<code>slow-consumer-threshold</code>, <code>slow-consumer-policy</code>).</li>
+<li>Remove abandoned durable subscriptions, and set message expiry with an expiry address for data that loses value.</li>
+<li>Monitor queue depth (<code>MessageCount</code>), <code>ConsumerCount</code>, paging status and disk usage.</li>
+</ul></div>
+</details><details class="qa" id="solace-what-happens-when-a-queue-s-spool-fills-up-or-consumers-can-t-k" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Solace: what happens when a queue&#x27;s spool fills up or consumers can&#x27;t keep up?</span><a class="anchor" href="#solace-what-happens-when-a-queue-s-spool-fills-up-or-consumers-can-t-k" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: publishers get errors or NACKs on guaranteed messages, queue discard counters rise, or the queue sits near its spool quota.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>Consumers are down, slow, or unbound, so the queue reaches its <strong>spool quota</strong> (or the Message VPN quota). New guaranteed messages are then rejected or discarded.</li>
+<li>An exclusive queue limits processing to one active consumer.</li>
+<li>Publishers ignore the publish failure, so messages are silently lost.</li>
+<li>Redelivery loops keep messages on the queue until the max redelivery count moves them to the DMQ.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Alert on queue spool usage (% of quota), bind count dropping to zero, and discard counters.</li>
+<li>Scale consumers on a <strong>non-exclusive</strong> or <strong>partitioned</strong> queue; tune the queue's max delivered unacked messages per flow for slow processing.</li>
+<li>Make publishers handle rejection (a JMS <code>send</code> throws; Spring Cloud Stream reports a send failure), retry with back-off, or apply backpressure upstream.</li>
+<li>Set message TTL with a DMQ for time-sensitive data, and size quotas for the longest expected consumer outage.</li>
+</ul></div>
+</details><details class="qa" id="how-do-connection-drops-reconnects-and-shutdowns-cause-lost-or-duplica" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How do connection drops, reconnects and shutdowns cause lost or duplicated in-flight messages?</span><a class="anchor" href="#how-do-connection-drops-reconnects-and-shutdowns-cause-lost-or-duplica" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: errors during broker failover or deployments, gaps in processing, or a burst of redeliveries after every restart.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>The pod is killed (Kubernetes <code>SIGKILL</code> after the grace period) while messages are being processed.</li>
+<li>The listener acked before finishing, or handed work to an executor that dies with the JVM, so the work is <strong>lost</strong>.</li>
+<li>Unacked messages are requeued on disconnect, so the work is <strong>repeated</strong>.</li>
+<li>Clients configured without reconnect or failover give up after the first broker outage.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Ack only after processing; then a shutdown produces at worst a duplicate, never a loss.</li>
+<li>Graceful shutdown: Spring stops listener containers in a lifecycle phase and lets the current message or batch finish. Set <code>spring.lifecycle.timeout-per-shutdown-phase</code> and make Kubernetes <code>terminationGracePeriodSeconds</code> longer than it. Stop consuming before closing database pools.</li>
+<li>Configure reconnects: Kafka and RabbitMQ clients recover automatically (Spring containers retry the connection); JMS uses the container's recovery interval plus broker failover (<code>failover:(...)</code> in Classic, HA and reconnect attempts in Artemis); Solace APIs reconnect with configurable retries.</li>
+<li>Use durable queues and persistent messages so nothing in the broker is lost during the outage.</li>
+</ul></div>
+</details><details class="qa" id="a-schema-change-broke-the-consumers-what-went-wrong-and-how-do-you-avo" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">A schema change broke the consumers. What went wrong and how do you avoid it?</span><a class="anchor" href="#a-schema-change-broke-the-consumers-what-went-wrong-and-how-do-you-avo" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: after a producer deployment, consumers throw deserialization errors, the DLQ fills, or fields are silently <code>null</code>.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>A field was renamed, removed or changed type.</li>
+<li>Spring Kafka's JSON type headers (<code>__TypeId__</code>) carry the producer's <strong>class name</strong>, and the consumer doesn't have that class (a different package after a refactor).</li>
+<li>The consumer fails on unknown properties (a custom <code>ObjectMapper</code> with <code>FAIL_ON_UNKNOWN_PROPERTIES</code> enabled).</li>
+<li>A schema registry with no, or the wrong, compatibility mode.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Only make backward-compatible changes; version events (<code>OrderCreated.v2</code>) for breaking ones and run both until consumers migrate.</li>
+<li>Don't couple to class names: on the producer, <code>spring.json.add.type.headers=false</code>; on the consumer, <code>spring.json.value.default.type</code>, or logical names via <code>spring.json.type.mapping</code>.</li>
+<li>Use Avro/Protobuf with a schema registry set to <code>BACKWARD</code> (or <code>FULL</code>) compatibility, and contract tests in CI.</li>
+<li>Wrap deserializers (<code>ErrorHandlingDeserializer</code>) so a bad message goes to the DLT instead of blocking the partition.</li>
+</ul></div>
+</details><details class="qa" id="why-do-listeners-exhaust-thread-pools-or-database-connection-pools" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">Why do listeners exhaust thread pools or database connection pools?</span><a class="anchor" href="#why-do-listeners-exhaust-thread-pools-or-database-connection-pools" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Symptom</strong>: <code>SQLTransientConnectionException: Connection is not available, request timed out</code>, listeners blocked waiting, <code>RejectedExecutionException</code>, or memory growing with queued tasks.</p>
+<p><strong>Causes</strong>:</p>
+<ul>
+<li>Total listener concurrency (instances × concurrency × listeners) is higher than the DB pool size (HikariCP default: 10), so threads wait for connections.</li>
+<li>Long transactions that hold a connection while calling remote services.</li>
+<li><code>@Async</code> or a custom executor inside the listener with an unbounded queue: messages are acked quickly but work piles up in memory (and is lost on crash).</li>
+<li>Virtual threads remove the thread limit, but not the database's connection limit.</li>
+</ul>
+<p><strong>Fixes</strong>:</p>
+<ul>
+<li>Size the DB pool for listener concurrency plus web traffic, or reduce concurrency.</li>
+<li>Keep transactions short: do remote calls outside them, and write in batches.</li>
+<li>Use bounded executors with backpressure (caller-runs or pausing the container), or keep processing on the listener thread.</li>
+<li>Monitor pool usage (<code>hikaricp.connections.pending</code>, active connections) next to consumer lag.</li>
+</ul></div>
+</details><details class="qa" id="what-should-you-monitor-for-messaging-systems-in-production" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">What should you monitor for messaging systems in production?</span><a class="anchor" href="#what-should-you-monitor-for-messaging-systems-in-production" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Broker</th>
+<th>Key metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kafka</td>
+<td>Consumer group <strong>lag</strong> per partition (<code>records-lag-max</code>, Burrow or an exporter), rebalance rate, commit failures, DLT end offsets, under-replicated partitions</td>
+</tr>
+<tr>
+<td>RabbitMQ</td>
+<td><code>messages_ready</code>, <code>messages_unacknowledged</code>, consumer count, redelivery rate, DLQ depth, memory/disk alarms, blocked connections</td>
+</tr>
+<tr>
+<td>ActiveMQ / Artemis</td>
+<td>Queue depth (<code>MessageCount</code>), <code>ConsumerCount</code>, delivering/in-flight count, DLQ and expiry queue depth, paging status, disk usage</td>
+</tr>
+<tr>
+<td>AWS SQS (CloudWatch)</td>
+<td><code>ApproximateNumberOfMessagesVisible</code>, <code>ApproximateNumberOfMessagesNotVisible</code>, <strong><code>ApproximateAgeOfOldestMessage</code></strong>, DLQ visible messages</td>
+</tr>
+<tr>
+<td>Solace</td>
+<td>Queue spool usage vs quota, messages spooled, bind count, redelivered and discarded messages, DMQ depth</td>
+</tr>
+</tbody>
+</table>
+<p>On the application side:</p>
+<ul>
+<li>Listener processing time, throughput and error rate (Micrometer observations for listeners and templates), plus retry and DLQ-publish counters.</li>
+<li>Trace context propagated through message headers, and correlation or event IDs in logs.</li>
+<li>Alerts on <strong>trends</strong> (lag growing for 10 minutes, oldest message older than the SLA, consumer count = 0, DLQ &gt; 0), not just on broker up/down.</li>
+</ul></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="idempotency-reliability.html"><small>Previous</small>Idempotency, Retries &amp; Reliability</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

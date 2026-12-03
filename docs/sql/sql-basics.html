@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Basics &amp; Theory – SQL · Java Interview Question Bank</title>
+<meta name="description" content="29 SQL Basics &amp; Theory interview questions with answers (SQL).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html" class="active" aria-current="page">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">SQL</a><span>/</span>SQL Basics &amp; Theory</nav>
+<div class="page-head">
+  <div><h1>SQL Basics &amp; Theory</h1><p class="muted">29 questions · SQL</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-are-ddl-dml-dcl-and-tcl-commands" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">What are DDL, DML, DCL and TCL commands?</span><a class="anchor" href="#what-are-ddl-dml-dcl-and-tcl-commands" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>SQL statements fall into four groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Meaning</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DDL</strong></td>
+<td>Data Definition Language: defines structure</td>
+<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, <code>RENAME</code></td>
+</tr>
+<tr>
+<td><strong>DML</strong></td>
+<td>Data Manipulation Language: works with rows</td>
+<td><code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code></td>
+</tr>
+<tr>
+<td><strong>DCL</strong></td>
+<td>Data Control Language: permissions</td>
+<td><code>GRANT</code>, <code>REVOKE</code></td>
+</tr>
+<tr>
+<td><strong>TCL</strong></td>
+<td>Transaction Control Language</td>
+<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>, <code>SET TRANSACTION</code></td>
+</tr>
+</tbody>
+</table>
+<p>Some books put <code>SELECT</code> in its own group, <strong>DQL</strong> (Data Query Language). Note that <code>TRUNCATE</code> counts as DDL even though it removes rows. In Oracle and MySQL, DDL statements <strong>commit implicitly</strong>, so they cannot be rolled back. PostgreSQL and SQL Server allow most DDL inside a transaction.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-primary-key-and-a-unique-key" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What is the difference between a primary key and a unique key?</span><a class="anchor" href="#what-is-the-difference-between-a-primary-key-and-a-unique-key" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>Primary key</th>
+<th>Unique key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Identifies each row</td>
+<td>Stops duplicate values in a column</td>
+</tr>
+<tr>
+<td>How many per table</td>
+<td>One</td>
+<td>Many</td>
+</tr>
+<tr>
+<td>NULLs</td>
+<td>Not allowed</td>
+<td>Allowed (PostgreSQL, MySQL and Oracle allow many NULLs; SQL Server allows only one)</td>
+</tr>
+<tr>
+<td>Index</td>
+<td>Creates a unique index (clustered by default in SQL Server and InnoDB)</td>
+<td>Creates a unique non-clustered index</td>
+</tr>
+<tr>
+<td>Referenced by foreign keys</td>
+<td>Usually</td>
+<td>Also possible</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> app_user (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>    <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  email <span class="dt">VARCHAR</span>(<span class="dv">100</span>) <span class="kw">UNIQUE</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  phone <span class="dt">VARCHAR</span>(<span class="dv">20</span>)  <span class="kw">UNIQUE</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div></div>
+</details><details class="qa" id="what-is-a-foreign-key-and-what-does-on-delete-cascade-do" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">What is a foreign key, and what does ON DELETE CASCADE do?</span><a class="anchor" href="#what-is-a-foreign-key-and-what-does-on-delete-cascade-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>foreign key</strong> is a column (or set of columns) whose values must match a primary or unique key in another table, or be NULL. It enforces <strong>referential integrity</strong>: you cannot insert an order for a customer that does not exist.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> orders (</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>          <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  customer_id <span class="dt">INT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FOREIGN</span> <span class="kw">KEY</span> (customer_id) <span class="kw">REFERENCES</span> customer(<span class="kw">id</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ON</span> <span class="kw">UPDATE</span> <span class="kw">NO</span> ACTION</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>What happens to child rows when the parent row is deleted:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NO ACTION</code> / <code>RESTRICT</code> (default)</td>
+<td>The delete fails while child rows exist</td>
+</tr>
+<tr>
+<td><code>CASCADE</code></td>
+<td>Child rows are deleted too</td>
+</tr>
+<tr>
+<td><code>SET NULL</code></td>
+<td>Child foreign key is set to NULL</td>
+</tr>
+<tr>
+<td><code>SET DEFAULT</code></td>
+<td>Child foreign key is set to its default value</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>CASCADE</code> for true "part of" data such as order lines. Be careful with it on important data: one delete can silently remove thousands of rows. Also index foreign key columns. Most databases do not do it for you (MySQL InnoDB does), and without an index each parent delete scans the child table.</p></div>
+</details><details class="qa" id="define-candidate-composite-alternate-and-surrogate-keys-with-an-exampl" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">Define candidate, composite, alternate and surrogate keys with an example.</span><a class="anchor" href="#define-candidate-composite-alternate-and-surrogate-keys-with-an-exampl" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Take <code>employee(emp_id, email, national_id, name)</code>:</p>
+<ul>
+<li><strong>Super key</strong>: any set of columns that uniquely identifies a row, for example <code>(emp_id, name)</code>.</li>
+<li><strong>Candidate key</strong>: a minimal super key. Here <code>emp_id</code>, <code>email</code> and <code>national_id</code> are all candidates.</li>
+<li><strong>Primary key</strong>: the candidate key you choose, for example <code>emp_id</code>.</li>
+<li><strong>Alternate key</strong>: a candidate key not chosen as primary (<code>email</code>, <code>national_id</code>). Enforce it with a <code>UNIQUE</code> constraint.</li>
+<li><strong>Composite key</strong>: a key made of two or more columns, for example <code>(order_id, product_id)</code> in an <code>order_item</code> table.</li>
+<li><strong>Natural key</strong>: a key with business meaning, such as <code>email</code> or an ISBN.</li>
+<li><strong>Surrogate key</strong>: an artificial key with no business meaning, usually an auto-generated number or UUID. It never changes, so foreign keys stay stable even if an email changes.</li>
+</ul></div>
+</details><details class="qa" id="what-constraints-can-you-define-on-a-table" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What constraints can you define on a table?</span><a class="anchor" href="#what-constraints-can-you-define-on-a-table" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>What it enforces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NOT NULL</code></td>
+<td>Column must have a value</td>
+</tr>
+<tr>
+<td><code>UNIQUE</code></td>
+<td>No duplicate values</td>
+</tr>
+<tr>
+<td><code>PRIMARY KEY</code></td>
+<td><code>UNIQUE</code> plus <code>NOT NULL</code>, one per table</td>
+</tr>
+<tr>
+<td><code>FOREIGN KEY</code></td>
+<td>Value must exist in the referenced table</td>
+</tr>
+<tr>
+<td><code>CHECK</code></td>
+<td>A condition each row must meet</td>
+</tr>
+<tr>
+<td><code>DEFAULT</code></td>
+<td>Value used when the insert does not give one</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> product (</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>       <span class="dt">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  sku      <span class="dt">VARCHAR</span>(<span class="dv">20</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">UNIQUE</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  price    <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>) <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (price <span class="op">&gt;=</span> <span class="dv">0</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  status   <span class="dt">VARCHAR</span>(<span class="dv">10</span>) <span class="kw">DEFAULT</span> <span class="st">&#39;ACTIVE&#39;</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  category_id <span class="dt">INT</span> <span class="kw">REFERENCES</span> <span class="kw">category</span>(<span class="kw">id</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<p>Constraints keep bad data out no matter which application writes to the table. MySQL only enforces <code>CHECK</code> from version 8.0.16; older versions parse it and ignore it.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-char-and-varchar" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">What is the difference between CHAR and VARCHAR?</span><a class="anchor" href="#what-is-the-difference-between-char-and-varchar" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>CHAR(n)</code></th>
+<th><code>VARCHAR(n)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length</td>
+<td>Fixed: always stores <code>n</code> characters, padded with spaces</td>
+<td>Variable: stores only the actual characters plus 1 to 2 bytes of length</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Values of a known, fixed length: country codes, <code>Y</code>/<code>N</code> flags</td>
+<td>Names, emails, addresses</td>
+</tr>
+<tr>
+<td>Trailing spaces</td>
+<td>Padding is added on store and usually ignored on compare</td>
+<td>Kept as entered</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>NCHAR</code> / <code>NVARCHAR</code> (SQL Server) store Unicode. PostgreSQL and MySQL with <code>utf8mb4</code> store Unicode in normal <code>VARCHAR</code>.</li>
+<li>Oracle calls it <code>VARCHAR2</code>.</li>
+<li><code>TEXT</code> / <code>CLOB</code> hold very long strings but have limits on indexing and defaults.</li>
+</ul>
+<p>Rule of thumb: use <code>VARCHAR</code> unless the length is truly fixed.</p></div>
+</details><details class="qa" id="which-functions-help-you-handle-null-values" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">Which functions help you handle NULL values?</span><a class="anchor" href="#which-functions-help-you-handle-null-values" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>NULL</code> means "unknown or missing". You test it with <code>IS NULL</code> / <code>IS NOT NULL</code>, never with <code>= NULL</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COALESCE(a, b, c)</code></td>
+<td>Returns the first non-NULL argument (ANSI, works everywhere)</td>
+</tr>
+<tr>
+<td><code>NULLIF(a, b)</code></td>
+<td>Returns NULL if <code>a = b</code>, otherwise <code>a</code>. Handy to avoid divide by zero</td>
+</tr>
+<tr>
+<td><code>IFNULL(a, b)</code></td>
+<td>MySQL: two-argument COALESCE</td>
+</tr>
+<tr>
+<td><code>ISNULL(a, b)</code></td>
+<td>SQL Server: two-argument COALESCE</td>
+</tr>
+<tr>
+<td><code>NVL(a, b)</code></td>
+<td>Oracle: two-argument COALESCE</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name,</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COALESCE</span>(phone, email, <span class="st">&#39;no contact&#39;</span>)      <span class="kw">AS</span> contact,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>       salary <span class="op">+</span> <span class="fu">COALESCE</span>(bonus, <span class="dv">0</span>)               <span class="kw">AS</span> total_pay,   <span class="co">-- salary + NULL would be NULL</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>       commission <span class="op">/</span> <span class="fu">NULLIF</span>(deals_closed, <span class="dv">0</span>)      <span class="kw">AS</span> commission_per_deal</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> sales_rep;</span></code></pre></div>
+<p>Remember: any arithmetic or string concatenation with NULL gives NULL (except Oracle, which treats <code>''</code> as NULL and ignores NULL in <code>||</code>), and aggregates such as <code>SUM</code> and <code>AVG</code> skip NULLs.</p></div>
+</details><details class="qa" id="what-is-a-view-and-can-you-update-data-through-it" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What is a view, and can you update data through it?</span><a class="anchor" href="#what-is-a-view-and-can-you-update-data-through-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>view</strong> is a saved <code>SELECT</code> with a name. It stores no data; each query on the view runs the underlying query.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">VIEW</span> high_earners <span class="kw">AS</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">id</span>, name, salary, dept_id</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> salary <span class="op">&gt;</span> <span class="dv">100000</span>;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> high_earners <span class="kw">WHERE</span> dept_id <span class="op">=</span> <span class="dv">1</span>;</span></code></pre></div>
+<p>Why use views:</p>
+<ul>
+<li><strong>Simplify</strong> complex joins for report writers.</li>
+<li><strong>Security</strong>: grant access to the view but not to the base table, hiding columns such as salary.</li>
+<li><strong>Stable interface</strong>: the table can change while the view keeps the old shape.</li>
+</ul>
+<p>A <strong>simple view</strong> (one table, no <code>GROUP BY</code>, <code>DISTINCT</code>, aggregates or <code>UNION</code>) is usually <strong>updatable</strong>: an <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> on it changes the base table. Add <code>WITH CHECK OPTION</code> to stop changes that would make a row fall outside the view's <code>WHERE</code>. Complex views need <code>INSTEAD OF</code> triggers to be updatable.</p></div>
+</details><details class="qa" id="what-is-a-materialized-view-and-how-is-it-different-from-a-normal-view" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">What is a materialized view, and how is it different from a normal view?</span><a class="anchor" href="#what-is-a-materialized-view-and-how-is-it-different-from-a-normal-view" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>materialized view</strong> stores the result of its query physically, like a table, so reads are fast. The cost is that the data goes <strong>stale</strong> until it is refreshed.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>View</th>
+<th>Materialized view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stores data</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Read speed</td>
+<td>Same as running the query</td>
+<td>Fast, can be indexed</td>
+</tr>
+<tr>
+<td>Freshness</td>
+<td>Always current</td>
+<td>As of the last refresh</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Simplify or secure queries</td>
+<td>Expensive reports, dashboards, aggregates</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- PostgreSQL</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">MATERIALIZED</span> <span class="kw">VIEW</span> dept_salary_summary <span class="kw">AS</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> dept_id, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> headcount, <span class="fu">AVG</span>(salary) <span class="kw">AS</span> avg_salary</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> dept_id;</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="kw">REFRESH</span> <span class="kw">MATERIALIZED</span> <span class="kw">VIEW</span> CONCURRENTLY dept_salary_summary;  <span class="co">-- needs a unique index</span></span></code></pre></div>
+<p>Oracle supports scheduled and fast (incremental) refresh. SQL Server has <strong>indexed views</strong>, which stay up to date automatically. MySQL has no materialized views; people use a summary table filled by a scheduled job.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-stored-procedure-and-a-function" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">What is the difference between a stored procedure and a function?</span><a class="anchor" href="#what-is-the-difference-between-a-stored-procedure-and-a-function" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>Stored procedure</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Returns</td>
+<td>Zero or more values through OUT parameters or result sets</td>
+<td>Exactly one value (scalar) or a table</td>
+</tr>
+<tr>
+<td>Called from</td>
+<td><code>CALL</code> / <code>EXEC</code></td>
+<td>Inside a SQL statement: <code>SELECT</code>, <code>WHERE</code></td>
+</tr>
+<tr>
+<td>Data changes</td>
+<td>Can run <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code></td>
+<td>Usually not allowed (SQL Server, Oracle in queries)</td>
+</tr>
+<tr>
+<td>Transactions</td>
+<td>Can <code>COMMIT</code> / <code>ROLLBACK</code> (in most databases)</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>A business process: "close month end"</td>
+<td>A calculation: "tax for an amount"</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- MySQL style</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">FUNCTION</span> annual_salary(monthly <span class="dt">DECIMAL</span>(<span class="dv">10</span>,<span class="dv">2</span>)) RETURNS <span class="dt">DECIMAL</span>(<span class="dv">12</span>,<span class="dv">2</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>DETERMINISTIC</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">RETURN</span> monthly <span class="op">*</span> <span class="dv">12</span>;</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name, annual_salary(salary) <span class="kw">FROM</span> employee;</span></code></pre></div>
+<p>Benefits of both: logic runs close to the data, fewer network round trips, and permissions can be granted on the routine instead of the tables. The downside is business logic that is harder to version, test and scale than application code.</p></div>
+</details><details class="qa" id="what-is-a-trigger-and-when-should-you-avoid-it" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What is a trigger, and when should you avoid it?</span><a class="anchor" href="#what-is-a-trigger-and-when-should-you-avoid-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>trigger</strong> is code the database runs automatically <strong>before</strong>, <strong>after</strong> or <strong>instead of</strong> an <code>INSERT</code>, <code>UPDATE</code> or <code>DELETE</code> on a table.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- PostgreSQL: keep an audit trail of salary changes</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">FUNCTION</span> log_salary_change() RETURNS <span class="kw">trigger</span> <span class="kw">AS</span> $$</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">INSERT</span> <span class="kw">INTO</span> salary_audit(emp_id, old_salary, new_salary, changed_at)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">VALUES</span> (<span class="kw">OLD</span>.<span class="kw">id</span>, <span class="kw">OLD</span>.salary, <span class="kw">NEW</span>.salary, now());</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">RETURN</span> <span class="kw">NEW</span>;</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span>;</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>$$ LANGUAGE plpgsql;</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TRIGGER</span> trg_salary_audit</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="kw">AFTER</span> <span class="kw">UPDATE</span> <span class="kw">OF</span> salary <span class="kw">ON</span> employee</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="cf">FOR</span> <span class="kw">EACH</span> <span class="kw">ROW</span> <span class="kw">EXECUTE</span> <span class="kw">FUNCTION</span> log_salary_change();</span></code></pre></div>
+<p>Good uses: audit logs, keeping <code>updated_at</code> current, enforcing rules that constraints cannot express.</p>
+<p>Avoid them for core business logic: they are <strong>hidden</strong> (developers forget they exist), they slow down every write, they make bulk loads slow, and chains of triggers firing other triggers are hard to debug.</p></div>
+</details><details class="qa" id="what-is-a-cursor-and-why-should-you-usually-avoid-it" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">What is a cursor, and why should you usually avoid it?</span><a class="anchor" href="#what-is-a-cursor-and-why-should-you-usually-avoid-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>cursor</strong> lets procedural code walk through a result set <strong>one row at a time</strong>: declare, open, fetch in a loop, close.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- SQL Server: row-by-row raise (the slow way)</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span> @id <span class="dt">INT</span>;</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">DECLARE</span> emp_cur <span class="kw">CURSOR</span> <span class="cf">FOR</span> <span class="kw">SELECT</span> <span class="kw">id</span> <span class="kw">FROM</span> employee <span class="kw">WHERE</span> dept_id <span class="op">=</span> <span class="dv">2</span>;</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">OPEN</span> emp_cur;</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>FETCH <span class="kw">NEXT</span> <span class="kw">FROM</span> emp_cur <span class="kw">INTO</span> @id;</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">WHILE</span> @@FETCH_STATUS <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UPDATE</span> employee <span class="kw">SET</span> salary <span class="op">=</span> salary <span class="op">*</span> <span class="fl">1.10</span> <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> @id;</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  FETCH <span class="kw">NEXT</span> <span class="kw">FROM</span> emp_cur <span class="kw">INTO</span> @id;</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="cf">END</span>;</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="kw">CLOSE</span> emp_cur;</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="kw">DEALLOCATE</span> emp_cur;</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co">-- The set-based way: one statement, much faster</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> employee <span class="kw">SET</span> salary <span class="op">=</span> salary <span class="op">*</span> <span class="fl">1.10</span> <span class="kw">WHERE</span> dept_id <span class="op">=</span> <span class="dv">2</span>;</span></code></pre></div>
+<p>Why avoid them: SQL engines are built for <strong>set-based</strong> work. A cursor does one round of work per row, holds locks and memory longer, and is often 10 to 100 times slower. Use them only when each row really needs separate procedural steps, such as calling an external procedure per row, and even then consider batching.</p></div>
+</details><details class="qa" id="how-do-auto-increment-identity-columns-and-sequences-generate-keys" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do auto increment, identity columns and sequences generate keys?</span><a class="anchor" href="#how-do-auto-increment-identity-columns-and-sequences-generate-keys" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MySQL</td>
+<td><code>id INT AUTO_INCREMENT PRIMARY KEY</code></td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td><code>id INT GENERATED ALWAYS AS IDENTITY</code> (older: <code>SERIAL</code>)</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td><code>id INT IDENTITY(1,1) PRIMARY KEY</code></td>
+</tr>
+<tr>
+<td>Oracle 12c+</td>
+<td><code>id NUMBER GENERATED ALWAYS AS IDENTITY</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>sequence</strong> is a standalone object that hands out numbers. Several tables can share it, and you can get a value before inserting:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">SEQUENCE</span> order_seq <span class="kw">START</span> <span class="kw">WITH</span> <span class="dv">1000</span> <span class="kw">INCREMENT</span> <span class="kw">BY</span> <span class="dv">1</span>;</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> nextval(<span class="st">&#39;order_seq&#39;</span>);          <span class="co">-- PostgreSQL</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> order_seq.NEXTVAL <span class="kw">FROM</span> dual;   <span class="co">-- Oracle</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">NEXT</span> <span class="fu">VALUE</span> <span class="cf">FOR</span> order_seq;      <span class="co">-- SQL Server</span></span></code></pre></div>
+<p>Key point: generated values can have <strong>gaps</strong>. Rolled-back inserts, cached sequence values and server restarts all skip numbers. Never rely on IDs being consecutive, for example to count rows or build invoice numbers that must have no gaps.</p></div>
+</details><details class="qa" id="what-does-acid-stand-for" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">What does ACID stand for?</span><a class="anchor" href="#what-does-acid-stand-for" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><strong>Atomicity</strong>: a transaction is all or nothing. If one step fails, every change is rolled back.</li>
+<li><strong>Consistency</strong>: a transaction moves the database from one valid state to another, keeping all constraints.</li>
+<li><strong>Isolation</strong>: concurrent transactions do not see each other's unfinished work (how strictly depends on the isolation level).</li>
+<li><strong>Durability</strong>: once committed, changes survive a crash, because they are written to the log on disk.</li>
+</ul></div>
+</details><details class="qa" id="how-do-commit-rollback-and-savepoint-work" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">How do COMMIT, ROLLBACK and SAVEPOINT work?</span><a class="anchor" href="#how-do-commit-rollback-and-savepoint-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><ul>
+<li><code>BEGIN</code> / <code>START TRANSACTION</code> opens a transaction (many tools run in auto-commit mode until you do).</li>
+<li><code>COMMIT</code> makes all changes since the start permanent and visible to others.</li>
+<li><code>ROLLBACK</code> undoes all changes since the start.</li>
+<li><code>SAVEPOINT name</code> marks a point inside the transaction. <code>ROLLBACK TO SAVEPOINT name</code> undoes only the work after that point; the transaction stays open.</li>
+</ul>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">START</span> <span class="kw">TRANSACTION</span>;</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> orders (<span class="kw">id</span>, customer_id, amount) <span class="kw">VALUES</span> (<span class="dv">201</span>, <span class="dv">1</span>, <span class="dv">500</span>);</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">SAVEPOINT</span> after_order;</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> order_item (order_id, product_id, qty) <span class="kw">VALUES</span> (<span class="dv">201</span>, <span class="dv">99</span>, <span class="dv">1</span>);  <span class="co">-- fails: bad product</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ROLLBACK</span> <span class="kw">TO</span> <span class="kw">SAVEPOINT</span> after_order;   <span class="co">-- order row is kept</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> order_item (order_id, product_id, qty) <span class="kw">VALUES</span> (<span class="dv">201</span>, <span class="dv">7</span>, <span class="dv">1</span>);</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span>;                              <span class="co">-- order and the good item are saved</span></span></code></pre></div>
+<p>SQL Server uses <code>SAVE TRANSACTION name</code> and <code>ROLLBACK TRANSACTION name</code>.</p></div>
+</details><details class="qa" id="what-is-an-index-and-what-does-it-cost" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">What is an index, and what does it cost?</span><a class="anchor" href="#what-is-an-index-and-what-does-it-cost" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An <strong>index</strong> is a separate sorted structure (usually a B-tree) that maps column values to row locations, like the index at the back of a book. It lets the database find rows without scanning the whole table.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_employee_email <span class="kw">ON</span> employee(email);</span></code></pre></div>
+<p>It speeds up <code>WHERE</code>, <code>JOIN</code>, <code>ORDER BY</code> and <code>GROUP BY</code> on the indexed columns. The costs:</p>
+<ul>
+<li><strong>Slower writes</strong>: every <code>INSERT</code>, <code>DELETE</code> and every <code>UPDATE</code> of an indexed column must also update each index.</li>
+<li><strong>Storage</strong>: each index takes disk and memory (buffer cache).</li>
+<li><strong>Maintenance</strong>: indexes fragment or bloat and need rebuilding or vacuuming.</li>
+<li><strong>Planning</strong>: too many similar indexes confuse the optimizer and waste space.</li>
+</ul>
+<p>Index columns that are used often in filters and joins and have many distinct values. Do not index everything.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-clustered-and-a-non-clustered-index" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">What is the difference between a clustered and a non-clustered index?</span><a class="anchor" href="#what-is-the-difference-between-a-clustered-and-a-non-clustered-index" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>Clustered index</th>
+<th>Non-clustered index</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it stores</td>
+<td>The table rows themselves, in key order</td>
+<td>Key values plus a pointer to the row</td>
+</tr>
+<tr>
+<td>How many per table</td>
+<td>One (rows can be sorted only one way)</td>
+<td>Many</td>
+</tr>
+<tr>
+<td>Lookup</td>
+<td>Finding the key finds the row</td>
+<td>Finds the key, then follows the pointer (a "key lookup" or "bookmark lookup")</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Range scans on the key, e.g. <code>BETWEEN</code> dates</td>
+<td>Selective lookups on other columns</td>
+</tr>
+</tbody>
+</table>
+<p>Database details:</p>
+<ul>
+<li><strong>SQL Server</strong>: the primary key is clustered by default; you can choose another column.</li>
+<li><strong>MySQL InnoDB</strong>: the primary key <strong>is</strong> the clustered index. Secondary indexes store the primary key value, so a long primary key makes every index bigger.</li>
+<li><strong>PostgreSQL</strong>: tables are heaps; every index is non-clustered. <code>CLUSTER</code> reorders the table once but does not keep it ordered.</li>
+<li><strong>Oracle</strong>: heap tables by default; an <strong>index-organized table</strong> is the clustered equivalent.</li>
+</ul></div>
+</details><details class="qa" id="how-does-the-case-expression-work" open>
+  <summary><span class="qnum">Q18</span><span class="qtext">How does the CASE expression work?</span><a class="anchor" href="#how-does-the-case-expression-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>CASE</code> returns a value based on conditions, like if/else inside a query. It can be used in <code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>GROUP BY</code> and <code>UPDATE</code>.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Searched CASE: any condition</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name, salary,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> salary <span class="op">&gt;=</span> <span class="dv">120000</span> <span class="cf">THEN</span> <span class="st">&#39;High&#39;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> salary <span class="op">&gt;=</span> <span class="dv">90000</span>  <span class="cf">THEN</span> <span class="st">&#39;Medium&#39;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">&#39;Low&#39;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> band</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee;</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="co">-- Simple CASE: compare one expression to values</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span> dept_id <span class="cf">WHEN</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="st">&#39;Engineering&#39;</span> <span class="cf">WHEN</span> <span class="dv">2</span> <span class="cf">THEN</span> <span class="st">&#39;Sales&#39;</span> <span class="cf">ELSE</span> <span class="st">&#39;Other&#39;</span> <span class="cf">END</span> <span class="kw">AS</span> dept</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee;</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- Custom sort order</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> ticket</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="cf">CASE</span> priority <span class="cf">WHEN</span> <span class="st">&#39;HIGH&#39;</span> <span class="cf">THEN</span> <span class="dv">1</span> <span class="cf">WHEN</span> <span class="st">&#39;MEDIUM&#39;</span> <span class="cf">THEN</span> <span class="dv">2</span> <span class="cf">ELSE</span> <span class="dv">3</span> <span class="cf">END</span>;</span></code></pre></div>
+<p>Conditions are checked top to bottom and the first match wins. Without an <code>ELSE</code>, unmatched rows get NULL. Simple <code>CASE</code> cannot match NULL, because <code>NULL = NULL</code> is not true; use <code>WHEN col IS NULL</code> in a searched <code>CASE</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-sql-and-nosql-databases" open>
+  <summary><span class="qnum">Q19</span><span class="qtext">What is the difference between SQL and NoSQL databases?</span><a class="anchor" href="#what-is-the-difference-between-sql-and-nosql-databases" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>SQL (relational)</th>
+<th>NoSQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data model</td>
+<td>Tables with fixed schema, rows and columns</td>
+<td>Document, key-value, wide-column or graph</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Defined up front, changed with migrations</td>
+<td>Flexible, often per record</td>
+</tr>
+<tr>
+<td>Relationships</td>
+<td>Joins and foreign keys</td>
+<td>Usually embedded or denormalized data</td>
+</tr>
+<tr>
+<td>Transactions</td>
+<td>Full ACID across tables</td>
+<td>Varies: often per document, some support multi-document ACID</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>Mostly vertical, plus read replicas; sharding is harder</td>
+<td>Built for horizontal scaling across nodes</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>PostgreSQL, MySQL, Oracle, SQL Server</td>
+<td>MongoDB, Redis, Cassandra, DynamoDB, Neo4j</td>
+</tr>
+</tbody>
+</table>
+<p>Choose SQL for structured data with relationships and strong consistency needs (orders, payments, accounting). Choose NoSQL for huge write volumes, flexible or nested data, caching, or simple access patterns at massive scale. Many systems use both.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-oltp-and-olap" open>
+  <summary><span class="qnum">Q20</span><span class="qtext">What is the difference between OLTP and OLAP?</span><a class="anchor" href="#what-is-the-difference-between-oltp-and-olap" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>OLTP (online transaction processing)</th>
+<th>OLAP (online analytical processing)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Run the business: place order, update account</td>
+<td>Analyse the business: trends, reports</td>
+</tr>
+<tr>
+<td>Queries</td>
+<td>Many short reads and writes touching few rows</td>
+<td>Few large read-only queries scanning millions of rows</td>
+</tr>
+<tr>
+<td>Schema</td>
+<td>Normalized (3NF)</td>
+<td>Denormalized: star or snowflake schema, fact and dimension tables</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Current</td>
+<td>Historical, loaded by ETL/ELT</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Row-oriented</td>
+<td>Often column-oriented</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>PostgreSQL, MySQL, Oracle for an app</td>
+<td>Snowflake, BigQuery, Redshift, ClickHouse</td>
+</tr>
+</tbody>
+</table></div>
+</details><details class="qa" id="explain-1nf-2nf-3nf-and-bcnf-with-a-small-example" open>
+  <summary><span class="qnum">Q21</span><span class="qtext">Explain 1NF, 2NF, 3NF and BCNF with a small example.</span><a class="anchor" href="#explain-1nf-2nf-3nf-and-bcnf-with-a-small-example" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Start with one wide table:</p>
+<p><code>order_data(order_id, order_date, customer_id, customer_city, products)</code> where <code>products</code> holds <code>'Pen, Book'</code>.</p>
+<p><strong>1NF: atomic values, no repeating groups.</strong> Each cell holds one value. Split the list into one row per product:</p>
+<p><code>order_line(order_id, product_id, order_date, customer_id, customer_city, product_name, qty)</code> with key <code>(order_id, product_id)</code>.</p>
+<p><strong>2NF: 1NF and no partial dependency.</strong> No column may depend on only part of a composite key. <code>product_name</code> depends only on <code>product_id</code>; <code>order_date</code> and <code>customer_id</code> depend only on <code>order_id</code>. Split:</p>
+<ul>
+<li><code>orders(order_id, order_date, customer_id, customer_city)</code></li>
+<li><code>product(product_id, product_name)</code></li>
+<li><code>order_line(order_id, product_id, qty)</code></li>
+</ul>
+<p><strong>3NF: 2NF and no transitive dependency.</strong> Non-key columns must depend only on the key. In <code>orders</code>, <code>customer_city</code> depends on <code>customer_id</code>, not on <code>order_id</code>. Move it:</p>
+<ul>
+<li><code>orders(order_id, order_date, customer_id)</code></li>
+<li><code>customer(customer_id, customer_city)</code></li>
+</ul>
+<p><strong>BCNF: every determinant is a candidate key.</strong> A stricter 3NF. Example: <code>enrolment(student, course, teacher)</code> where each teacher teaches only one course. The key is <code>(student, course)</code>, but <code>teacher -&gt; course</code> and <code>teacher</code> is not a key. Split into <code>(student, teacher)</code> and <code>(teacher, course)</code>.</p>
+<p>A short way to remember 1NF to 3NF: every non-key column depends on "the key, the whole key, and nothing but the key".</p></div>
+</details><details class="qa" id="what-is-the-difference-between-a-correlated-and-a-non-correlated-subqu" open>
+  <summary><span class="qnum">Q22</span><span class="qtext">What is the difference between a correlated and a non-correlated subquery?</span><a class="anchor" href="#what-is-the-difference-between-a-correlated-and-a-non-correlated-subqu" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>non-correlated</strong> subquery does not refer to the outer query. It can run once on its own, and its result is reused:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Employees earning more than the company average</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name, salary</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> salary <span class="op">&gt;</span> (<span class="kw">SELECT</span> <span class="fu">AVG</span>(salary) <span class="kw">FROM</span> employee);</span></code></pre></div>
+<p>A <strong>correlated</strong> subquery refers to a column of the outer query, so logically it runs <strong>once per outer row</strong>:</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Employees earning more than their own department&#39;s average</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> e.name, e.salary</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee e</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> e.salary <span class="op">&gt;</span> (<span class="kw">SELECT</span> <span class="fu">AVG</span>(x.salary)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>                  <span class="kw">FROM</span> employee x</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>                  <span class="kw">WHERE</span> x.dept_id <span class="op">=</span> e.dept_id);   <span class="co">-- refers to the outer row</span></span></code></pre></div>
+<p>Correlated subqueries can be slow on large tables, although modern optimizers often rewrite them as joins. Alternatives are a join to a grouped derived table or a window function (<code>AVG(salary) OVER (PARTITION BY dept_id)</code>).</p></div>
+</details><details class="qa" id="what-is-the-difference-between-rank-dense-rank-and-row-number" open>
+  <summary><span class="qnum">Q23</span><span class="qtext">What is the difference between RANK, DENSE_RANK and ROW_NUMBER?</span><a class="anchor" href="#what-is-the-difference-between-rank-dense-rank-and-row-number" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>All three number rows in a window ordered by some column. They differ only on <strong>ties</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>salary</th>
+<th><code>ROW_NUMBER()</code></th>
+<th><code>RANK()</code></th>
+<th><code>DENSE_RANK()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150000</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>120000</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>120000</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>115000</td>
+<td>4</td>
+<td>4</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>ROW_NUMBER</strong>: always unique, ties broken arbitrarily (add a tie-breaker column to make it stable).</li>
+<li><strong>RANK</strong>: ties share a rank, then it <strong>skips</strong> numbers (1, 2, 2, 4), like a sports ranking.</li>
+<li><strong>DENSE_RANK</strong>: ties share a rank with <strong>no gaps</strong> (1, 2, 2, 3).</li>
+</ul>
+<div class="sourceCode" id="cb16"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name, salary,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rn,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">RANK</span>()       <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> rnk,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">DENSE_RANK</span>() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> salary <span class="kw">DESC</span>) <span class="kw">AS</span> drnk</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee;</span></code></pre></div>
+<p>Use <code>DENSE_RANK</code> for "Nth highest salary", <code>ROW_NUMBER</code> to pick exactly one row per group (removing duplicates), and <code>RANK</code> for competition-style rankings.</p></div>
+</details><details class="qa" id="how-do-the-like-wildcards-work" open>
+  <summary><span class="qnum">Q24</span><span class="qtext">How do the LIKE wildcards work?</span><a class="anchor" href="#how-do-the-like-wildcards-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%</code></td>
+<td>Any sequence of zero or more characters</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>Exactly one character</td>
+</tr>
+<tr>
+<td><code>'A%'</code></td>
+<td>Starts with A</td>
+</tr>
+<tr>
+<td><code>'%son'</code></td>
+<td>Ends with "son"</td>
+</tr>
+<tr>
+<td><code>'%an%'</code></td>
+<td>Contains "an"</td>
+</tr>
+<tr>
+<td><code>'_a%'</code></td>
+<td>Second letter is "a"</td>
+</tr>
+<tr>
+<td><code>'____'</code></td>
+<td>Exactly four characters</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb17"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name <span class="kw">FROM</span> employee <span class="kw">WHERE</span> email <span class="kw">LIKE</span> <span class="st">&#39;%@corp.com&#39;</span>;</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="co">-- Search for a literal % or _ with ESCAPE</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> code <span class="kw">FROM</span> promo <span class="kw">WHERE</span> code <span class="kw">LIKE</span> <span class="st">&#39;50!%%&#39;</span> <span class="kw">ESCAPE</span> <span class="st">&#39;!&#39;</span>;   <span class="co">-- starts with &quot;50%&quot;</span></span></code></pre></div>
+<p>Points interviewers check:</p>
+<ul>
+<li><strong>Case sensitivity</strong> depends on the database and collation: MySQL and SQL Server are usually case-insensitive, PostgreSQL and Oracle are case-sensitive (PostgreSQL has <code>ILIKE</code>).</li>
+<li>A <strong>leading wildcard</strong> (<code>'%son'</code>) cannot use a normal B-tree index, so it scans. <code>'A%'</code> can use one.</li>
+<li>SQL Server also supports character sets: <code>'[A-C]%'</code>.</li>
+</ul></div>
+</details><details class="qa" id="is-between-inclusive" open>
+  <summary><span class="qnum">Q25</span><span class="qtext">Is BETWEEN inclusive?</span><a class="anchor" href="#is-between-inclusive" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Yes. <code>x BETWEEN a AND b</code> means <code>x &gt;= a AND x &lt;= b</code>, so both ends are included. <code>a</code> must be the lower value; <code>BETWEEN 100 AND 50</code> returns nothing.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> name <span class="kw">FROM</span> employee <span class="kw">WHERE</span> salary <span class="kw">BETWEEN</span> <span class="dv">90000</span> <span class="kw">AND</span> <span class="dv">120000</span>;   <span class="co">-- includes 90000 and 120000</span></span></code></pre></div>
+<p>The classic trap is <strong>dates with a time part</strong>:</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Misses orders placed on 31 March after 00:00:00 if order_date is a timestamp</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_date <span class="kw">BETWEEN</span> <span class="st">&#39;2025-03-01&#39;</span> <span class="kw">AND</span> <span class="st">&#39;2025-03-31&#39;</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">-- Safe: half-open range</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_date <span class="op">&gt;=</span> <span class="st">&#39;2025-03-01&#39;</span> <span class="kw">AND</span> order_date <span class="op">&lt;</span> <span class="st">&#39;2025-04-01&#39;</span></span></code></pre></div>
+<p><code>NOT BETWEEN</code> excludes both ends. With strings, <code>BETWEEN 'A' AND 'C'</code> does not include <code>'Cat'</code>, because <code>'Cat' &gt; 'C'</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-count-count-col-and-count-distinct-col" open>
+  <summary><span class="qnum">Q26</span><span class="qtext">What is the difference between COUNT(*), COUNT(col) and COUNT(DISTINCT col)?</span><a class="anchor" href="#what-is-the-difference-between-count-count-col-and-count-distinct-col" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>COUNT(*)</code></td>
+<td>All rows, including rows where every column is NULL</td>
+</tr>
+<tr>
+<td><code>COUNT(1)</code></td>
+<td>Same as <code>COUNT(*)</code>: no performance difference in modern databases</td>
+</tr>
+<tr>
+<td><code>COUNT(col)</code></td>
+<td>Rows where <code>col</code> is <strong>not NULL</strong></td>
+</tr>
+<tr>
+<td><code>COUNT(DISTINCT col)</code></td>
+<td>Distinct non-NULL values of <code>col</code></td>
+</tr>
+</tbody>
+</table>
+<p>Example: emails <code>a@x.com</code>, <code>a@x.com</code>, <code>b@x.com</code>, <code>NULL</code>:</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>),               <span class="co">-- 4</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(email),           <span class="co">-- 3</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> email)   <span class="co">-- 2</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee;</span></code></pre></div>
+<p>A useful consequence: after a <code>LEFT JOIN</code>, <code>COUNT(child.id)</code> gives 0 for parents with no children, while <code>COUNT(*)</code> gives 1.</p></div>
+</details><details class="qa" id="how-do-aggregate-functions-treat-null-values" open>
+  <summary><span class="qnum">Q27</span><span class="qtext">How do aggregate functions treat NULL values?</span><a class="anchor" href="#how-do-aggregate-functions-treat-null-values" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> and <code>COUNT(col)</code> <strong>ignore NULLs</strong>. Only <code>COUNT(*)</code> counts every row.</p>
+<p>For bonuses <code>1000</code>, <code>NULL</code>, <code>3000</code>:</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">SUM</span>(bonus),                  <span class="co">-- 4000</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(bonus),                  <span class="co">-- 2000  (4000 / 2, the NULL row is not counted)</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(<span class="fu">COALESCE</span>(bonus, <span class="dv">0</span>)),     <span class="co">-- 1333.33 (4000 / 3)</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(bonus),                <span class="co">-- 2</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>)                     <span class="co">-- 3</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee;</span></code></pre></div>
+<p>On an <strong>empty set</strong>, <code>COUNT</code> returns 0 but <code>SUM</code>, <code>AVG</code>, <code>MIN</code> and <code>MAX</code> return NULL. Wrap with <code>COALESCE(SUM(x), 0)</code> when you need a number. Also, in SQL Server <code>AVG</code> of an integer column returns an integer (truncated), so cast first: <code>AVG(CAST(x AS DECIMAL(10,2)))</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-distinct-and-group-by" open>
+  <summary><span class="qnum">Q28</span><span class="qtext">What is the difference between DISTINCT and GROUP BY?</span><a class="anchor" href="#what-is-the-difference-between-distinct-and-group-by" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Both can return unique combinations, and for that simple case they usually produce the same plan:</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> dept_id <span class="kw">FROM</span> employee;</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> dept_id <span class="kw">FROM</span> employee <span class="kw">GROUP</span> <span class="kw">BY</span> dept_id;</span></code></pre></div>
+<p>The difference is intent and power:</p>
+<ul>
+<li><code>DISTINCT</code> removes duplicate <strong>result rows</strong>. It applies to the whole select list.</li>
+<li><code>GROUP BY</code> forms <strong>groups</strong> so you can compute aggregates per group and filter them with <code>HAVING</code>.</li>
+</ul>
+<div class="sourceCode" id="cb23"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> dept_id, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> headcount, <span class="fu">AVG</span>(salary) <span class="kw">AS</span> avg_salary</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> dept_id</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;</span> <span class="dv">2</span>;</span></code></pre></div>
+<p><code>DISTINCT</code> treats all NULLs as one value, the same way <code>GROUP BY</code> puts all NULLs in one group. <code>COUNT(DISTINCT col)</code> combines the two ideas.</p></div>
+</details><details class="qa" id="what-do-union-intersect-and-except-do" open>
+  <summary><span class="qnum">Q29</span><span class="qtext">What do UNION, INTERSECT and EXCEPT do?</span><a class="anchor" href="#what-do-union-intersect-and-except-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>They combine the results of two queries <strong>vertically</strong>. Both queries need the same number of columns with compatible types, and column names come from the first query.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UNION</code></td>
+<td>Rows from either query, duplicates removed</td>
+</tr>
+<tr>
+<td><code>UNION ALL</code></td>
+<td>Rows from either query, duplicates kept (faster, no sort)</td>
+</tr>
+<tr>
+<td><code>INTERSECT</code></td>
+<td>Rows that appear in both queries</td>
+</tr>
+<tr>
+<td><code>EXCEPT</code></td>
+<td>Rows in the first query but not the second (Oracle calls it <code>MINUS</code>)</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb24"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Cities that have both customers and departments</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> city <span class="kw">FROM</span> customer</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INTERSECT</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> location <span class="kw">FROM</span> department;</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="co">-- Customer cities with no department</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> city <span class="kw">FROM</span> customer</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="kw">EXCEPT</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> location <span class="kw">FROM</span> department;</span></code></pre></div>
+<p><code>ORDER BY</code> goes once, at the end. MySQL supports <code>INTERSECT</code> and <code>EXCEPT</code> only from 8.0.31; on older versions use <code>IN</code> / <code>EXISTS</code> and <code>NOT EXISTS</code>. Unlike <code>NOT IN</code>, these operators treat NULLs as equal to each other.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="next" href="practical-queries.html"><small>Next</small>Practical SQL Queries</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

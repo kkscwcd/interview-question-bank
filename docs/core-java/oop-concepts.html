@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OOP Concepts – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="94 OOP Concepts interview questions with answers (Core Java).">
+<meta name="description" content="99 OOP Concepts interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html" class="active" aria-current="page">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html" class="active" aria-current="page">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>OOP Concepts</nav>
 <div class="page-head">
-  <div><h1>OOP Concepts</h1><p class="muted">94 questions · Core Java</p></div>
+  <div><h1>OOP Concepts</h1><p class="muted">99 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -459,7 +486,17 @@ Overriding : Using the same method name with identical arguments and return type
   <div class="answer"><p>Math class is final class and hence cannot be extended</p></div>
 </details><details class="qa" id="what-are-the-differences-between-an-abstract-class-and-an-interface" open>
   <summary><span class="qnum">Q81</span><span class="qtext">What are the differences between an abstract class and an interface?</span><a class="anchor" href="#what-are-the-differences-between-an-abstract-class-and-an-interface" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>An abstract class can have concrete method, which is not allowed in an interface. Abstract class can have private or protected methods and variables and only public methods and variables are allowed in interface. We can implement more than one interface , but we can extend only one abstract class. Interfaces provides loose coupling where as abstract class provides tight coupling.</p></div>
+  <div class="answer"><p>An abstract class can have concrete method, which is not allowed in an interface. Abstract class can have private or protected methods and variables and only public methods and variables are allowed in interface. We can implement more than one interface , but we can extend only one abstract class. Interfaces provides loose coupling where as abstract class provides tight coupling.</p>
+<p><strong>In more depth:</strong></p>
+<p>Use an interface to define a capability or role that unrelated types can implement. Interfaces support multiple inheritance of type and can provide default methods, static helpers, private helper methods, and sealed hierarchies. They are ideal at module boundaries because they do not impose instance layout or constructor rules.</p>
+<p>Use an abstract class when implementations share protected state, constructor-enforced invariants, a non-public extension protocol, or a template algorithm with carefully controlled hooks. A class can extend only one superclass, so choosing an abstract class consumes the inheritance slot and creates stronger coupling than implementing an interface.</p>
+<p>Default methods are primarily an interface-evolution tool. They should not become a substitute for cohesive stateful base classes, and conflicts between unrelated defaults must be resolved explicitly.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention binary compatibility, default-method conflicts, state ownership, and whether third parties are expected to implement the contract.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying interfaces cannot contain implementation or that abstract classes always provide better reuse.</p>
+</blockquote></div>
 </details><details class="qa" id="how-can-you-call-a-constructor-from-another-constructor" open>
   <summary><span class="qnum">Q82</span><span class="qtext">How can you call a constructor from another constructor?</span><a class="anchor" href="#how-can-you-call-a-constructor-from-another-constructor" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>By using this() reference.</p></div>
@@ -480,7 +517,16 @@ Overriding : Using the same method name with identical arguments and return type
   <div class="answer"><p>An abstract class is an incomplete class. It is declared with the modifier abstract. We cannot create objects of the abstract class. It is used to specify a common behavioral protocol for all its child classes.It can’t be declared final.</p></div>
 </details><details class="qa" id="what-is-constructor-chaining" open>
   <summary><span class="qnum">Q88</span><span class="qtext">What is constructor chaining?</span><a class="anchor" href="#what-is-constructor-chaining" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>When a constructor of a class is executed it will automatically call the default constructor of the super class (if no explicit call to any of the super class constructor) till the root of the hierarchy.</p></div>
+  <div class="answer"><p>When a constructor of a class is executed it will automatically call the default constructor of the super class (if no explicit call to any of the super class constructor) till the root of the hierarchy.</p>
+<p><strong>In more depth:</strong></p>
+<p>An instance constructor must invoke another constructor in the same class with this(...) or a superclass constructor with super(...); that call is the first constructor statement. If omitted, the compiler inserts super() when available. Before the subclass constructor body runs, superclass instance fields and initializer blocks complete, followed by subclass fields and initializers, then the subclass constructor body.</p>
+<p>Static initialization occurs once per class initialization in textual order. Calling overridable methods from constructors is dangerous because subtype fields may not yet be initialized, allowing partially constructed state to escape.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain safe publication and why starting a thread, registering a listener, or calling an overridable method from a constructor can leak this.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Assuming subclass fields are fully initialized when a superclass constructor executes.</p>
+</blockquote></div>
 </details><details class="qa" id="why-we-cannot-override-static-methods" open>
   <summary><span class="qnum">Q89</span><span class="qtext">Why we cannot override static methods?</span><a class="anchor" href="#why-we-cannot-override-static-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Static means they are associated with a class. In static methods , the binding mechanism is static binding. So it must be available at the compile time.</p></div>
@@ -500,6 +546,104 @@ Overriding : Using the same method name with identical arguments and return type
 </details><details class="qa" id="what-are-the-drawbacks-of-inheritance" open>
   <summary><span class="qnum">Q94</span><span class="qtext">What are the drawbacks of inheritance?</span><a class="anchor" href="#what-are-the-drawbacks-of-inheritance" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Since inheritance inherits everything from the super class and interface, it may make the subclass too clustering and sometimes error-prone when dynamic overriding or dynamic overloading in some situation. In addition, the inheritance may make peers hardly understand your code if they don't know how your super-class acts.</p></div>
+</details><details class="qa" id="explain-encapsulation-abstraction-inheritance-and-polymorphism-without" open>
+  <summary><span class="qnum">Q95</span><span class="qtext">Explain encapsulation, abstraction, inheritance, and polymorphism without giving textbook-only definitions.</span><a class="anchor" href="#explain-encapsulation-abstraction-inheritance-and-polymorphism-without" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Encapsulation protects invariants by controlling how state changes. Abstraction exposes a stable capability while hiding replaceable details. Inheritance creates an is-a relationship and reuses behavior through a subtype hierarchy. Polymorphism lets callers depend on a contract and select behavior at runtime without branching on concrete types.</p>
+<p>A senior answer emphasizes that these are design tools, not goals. Encapsulation is weakened when entities expose setters for every field. Abstraction is poor when an interface merely mirrors one implementation. Inheritance creates coupling to superclass behavior and should be used only when substitutability is real; composition is usually safer. Polymorphism should remove conditional complexity, not create dozens of tiny interfaces with no meaningful variation.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">interface</span> PricingPolicy <span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    Money <span class="fu">price</span><span class="op">(</span>Order order<span class="op">);</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="dt">final</span> <span class="kw">class</span> CheckoutService <span class="op">{</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> PricingPolicy policy<span class="op">;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">CheckoutService</span><span class="op">(</span>PricingPolicy policy<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">policy</span> <span class="op">=</span> policy<span class="op">;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    Money <span class="fu">total</span><span class="op">(</span>Order order<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> policy<span class="op">.</span><span class="fu">price</span><span class="op">(</span>order<span class="op">);</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Give a domain example and discuss invariants, substitutability, and the cost of changing an abstraction after many clients depend on it.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Repeating the four definitions without explaining when inheritance or polymorphism would be a bad choice.</p>
+</blockquote></div>
+</details><details class="qa" id="when-do-you-prefer-composition-over-inheritance-and-when-is-inheritanc" open>
+  <summary><span class="qnum">Q96</span><span class="qtext">When do you prefer composition over inheritance, and when is inheritance still appropriate?</span><a class="anchor" href="#when-do-you-prefer-composition-over-inheritance-and-when-is-inheritanc" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Prefer composition when one object needs another object's capability but is not a true subtype. Composition keeps dependencies explicit, allows behavior to be replaced at runtime, avoids fragile-base-class problems, and prevents accidental exposure of protected superclass state. Delegation also lets a class combine several capabilities instead of being locked into one inheritance chain.</p>
+<p>Inheritance is appropriate when the subtype can satisfy the Liskov Substitution Principle: every operation valid for the base remains semantically valid for the subtype. It also makes sense for framework extension points designed for subclassing, sealed domain hierarchies, and carefully controlled template-method designs. Even then, keep the hierarchy shallow and document extension contracts.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">final</span> <span class="kw">class</span> AuditedPaymentGateway <span class="kw">implements</span> PaymentGateway <span class="op">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> PaymentGateway delegate<span class="op">;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> AuditSink audit<span class="op">;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">AuditedPaymentGateway</span><span class="op">(</span>PaymentGateway delegate<span class="op">,</span> AuditSink audit<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">delegate</span> <span class="op">=</span> delegate<span class="op">;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">audit</span> <span class="op">=</span> audit<span class="op">;</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Receipt <span class="fu">pay</span><span class="op">(</span>Payment payment<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        Receipt receipt <span class="op">=</span> delegate<span class="op">.</span><span class="fu">pay</span><span class="op">(</span>payment<span class="op">);</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        audit<span class="op">.</span><span class="fu">record</span><span class="op">(</span>payment<span class="op">,</span> receipt<span class="op">);</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> receipt<span class="op">;</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss behavioral substitutability and how composition supports testing, decorators, and runtime configuration.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying inheritance is always bad or using it merely to reuse a few lines of code.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-solid-principles-using-decisions-you-would-make-in-a-real-java" open>
+  <summary><span class="qnum">Q97</span><span class="qtext">Explain SOLID principles using decisions you would make in a real Java service.</span><a class="anchor" href="#explain-solid-principles-using-decisions-you-would-make-in-a-real-java" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Single Responsibility means a class has one reason to change, not one method. Open/Closed means stable policy can be extended through a deliberate abstraction rather than repeatedly editing a central switch. Liskov Substitution means a subtype preserves the contract, including exceptional behavior and invariants. Interface Segregation keeps clients from depending on operations they do not use. Dependency Inversion makes high-level policy depend on contracts owned near the policy rather than concrete infrastructure.</p>
+<p>SOLID is not a request to create an interface for every class. Excess abstraction increases navigation cost and hides behavior. Apply it where variation, test seams, ownership boundaries, or independent rates of change justify the extra indirection.</p>
+<ul>
+<li>Example: split order validation, pricing, persistence, and notification because they change for different reasons.</li>
+<li>Example: inject a Clock or ExchangeRateProvider instead of reading system time or calling a vendor directly.</li>
+<li>Example: prefer a small PaymentAuthorizer interface over a large PaymentPlatform interface used by every caller.</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain which principle you would intentionally bend in a small stable module and what signal would trigger refactoring.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Treating SOLID as a checklist that forces dozens of one-method interfaces and an anemic domain model.</p>
+</blockquote></div>
+</details><details class="qa" id="differentiate-method-overloading-overriding-hiding-and-covariant-retur" open>
+  <summary><span class="qnum">Q98</span><span class="qtext">Differentiate method overloading, overriding, hiding, and covariant return types.</span><a class="anchor" href="#differentiate-method-overloading-overriding-hiding-and-covariant-retur" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Overloading is resolved at compile time from the declared argument types; methods share a name but differ in parameter lists. Overriding is runtime dispatch of an instance method with a compatible signature in a subtype. Static methods are hidden, not overridden, so selection is based on the reference type. Private methods are not inherited and final methods cannot be overridden.</p>
+<p>A covariant return allows an overriding method to return a subtype of the original return type. Checked exceptions may be narrowed or removed by an override but cannot be broadened. Visibility cannot be reduced.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Base <span class="op">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Number</span> <span class="fu">value</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">static</span> <span class="bu">String</span> <span class="fu">type</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> <span class="st">&quot;base&quot;</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Child <span class="kw">extends</span> Base <span class="op">{</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Override</span> <span class="bu">Integer</span> <span class="fu">value</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> <span class="dv">2</span><span class="op">;</span> <span class="op">}</span> <span class="co">// covariant return</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">static</span> <span class="bu">String</span> <span class="fu">type</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> <span class="st">&quot;child&quot;</span><span class="op">;</span> <span class="op">}</span> <span class="co">// hides Base.type()</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>Base ref <span class="op">=</span> <span class="kw">new</span> <span class="fu">Child</span><span class="op">();</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>ref<span class="op">.</span><span class="fu">value</span><span class="op">());</span> <span class="co">// 2: runtime dispatch</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>ref<span class="op">.</span><span class="fu">type</span><span class="op">());</span> <span class="co">// base: selected from reference type</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain that overload selection happens before runtime dispatch, which can make overloaded APIs surprising with null or broad reference types.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling static method hiding polymorphism or claiming return type alone can distinguish overloaded methods.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-java-access-modifiers-and-the-difference-between-package-desig" open>
+  <summary><span class="qnum">Q99</span><span class="qtext">Explain Java access modifiers and the difference between package design and merely using public everywhere.</span><a class="anchor" href="#explain-java-access-modifiers-and-the-difference-between-package-desig" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>private limits access to the declaring top-level class or nest. Package-private, the default, exposes a member only within the package. protected allows same-package access plus subclass access under Java's protected rules. public exposes the member wherever the type is accessible.</p>
+<p>A strong package design keeps implementation types package-private, exposes a small public surface, and prevents callers from depending on construction details. This reduces compatibility obligations and makes refactoring safer. Modules add another boundary: a public type in a non-exported package is not available to other modules.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss API surface as a long-term compatibility contract and use package-private types to protect internal invariants.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Describing modifiers only as syntax and ignoring protected's package behavior or module exports.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="java-basics.html"><small>Previous</small>Java Basics</a><a class="next" href="strings-immutability.html"><small>Next</small>Strings &amp; Immutability</a></nav>

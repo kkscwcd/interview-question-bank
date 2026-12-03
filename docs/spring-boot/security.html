@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security – Spring Boot · Java Interview Question Bank</title>
-<meta name="description" content="12 Security interview questions with answers (Spring Boot).">
+<meta name="description" content="26 Security interview questions with answers (Spring Boot).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html" class="active" aria-current="page">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html" class="active" aria-current="page">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Security</nav>
 <div class="page-head">
-  <div><h1>Security</h1><p class="muted">12 questions · Spring Boot</p></div>
+  <div><h1>Security</h1><p class="muted">26 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -97,8 +124,8 @@
 <li>On success, the <code>Authentication</code> object is stored in the <strong><code>SecurityContextHolder</code></strong> (thread-local) for the rest of the request.</li>
 <li><code>AuthorizationFilter</code> checks whether the authenticated user may access the URL. Failures go to <code>ExceptionTranslationFilter</code>, which returns 401 (not authenticated) or 403 (not allowed).</li>
 </ol></div>
-</details><details class="qa" id="how-do-you-configure-security-in-spring-boot-3-spring-security-6" open>
-  <summary><span class="qnum">Q2</span><span class="qtext">How do you configure security in Spring Boot 3 / Spring Security 6?</span><a class="anchor" href="#how-do-you-configure-security-in-spring-boot-3-spring-security-6" aria-label="Link to this question" title="Copy link">#</a></summary>
+</details><details class="qa" id="how-do-you-configure-security-in-spring-boot-3-4-spring-security-6-7" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you configure security in Spring Boot 3/4 (Spring Security 6/7)?</span><a class="anchor" href="#how-do-you-configure-security-in-spring-boot-3-4-spring-security-6-7" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><code>WebSecurityConfigurerAdapter</code> was removed. Declare a <code>SecurityFilterChain</code> bean instead:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableWebSecurity</span></span>
@@ -155,7 +182,7 @@
   <div class="answer"><p>The standard approach is an <strong>OAuth2 resource server</strong>. Tokens are issued by an identity provider (Keycloak, Okta, Auth0, Azure AD) and your service only validates them.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">dependency</span>&gt;</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">groupId</span>&gt;org.springframework.boot&lt;/<span class="kw">groupId</span>&gt;</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">artifactId</span>&gt;spring-boot-starter-oauth2-resource-server&lt;/<span class="kw">artifactId</span>&gt;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  &lt;<span class="kw">artifactId</span>&gt;spring-boot-starter-security-oauth2-resource-server&lt;/<span class="kw">artifactId</span>&gt;  <span class="co">&lt;!-- Boot 3: spring-boot-starter-oauth2-resource-server --&gt;</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>&lt;/<span class="kw">dependency</span>&gt;</span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">security</span><span class="kw">:</span></span>
@@ -164,95 +191,348 @@
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">jwt</span><span class="kw">:</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">issuer-uri</span><span class="kw">:</span><span class="at"> https://auth.example.com/realms/acme</span></span></code></pre></div>
 <p>With <code>.oauth2ResourceServer(o -&gt; o.jwt(Customizer.withDefaults()))</code> in the filter chain, Spring downloads the provider's public keys (JWKS), checks the signature, expiry and issuer, and builds an <code>Authentication</code> from the claims. Scopes become authorities like <code>SCOPE_orders.read</code>. To map a custom <code>roles</code> claim, register a <code>JwtAuthenticationConverter</code>.</p>
-<p>Writing your own JWT filter is possible, but a resource server is less code and less risk.</p></div>
+<p>Writing your own JWT filter is possible, but a resource server is less code and less risk.</p>
+<p><strong>In more depth:</strong></p>
+<p>Define a SecurityFilterChain bean. Configure public endpoints narrowly, require authentication for protected routes, enable OAuth2 resource-server JWT support, and use stateless session management. Configure the trusted issuer or JWK set through properties so Spring creates or configures a JwtDecoder and validates incoming bearer tokens.</p>
+<p>Disable CSRF only when the API is genuinely stateless and credentials are not automatically attached by a browser, such as bearer tokens supplied in the Authorization header. Configure CORS deliberately for browser clients; it is not an authentication mechanism. Keep Actuator exposure and authorization separate from business APIs.</p>
+<p>Production validation normally includes issuer, signature, expiry/not-before, and audience. Map token claims to application authorities with a reviewed converter rather than trusting arbitrary claim names.</p>
+<p><strong>Key concepts:</strong> SecurityFilterChain, oauth2ResourceServer, JWT, JwtDecoder, stateless session, audience validation</p>
+<blockquote>
+<p><strong>Interview trap:</strong> permitAll() does not remove the endpoint from the filter chain; security headers, CORS, and other filters may still apply.</p>
+</blockquote>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableMethodSecurity</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SecurityConfiguration <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    SecurityFilterChain <span class="fu">apiSecurity</span><span class="op">(</span>HttpSecurity http<span class="op">)</span> <span class="kw">throws</span> <span class="bu">Exception</span> <span class="op">{</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> http</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">csrf</span><span class="op">(</span>csrf <span class="op">-&gt;</span> csrf<span class="op">.</span><span class="fu">disable</span><span class="op">())</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">sessionManagement</span><span class="op">(</span>session <span class="op">-&gt;</span> session</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">sessionCreationPolicy</span><span class="op">(</span>SessionCreationPolicy<span class="op">.</span><span class="fu">STATELESS</span><span class="op">))</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">authorizeHttpRequests</span><span class="op">(</span>auth <span class="op">-&gt;</span> auth</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span><span class="st">&quot;/actuator/health&quot;</span><span class="op">,</span> <span class="st">&quot;/public/**&quot;</span><span class="op">).</span><span class="fu">permitAll</span><span class="op">()</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span>HttpMethod<span class="op">.</span><span class="fu">POST</span><span class="op">,</span> <span class="st">&quot;/admin/**&quot;</span><span class="op">).</span><span class="fu">hasRole</span><span class="op">(</span><span class="st">&quot;ADMIN&quot;</span><span class="op">)</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">anyRequest</span><span class="op">().</span><span class="fu">authenticated</span><span class="op">())</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">oauth2ResourceServer</span><span class="op">(</span>oauth2 <span class="op">-&gt;</span> oauth2<span class="op">.</span><span class="fu">jwt</span><span class="op">(</span><span class="bu">Customizer</span><span class="op">.</span><span class="fu">withDefaults</span><span class="op">()))</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>In more depth:</strong></p>
+<p>I define a SecurityFilterChain bean, disable server-side session creation for the API, configure endpoint authorization, enable OAuth 2.0 resource-server JWT support, and define safe exception responses. The issuer or JWK set is configured externally. I keep health endpoints separate and secure administrative Actuator endpoints.</p>
+<p>The framework validates token signature and standard claims according to configuration. I add audience validation when the authorization server issues tokens for multiple APIs. I map scopes or custom role claims explicitly and use method security for use-case rules, while still enforcing object ownership in the service or repository query.</p>
+<p>Stateless does not mean no security state exists anywhere. The authorization server still manages clients, keys, users, and token policy.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableMethodSecurity</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SecurityConfiguration <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    SecurityFilterChain <span class="fu">apiSecurity</span><span class="op">(</span>HttpSecurity http<span class="op">)</span> <span class="kw">throws</span> <span class="bu">Exception</span> <span class="op">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> http</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">csrf</span><span class="op">(</span>csrf <span class="op">-&gt;</span> csrf<span class="op">.</span><span class="fu">disable</span><span class="op">())</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">sessionManagement</span><span class="op">(</span>sm <span class="op">-&gt;</span> sm<span class="op">.</span><span class="fu">sessionCreationPolicy</span><span class="op">(</span>SessionCreationPolicy<span class="op">.</span><span class="fu">STATELESS</span><span class="op">))</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">authorizeHttpRequests</span><span class="op">(</span>auth <span class="op">-&gt;</span> auth</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span><span class="st">&quot;/actuator/health/liveness&quot;</span><span class="op">,</span> <span class="st">&quot;/actuator/health/readiness&quot;</span><span class="op">).</span><span class="fu">permitAll</span><span class="op">()</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span>HttpMethod<span class="op">.</span><span class="fu">GET</span><span class="op">,</span> <span class="st">&quot;/billing-accounts/**&quot;</span><span class="op">).</span><span class="fu">hasAuthority</span><span class="op">(</span><span class="st">&quot;SCOPE_billing.read&quot;</span><span class="op">)</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span><span class="st">&quot;/billing-accounts/**&quot;</span><span class="op">).</span><span class="fu">hasAuthority</span><span class="op">(</span><span class="st">&quot;SCOPE_billing.write&quot;</span><span class="op">)</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>                <span class="op">.</span><span class="fu">anyRequest</span><span class="op">().</span><span class="fu">authenticated</span><span class="op">())</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">oauth2ResourceServer</span><span class="op">(</span>oauth <span class="op">-&gt;</span> oauth<span class="op">.</span><span class="fu">jwt</span><span class="op">(</span><span class="bu">Customizer</span><span class="op">.</span><span class="fu">withDefaults</span><span class="op">()))</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>When should CSRF actually be disabled?</li>
+<li>How do you validate audience?</li>
+<li>What is the difference between request authorization and method security?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention issuer, signature, audience, stateless sessions, scopes, method security, and object-level authorization.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-secure-individual-methods" open>
   <summary><span class="qnum">Q6</span><span class="qtext">How do you secure individual methods?</span><a class="anchor" href="#how-do-you-secure-individual-methods" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Enable method security with <code>@EnableMethodSecurity</code>, then:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderService <span class="op">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PreAuthorize</span><span class="op">(</span><span class="st">&quot;hasRole(&#39;ADMIN&#39;)&quot;</span><span class="op">)</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">cancelAll</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PreAuthorize</span><span class="op">(</span><span class="st">&quot;hasAuthority(&#39;SCOPE_orders.read&#39;) and #customerId == authentication.name&quot;</span><span class="op">)</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">ordersFor</span><span class="op">(</span><span class="bu">String</span> customerId<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">();</span> <span class="op">}</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PostAuthorize</span><span class="op">(</span><span class="st">&quot;returnObject.ownerId == authentication.name&quot;</span><span class="op">)</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Order <span class="fu">get</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> repository<span class="op">.</span><span class="fu">findById</span><span class="op">(</span>id<span class="op">).</span><span class="fu">orElseThrow</span><span class="op">();</span> <span class="op">}</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderService <span class="op">{</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PreAuthorize</span><span class="op">(</span><span class="st">&quot;hasRole(&#39;ADMIN&#39;)&quot;</span><span class="op">)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">void</span> <span class="fu">cancelAll</span><span class="op">()</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PreAuthorize</span><span class="op">(</span><span class="st">&quot;hasAuthority(&#39;SCOPE_orders.read&#39;) and #customerId == authentication.name&quot;</span><span class="op">)</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">ordersFor</span><span class="op">(</span><span class="bu">String</span> customerId<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">();</span> <span class="op">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PostAuthorize</span><span class="op">(</span><span class="st">&quot;returnObject.ownerId == authentication.name&quot;</span><span class="op">)</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Order <span class="fu">get</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> repository<span class="op">.</span><span class="fu">findById</span><span class="op">(</span>id<span class="op">).</span><span class="fu">orElseThrow</span><span class="op">();</span> <span class="op">}</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><code>@PreAuthorize</code> checks before the call and <code>@PostAuthorize</code> after (using the return value). <code>@Secured("ROLE_ADMIN")</code> and <code>@RolesAllowed</code> are simpler alternatives without SpEL. Like <code>@Transactional</code>, these work through proxies, so self-invocation is not secured.</p></div>
 </details><details class="qa" id="what-is-the-difference-between-hasrole-and-hasauthority" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What is the difference between hasRole() and hasAuthority()?</span><a class="anchor" href="#what-is-the-difference-between-hasrole-and-hasauthority" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Both check the user's granted authorities. <code>hasRole("ADMIN")</code> automatically adds the <code>ROLE_</code> prefix and looks for <code>ROLE_ADMIN</code>; <code>hasAuthority("ROLE_ADMIN")</code> matches the exact string. Use roles for coarse groups (<code>ROLE_ADMIN</code>) and authorities for fine-grained permissions (<code>orders:write</code>, <code>SCOPE_orders.read</code>).</p></div>
 </details><details class="qa" id="when-should-you-disable-csrf-protection" open>
   <summary><span class="qnum">Q8</span><span class="qtext">When should you disable CSRF protection?</span><a class="anchor" href="#when-should-you-disable-csrf-protection" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>CSRF attacks abuse cookies that browsers send automatically. Keep CSRF <strong>enabled</strong> for browser apps using session cookies (form login). It's safe to disable it for <strong>stateless APIs</strong> that authenticate with an <code>Authorization: Bearer</code> header, because browsers don't attach that header automatically. If an SPA uses cookies, keep CSRF on and use <code>CookieCsrfTokenRepository</code>.</p></div>
+  <div class="answer"><p>CSRF attacks abuse cookies that browsers send automatically. Keep CSRF <strong>enabled</strong> for browser apps using session cookies (form login). It's safe to disable it for <strong>stateless APIs</strong> that authenticate with an <code>Authorization: Bearer</code> header, because browsers don't attach that header automatically. If an SPA uses cookies, keep CSRF on and use <code>CookieCsrfTokenRepository</code>.</p>
+<p><strong>In more depth:</strong></p>
+<p>CORS is a browser policy controlling whether frontend code from one origin may call another origin. The server explicitly allows trusted origins, methods, and headers. It is not an authentication mechanism and does not protect non-browser clients.</p>
+<p>CSRF exploits automatically attached browser credentials such as cookies. A server-rendered or browser application using session cookies needs CSRF protection. A stateless API that accepts bearer tokens only in the Authorization header and does not authenticate through cookies is generally not vulnerable in the same way, so CSRF may be disabled for that API.</p>
+<p>The decision depends on the credential transport. If a JWT is stored in a cookie and automatically sent, CSRF risk returns. CORS must use specific origins when credentials are allowed; wildcard plus credentials is unsafe.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why does CORS not protect curl or another server?</li>
+<li>Is a JWT in a cookie immune to CSRF?</li>
+<li>What is a preflight request?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Tie CSRF to automatic credential attachment and CORS to browser-origin enforcement.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-get-the-currently-logged-in-user" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How do you get the currently logged-in user?</span><a class="anchor" href="#how-do-you-get-the-currently-logged-in-user" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// In a controller</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@GetMapping</span><span class="op">(</span><span class="st">&quot;/me&quot;</span><span class="op">)</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> Profile <span class="fu">me</span><span class="op">(</span><span class="at">@AuthenticationPrincipal</span> Jwt jwt<span class="op">)</span> <span class="op">{</span>            <span class="co">// or UserDetails for form login</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> profileService<span class="op">.</span><span class="fu">load</span><span class="op">(</span>jwt<span class="op">.</span><span class="fu">getSubject</span><span class="op">());</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Anywhere in the request thread</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>Authentication auth <span class="op">=</span> SecurityContextHolder<span class="op">.</span><span class="fu">getContext</span><span class="op">().</span><span class="fu">getAuthentication</span><span class="op">();</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> username <span class="op">=</span> auth<span class="op">.</span><span class="fu">getName</span><span class="op">();</span></span></code></pre></div>
+  <div class="answer"><div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// In a controller</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">@GetMapping</span><span class="op">(</span><span class="st">&quot;/me&quot;</span><span class="op">)</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> Profile <span class="fu">me</span><span class="op">(</span><span class="at">@AuthenticationPrincipal</span> Jwt jwt<span class="op">)</span> <span class="op">{</span>            <span class="co">// or UserDetails for form login</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> profileService<span class="op">.</span><span class="fu">load</span><span class="op">(</span>jwt<span class="op">.</span><span class="fu">getSubject</span><span class="op">());</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co">// Anywhere in the request thread</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>Authentication auth <span class="op">=</span> SecurityContextHolder<span class="op">.</span><span class="fu">getContext</span><span class="op">().</span><span class="fu">getAuthentication</span><span class="op">();</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> username <span class="op">=</span> auth<span class="op">.</span><span class="fu">getName</span><span class="op">();</span></span></code></pre></div>
 <p>The <code>SecurityContext</code> is thread-local, so it is <strong>not</strong> visible in <code>@Async</code> methods or new threads by default. Use <code>DelegatingSecurityContextExecutor</code>, or set <code>SecurityContextHolder.setStrategyName(MODE_INHERITABLETHREADLOCAL)</code> with care.</p></div>
 </details><details class="qa" id="how-do-you-return-custom-401-and-403-responses" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you return custom 401 and 403 responses?</span><a class="anchor" href="#how-do-you-return-custom-401-and-403-responses" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>http<span class="op">.</span><span class="fu">exceptionHandling</span><span class="op">(</span>ex <span class="op">-&gt;</span> ex</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">authenticationEntryPoint</span><span class="op">((</span>req<span class="op">,</span> res<span class="op">,</span> e<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>                 <span class="co">// 401: not authenticated</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setStatus</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">UNAUTHORIZED</span><span class="op">.</span><span class="fu">value</span><span class="op">());</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setContentType</span><span class="op">(</span>MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON_VALUE</span><span class="op">);</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">getWriter</span><span class="op">().</span><span class="fu">write</span><span class="op">(</span><span class="st">&quot;{</span><span class="sc">\&quot;</span><span class="st">error</span><span class="sc">\&quot;</span><span class="st">:</span><span class="sc">\&quot;</span><span class="st">Login required</span><span class="sc">\&quot;</span><span class="st">}&quot;</span><span class="op">);</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">})</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">accessDeniedHandler</span><span class="op">((</span>req<span class="op">,</span> res<span class="op">,</span> e<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>                      <span class="co">// 403: not allowed</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setStatus</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">FORBIDDEN</span><span class="op">.</span><span class="fu">value</span><span class="op">());</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setContentType</span><span class="op">(</span>MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON_VALUE</span><span class="op">);</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">getWriter</span><span class="op">().</span><span class="fu">write</span><span class="op">(</span><span class="st">&quot;{</span><span class="sc">\&quot;</span><span class="st">error</span><span class="sc">\&quot;</span><span class="st">:</span><span class="sc">\&quot;</span><span class="st">Access denied</span><span class="sc">\&quot;</span><span class="st">}&quot;</span><span class="op">);</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}));</span></span></code></pre></div>
+  <div class="answer"><div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>http<span class="op">.</span><span class="fu">exceptionHandling</span><span class="op">(</span>ex <span class="op">-&gt;</span> ex</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">authenticationEntryPoint</span><span class="op">((</span>req<span class="op">,</span> res<span class="op">,</span> e<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>                 <span class="co">// 401: not authenticated</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setStatus</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">UNAUTHORIZED</span><span class="op">.</span><span class="fu">value</span><span class="op">());</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setContentType</span><span class="op">(</span>MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON_VALUE</span><span class="op">);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">getWriter</span><span class="op">().</span><span class="fu">write</span><span class="op">(</span><span class="st">&quot;{</span><span class="sc">\&quot;</span><span class="st">error</span><span class="sc">\&quot;</span><span class="st">:</span><span class="sc">\&quot;</span><span class="st">Login required</span><span class="sc">\&quot;</span><span class="st">}&quot;</span><span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">})</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">accessDeniedHandler</span><span class="op">((</span>req<span class="op">,</span> res<span class="op">,</span> e<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span>                      <span class="co">// 403: not allowed</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setStatus</span><span class="op">(</span>HttpStatus<span class="op">.</span><span class="fu">FORBIDDEN</span><span class="op">.</span><span class="fu">value</span><span class="op">());</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">setContentType</span><span class="op">(</span>MediaType<span class="op">.</span><span class="fu">APPLICATION_JSON_VALUE</span><span class="op">);</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        res<span class="op">.</span><span class="fu">getWriter</span><span class="op">().</span><span class="fu">write</span><span class="op">(</span><span class="st">&quot;{</span><span class="sc">\&quot;</span><span class="st">error</span><span class="sc">\&quot;</span><span class="st">:</span><span class="sc">\&quot;</span><span class="st">Access denied</span><span class="sc">\&quot;</span><span class="st">}&quot;</span><span class="op">);</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}));</span></span></code></pre></div>
 <p>These are needed because security exceptions happen in filters, outside <code>@RestControllerAdvice</code>.</p></div>
 </details><details class="qa" id="how-do-you-secure-actuator-endpoints" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How do you secure Actuator endpoints?</span><a class="anchor" href="#how-do-you-secure-actuator-endpoints" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Expose only what you need and protect the rest:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">management</span><span class="kw">:</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">endpoints</span><span class="kw">:</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">web</span><span class="kw">:</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">exposure</span><span class="kw">:</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">include</span><span class="kw">:</span><span class="at"> health,info,prometheus</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">endpoint</span><span class="kw">:</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">health</span><span class="kw">:</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">show-details</span><span class="kw">:</span><span class="at"> when-authorized</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Order</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>SecurityFilterChain <span class="fu">actuator</span><span class="op">(</span>HttpSecurity http<span class="op">)</span> <span class="kw">throws</span> <span class="bu">Exception</span> <span class="op">{</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    http<span class="op">.</span><span class="fu">securityMatcher</span><span class="op">(</span>EndpointRequest<span class="op">.</span><span class="fu">toAnyEndpoint</span><span class="op">())</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">authorizeHttpRequests</span><span class="op">(</span>a <span class="op">-&gt;</span> a</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span>EndpointRequest<span class="op">.</span><span class="fu">to</span><span class="op">(</span>HealthEndpoint<span class="op">.</span><span class="fu">class</span><span class="op">)).</span><span class="fu">permitAll</span><span class="op">()</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">anyRequest</span><span class="op">().</span><span class="fu">hasRole</span><span class="op">(</span><span class="st">&quot;OPS&quot;</span><span class="op">))</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">httpBasic</span><span class="op">(</span><span class="bu">Customizer</span><span class="op">.</span><span class="fu">withDefaults</span><span class="op">());</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> http<span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">management</span><span class="kw">:</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">endpoints</span><span class="kw">:</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">web</span><span class="kw">:</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">exposure</span><span class="kw">:</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">include</span><span class="kw">:</span><span class="at"> health,info,prometheus</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">endpoint</span><span class="kw">:</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">health</span><span class="kw">:</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">show-details</span><span class="kw">:</span><span class="at"> when-authorized</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Order</span><span class="op">(</span><span class="dv">1</span><span class="op">)</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>SecurityFilterChain <span class="fu">actuator</span><span class="op">(</span>HttpSecurity http<span class="op">)</span> <span class="kw">throws</span> <span class="bu">Exception</span> <span class="op">{</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    http<span class="op">.</span><span class="fu">securityMatcher</span><span class="op">(</span>EndpointRequest<span class="op">.</span><span class="fu">toAnyEndpoint</span><span class="op">())</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">authorizeHttpRequests</span><span class="op">(</span>a <span class="op">-&gt;</span> a</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">requestMatchers</span><span class="op">(</span>EndpointRequest<span class="op">.</span><span class="fu">to</span><span class="op">(</span>HealthEndpoint<span class="op">.</span><span class="fu">class</span><span class="op">)).</span><span class="fu">permitAll</span><span class="op">()</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>            <span class="op">.</span><span class="fu">anyRequest</span><span class="op">().</span><span class="fu">hasRole</span><span class="op">(</span><span class="st">&quot;OPS&quot;</span><span class="op">))</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">httpBasic</span><span class="op">(</span><span class="bu">Customizer</span><span class="op">.</span><span class="fu">withDefaults</span><span class="op">());</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> http<span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Running Actuator on a separate internal port (<code>management.server.port=9090</code>) is another common safeguard.</p></div>
 </details><details class="qa" id="how-do-you-call-another-service-with-a-token-service-to-service-securi" open>
   <summary><span class="qnum">Q12</span><span class="qtext">How do you call another service with a token (service-to-service security)?</span><a class="anchor" href="#how-do-you-call-another-service-with-a-token-service-to-service-securi" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>Use the OAuth2 <strong>client credentials</strong> flow. With <code>spring-boot-starter-oauth2-client</code>, register the client in properties and let Spring fetch and refresh tokens:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">security</span><span class="kw">:</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">oauth2</span><span class="kw">:</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">client</span><span class="kw">:</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">registration</span><span class="kw">:</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">inventory</span><span class="kw">:</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">provider</span><span class="kw">:</span><span class="at"> acme</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> order-service</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">client-secret</span><span class="kw">:</span><span class="at"> ${INVENTORY_CLIENT_SECRET}</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">authorization-grant-type</span><span class="kw">:</span><span class="at"> client_credentials</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">scope</span><span class="kw">:</span><span class="at"> inventory.read</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">provider</span><span class="kw">:</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">acme</span><span class="kw">:</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">issuer-uri</span><span class="kw">:</span><span class="at"> https://auth.example.com/realms/acme</span></span></code></pre></div>
+  <div class="answer"><p>Use the OAuth2 <strong>client credentials</strong> flow. With <code>spring-boot-starter-security-oauth2-client</code> (<code>spring-boot-starter-oauth2-client</code> before Boot 4), register the client in properties and let Spring fetch and refresh tokens:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spring</span><span class="kw">:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">security</span><span class="kw">:</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">oauth2</span><span class="kw">:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">client</span><span class="kw">:</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">registration</span><span class="kw">:</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">inventory</span><span class="kw">:</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">provider</span><span class="kw">:</span><span class="at"> acme</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> order-service</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">client-secret</span><span class="kw">:</span><span class="at"> ${INVENTORY_CLIENT_SECRET}</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">authorization-grant-type</span><span class="kw">:</span><span class="at"> client_credentials</span></span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">scope</span><span class="kw">:</span><span class="at"> inventory.read</span></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">provider</span><span class="kw">:</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">acme</span><span class="kw">:</span></span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">issuer-uri</span><span class="kw">:</span><span class="at"> https://auth.example.com/realms/acme</span></span></code></pre></div>
 <p>Then attach the token to outgoing calls with an <code>OAuth2AuthorizedClientManager</code> (for <code>WebClient</code>, <code>ServletOAuth2AuthorizedClientExchangeFilterFunction</code>; since Spring Security 6.4, <code>OAuth2ClientHttpRequestInterceptor</code> for <code>RestClient</code>). Mutual TLS is an alternative inside a trusted network.</p></div>
+</details><details class="qa" id="explain-authentication-authorization-and-the-spring-security-filter-ch" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">Explain authentication, authorization, and the Spring Security filter chain.</span><a class="anchor" href="#explain-authentication-authorization-and-the-spring-security-filter-ch" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Authentication establishes who or what is calling, for example by validating a bearer token, session, client certificate, or username and password. Authorization decides whether that authenticated principal may perform the requested operation. Keep the two decisions separate: a valid identity does not imply permission.</p>
+<p>In a servlet application, Spring Security applies a SecurityFilterChain through the servlet filter infrastructure. Authentication filters extract credentials and create an Authentication; an authentication manager/provider validates them; the authenticated object is stored in the SecurityContext; authorization filters evaluate request rules. Exception translation turns unauthenticated failures into an authentication challenge and access denials into forbidden responses.</p>
+<p>Use request-level rules as the outer boundary and method-level rules for business operations. Avoid putting all authorization only in controllers because the same service may later be called from messaging, batch, or another entry point.</p>
+<p><strong>Key concepts:</strong> authentication, authorization, SecurityFilterChain, Authentication, SecurityContext, defense in depth</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A JWT being syntactically decodable is not authentication; its signature, issuer, audience, time claims, and policy must be validated.</p>
+</blockquote></div>
+</details><details class="qa" id="how-are-jwt-scopes-roles-and-custom-claims-mapped-to-spring-authoritie" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How are JWT scopes, roles, and custom claims mapped to Spring authorities?</span><a class="anchor" href="#how-are-jwt-scopes-roles-and-custom-claims-mapped-to-spring-authoritie" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Spring authorization ultimately evaluates GrantedAuthority values. Resource-server JWT support commonly maps a space-delimited scope claim to authorities with a prefix such as SCOPE_. hasRole("ADMIN") normally checks for ROLE_ADMIN, while hasAuthority("sales:write") checks the exact value. Know the prefix behavior so a valid token is not accidentally denied or over-authorized.</p>
+<p>When an identity provider uses custom claims such as roles, permissions, tenant, or groups, provide a JwtAuthenticationConverter and a reviewed authorities converter. Validate claim type, allowed values, issuer, and audience. Do not concatenate untrusted strings into SpEL expressions or treat every group from a large enterprise directory as an application permission.</p>
+<p>Prefer permissions for fine-grained business actions and roles as managed bundles of permissions. Include tenant or resource ownership in authorization when a role alone is insufficient.</p>
+<p><strong>Key concepts:</strong> GrantedAuthority, SCOPE_, ROLE_, JwtAuthenticationConverter, claim mapping</p>
+<blockquote>
+<p><strong>Interview trap:</strong> hasRole("ADMIN") and hasAuthority("ADMIN") are not equivalent under the default role prefix.</p>
+</blockquote></div>
+</details><details class="qa" id="compare-rbac-permission-based-authorization-and-abac-how-would-you-mod" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">Compare RBAC, permission-based authorization, and ABAC. How would you model them?</span><a class="anchor" href="#compare-rbac-permission-based-authorization-and-abac-how-would-you-mod" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Role-based access control assigns users or service principals to roles such as SALES_AGENT or ADMIN, and each role grants a set of capabilities. It is easy to administer but can create role explosion when every contextual rule becomes a new role. Permission-based checks express the actual action, such as lead:read or lead:update, and roles can remain bundles of these permissions.</p>
+<p>Attribute-based access control adds context: tenant, region, data classification, ownership, transaction amount, device, or time. In Spring, simple checks can use @PreAuthorize with method arguments and a policy bean, for example @PreAuthorize("hasAuthority('lead:read') and @leadAuth.canRead(#leadId, authentication)"). More complex policy may belong in a dedicated authorization service.</p>
+<p>Enforce deny-by-default, least privilege, separation of duties, and auditable role-to-permission mappings. Cache policy carefully and define what happens when the policy service is unavailable.</p>
+<p><strong>Key concepts:</strong> RBAC, permission, ABAC, ownership, policy bean, least privilege</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Hiding a button in the UI is not authorization; the backend must enforce the rule at every entry point.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-enablemethodsecurity-and-preauthorize-work-and-when-can-method" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">How do @EnableMethodSecurity and @PreAuthorize work, and when can method security be bypassed?</span><a class="anchor" href="#how-do-enablemethodsecurity-and-preauthorize-work-and-when-can-method" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>@EnableMethodSecurity activates method authorization for Spring-managed beans. @PreAuthorize evaluates before invocation; @PostAuthorize evaluates after a result is returned; filtering annotations can inspect collections but may be expensive. Method security is implemented using Spring AOP interceptors, so proxy rules matter.</p>
+<p>A call from one method to another method on this may bypass the proxy, just like proxy-based transactions and async execution. A manually constructed object is not secured. Private or otherwise non-interceptable methods are poor security boundaries. Place authorization on public application-service methods reached through the Spring proxy, and test denied as well as allowed paths.</p>
+<p>Request authorization and method authorization solve different problems. URL rules protect the HTTP route; method rules protect business operations invoked from HTTP, messages, jobs, or internal orchestration.</p>
+<p><strong>Key concepts:</strong> @EnableMethodSecurity, @PreAuthorize, Spring AOP, self-invocation, service-layer boundary</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Do not rely on a controller-only check when the same service method is also called by a Kafka, Solace, or SQS listener.</p>
+</blockquote>
+<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Service</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LeadService <span class="op">{</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PreAuthorize</span><span class="op">(</span><span class="st">&quot;hasAuthority(&#39;lead:update&#39;) and &quot;</span> <span class="op">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;@leadAuthorization.canModify(#leadId, authentication)&quot;</span><span class="op">)</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> Lead <span class="fu">updateLead</span><span class="op">(</span><span class="bu">UUID</span> leadId<span class="op">,</span> UpdateLead command<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>        <span class="co">// transactional business operation</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="explain-401-vs-403-cors-vs-csrf-and-common-api-security-mistakes" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">Explain 401 vs 403, CORS vs CSRF, and common API security mistakes.</span><a class="anchor" href="#explain-401-vs-403-cors-vs-csrf-and-common-api-security-mistakes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Return 401 Unauthorized when valid authentication is missing or cannot be established, typically with a challenge such as WWW-Authenticate. Return 403 Forbidden when the caller is authenticated but lacks permission. Do not turn authorization failures into 404 by habit; use 404 only when resource-hiding is an explicit, consistent policy.</p>
+<p>CORS is a browser policy controlling whether frontend code from one origin may call another origin. The server must allow the intended origins, methods, headers, and credentials, and preflight requests must be handled. CSRF exploits credentials automatically attached by the browser, such as cookies. A stateless bearer-token API may disable CSRF, while a cookie-authenticated browser application generally needs CSRF protection.</p>
+<p>Common mistakes include wildcard origins with credentials, accepting tokens without audience validation, logging tokens, exposing verbose authentication errors, weak password hashing, trusting client-supplied roles, and allowing administrative Actuator endpoints publicly.</p>
+<p><strong>Key concepts:</strong> 401, 403, CORS, preflight, CSRF, bearer token, cookie credentials</p>
+<blockquote>
+<p><strong>Interview trap:</strong> CORS is not a server-to-server access control. Non-browser clients can call the endpoint regardless of browser CORS policy.</p>
+</blockquote></div>
+</details><details class="qa" id="how-should-one-microservice-securely-call-another-over-http" open>
+  <summary><span class="qnum">Q18</span><span class="qtext">How should one microservice securely call another over HTTP?</span><a class="anchor" href="#how-should-one-microservice-securely-call-another-over-http" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For machine-to-machine calls, use OAuth2 client credentials when the authorization model fits. Configure the service as an OAuth2 client, obtain and cache access tokens through Spring Security's authorized-client support, and attach them through a configured RestClient interceptor or WebClient exchange filter. Avoid hand-written token refresh logic and never embed client secrets in source code.</p>
+<p>Validate the target service's TLS certificate and use mTLS when both client and server identity at the transport layer is required. Use separate credentials and narrow scopes per workload, short token lifetimes, rotation, and a secret manager. Propagate the end-user identity only when the downstream authorization decision genuinely requires delegation; otherwise use the service identity and carry an auditable actor reference.</p>
+<p>Set connection, response, and overall timeouts; bound retries; prevent token leakage in logs; and distinguish an upstream 401/403 from availability failures. A circuit breaker must not mask authorization errors as retryable outages.</p>
+<p><strong>Key concepts:</strong> OAuth2 client credentials, OAuth2AuthorizedClientManager, RestClient/WebClient integration, mTLS, scoped service identity</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Forwarding the incoming user bearer token to every downstream service creates excessive trust and audience confusion.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-secure-kafka-solace-sqs-and-the-events-themselves" open>
+  <summary><span class="qnum">Q19</span><span class="qtext">How do you secure Kafka, Solace, SQS, and the events themselves?</span><a class="anchor" href="#how-do-you-secure-kafka-solace-sqs-and-the-events-themselves" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Secure transport and broker access separately from event-level data governance. Kafka commonly uses TLS plus SASL or mTLS and topic/group ACLs. Solace uses TLS, client authentication, message-VPN/client-profile controls, and publish/subscribe ACLs. SQS uses IAM roles, queue policies, TLS, encryption, and optionally private VPC endpoints. Grant each service only the destinations and operations it requires.</p>
+<p>An authenticated producer can still publish invalid or overexposed data. Validate schemas and event type/version, authorize administrative and replay operations, avoid sensitive fields unless necessary, tokenize or encrypt selected fields when required, and apply retention to topics, queues, DLQs, and payload-offload stores. Never put credentials or bearer tokens in message headers.</p>
+<p>End-user authorization usually cannot be replayed from a stale event. Include stable actor and tenant identifiers for audit, but let the consuming domain enforce current policy for privileged commands. Signatures are useful only when the threat model requires end-to-end producer authenticity beyond broker trust and key lifecycle is manageable.</p>
+<p><strong>Key concepts:</strong> TLS, SASL/mTLS, ACL, IAM, queue policy, schema validation, PII minimization, replay authorization</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A DLQ often contains the most sensitive failed payloads and stack context; secure and retain it as carefully as the main destination.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-the-difference-between-authentication-authorization-jwt-oauth" open>
+  <summary><span class="qnum">Q20</span><span class="qtext">What is the difference between authentication, authorization, JWT, OAuth 2.0, and OpenID Connect?</span><a class="anchor" href="#what-is-the-difference-between-authentication-authorization-jwt-oauth" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Authentication establishes who the caller is. Authorization decides what that identity may do. OAuth 2.0 is an authorization framework for delegated access; it defines flows and access tokens but does not require JWT. JWT is a signed token format that can carry claims. OpenID Connect adds identity concepts and an ID token on top of OAuth 2.0.</p>
+<p>In a backend API, the service commonly acts as an OAuth 2.0 resource server. It receives a bearer access token, validates signature, issuer, audience, time claims, and policy, then maps scopes or roles into authorities. An ID token is intended for the client to understand the user session and should not automatically be treated as an API access token.</p>
+<p>JWT validation proves token integrity and selected claims; it does not prove that every request is authorized for the specific account object. Object-level authorization is still required.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Can OAuth use opaque tokens instead of JWTs?</li>
+<li>What is the difference between an access token and an ID token?</li>
+<li>Why is a valid token insufficient for billing-account access?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Be precise: OAuth is not authentication by itself, JWT is not OAuth, and RBAC does not replace object-level checks.</p>
+</blockquote></div>
+</details><details class="qa" id="which-jwt-claims-must-a-resource-server-validate" open>
+  <summary><span class="qnum">Q21</span><span class="qtext">Which JWT claims must a resource server validate?</span><a class="anchor" href="#which-jwt-claims-must-a-resource-server-validate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>At minimum, I validate the signature using trusted keys, issuer, expiration, not-before where used, and the intended audience. I also validate algorithm policy rather than accepting whatever the token declares. The subject identifies the principal, while scopes, roles, tenant, and client ID are inputs to authorization.</p>
+<p>Clock skew should be small and intentional. Key rotation uses the authorization server's JWK set and cached keys with refresh behavior. I do not log the raw token because it is a bearer credential. I also limit token lifetime and data content; a signed JWT is not encrypted by default.</p>
+<p>Claims from an untrusted source or a token for another audience must not be used just because decoding succeeded.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between signing and encryption?</li>
+<li>How does JWK key rotation work?</li>
+<li>Why should the alg header not determine your accepted algorithm policy?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> A strong answer includes audience and algorithm policy, which are frequently omitted.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-implement-rbac-and-abac-with-spring-method-security" open>
+  <summary><span class="qnum">Q22</span><span class="qtext">How do you implement RBAC and ABAC with Spring method security?</span><a class="anchor" href="#how-do-you-implement-rbac-and-abac-with-spring-method-security" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>RBAC grants permissions through roles such as BILLING_SUPPORT or BILLING_ADMIN. ABAC uses attributes such as tenant, account ownership, region, amount, or account state. I use coarse-grained scopes or roles at the endpoint and method boundary, then enforce object-level rules against trusted data inside the service.</p>
+<p>@PreAuthorize can express method rules, but complex authorization belongs in a dedicated policy component that is unit tested. Repository queries can include tenant or owner constraints so unauthorized rows are never loaded. I do not rely on a tenant ID supplied in the request body without comparing it to the authenticated claim.</p>
+<p>The default should be deny. Administrative overrides are explicit, audited, and narrow.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="at">@PreAuthorize</span><span class="op">(</span><span class="st">&quot;hasAuthority(&#39;SCOPE_billing.write&#39;) and @accountPolicy.canUpdate(authentication, #accountId)&quot;</span><span class="op">)</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> BillingAccountResponse <span class="fu">update</span><span class="op">(</span><span class="bu">UUID</span> accountId<span class="op">,</span> UpdateAccountCommand command<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> mapper<span class="op">.</span><span class="fu">toResponse</span><span class="op">(</span>applicationService<span class="op">.</span><span class="fu">update</span><span class="op">(</span>accountId<span class="op">,</span> command<span class="op">));</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="at">@Component</span><span class="op">(</span><span class="st">&quot;accountPolicy&quot;</span><span class="op">)</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AccountPolicy <span class="op">{</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> <span class="fu">canUpdate</span><span class="op">(</span>Authentication auth<span class="op">,</span> <span class="bu">UUID</span> accountId<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">String</span> tenant <span class="op">=</span> <span class="op">((</span>Jwt<span class="op">)</span> auth<span class="op">.</span><span class="fu">getPrincipal</span><span class="op">()).</span><span class="fu">getClaimAsString</span><span class="op">(</span><span class="st">&quot;tenant_id&quot;</span><span class="op">);</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> repository<span class="op">.</span><span class="fu">existsByIdAndTenantId</span><span class="op">(</span>accountId<span class="op">,</span> tenant<span class="op">);</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why not trust tenant_id from the URL?</li>
+<li>When should authorization be enforced in a repository query?</li>
+<li>How do you test method-security rules?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Combine role/scope checks with object-level data checks and audit privileged overrides.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-services-authenticate-to-each-other" open>
+  <summary><span class="qnum">Q23</span><span class="qtext">How do services authenticate to each other?</span><a class="anchor" href="#how-do-services-authenticate-to-each-other" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For machine-to-machine calls, OAuth 2.0 client credentials is common. The calling workload authenticates as a client, receives a short-lived access token for the target audience and scopes, and sends it over TLS. mTLS can additionally authenticate workload identity at the transport layer.</p>
+<p>I give each service its own identity and minimum scopes, avoid shared long-lived secrets, rotate credentials, and cache tokens only until safely before expiration. For Kubernetes, workload identity or a service mesh can reduce static secret handling.</p>
+<p>Authentication is complemented by authorization and network policy. A client certificate or token proves a workload identity; the target still decides whether that service may mutate a particular billing account.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between client credentials and authorization code flow?</li>
+<li>How do you avoid a token request for every API call?</li>
+<li>Does mTLS replace application authorization?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention distinct workload identities, audience, least privilege, rotation, token caching, and TLS.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-refresh-tokens-revocation-logout-and-key-rotation-work-with-jwt" open>
+  <summary><span class="qnum">Q24</span><span class="qtext">How do refresh tokens, revocation, logout, and key rotation work with JWTs?</span><a class="anchor" href="#how-do-refresh-tokens-revocation-logout-and-key-rotation-work-with-jwt" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Access tokens should be short lived. Refresh tokens are longer-lived credentials used by an authorized client to obtain new access tokens and normally belong at the authorization server, not in each resource API. Rotation and reuse detection reduce replay risk.</p>
+<p>Self-contained JWT access tokens cannot always be instantly revoked without additional state. Options include short expiration, token introspection with opaque tokens, a revocation list for high-risk cases, user or client version claims checked against state, and key rotation for broader compromise response. Logging out of a client session does not magically erase every already issued token.</p>
+<p>Signing-key rotation publishes new keys, keeps old public keys available until old tokens expire, and then retires them. Emergency rotation is different and may invalidate active sessions.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why are short-lived access tokens important?</li>
+<li>When would you choose opaque tokens and introspection?</li>
+<li>What happens if an old signing key is removed too early?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Do not promise instant stateless JWT revocation. Explain the trade-off between offline validation and centralized control.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-prevent-cross-tenant-data-leakage" open>
+  <summary><span class="qnum">Q25</span><span class="qtext">How do you prevent cross-tenant data leakage?</span><a class="anchor" href="#how-do-you-prevent-cross-tenant-data-leakage" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Tenant identity comes from a trusted authentication claim or workload context, not from an unverified request field. Every data access path includes the tenant boundary, ideally in repository queries and database constraints rather than as an optional service filter.</p>
+<p>I use composite unique keys that include tenant where appropriate, tenant-aware cache keys, tenant-aware event keys, and separate authorization checks for administrative access. Background jobs and message consumers must establish tenant context explicitly; there is no HTTP filter to do it for them.</p>
+<p>Tests attempt horizontal privilege escalation by requesting another tenant's ID, using guessed identifiers, loading through alternate endpoints, and replaying events with mismatched tenant data. Logs and metrics avoid exposing sensitive tenant details while retaining audit evidence.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Where can tenant context be lost in async code?</li>
+<li>How should cache keys include tenant?</li>
+<li>Would you use one database, one schema, or one database per tenant?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Call out non-HTTP paths, caches, unique constraints, and negative authorization tests.</p>
+</blockquote></div>
+</details><details class="qa" id="what-security-controls-are-essential-for-a-financial-backend-api" open>
+  <summary><span class="qnum">Q26</span><span class="qtext">What security controls are essential for a financial backend API?</span><a class="anchor" href="#what-security-controls-are-essential-for-a-financial-backend-api" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I apply defense in depth: TLS, strong workload or user authentication, least-privilege authorization, object-level access checks, input validation, output minimization, parameterized queries, secrets management, dependency and container scanning, secure headers where relevant, rate limiting, and audit logging.</p>
+<p>I protect against mass assignment by mapping explicit DTO fields, against injection by using parameter binding and safe SDKs, and against SSRF by allow-listing outbound destinations and blocking untrusted URLs. Logs redact tokens, account numbers, and personal data. Administrative operations require stronger authorization and are auditable.</p>
+<p>Operational controls matter as much as code: key rotation, patching, anomaly monitors, access reviews, backup and restore testing, incident playbooks, and evidence retention. A secure design also minimizes data collection and retention.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How do you prevent mass assignment in a PATCH endpoint?</li>
+<li>How can an outbound integration become an SSRF path?</li>
+<li>Which data should never appear in logs?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Give a layered answer covering identity, application code, dependencies, data, operations, and incident response.</p>
+</blockquote>
+<p>SECTION 06 | QUESTIONS 46-62</p></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="exception-handling.html"><small>Previous</small>Exception Handling</a><a class="next" href="data-repositories.html"><small>Next</small>Spring Data Repositories</a></nav>

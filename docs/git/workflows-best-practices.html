@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflows &amp; Best Practices – Git · Java Interview Question Bank</title>
+<meta name="description" content="14 Workflows &amp; Best Practices interview questions with answers (Git).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html" class="active" aria-current="page">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Git</a><span>/</span>Workflows &amp; Best Practices</nav>
+<div class="page-head">
+  <div><h1>Workflows &amp; Best Practices</h1><p class="muted">14 questions · Git</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="compare-git-flow-github-flow-and-trunk-based-development" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Compare Git Flow, GitHub Flow and trunk-based development.</span><a class="anchor" href="#compare-git-flow-github-flow-and-trunk-based-development" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th>Git Flow</th>
+<th>GitHub Flow</th>
+<th>Trunk-based development</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long-lived branches</td>
+<td><code>main</code> + <code>develop</code></td>
+<td><code>main</code> only</td>
+<td><code>main</code> (trunk) only</td>
+</tr>
+<tr>
+<td>Short-lived branches</td>
+<td><code>feature/*</code>, <code>release/*</code>, <code>hotfix/*</code></td>
+<td>Feature branches + PR</td>
+<td>Very short (hours to a day or two) or direct commits to trunk</td>
+</tr>
+<tr>
+<td>Releases</td>
+<td>Release branches, tagged on <code>main</code></td>
+<td>Deploy <code>main</code> after every merge</td>
+<td>Continuous; release from trunk or cut release branches</td>
+</tr>
+<tr>
+<td>Unfinished work</td>
+<td>Stays on feature branches</td>
+<td>Stays on feature branches</td>
+<td>Merged behind <strong>feature flags</strong></td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Versioned products with scheduled releases, multiple supported versions</td>
+<td>Web apps with continuous deployment</td>
+<td>High-performing teams with strong CI and automated tests</td>
+</tr>
+<tr>
+<td>Downsides</td>
+<td>Complex, long-lived branches, big merges, slow feedback</td>
+<td>Less suited to supporting several released versions</td>
+<td>Needs discipline, fast CI, feature flags</td>
+</tr>
+</tbody>
+</table>
+<p>Most modern teams use GitHub Flow or trunk-based development; DORA research associates trunk-based development with better delivery performance. Git Flow's own author now recommends simpler flows for continuously delivered software.</p></div>
+</details><details class="qa" id="how-do-release-branches-and-hotfixes-work" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">How do release branches and hotfixes work?</span><a class="anchor" href="#how-do-release-branches-and-hotfixes-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Release branch</strong> (Git Flow style): stabilise a version while development continues.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> release/1.5.0 develop</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># only bug fixes, version bump, changelog</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--no-ff</span> release/1.5.0</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.5.0 <span class="at">-m</span> <span class="st">&quot;Release 1.5.0&quot;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch develop</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> merge <span class="at">--no-ff</span> release/1.5.0          <span class="co"># bring the fixes back</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch <span class="at">-d</span> release/1.5.0</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin main develop v1.5.0</span></code></pre></div>
+<p><strong>Hotfix</strong>: an urgent fix for what is in production.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> hotfix/1.5.1 v1.5.0        <span class="co"># branch from the released tag</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-am</span> <span class="st">&quot;fix: null check in payment callback&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main <span class="kw">&amp;&amp;</span> <span class="fu">git</span> merge <span class="at">--no-ff</span> hotfix/1.5.1</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.5.1 <span class="at">-m</span> <span class="st">&quot;Hotfix 1.5.1&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch develop <span class="kw">&amp;&amp;</span> <span class="fu">git</span> merge <span class="at">--no-ff</span> hotfix/1.5.1   <span class="co"># do not lose the fix</span></span></code></pre></div>
+<p>In trunk-based development the rule is <strong>fix on trunk first</strong>, then cherry-pick to the release branch, so the fix cannot be forgotten in the next release:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch release/1.5</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick <span class="at">-x</span> <span class="op">&lt;</span>fix-sha-from-main<span class="op">&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.5.1 <span class="at">-m</span> <span class="st">&quot;Hotfix 1.5.1&quot;</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-use-semantic-versioning-with-git-tags" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you use semantic versioning with Git tags?</span><a class="anchor" href="#how-do-you-use-semantic-versioning-with-git-tags" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Semantic Versioning</strong>: <code>MAJOR.MINOR.PATCH</code></p>
+<ul>
+<li><strong>MAJOR</strong>: incompatible API changes (2.0.0)</li>
+<li><strong>MINOR</strong>: backwards-compatible features (1.5.0)</li>
+<li><strong>PATCH</strong>: backwards-compatible bug fixes (1.5.1)</li>
+<li>Pre-releases and build metadata: <code>2.0.0-rc.1</code>, <code>1.5.0+build.42</code></li>
+</ul>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.5.0 <span class="at">-m</span> <span class="st">&quot;Release 1.5.0&quot;</span>     <span class="co"># annotated tags for releases</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin v1.5.0</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-l</span> <span class="st">&quot;v1.*&quot;</span> <span class="at">--sort</span><span class="op">=</span>-v:refname      <span class="co"># list newest first, version-aware</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> describe <span class="at">--tags</span>                      <span class="co"># e.g. v1.5.0-12-g3f9c2ab (12 commits after v1.5.0)</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log v1.4.0..v1.5.0 <span class="at">--oneline</span>         <span class="co"># what changed in a release</span></span></code></pre></div>
+<p>Practices: tag the exact commit that was built and released, never move a published tag, sign release tags (<code>git tag -s</code>), and automate version bumps and changelogs from Conventional Commits with tools like semantic-release or release-please.</p></div>
+</details><details class="qa" id="what-makes-a-good-commit-message-what-are-conventional-commits" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">What makes a good commit message? What are Conventional Commits?</span><a class="anchor" href="#what-makes-a-good-commit-message-what-are-conventional-commits" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Good commit messages:</p>
+<ul>
+<li><strong>Subject</strong> of about 50 characters, imperative mood ("Add", not "Added"), no trailing period.</li>
+<li>Blank line, then a <strong>body</strong> wrapped around 72 characters explaining <strong>what and why</strong>, not how (the diff shows how).</li>
+<li>Reference tickets ("Refs: JIRA-123", "Closes #42").</li>
+<li>One logical change per commit; avoid "fix stuff" and "WIP" in shared history.</li>
+</ul>
+<p><strong>Conventional Commits</strong> is a structured format:</p>
+<pre class="text"><code>&lt;type&gt;(&lt;optional scope&gt;)&lt;optional !&gt;: &lt;description&gt;
+
+[optional body]
+
+[optional footer(s)]</code></pre>
+<pre class="text"><code>feat(cart): allow coupon codes at checkout
+
+Coupons are validated against the pricing service before the
+order total is recalculated.
+
+Closes #482</code></pre>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Version bump</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>feat</code></td>
+<td>New feature</td>
+<td>MINOR</td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td>Bug fix</td>
+<td>PATCH</td>
+</tr>
+<tr>
+<td><code>docs</code>, <code>style</code>, <code>refactor</code>, <code>perf</code>, <code>test</code>, <code>build</code>, <code>ci</code>, <code>chore</code>, <code>revert</code></td>
+<td>Other changes</td>
+<td>None by default</td>
+</tr>
+<tr>
+<td><code>!</code> after type/scope, or <code>BREAKING CHANGE:</code> footer</td>
+<td>Breaking change</td>
+<td>MAJOR</td>
+</tr>
+</tbody>
+</table>
+<p>Benefits: readable history, automated changelogs and versioning, enforceable with commitlint in a <code>commit-msg</code> hook.</p></div>
+</details><details class="qa" id="what-should-you-keep-out-of-a-git-repository" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What should you keep out of a Git repository?</span><a class="anchor" href="#what-should-you-keep-out-of-a-git-repository" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Keep out</th>
+<th>Why</th>
+<th>Instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Secrets: passwords, API keys, private keys, <code>.env</code></td>
+<td>Permanent in history, leaks easily</td>
+<td>Secret manager, env vars, commit <code>.env.example</code></td>
+</tr>
+<tr>
+<td>Build output: <code>target/</code>, <code>build/</code>, <code>dist/</code>, <code>*.class</code></td>
+<td>Reproducible, causes noise and conflicts</td>
+<td>Build in CI, publish artifacts to a registry</td>
+</tr>
+<tr>
+<td>Dependencies: <code>node_modules/</code>, vendored jars</td>
+<td>Huge, reproducible</td>
+<td>Package manager + <strong>commit the lock file</strong></td>
+</tr>
+<tr>
+<td>IDE/OS files: <code>.idea/</code>, <code>.vscode/</code> (mostly), <code>.DS_Store</code></td>
+<td>Personal</td>
+<td>Global ignore via <code>core.excludesFile</code></td>
+</tr>
+<tr>
+<td>Logs, dumps, local databases</td>
+<td>Noise, may contain personal data</td>
+<td>Ignore them</td>
+</tr>
+<tr>
+<td>Large binaries (videos, datasets, installers)</td>
+<td>Bloats every clone forever</td>
+<td>Git LFS or artifact storage</td>
+</tr>
+</tbody>
+</table>
+<p>Do commit: source, tests, build scripts, lock files (<code>package-lock.json</code>, <code>poetry.lock</code>), <code>.gitignore</code>, <code>.gitattributes</code>, <code>.editorconfig</code>, CI config, documentation, and shared IDE settings if the team agrees.</p></div>
+</details><details class="qa" id="how-do-you-handle-large-files-what-is-git-lfs" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you handle large files? What is Git LFS?</span><a class="anchor" href="#how-do-you-handle-large-files-what-is-git-lfs" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Git stores every version of every file in every clone, so large binaries that change often make the repository slow forever, and hosts enforce limits (GitHub rejects files over 100 MB).</p>
+<p><strong>Git LFS</strong> (Large File Storage) replaces large files in Git with small <strong>pointer files</strong>; the real content is stored on an LFS server and downloaded for the commits you check out.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs install                        <span class="co"># once per machine</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs track <span class="st">&quot;*.psd&quot;</span> <span class="st">&quot;*.mp4&quot;</span>          <span class="co"># writes patterns to .gitattributes</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add .gitattributes design.psd</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Track design files with LFS&quot;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs ls-files</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># move files that are already in history into LFS (rewrites history)</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> lfs migrate import <span class="at">--include</span><span class="op">=</span><span class="st">&quot;*.zip&quot;</span> <span class="at">--everything</span></span></code></pre></div>
+<p>Considerations: everyone needs LFS installed, hosts have storage and bandwidth quotas, and CI must fetch LFS objects. For build outputs and datasets, an artifact repository or object storage is often better than Git.</p></div>
+</details><details class="qa" id="what-are-git-hooks-and-how-do-you-share-them-with-a-team" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">What are Git hooks, and how do you share them with a team?</span><a class="anchor" href="#what-are-git-hooks-and-how-do-you-share-them-with-a-team" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Hooks</strong> are scripts Git runs at certain events. Client-side hooks live in <code>.git/hooks/</code>, which is <strong>not versioned</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pre-commit</code></td>
+<td>Before a commit is created</td>
+<td>Lint, format, scan for secrets, fast tests</td>
+</tr>
+<tr>
+<td><code>prepare-commit-msg</code></td>
+<td>Before the editor opens</td>
+<td>Prefill the ticket ID from the branch name</td>
+</tr>
+<tr>
+<td><code>commit-msg</code></td>
+<td>After the message is written</td>
+<td>Enforce Conventional Commits</td>
+</tr>
+<tr>
+<td><code>pre-push</code></td>
+<td>Before pushing</td>
+<td>Run tests</td>
+</tr>
+<tr>
+<td><code>post-checkout</code>, <code>post-merge</code></td>
+<td>After switching or merging</td>
+<td>Install dependencies</td>
+</tr>
+<tr>
+<td><code>pre-receive</code>, <code>update</code>, <code>post-receive</code> (server)</td>
+<td>On the server during a push</td>
+<td>Enforce policies, trigger deploys</td>
+</tr>
+</tbody>
+</table>
+<p>Sharing hooks:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config core.hooksPath .githooks     <span class="co"># versioned directory of hooks</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x .githooks/commit-msg</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/sh</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># .githooks/commit-msg: reject messages that are not Conventional Commits</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="va">pattern</span><span class="op">=</span><span class="st">&#39;^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?!?: .+&#39;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="ot">! </span><span class="fu">head</span> <span class="at">-n</span> 1 <span class="st">&quot;</span><span class="va">$1</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-Eq</span> <span class="st">&quot;</span><span class="va">$pattern</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;Commit message must follow Conventional Commits, e.g. &#39;fix(api): handle null id&#39;&quot;</span> <span class="op">&gt;&amp;</span><span class="dv">2</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">exit</span> 1</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="cf">fi</span></span></code></pre></div>
+<p>Tools:</p>
+<ul>
+<li><strong>Husky</strong> (JavaScript projects): <code>npx husky init</code> creates <code>.husky/pre-commit</code> and a <code>prepare</code> script; often combined with <strong>lint-staged</strong> to check only staged files.</li>
+<li><strong>pre-commit</strong> framework (language-agnostic): hooks defined in <code>.pre-commit-config.yaml</code>, installed with <code>pre-commit install</code> (and <code>pre-commit install --hook-type commit-msg</code>).</li>
+</ul>
+<p>Hooks can be skipped with <code>git commit --no-verify</code>, so <strong>enforce the same checks in CI</strong> and with server-side rules.</p></div>
+</details><details class="qa" id="what-are-signed-commits-and-why-use-them" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What are signed commits, and why use them?</span><a class="anchor" href="#what-are-signed-commits-and-why-use-them" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Git's author and committer fields are just whatever <code>user.name</code> and <code>user.email</code> say, so anyone can create a commit that claims to be from you. <strong>Signing</strong> proves who created a commit or tag.</p>
+<p>SSH signing (Git 2.34+) is the simplest option:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> gpg.format ssh</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.signingkey ~/.ssh/id_ed25519.pub</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> commit.gpgsign true</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> tag.gpgsign true</span></code></pre></div>
+<p>GPG signing:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.signingkey <span class="op">&lt;</span>GPG-KEY-ID<span class="op">&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-S</span> <span class="at">-m</span> <span class="st">&quot;feat: add audit log&quot;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-s</span> v1.5.0 <span class="at">-m</span> <span class="st">&quot;Release 1.5.0&quot;</span></span></code></pre></div>
+<p>Verifying:</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--show-signature</span> <span class="at">-1</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> verify-commit HEAD</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> verify-tag v1.5.0</span></code></pre></div>
+<p>Upload the public key to your hosting account to get a "Verified" badge. For local verification of SSH signatures, configure <code>gpg.ssh.allowedSignersFile</code>. Branch protection can <strong>require signed commits</strong>.</p></div>
+</details><details class="qa" id="what-are-protected-branches-and-what-rules-would-you-configure" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">What are protected branches, and what rules would you configure?</span><a class="anchor" href="#what-are-protected-branches-and-what-rules-would-you-configure" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Protected branches</strong> (GitHub branch protection rules and rulesets, GitLab protected branches) make the server enforce policies on important branches such as <code>main</code> and <code>release/*</code>.</p>
+<p>Typical rules:</p>
+<ul>
+<li><strong>Require a pull request</strong> before merging, with at least 1 or 2 approvals.</li>
+<li>Require review from <strong>CODEOWNERS</strong> for the paths they own.</li>
+<li>Dismiss stale approvals when new commits are pushed.</li>
+<li>Require <strong>status checks</strong> (build, tests, lint, security scans) to pass, and the branch to be up to date (or use a <strong>merge queue</strong>).</li>
+<li><strong>Block force pushes and deletion.</strong></li>
+<li>Require linear history (squash or rebase merges only) and/or signed commits.</li>
+<li>Restrict who can push or bypass; apply rules to admins too.</li>
+<li>Protect release tags as well (<code>v*</code>).</li>
+</ul>
+<p>These rules complement local hooks, which developers can bypass.</p></div>
+</details><details class="qa" id="what-are-the-trade-offs-of-a-monorepo-in-git" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">What are the trade-offs of a monorepo in Git?</span><a class="anchor" href="#what-are-the-trade-offs-of-a-monorepo-in-git" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>monorepo</strong> holds many projects or services in one repository.</p>
+<table>
+<thead>
+<tr>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atomic changes across services and shared libraries</td>
+<td>Repository size and Git performance at scale</td>
+</tr>
+<tr>
+<td>One place for tooling, CI config and code search</td>
+<td>CI must build only what changed</td>
+</tr>
+<tr>
+<td>Easier refactoring and dependency consistency</td>
+<td>Ownership and access control are coarser</td>
+</tr>
+</tbody>
+</table>
+<p>Making it work with Git:</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--filter</span><span class="op">=</span>blob:none <span class="op">&lt;</span>url<span class="op">&gt;</span>             <span class="co"># partial clone</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> sparse-checkout set services/billing libs   <span class="co"># only the directories you need</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> maintenance start                          <span class="co"># background repack, commit-graph, prefetch</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config core.fsmonitor true                 <span class="co"># faster status on large trees (macOS/Windows)</span></span></code></pre></div>
+<p>Also: <code>CODEOWNERS</code> per directory, path-filtered CI, and build tools with dependency graphs and caching (Nx, Turborepo, Bazel, Gradle).</p></div>
+</details><details class="qa" id="scenario-you-committed-to-the-wrong-branch-how-do-you-fix-it" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Scenario: you committed to the wrong branch. How do you fix it?</span><a class="anchor" href="#scenario-you-committed-to-the-wrong-branch-how-do-you-fix-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Case 1: committed on <code>main</code> (not pushed), the work should be on a new branch.</strong></p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> branch feature/discounts        <span class="co"># new branch pointing at your commits</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> origin/main        <span class="co"># move main back (stash any uncommitted work first)</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature/discounts</span></code></pre></div>
+<p><strong>Case 2: the commit belongs on an existing branch.</strong></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">-3</span>                <span class="co"># note the SHA, e.g. 4f1e2d3</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch feature/discounts</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cherry-pick 4f1e2d3</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch main</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset <span class="at">--hard</span> HEAD~1             <span class="co"># remove it from main (only if not pushed)</span></span></code></pre></div>
+<p><strong>Case 3: changes are not committed yet.</strong> Uncommitted changes travel with you: <code>git switch -c feature/discounts</code> (or <code>git stash</code>, <code>git switch feature/discounts</code>, <code>git stash pop</code>).</p>
+<p><strong>If it was already pushed</strong> to a shared branch, do not reset: cherry-pick it to the right branch and <code>git revert</code> it on the wrong one.</p></div>
+</details><details class="qa" id="scenario-a-commit-contains-two-unrelated-changes-how-do-you-split-it" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">Scenario: a commit contains two unrelated changes. How do you split it?</span><a class="anchor" href="#scenario-a-commit-contains-two-unrelated-changes-how-do-you-split-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>If it is the last commit:</strong></p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset HEAD~1                    <span class="co"># uncommit, keep changes unstaged</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-p</span>                          <span class="co"># stage only the hunks of the first change</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;refactor: extract PriceCalculator&quot;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;fix: round VAT to two decimals&quot;</span></span></code></pre></div>
+<p><strong>If it is an older commit:</strong> use interactive rebase.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">-i</span> 4f1e2d3^              <span class="co"># mark 4f1e2d3 as &quot;edit&quot;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> reset HEAD~1                    <span class="co"># when the rebase stops at it</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-p</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;first part&quot;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-A</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;second part&quot;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rebase <span class="at">--continue</span></span></code></pre></div>
+<p>This rewrites history, so do it before pushing or only on your own branch, then <code>git push --force-with-lease</code>.</p></div>
+</details><details class="qa" id="scenario-someone-pushed-credentials-to-a-shared-repository-what-is-the" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">Scenario: someone pushed credentials to a shared repository. What is the response?</span><a class="anchor" href="#scenario-someone-pushed-credentials-to-a-shared-repository-what-is-the" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Treat it as a <strong>security incident</strong>, not a Git problem.</p>
+<ol type="1">
+<li><strong>Revoke or rotate the secret immediately.</strong> This is the only step that actually removes the risk; history cleanup comes after.</li>
+<li><strong>Check for misuse</strong>: audit logs of the affected service (cloud console, database, payment provider).</li>
+<li><strong>Assess exposure</strong>: public or private repository, forks, clones, CI logs, how long it was exposed.</li>
+<li><strong>Purge history</strong> if needed (required for public repos, often policy for private ones):</li>
+</ol>
+<div class="sourceCode" id="cb18"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:acme/shop.git <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> shop</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> filter-repo <span class="at">--replace-text</span> replacements.txt    <span class="co"># or: --path config/secrets.yml --invert-paths</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> remote add origin git@github.com:acme/shop.git</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin <span class="at">--force</span> <span class="at">--all</span> <span class="kw">&amp;&amp;</span> <span class="fu">git</span> push origin <span class="at">--force</span> <span class="at">--tags</span></span></code></pre></div>
+<ol start="5" type="1">
+<li><strong>Coordinate</strong>: temporarily allow the force push on protected branches, tell collaborators to re-clone, and ask the hosting provider to purge cached views and pull request refs if needed.</li>
+<li><strong>Prevent recurrence</strong>: <code>.gitignore</code> for secret files, secret scanning with push protection, a pre-commit scanner (gitleaks, detect-secrets), and secrets loaded from a vault or environment variables.</li>
+</ol></div>
+</details><details class="qa" id="how-do-you-handle-line-endings-and-file-attributes-across-operating-sy" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How do you handle line endings and file attributes across operating systems?</span><a class="anchor" href="#how-do-you-handle-line-endings-and-file-attributes-across-operating-sy" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Windows uses CRLF line endings, macOS and Linux use LF. Without a policy, files flip endings and diffs show every line changed.</p>
+<p>Commit a <code>.gitattributes</code> file so the rule travels with the repository:</p>
+<pre class="text"><code>* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jar binary</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">--renormalize</span> .             <span class="co"># apply the new rules to files already committed</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;chore: normalize line endings&quot;</span></span></code></pre></div>
+<p><code>core.autocrlf</code> (<code>true</code> on Windows, <code>input</code> on macOS/Linux) is a per-machine fallback, but <code>.gitattributes</code> wins and is shared. The same file also configures Git LFS patterns, diff drivers and merge strategies per path.</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="remotes-collaboration.html"><small>Previous</small>Remotes &amp; Collaboration</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

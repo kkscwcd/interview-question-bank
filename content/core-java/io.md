@@ -1,6 +1,6 @@
 ---
 title: Java I/O
-order: 10
+order: 11
 ---
 
 ## How could Java classes direct program messages to the system console, but error messages, say to a file?
@@ -86,3 +86,21 @@ JAR stands for Java Archive. This is a file format that enables you to bundle mu
 A stream is a flow of data from one direction to another. . There are two types of Streams Byte Streams: Provide a convenient means for handling input and output of bytes.  And Character Streams: Provide a convenient means for handling input & output of characters.
 
 KundanKumarSingh founder of www.javagiant.9k.com Page  PAGE   \\ MERGEFORMAT 3
+
+## Compare classic I/O and NIO.2, and explain buffering and zero-copy considerations.
+
+Classic streams and readers provide sequential byte or character I/O. NIO adds buffers, channels, selectors, paths, asynchronous operations, and memory mapping. NIO.2 provides the modern Files and Path APIs with better filesystem operations and attributes. Buffered I/O reduces expensive system calls by moving larger chunks.
+
+Selectors support many non-blocking channels with fewer platform threads, while virtual threads make blocking-style code scalable for many I/O workloads. FileChannel.transferTo or operating-system sendfile paths may reduce copies, but behavior is platform dependent. Choose simplicity first, then measure throughput, latency, file size, and memory mapping risks.
+
+```java
+try (BufferedReader reader = Files.newBufferedReader(path, UTF_8)) {
+    for (String line; (line = reader.readLine()) != null; ) {
+        process(line);
+    }
+}
+```
+
+> **Senior signal:** Discuss character encoding, bounded buffers, partial reads/writes, resource ownership, and backpressure.
+
+> **Common trap:** Assuming one read fills the requested buffer or using the platform default charset for persistent data.

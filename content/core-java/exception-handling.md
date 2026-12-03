@@ -1,6 +1,6 @@
 ---
 title: Exception Handling
-order: 6
+order: 7
 ---
 
 ## What is an Exception?
@@ -451,6 +451,16 @@ All predefined exceptions in Java are either a checked exception or an unchecked
 
 ***Java Exception Hierarchy*** +--------+ \| Object \| +--------+ \| \| +-----------+ \| Throwable \| +-----------+ / \\ / \\ +-------+ +-----------+ \| Error \| \| Exception \| +-------+ +-----------+ / \| \\ / \| \\ \\\_\_\_\_\_\_\_/ \\\_\_\_\_\_/ \\ +------------------+ unchecked checked \| RuntimeException \| +------------------+ / \| \| \\ \\\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_/ unchecked
 
+**In more depth:**
+
+Checked exceptions force callers to handle or declare a condition. They fit recoverable outcomes that a caller can reasonably distinguish and act on, especially at low-level boundaries. Unchecked exceptions fit programming errors, violated preconditions, invariant failures, and failures that most callers cannot recover from locally.
+
+Do not classify solely by whether an error is external. Translate low-level exceptions at architectural boundaries into domain or application exceptions that preserve the cause and useful context. Avoid a large throws surface that leaks vendor details through every layer.
+
+> **Senior signal:** Explain retryability, caller responsibility, API stability, and observability rather than saying checked is bad and unchecked is good.
+
+> **Common trap:** Catching Exception and returning a default value, or wrapping every exception while discarding the original cause.
+
 ## What is the catch or declare rule for method declarations?
 
 <!-- source: core java interview que...docx -->
@@ -665,3 +675,62 @@ throw is used to throw an exception manually, where as throws is used to pass an
 <!-- source: MyCoreJavaQuestion.doc -->
 
 If an exception occurs and there is a return statement in catch block, the finally block is still executed. The finally block will not be executed when the System.exit(1) statement is executed earlier or the system shut down earlier or the memory is used up earlier before the thread goes to finally block.
+
+## How do you design exception handling in a backend service?
+
+I use exceptions to preserve meaning across layers. Domain or application exceptions describe business outcomes such as AccountAlreadyClosed or VersionConflict. Infrastructure exceptions from JDBC, HTTP, or messaging are translated into stable application categories such as retryable dependency failure or permanent validation failure.
+
+At the API boundary, a centralized handler maps exceptions to a safe, consistent response with status, code, message, correlation ID, and field errors. I do not return stack traces or raw database messages. At an event boundary, the same classification controls retry, dead-letter, or acknowledge-as-permanent behavior.
+
+Checked exceptions can be useful when a caller can reasonably recover and the API should force handling, but many Spring services use unchecked exceptions with explicit contracts. The important point is not checked versus unchecked; it is classification, context, and avoiding swallowed failures.
+
+**Likely follow-up questions:**
+
+- Which exceptions should trigger a transaction rollback?
+- How do you preserve the original cause?
+- What exception should a duplicate event produce?
+
+> **Senior signal:** Explain how one error classification drives HTTP status, retry policy, alerting, and transaction behavior.
+
+## How does try-with-resources work, and what are suppressed exceptions?
+
+A resource implementing AutoCloseable can be declared in a try-with-resources statement. Resources close in reverse declaration order. If the body throws and close also throws, the body exception remains primary and close failures are attached as suppressed exceptions. If only close fails, that failure is thrown.
+
+This behavior preserves the root cause while retaining cleanup evidence. Logging only getMessage() can hide suppressed failures, so log the full exception. Design close methods to be idempotent when practical and do not mask an active failure.
+
+```java
+try (Connection c = dataSource.getConnection();
+    PreparedStatement ps = c.prepareStatement(sql);
+    ResultSet rs = ps.executeQuery()) {
+    while (rs.next()) {
+        consume(rs);
+    }
+}
+```
+
+> **Senior signal:** Mention reverse-order closing, suppressed exceptions, transaction ownership, and why a pooled connection close usually returns it to the pool.
+
+> **Common trap:** Closing resources in finally with code that can overwrite the original exception.
+
+## How should custom exceptions be designed and translated across layers?
+
+Create exceptions around meaningful failure semantics, not one class per method. Include stable machine-readable context where useful, preserve the original cause, and avoid embedding secrets or full payloads. A repository may translate a vendor SQL exception into a persistence exception; an application layer may map that to a domain conflict; an HTTP adapter may map it to a status and safe problem response.
+
+Exception translation should happen once at a boundary that understands both sides. Retrying, alerting, and client responses should use explicit classification rather than brittle message matching.
+
+```java
+public final class DuplicateEmailException extends RuntimeException {
+    private final String emailHash;
+
+    public DuplicateEmailException(String emailHash, Throwable cause) {
+        super("Email already registered", cause);
+        this.emailHash = emailHash;
+    }
+
+    public String emailHash() { return emailHash; }
+}
+```
+
+> **Senior signal:** Separate user-safe messages, logs, metrics, and retry classification; preserve causal chains and avoid PII.
+
+> **Common trap:** Creating GenericApplicationException or exposing database error messages directly to clients.

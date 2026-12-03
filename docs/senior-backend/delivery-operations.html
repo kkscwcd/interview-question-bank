@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CI/CD, Kubernetes &amp; Observability – Senior Backend &amp; System Design · Java Interview Question Bank</title>
+<meta name="description" content="8 CI/CD, Kubernetes &amp; Observability interview questions with answers (Senior Backend &amp; System Design).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html" class="active" aria-current="page">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Senior Backend &amp; System Design</a><span>/</span>CI/CD, Kubernetes &amp; Observability</nav>
+<div class="page-head">
+  <div><h1>CI/CD, Kubernetes &amp; Observability</h1><p class="muted">8 questions · Senior Backend &amp; System Design</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="how-do-you-structure-a-gradle-multi-module-java-or-kotlin-backend-buil" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">How do you structure a Gradle multi-module Java or Kotlin backend build?</span><a class="anchor" href="#how-do-you-structure-a-gradle-multi-module-java-or-kotlin-backend-buil" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The root settings file declares focused modules such as domain, application, persistence, messaging, api, and service. Dependencies point inward: the domain module has no Spring or vendor SDK dependency, adapters implement ports, and the executable service assembles the application.</p>
+<p>I use the java-library plugin so api dependencies are deliberately exposed and implementation dependencies remain internal. Shared build rules belong in convention plugins rather than a large allprojects block. A version catalog or platform aligns dependencies, dependency locking improves reproducibility, and toolchains select the JDK.</p>
+<p>Java and Kotlin modules can coexist, but I define nullability and API boundaries carefully. Kotlin coroutines and Java CompletableFuture or blocking APIs require deliberate adapters; I do not mix execution models without ownership of cancellation and context propagation.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode kotlin"><code class="sourceCode kotlin"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// settings.gradle.kts</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>rootProject<span class="op">.</span>name <span class="op">=</span> <span class="st">&quot;billing-platform&quot;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>include<span class="op">(</span><span class="st">&quot;domain&quot;</span><span class="op">,</span> <span class="st">&quot;application&quot;</span><span class="op">,</span> <span class="st">&quot;persistence-jpa&quot;</span><span class="op">,</span> <span class="st">&quot;messaging&quot;</span><span class="op">,</span> <span class="st">&quot;api-graphql&quot;</span><span class="op">,</span> <span class="st">&quot;service&quot;</span><span class="op">)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">// service/build.gradle.kts</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>plugins <span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    id<span class="op">(</span><span class="st">&quot;org.springframework.boot&quot;</span><span class="op">)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    id<span class="op">(</span><span class="st">&quot;java&quot;</span><span class="op">)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>dependencies <span class="op">{</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    implementation<span class="op">(</span>project<span class="op">(</span><span class="st">&quot;:application&quot;</span><span class="op">))</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    implementation<span class="op">(</span>project<span class="op">(</span><span class="st">&quot;:persistence-jpa&quot;</span><span class="op">))</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    implementation<span class="op">(</span>project<span class="op">(</span><span class="st">&quot;:messaging&quot;</span><span class="op">))</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    implementation<span class="op">(</span>project<span class="op">(</span><span class="st">&quot;:api-graphql&quot;</span><span class="op">))</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    testImplementation<span class="op">(</span>libs<span class="op">.</span>spring<span class="op">.</span>boot<span class="op">.</span>starter<span class="op">.</span>test<span class="op">)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>tasks<span class="op">.</span>test <span class="op">{</span> useJUnitPlatform<span class="op">()</span> <span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between api and implementation?</li>
+<li>When is a new module justified?</li>
+<li>How do convention plugins improve a large build?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Modules should enforce architecture and ownership, not merely create directories.</p>
+</blockquote></div>
+</details><details class="qa" id="how-would-you-design-a-gitlab-ci-cd-pipeline-for-this-service" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">How would you design a GitLab CI/CD pipeline for this service?</span><a class="anchor" href="#how-would-you-design-a-gitlab-ci-cd-pipeline-for-this-service" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I separate verify, package, security, migration validation, deploy-canary, verify-canary, promote, and rollback stages. Jobs use needs to run an efficient dependency graph, cache immutable Gradle dependencies carefully, and publish test reports, coverage, SBOM, scan results, and the built image digest as artifacts.</p>
+<p>The same immutable image moves through environments. Protected variables and workload identity supply credentials; secrets are masked and limited to protected branches or environments. Merge requests run unit, integration, contract, static, and migration tests. Production deploys require appropriate approval and environment protection.</p>
+<p>After canary deployment, a verification job checks health, smoke tests, Datadog gates, error ratio, latency, saturation, and business metrics. Promotion is automatic only when policy allows; rollback is a first-class job, not an improvised command.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stages</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">verify</span><span class="kw">,</span><span class="at"> package</span><span class="kw">,</span><span class="at"> deploy_canary</span><span class="kw">,</span><span class="at"> verify_canary</span><span class="kw">,</span><span class="at"> promote</span><span class="kw">]</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">verify</span><span class="kw">:</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> verify</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">image</span><span class="kw">:</span><span class="at"> eclipse-temurin:21-jdk</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> ./gradlew clean test integrationTest contractTest --scan</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">artifacts</span><span class="kw">:</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">when</span><span class="kw">:</span><span class="at"> always</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">reports</span><span class="kw">:</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">junit</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;**/build/test-results/*/TEST-*.xml&quot;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">package</span><span class="kw">:</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> package</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">verify</span><span class="kw">]</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> ./gradlew bootBuildImage --imageName &quot;$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA&quot;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> docker push &quot;$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA&quot;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="fu">deploy_canary</span><span class="kw">:</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> deploy_canary</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">package</span><span class="kw">]</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">environment</span><span class="kw">:</span><span class="at"> production</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span><span class="at"> ./ops/deploy-canary.sh &quot;$CI_COMMIT_SHA&quot;</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">verify_canary</span><span class="kw">:</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> verify_canary</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">deploy_canary</span><span class="kw">]</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> ./ops/smoke-test.sh</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> ./ops/check-datadog-gate.sh &quot;$CI_COMMIT_SHA&quot;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="fu">promote</span><span class="kw">:</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> promote</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">verify_canary</span><span class="kw">]</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span><span class="at"> ./ops/promote-canary.sh &quot;$CI_COMMIT_SHA&quot;</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How do you prevent building a different artifact for production?</li>
+<li>Which variables must be protected and masked?</li>
+<li>What evidence is retained from a deployment?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Say immutable artifact, protected credentials, explicit canary verification, promotion policy, and rollback job.</p>
+</blockquote></div>
+</details><details class="qa" id="what-would-you-monitor-in-datadog-for-a-billing-microservice" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">What would you monitor in Datadog for a billing microservice?</span><a class="anchor" href="#what-would-you-monitor-in-datadog-for-a-billing-microservice" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I monitor golden signals by endpoint, operation, dependency, and environment: request or message rate, error ratio, latency percentiles, and saturation. Saturation includes CPU, memory, GC, executor queue, JDBC pool wait, broker lag or message age, and outbox backlog.</p>
+<p>Business and correctness metrics include account transition failures, optimistic conflicts, duplicate events, reconciliation mismatches, stale workflows, external-platform error codes, and notification backlog. Tags remain low-cardinality; account IDs and event IDs belong in logs or traces, not metrics.</p>
+<p>APM traces connect inbound API or message consumption to database and outbound calls. Structured logs use trace and correlation IDs. Dashboards support investigation, while monitors use SLO burn rates or sustained actionable thresholds with runbook links.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is a high-cardinality tag?</li>
+<li>Which metric detects a stuck outbox?</li>
+<li>How do logs, metrics, and traces complement each other?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Add correctness and backlog metrics to the normal golden signals. That is important for billing systems.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-datadog-monitors-act-as-deployment-quality-gates-in-gitlab" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How do Datadog monitors act as deployment quality gates in GitLab?</span><a class="anchor" href="#how-do-datadog-monitors-act-as-deployment-quality-gates-in-gitlab" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The pipeline marks the deployment with service, environment, version, and commit tags, then deploys a small canary. After a defined observation window, a verification job queries a Datadog Deployment Gate or relevant monitor states and service metrics.</p>
+<p>The gate checks error ratio, latency, saturation, dependency failures, and selected business indicators against absolute thresholds or baseline comparison. A NO DATA state is handled explicitly; silently treating missing telemetry as success is unsafe. If the gate fails, the pipeline stops promotion and triggers or offers rollback while preserving diagnostic links.</p>
+<p>I keep gate rules versioned or managed as code, test them with controlled failures, and tune them to avoid both false confidence and constant noise. Manual approval may remain for high-risk financial changes even when automated gates pass.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="va">VERSION</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$1</span><span class="st">&quot;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="va">SERVICE</span><span class="op">=</span><span class="st">&quot;billing-account-service&quot;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Pseudocode: trigger a Datadog deployment-gate evaluation using</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># service, environment, version, and the configured gate ID.</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="va">evaluation_id</span><span class="op">=</span><span class="va">$(</span><span class="ex">./ops/datadog-gate</span> trigger <span class="at">--service</span> <span class="st">&quot;</span><span class="va">$SERVICE</span><span class="st">&quot;</span> <span class="at">--env</span> production <span class="at">--version</span> <span class="st">&quot;</span><span class="va">$VERSION</span><span class="st">&quot;</span><span class="va">)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="ex">./ops/datadog-gate</span> wait <span class="at">--evaluation</span> <span class="st">&quot;</span><span class="va">$evaluation_id</span><span class="st">&quot;</span> <span class="at">--timeout</span> 15m <span class="at">--fail-on</span> <span class="st">&quot;BLOCK,ERROR,NO_DATA&quot;</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How long should the canary observation window be?</li>
+<li>What should NO DATA mean?</li>
+<li>Which business metric could block a billing deployment?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> A gate is an automated decision with explicit telemetry, time window, no-data policy, and rollback behavior.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-canary-releases-feature-flags-and-rollback-reduce-deployment-ri" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How do canary releases, feature flags, and rollback reduce deployment risk?</span><a class="anchor" href="#how-do-canary-releases-feature-flags-and-rollback-reduce-deployment-ri" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A canary sends a small, controlled share of traffic or workload to the new version. I verify technical and business metrics against the stable version before increasing exposure. Stateful migrations must remain compatible with both versions throughout the rollout.</p>
+<p>Feature flags separate code deployment from feature activation. Flags have owners, expiration dates, safe defaults, and audit. A kill switch can disable an external integration or new workflow without redeploying, but flags do not replace tests and can create combinatorial complexity.</p>
+<p>Rollback is safe only when schema and events remain backward compatible. If data has been irreversibly transformed, the plan may be roll-forward with a fix rather than deploying old code. I define automatic abort criteria before deployment.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why can a database migration make code rollback unsafe?</li>
+<li>How do you route a consistent user or account to the canary?</li>
+<li>What is the lifecycle of a feature flag?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Connect application version, schema compatibility, traffic routing, metrics, and rollback feasibility.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-deploy-a-spring-boot-service-safely-on-kubernetes" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you deploy a Spring Boot service safely on Kubernetes?</span><a class="anchor" href="#how-do-you-deploy-a-spring-boot-service-safely-on-kubernetes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Deployment uses readiness, liveness, and startup probes with different semantics. The application handles SIGTERM, becomes unready, stops polling new work, drains in-flight operations, and exits before the termination grace period. Resource requests and limits are based on measured JVM behavior.</p>
+<p>A rolling update controls maxUnavailable and maxSurge. A PodDisruptionBudget protects availability during voluntary disruptions, and topology spread avoids concentrating replicas. The Horizontal Pod Autoscaler uses a useful signal such as CPU plus queue age or custom throughput metrics, while downstream limits still cap concurrency.</p>
+<p>Configuration and secrets are externalized, service accounts have least privilege, network policies restrict traffic, and image tags are immutable. For Java, container-aware heap settings, GC behavior, and startup time are observed under real limits.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">apiVersion</span><span class="kw">:</span><span class="at"> apps/v1</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">kind</span><span class="kw">:</span><span class="at"> Deployment</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">metadata</span><span class="kw">:</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> billing-account-service</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">spec</span><span class="kw">:</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">replicas</span><span class="kw">:</span><span class="at"> </span><span class="dv">4</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">strategy</span><span class="kw">:</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">rollingUpdate</span><span class="kw">:</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">maxUnavailable</span><span class="kw">:</span><span class="at"> </span><span class="dv">0</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">maxSurge</span><span class="kw">:</span><span class="at"> </span><span class="dv">1</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">template</span><span class="kw">:</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">spec</span><span class="kw">:</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">terminationGracePeriodSeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">45</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">containers</span><span class="kw">:</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> app</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">image</span><span class="kw">:</span><span class="at"> registry.example/billing-account@sha256:IMAGE_DIGEST</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">ports</span><span class="kw">:</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="kw">-</span><span class="at"> </span><span class="fu">containerPort</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">startupProbe</span><span class="kw">:</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">httpGet</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /actuator/health/liveness</span><span class="kw">,</span><span class="at"> </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">failureThreshold</span><span class="kw">:</span><span class="at"> </span><span class="dv">30</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">periodSeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">2</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">readinessProbe</span><span class="kw">:</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">httpGet</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /actuator/health/readiness</span><span class="kw">,</span><span class="at"> </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">periodSeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">5</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">livenessProbe</span><span class="kw">:</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">httpGet</span><span class="kw">:</span><span class="at"> </span><span class="kw">{</span><span class="at"> </span><span class="fu">path</span><span class="kw">:</span><span class="at"> /actuator/health/liveness</span><span class="kw">,</span><span class="at"> </span><span class="fu">port</span><span class="kw">:</span><span class="at"> </span><span class="dv">8080</span><span class="at"> </span><span class="kw">}</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="at">            </span><span class="fu">periodSeconds</span><span class="kw">:</span><span class="at"> </span><span class="dv">10</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why should maxUnavailable sometimes be zero?</li>
+<li>What should a message consumer do during SIGTERM?</li>
+<li>Why can CPU-only autoscaling fail for a queue consumer?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Show coordination between Kubernetes lifecycle, Spring shutdown, broker acknowledgement, JVM resources, and downstream capacity.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-slos-error-budgets-and-incident-response-guide-reliability-work" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">How do SLOs, error budgets, and incident response guide reliability work?</span><a class="anchor" href="#how-do-slos-error-budgets-and-incident-response-guide-reliability-work" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>An SLI measures user-relevant behavior such as successful account updates within a latency threshold or event synchronization completed within a time window. An SLO sets the target over a period. The error budget is the allowed unreliability and guides whether the team can take delivery risk or should prioritize stability.</p>
+<p>I alert on fast and slow burn rates rather than every isolated error. The runbook identifies impact, dashboards, recent deployments, dependency checks, safe mitigation, rollback, data-reconciliation steps, and escalation. During an incident, I establish a coordinator, communicate facts and uncertainty, stop risky changes, mitigate customer impact, and preserve evidence.</p>
+<p>The post-incident review is blameless but specific: timeline, contributing conditions, why defenses failed, corrective actions with owners and due dates, and verification that actions work. Financial incidents also require data correction and audit evidence.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between an SLA and an SLO?</li>
+<li>Why use burn-rate alerts?</li>
+<li>What makes a corrective action effective?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Connect reliability targets to delivery decisions and include data correction, not only service restoration.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-use-github-copilot-claude-or-another-ai-coding-assistant-re" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">How do you use GitHub Copilot, Claude, or another AI coding assistant responsibly?</span><a class="anchor" href="#how-do-you-use-github-copilot-claude-or-another-ai-coding-assistant-re" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I treat AI output as an untrusted draft. I provide no production secrets, customer data, tokens, or proprietary code beyond approved policy. I review every change for correctness, security, licensing, performance, transaction behavior, and consistency with local architecture.</p>
+<p>For generated code, I run formatting, compilation, unit and integration tests, static analysis, dependency scanning, and targeted adversarial tests. I inspect SQL, concurrency, error handling, and API compatibility rather than accepting plausible-looking code. For a migration or security change, human domain review is mandatory.</p>
+<p>I use AI effectively for boilerplate, test-case ideas, documentation, and explaining unfamiliar code, but I remain accountable for the result. In a merge request, I can explain the design and every important line without referring to the assistant as authority.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What information must never be pasted into an AI tool?</li>
+<li>How do you validate an AI-generated schema migration?</li>
+<li>What do you do when generated tests only confirm the generated implementation?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> The required message is independent validation and personal accountability. Productivity never transfers responsibility to the tool.</p>
+</blockquote></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="billing-consistency.html"><small>Previous</small>Billing Correctness &amp; Data Consistency</a><a class="next" href="whiteboard-scenarios.html"><small>Next</small>Whiteboard Scenarios</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

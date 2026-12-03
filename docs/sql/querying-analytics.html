@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Querying, Joins &amp; Data Modeling – SQL · Java Interview Question Bank</title>
+<meta name="description" content="17 Querying, Joins &amp; Data Modeling interview questions with answers (SQL).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html" class="active" aria-current="page">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">SQL</a><span>/</span>Querying, Joins &amp; Data Modeling</nav>
+<div class="page-head">
+  <div><h1>Querying, Joins &amp; Data Modeling</h1><p class="muted">17 questions · SQL</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="write-sql-to-return-the-latest-status-for-each-billing-account" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Write SQL to return the latest status for each billing account.</span><a class="anchor" href="#write-sql-to-return-the-latest-status-for-each-billing-account" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A window function is clear and portable. ROW_NUMBER partitions events by account and orders each partition by event time plus a unique tie-breaker. Filtering row number 1 returns one deterministic latest row per account.</p>
+<p>I confirm whether latest means event creation time, effective business time, or database commit sequence. If late events can arrive, event time alone may not represent the authoritative state. The production table needs an index beginning with account_id and the ordering columns, and the query should filter tenant or date range where possible.</p>
+<p>For repeated reads, maintaining current state in the account table may be more efficient while retaining the event history for audit.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> ranked <span class="kw">AS</span> (</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> e.account_id,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    e.status,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    e.effective_at,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    e.<span class="kw">id</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">PARTITION</span> <span class="kw">BY</span> e.account_id</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="kw">ORDER</span> <span class="kw">BY</span> e.effective_at <span class="kw">DESC</span>, e.<span class="kw">id</span> <span class="kw">DESC</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    ) <span class="kw">AS</span> rn</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> billing_account_event e</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> e.tenant_id <span class="op">=</span> <span class="ch">:tenant_id</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> account_id, status, effective_at</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ranked</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> rn <span class="op">=</span> <span class="dv">1</span>;</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_account_event_latest</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> billing_account_event (tenant_id, account_id, effective_at <span class="kw">DESC</span>, <span class="kw">id</span> <span class="kw">DESC</span>);</span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why add id as a tie-breaker?</li>
+<li>How do late-arriving events change the definition of latest?</li>
+<li>Would DISTINCT ON be an option in PostgreSQL?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Clarify business time versus processing time. SQL correctness depends on the semantic definition of latest.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-detect-duplicate-events-and-reconcile-two-systems-with-sql" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">How do you detect duplicate events and reconcile two systems with SQL?</span><a class="anchor" href="#how-do-you-detect-duplicate-events-and-reconcile-two-systems-with-sql" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For duplicates, I group by the stable event or idempotency key and look for counts greater than one. Before deleting anything, I define the canonical row, verify references, and preserve audit evidence. Prevention is a unique constraint, not a periodic cleanup query.</p>
+<p>For reconciliation, I full-join or union the source snapshots and classify missing, extra, and mismatched records. I compare normalized values and record the reconciliation run, cutoff time, source versions, and remediation outcome. The process must account for expected replication or processing delay so it does not alert on data still in flight.</p>
+<p>In MySQL, which lacks a direct FULL OUTER JOIN, I combine left joins in both directions or reconcile through a staging table.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Detect duplicate event identities</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> tenant_id, event_id, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> copies</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> processed_event</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> tenant_id, event_id</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;</span> <span class="dv">1</span>;</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- PostgreSQL-style reconciliation</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COALESCE</span>(l.account_id, r.account_id) <span class="kw">AS</span> account_id,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  l.status <span class="kw">AS</span> local_status,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  r.status <span class="kw">AS</span> remote_status,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">CASE</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> l.account_id <span class="kw">IS</span> <span class="kw">NULL</span> <span class="cf">THEN</span> <span class="st">&#39;MISSING_LOCAL&#39;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> r.account_id <span class="kw">IS</span> <span class="kw">NULL</span> <span class="cf">THEN</span> <span class="st">&#39;MISSING_REMOTE&#39;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">WHEN</span> l.status <span class="kw">IS</span> <span class="kw">DISTINCT</span> <span class="kw">FROM</span> r.status <span class="cf">THEN</span> <span class="st">&#39;MISMATCH&#39;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">ELSE</span> <span class="st">&#39;MATCH&#39;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">END</span> <span class="kw">AS</span> result</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> local_snapshot l</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="kw">FULL</span> <span class="kw">OUTER</span> <span class="kw">JOIN</span> remote_snapshot r <span class="kw">USING</span> (account_id)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> l.account_id <span class="kw">IS</span> <span class="kw">NULL</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">OR</span> r.account_id <span class="kw">IS</span> <span class="kw">NULL</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="kw">OR</span> l.status <span class="kw">IS</span> <span class="kw">DISTINCT</span> <span class="kw">FROM</span> r.status;</span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why is SELECT then INSERT insufficient duplicate protection?</li>
+<li>How do you account for records still in transit?</li>
+<li>How would you implement the full comparison in MySQL?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Reconciliation needs a cutoff, classification, audit trail, and remediation workflow - not only a mismatch query.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-the-logical-processing-order-of-a-select-query-and-why-does-it" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">What is the logical processing order of a SELECT query, and why does it matter?</span><a class="anchor" href="#what-is-the-logical-processing-order-of-a-select-query-and-why-does-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A useful logical order is FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, then row limiting such as OFFSET/FETCH or LIMIT. The optimizer is free to execute an equivalent physical plan in a different order, but logical order explains visibility and semantics.</p>
+<p>For example, a SELECT alias is generally not available to WHERE because filtering logically occurs earlier, while many databases permit the alias in ORDER BY. Filtering before grouping reduces input rows; filtering aggregates belongs in HAVING. Always use ORDER BY when deterministic row order is required.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> department_id, <span class="fu">AVG</span>(salary) <span class="kw">AS</span> avg_salary</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> employee</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;ACTIVE&#39;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> department_id</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">AVG</span>(salary) <span class="op">&gt;</span> <span class="dv">100000</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> avg_salary <span class="kw">DESC</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate logical semantics from the optimizer's physical plan and use EXPLAIN to see the actual execution strategy.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Assuming written clause order is execution order or relying on natural row order without ORDER BY.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-inner-left-right-full-cross-and-self-joins-with-common-correct" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">Explain INNER, LEFT, RIGHT, FULL, CROSS, and self joins with common correctness traps.</span><a class="anchor" href="#explain-inner-left-right-full-cross-and-self-joins-with-common-correct" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>INNER JOIN returns matching row combinations. LEFT JOIN retains every left row and supplies NULLs for missing right matches. RIGHT JOIN is the mirrored form and is often rewritten as LEFT JOIN for readability. FULL JOIN retains unmatched rows from both sides. CROSS JOIN forms the Cartesian product. A self join relates rows within one table through aliases.</p>
+<p>Join cardinality is determined by key uniqueness and predicates. Joining one-to-many tables multiplies parent rows, and joining two child tables can create a many-to-many explosion. A filter on the nullable side in WHERE can accidentally turn an outer join into an inner join; place match-specific predicates in ON when unmatched rows must remain.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.<span class="kw">id</span>, c.name, o.<span class="kw">id</span> <span class="kw">AS</span> order_id</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> customer c</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> orders o</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> o.customer_id <span class="op">=</span> c.<span class="kw">id</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> o.status <span class="op">=</span> <span class="st">&#39;OPEN&#39;</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Estimate expected cardinality before running the query and verify uniqueness constraints that support the assumed relationship.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Adding DISTINCT to hide duplicate rows caused by an incorrect or incomplete join predicate.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-sql-null-and-three-valued-logic-affect-predicates-and-aggrega" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How does SQL NULL and three-valued logic affect predicates and aggregates?</span><a class="anchor" href="#how-does-sql-null-and-three-valued-logic-affect-predicates-and-aggrega" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>NULL represents missing or unknown information, not an empty string or zero. Comparisons such as column = NULL yield UNKNOWN, so use IS NULL or IS NOT NULL. WHERE retains only TRUE rows; FALSE and UNKNOWN are filtered. NOT IN can therefore produce surprising empty results when the subquery contains NULL.</p>
+<p>COUNT(*) counts rows, while COUNT(column) ignores NULL values. Most aggregates ignore NULL inputs, but a group containing no non-null values may produce NULL. Use COALESCE only when replacing unknown with a specific business default is semantically correct.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> customer_id</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> customer</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> deleted_at <span class="kw">IS</span> <span class="kw">NULL</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> status <span class="op">&lt;&gt;</span> <span class="st">&#39;BLOCKED&#39;</span>;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">-- Prefer NOT EXISTS for null-safe anti-join semantics.</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.<span class="kw">id</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> customer c</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> (</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="dv">1</span> <span class="kw">FROM</span> blocked_customer b <span class="kw">WHERE</span> b.customer_id <span class="op">=</span> c.<span class="kw">id</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> State whether NULL means unknown, not applicable, not supplied, or not yet computed; different meanings may deserve separate columns or states.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using = NULL, treating NULL as a value, or using NOT IN without considering nullability.</p>
+</blockquote></div>
+</details><details class="qa" id="where-versus-having-when-does-each-apply" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">WHERE versus HAVING: when does each apply?</span><a class="anchor" href="#where-versus-having-when-does-each-apply" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>WHERE filters individual input rows before grouping. HAVING filters groups after aggregation and can reference aggregate expressions. Prefer WHERE for non-aggregate predicates because it reduces rows earlier and expresses intent clearly.</p>
+<p>Some databases allow HAVING without GROUP BY, treating the entire result as one group, but portability varies. Repeating an aggregate expression in HAVING is standard even if the SELECT alias is not accepted there by every database.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> customer_id, <span class="fu">SUM</span>(total_amount) <span class="kw">AS</span> lifetime_value</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> orders</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;COMPLETED&#39;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> customer_id</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">SUM</span>(total_amount) <span class="op">&gt;=</span> <span class="dv">10000</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Push safe row predicates to WHERE but do not move conditions that depend on aggregate results or change outer-join semantics.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Putting every predicate in HAVING because the query contains GROUP BY.</p>
+</blockquote></div>
+</details><details class="qa" id="what-group-by-and-aggregate-function-rules-should-a-senior-engineer-kn" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">What GROUP BY and aggregate-function rules should a senior engineer know?</span><a class="anchor" href="#what-group-by-and-aggregate-function-rules-should-a-senior-engineer-kn" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>GROUP BY partitions rows by expressions, then aggregate functions produce one result per group. Every selected expression should be aggregated or functionally determined by the group keys according to the database's rules. COUNT, SUM, AVG, MIN, and MAX have different NULL and type behavior; integer sums may overflow or widen depending on the engine.</p>
+<p>Grouping large row sets can use hash or sort aggregation and may spill to disk. Pre-filter rows, select only needed columns, and index or partition to reduce scanned data. GROUPING SETS, ROLLUP, and CUBE can compute multiple aggregation levels in one statement where supported.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss input cardinality, group cardinality, memory, spills, and deterministic treatment of non-grouped columns.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Selecting an arbitrary non-grouped column from a group because one database mode happens to allow it.</p>
+</blockquote></div>
+</details><details class="qa" id="exists-in-join-or-correlated-subquery-how-do-you-choose" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">EXISTS, IN, JOIN, or correlated subquery: how do you choose?</span><a class="anchor" href="#exists-in-join-or-correlated-subquery-how-do-you-choose" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use EXISTS for a semi-join when only existence matters; it avoids multiplying outer rows and can stop after a match. NOT EXISTS expresses an anti-join with safer NULL behavior than NOT IN. IN is clear for a fixed small list or a subquery with understood NULL semantics. JOIN is appropriate when columns from both sides are needed or multiplicity is intentional.</p>
+<p>A correlated subquery references the outer row. Optimizers can often transform it into a join, but not always; per-row execution can be expensive. Compare plans and cardinality rather than applying a universal rewrite rule.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> c.<span class="kw">id</span>, c.name</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> customer c</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">EXISTS</span> (</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="dv">1</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> orders o</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> o.customer_id <span class="op">=</span> c.<span class="kw">id</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AND</span> o.created_at <span class="op">&gt;=</span> ?</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Express the relational intent - semi-join, anti-join, or row multiplication - before discussing syntax or presumed speed.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using JOIN plus DISTINCT when only existence is needed, or claiming correlated subqueries are always slow.</p>
+</blockquote></div>
+</details><details class="qa" id="what-are-common-table-expressions-and-when-are-recursive-ctes-useful" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">What are common table expressions, and when are recursive CTEs useful?</span><a class="anchor" href="#what-are-common-table-expressions-and-when-are-recursive-ctes-useful" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A common table expression names a query block for use in a statement, improving decomposition and enabling recursion. Whether a non-recursive CTE is inlined or materialized is database- and version-specific, so it is not automatically a performance optimization or barrier.</p>
+<p>A recursive CTE has an anchor query and a recursive member joined with UNION ALL until no new rows are produced. It can traverse hierarchies, dependency graphs, or generate sequences. Add cycle prevention, depth bounds, and indexes on relationship columns for production use.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> RECURSIVE org <span class="kw">AS</span> (</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="kw">id</span>, manager_id, name, <span class="dv">0</span> <span class="kw">AS</span> <span class="fu">depth</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> employee</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">=</span> ?</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> e.<span class="kw">id</span>, e.manager_id, e.name, o.<span class="fu">depth</span> <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> employee e</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">JOIN</span> org o <span class="kw">ON</span> e.manager_id <span class="op">=</span> o.<span class="kw">id</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> o.<span class="fu">depth</span> <span class="op">&lt;</span> <span class="dv">20</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> org;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss cycle detection, maximum depth, duplicate semantics, and optimizer-specific materialization behavior.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using UNION instead of UNION ALL without understanding the deduplication cost, or allowing cyclic data to recurse indefinitely.</p>
+</blockquote></div>
+</details><details class="qa" id="union-versus-union-all-what-is-the-semantic-and-performance-difference" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">UNION versus UNION ALL: what is the semantic and performance difference?</span><a class="anchor" href="#union-versus-union-all-what-is-the-semantic-and-performance-difference" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>UNION combines compatible result sets and removes duplicate rows. UNION ALL concatenates results without deduplication. Duplicate removal usually requires a sort or hash and can consume significant memory or spill to disk.</p>
+<p>Use UNION ALL when sources are known disjoint or duplicates are valid. Use UNION only when set semantics require deduplication. Column names normally come from the first branch, and corresponding columns must have compatible types.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> State the duplicate policy explicitly and inspect whether each branch can be filtered or aggregated before combination.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using UNION by default because it looks safer, then paying for unnecessary global deduplication.</p>
+</blockquote></div>
+</details><details class="qa" id="what-are-window-functions-and-how-do-they-differ-from-group-by" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What are window functions, and how do they differ from GROUP BY?</span><a class="anchor" href="#what-are-window-functions-and-how-do-they-differ-from-group-by" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Window functions compute across related rows while retaining one output row per input row. The OVER clause defines partitioning, ordering, and an optional frame. Ranking functions include ROW_NUMBER, RANK, and DENSE_RANK; analytic functions include LAG, LEAD, FIRST_VALUE, and aggregates used over a window.</p>
+<p>GROUP BY collapses each group into one row. A windowed SUM can provide a group total or running total beside every detail row. Default frames can surprise LAST_VALUE and running aggregates, so specify ROWS or another frame when the intended range is precise.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> customer_id,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  order_id,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  total_amount,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">SUM</span>(total_amount) <span class="kw">OVER</span> (</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">PARTITION</span> <span class="kw">BY</span> customer_id</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ORDER</span> <span class="kw">BY</span> created_at, order_id</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">ROWS</span> <span class="kw">BETWEEN</span> <span class="kw">UNBOUNDED</span> <span class="kw">PRECEDING</span> <span class="kw">AND</span> <span class="kw">CURRENT</span> <span class="kw">ROW</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>) <span class="kw">AS</span> running_total</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> orders;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain partition, order, peer rows, and frame; do not say OVER merely avoids GROUP BY.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using LAST_VALUE with the default frame and expecting the last row of the whole partition.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-return-the-top-n-rows-per-group-deterministically" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How do you return the top N rows per group deterministically?</span><a class="anchor" href="#how-do-you-return-the-top-n-rows-per-group-deterministically" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Rank rows inside each group with ROW_NUMBER, RANK, or DENSE_RANK, then filter in an outer query. ROW_NUMBER returns exactly N rows per group when enough rows exist, using tie-breakers to choose among equal values. RANK or DENSE_RANK preserves ties and can return more than N rows.</p>
+<p>The ORDER BY inside the window must include a stable unique tie-breaker if repeatable results matter. An index beginning with partition and order columns may reduce work, but the optimizer and data distribution determine the plan.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> ranked <span class="kw">AS</span> (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> e.<span class="op">*</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="kw">PARTITION</span> <span class="kw">BY</span> department_id</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">ORDER</span> <span class="kw">BY</span> salary <span class="kw">DESC</span>, employee_id</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    ) <span class="kw">AS</span> rn</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> employee e</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="op">*</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ranked</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> rn <span class="op">&lt;=</span> <span class="dv">3</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Choose tie semantics deliberately and explain how the index order aligns with partition and ranking order.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using a global LIMIT or omitting a tie-breaker and receiving unstable winners.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-identify-and-remove-duplicate-rows-safely" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do you identify and remove duplicate rows safely?</span><a class="anchor" href="#how-do-you-identify-and-remove-duplicate-rows-safely" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>First define the business key and which row should survive. GROUP BY with HAVING COUNT(*) &gt; 1 identifies duplicate keys. A window function can rank rows by recency, completeness, or trusted source so later rows can be deleted or archived.</p>
+<p>Perform cleanup inside a controlled transaction, preview affected identifiers, back up or audit the changes, and add a unique constraint afterward to prevent recurrence. Concurrent writers must be stopped, serialized, or handled with a constraint-aware migration.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> ranked <span class="kw">AS</span> (</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">SELECT</span> <span class="kw">id</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ROW_NUMBER</span>() <span class="kw">OVER</span> (</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>        <span class="kw">PARTITION</span> <span class="kw">BY</span> tenant_id, email</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">ORDER</span> <span class="kw">BY</span> updated_at <span class="kw">DESC</span>, <span class="kw">id</span> <span class="kw">DESC</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    ) <span class="kw">AS</span> rn</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">FROM</span> customer</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> customer</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="kw">IN</span> (<span class="kw">SELECT</span> <span class="kw">id</span> <span class="kw">FROM</span> ranked <span class="kw">WHERE</span> rn <span class="op">&gt;</span> <span class="dv">1</span>);</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Define survivor rules, foreign-key impact, auditing, batching, and the preventive unique constraint.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Running DELETE based only on a duplicate count without preserving the correct row or checking references.</p>
+</blockquote></div>
+</details><details class="qa" id="delete-truncate-and-drop-how-do-they-differ" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">DELETE, TRUNCATE, and DROP: how do they differ?</span><a class="anchor" href="#delete-truncate-and-drop-how-do-they-differ" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>DELETE removes selected rows and supports a WHERE clause. It participates in normal row-level logging, triggers, constraints, and transaction behavior according to the database. TRUNCATE removes all rows through a bulk operation, usually with different locking, logging, identity, trigger, and rollback behavior. DROP removes the database object definition and dependent objects according to cascade rules.</p>
+<p>Exact transactional and identity-reset semantics vary significantly by engine. Treat TRUNCATE and DROP as administrative operations requiring permissions, dependency review, backup, and change controls.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Call out database-specific behavior instead of memorizing one vendor's rollback or trigger rules as universal SQL.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying TRUNCATE can never be rolled back or always resets identity across every database.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-normalization-and-when-denormalization-is-justified" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">Explain normalization and when denormalization is justified.</span><a class="anchor" href="#explain-normalization-and-when-denormalization-is-justified" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Normalization decomposes data so each fact is represented consistently and update anomalies are reduced. First normal form concerns atomic relational values; higher normal forms address dependencies on keys and other attributes. In practice, enforce clear keys, avoid repeating groups, and keep independently changing facts in independently constrained tables.</p>
+<p>Denormalization duplicates or precomputes data to improve read performance, availability, or historical accuracy. It is justified when a measured query or distribution requirement outweighs write complexity. Define the authoritative source, update mechanism, staleness budget, reconciliation, and failure recovery before adding copies.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Frame normalization as integrity and ownership, then quantify the read gain and consistency cost of denormalization.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling every join a normalization problem or duplicating data without a repair path.</p>
+</blockquote></div>
+</details><details class="qa" id="primary-key-unique-key-foreign-key-natural-key-surrogate-key-and-check" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">Primary key, unique key, foreign key, natural key, surrogate key, and check constraint: what role does each play?</span><a class="anchor" href="#primary-key-unique-key-foreign-key-natural-key-surrogate-key-and-check" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A primary key is the chosen row identifier and is unique and non-null. A unique constraint enforces another candidate key, with NULL behavior varying by database. A foreign key enforces referential integrity to a candidate key. A natural key comes from the domain; a surrogate key is system-generated. A check constraint enforces row-level predicates.</p>
+<p>Use a surrogate key for stable internal references when natural keys are large or mutable, but still enforce the real business key with a unique constraint. Constraints are concurrency-safe data integrity mechanisms; application pre-checks alone are vulnerable to races.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> customer (</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    customer_id BIGINT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    tenant_id BIGINT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    email <span class="dt">VARCHAR</span>(<span class="dv">320</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    status <span class="dt">VARCHAR</span>(<span class="dv">20</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> uq_customer_email <span class="kw">UNIQUE</span> (tenant_id, email),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CONSTRAINT</span> ck_customer_status</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">CHECK</span> (status <span class="kw">IN</span> (<span class="st">&#39;ACTIVE&#39;</span>, <span class="st">&#39;BLOCKED&#39;</span>, <span class="st">&#39;CLOSED&#39;</span>))</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain key stability, constraint naming, indexing implications, cascade policy, and how to surface violations to callers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using a surrogate key as the only constraint and allowing duplicate business records.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-data-types-affect-correctness-storage-and-query-performance" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">How do data types affect correctness, storage, and query performance?</span><a class="anchor" href="#how-do-data-types-affect-correctness-storage-and-query-performance" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Choose the narrowest type that correctly represents the domain, not simply the smallest byte count. Use exact decimal types for money when decimal semantics are required; floating point is approximate. Distinguish character length and encoding, use database-native date/time types, and understand whether timestamp columns carry an offset, a time zone, or neither.</p>
+<p>Type mismatches can force implicit casts that prevent index use or change comparison semantics. Large text, JSON, arrays, and binary values can be valuable but should not replace relational constraints for frequently queried structured attributes. Validate length and range in the database as well as the application.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss precision/scale, UTC instants versus local schedules, collations, case sensitivity, and migration compatibility.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Storing money as float, dates as formatted strings, or every evolving attribute in one unvalidated JSON column.</p>
+</blockquote></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="practical-queries.html"><small>Previous</small>Practical SQL Queries</a><a class="next" href="transactions-indexing.html"><small>Next</small>Transactions, Indexing &amp; Performance</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

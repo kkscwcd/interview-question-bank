@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spring Data Repositories – Spring Boot · Java Interview Question Bank</title>
-<meta name="description" content="12 Spring Data Repositories interview questions with answers (Spring Boot).">
+<meta name="description" content="13 Spring Data Repositories interview questions with answers (Spring Boot).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html" class="active" aria-current="page">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html" class="active" aria-current="page">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Spring Data Repositories</nav>
 <div class="page-head">
-  <div><h1>Spring Data Repositories</h1><p class="muted">12 questions · Spring Boot</p></div>
+  <div><h1>Spring Data Repositories</h1><p class="muted">13 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -166,42 +193,61 @@
 <li><strong><code>Page</code></strong> runs an extra <code>COUNT</code> query, so it knows the total number of pages.</li>
 <li><strong><code>Slice</code></strong> only knows whether there is a next page (it fetches size + 1 rows). It is cheaper for infinite scrolling on large tables.</li>
 </ul>
-<p>For very large tables, keyset pagination ("give me 20 orders after id X", or Spring Data's <code>ScrollPosition</code>/<code>Window</code> API) is faster than deep offset pages.</p></div>
+<p>For very large tables, keyset pagination ("give me 20 orders after id X", or Spring Data's <code>ScrollPosition</code>/<code>Window</code> API) is faster than deep offset pages.</p>
+<p><strong>In more depth:</strong></p>
+<p>Pass a Pageable to a Spring Data repository method. Page&lt;T&gt; returns content plus total-count metadata, which usually requires an additional count query. Slice&lt;T&gt; only determines whether another slice exists, avoiding the full count and often performing better for feeds or infinite scrolling. Always define a deterministic sort, ideally ending with a unique column.</p>
+<p>Offset pagination becomes slow and unstable at deep pages because the database must skip many rows and concurrent inserts can shift results. For large, ordered datasets, prefer keyset or cursor pagination: request records after the last seen (createdAt, id) pair. This uses an indexed range predicate and is stable when designed correctly.</p>
+<p>Cap page size, whitelist sortable fields, and create matching indexes. Do not expose raw Page&lt;Entity&gt; as a public API contract; map it to a stable response model.</p>
+<p><strong>Key concepts:</strong> Pageable, PageRequest, Page, Slice, Sort, keyset/cursor pagination</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Spring page indexes are commonly zero-based. Make the external API convention explicit.</p>
+</blockquote>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Pageable</span> pageable <span class="op">=</span> PageRequest<span class="op">.</span><span class="fu">of</span><span class="op">(</span>page<span class="op">,</span> size<span class="op">,</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    Sort<span class="op">.</span><span class="fu">by</span><span class="op">(</span>Sort<span class="op">.</span><span class="fu">Order</span><span class="op">.</span><span class="fu">desc</span><span class="op">(</span><span class="st">&quot;createdAt&quot;</span><span class="op">),</span> Sort<span class="op">.</span><span class="fu">Order</span><span class="op">.</span><span class="fu">desc</span><span class="op">(</span><span class="st">&quot;id&quot;</span><span class="op">)));</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Page<span class="op">&lt;</span>Employee<span class="op">&gt;</span> result <span class="op">=</span> employeeRepository<span class="op">.</span><span class="fu">findAll</span><span class="op">(</span>pageable<span class="op">);</span></span></code></pre></div></div>
 </details><details class="qa" id="what-are-projections-in-spring-data" open>
   <summary><span class="qnum">Q5</span><span class="qtext">What are projections in Spring Data?</span><a class="anchor" href="#what-are-projections-in-spring-data" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Projections fetch only the fields you need instead of whole entities:</p>
-<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Interface projection</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderSummary <span class="op">{</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Long</span> <span class="fu">getId</span><span class="op">();</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    OrderStatus <span class="fu">getStatus</span><span class="op">();</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">BigDecimal</span> <span class="fu">getTotal</span><span class="op">();</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">// DTO (class/record) projection</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">OrderView</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">,</span> <span class="bu">BigDecimal</span> total<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;</span> <span class="op">{</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>OrderSummary<span class="op">&gt;</span> <span class="fu">findByCustomerId</span><span class="op">(</span><span class="bu">String</span> customerId<span class="op">);</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select new com.acme.orders.OrderView(o.id, o.total) from Order o where o.status = :status&quot;</span><span class="op">)</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>OrderView<span class="op">&gt;</span> <span class="fu">findViews</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;status&quot;</span><span class="op">)</span> OrderStatus status<span class="op">);</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Interface projection</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderSummary <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Long</span> <span class="fu">getId</span><span class="op">();</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    OrderStatus <span class="fu">getStatus</span><span class="op">();</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">BigDecimal</span> <span class="fu">getTotal</span><span class="op">();</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">// DTO (class/record) projection</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">record</span> <span class="fu">OrderView</span><span class="op">(</span><span class="bu">Long</span> id<span class="op">,</span> <span class="bu">BigDecimal</span> total<span class="op">)</span> <span class="op">{</span> <span class="op">}</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>OrderSummary<span class="op">&gt;</span> <span class="fu">findByCustomerId</span><span class="op">(</span><span class="bu">String</span> customerId<span class="op">);</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select new com.acme.orders.OrderView(o.id, o.total) from Order o where o.status = :status&quot;</span><span class="op">)</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>OrderView<span class="op">&gt;</span> <span class="fu">findViews</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;status&quot;</span><span class="op">)</span> OrderStatus status<span class="op">);</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Projections are read-only and reduce memory use and network traffic.</p></div>
 </details><details class="qa" id="what-is-the-n-1-select-problem-and-how-do-you-fix-it" open>
   <summary><span class="qnum">Q6</span><span class="qtext">What is the N+1 select problem and how do you fix it?</span><a class="anchor" href="#what-is-the-n-1-select-problem-and-how-do-you-fix-it" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Loading 100 orders and then touching <code>order.getLines()</code> on each runs <strong>1</strong> query for the orders plus <strong>100</strong> queries for the lines (with lazy loading). Fixes:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 1. Fetch join</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select distinct o from Order o join fetch o.lines where o.status = :status&quot;</span><span class="op">)</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">findWithLines</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;status&quot;</span><span class="op">)</span> OrderStatus status<span class="op">);</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">// 2. Entity graph</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="at">@EntityGraph</span><span class="op">(</span>attributePaths <span class="op">=</span> <span class="op">{</span><span class="st">&quot;lines&quot;</span><span class="op">,</span> <span class="st">&quot;customer&quot;</span><span class="op">})</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">findByStatus</span><span class="op">(</span>OrderStatus status<span class="op">);</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 1. Fetch join</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select distinct o from Order o join fetch o.lines where o.status = :status&quot;</span><span class="op">)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">findWithLines</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;status&quot;</span><span class="op">)</span> OrderStatus status<span class="op">);</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">// 2. Entity graph</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="at">@EntityGraph</span><span class="op">(</span>attributePaths <span class="op">=</span> <span class="op">{</span><span class="st">&quot;lines&quot;</span><span class="op">,</span> <span class="st">&quot;customer&quot;</span><span class="op">})</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">findByStatus</span><span class="op">(</span>OrderStatus status<span class="op">);</span></span></code></pre></div>
 <ol start="3" type="1">
 <li>Batch fetching: <code>spring.jpa.properties.hibernate.default_batch_fetch_size=50</code> loads lazy collections in batches with <code>IN (...)</code> queries.</li>
 <li>Use a DTO projection when you only need a few fields.</li>
 </ol>
-<p>Detect it by enabling SQL logging (<code>spring.jpa.show-sql=true</code> or <code>logging.level.org.hibernate.SQL=debug</code>) in development.</p></div>
+<p>Detect it by enabling SQL logging (<code>spring.jpa.show-sql=true</code> or <code>logging.level.org.hibernate.SQL=debug</code>) in development.</p>
+<p><strong>In more depth:</strong></p>
+<p>N+1 occurs when one query loads a list of parent records and later access to a lazy association triggers one query per parent. It can also appear with eager mappings because eager does not guarantee a single SQL join. Symptoms are high query counts, latency growth proportional to result size, and connection-pool pressure.</p>
+<p>Fix it for the specific use case: use a fetch join, @EntityGraph, DTO projection, batch fetching, or a dedicated query. Do not globally change every association to eager. Collection fetch joins combined with pagination can produce duplicates, in-memory pagination, or invalid results; a common solution is a two-step query for page IDs followed by a fetch query.</p>
+<p>Detect N+1 with SQL statistics, datasource proxies, APM traces, integration tests that assert query counts, and load testing. Keep Open Session in View disabled or tightly understood in APIs so lazy queries do not occur unpredictably during serialization.</p>
+<p><strong>Key concepts:</strong> fetch join, @EntityGraph, DTO projection, batch fetch, query-count testing</p>
+<blockquote>
+<p><strong>Interview trap:</strong> FetchType.EAGER is not a universal N+1 fix and often creates larger, less controllable queries.</p>
+</blockquote></div>
 </details><details class="qa" id="what-is-the-difference-between-save-and-saveandflush-how-does-save-dec" open>
   <summary><span class="qnum">Q7</span><span class="qtext">What is the difference between save() and saveAndFlush()? How does save() decide between insert and update?</span><a class="anchor" href="#what-is-the-difference-between-save-and-saveandflush-how-does-save-dec" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><ul>
@@ -217,55 +263,63 @@
 </details><details class="qa" id="how-does-optimistic-locking-work-how-is-it-different-from-pessimistic" open>
   <summary><span class="qnum">Q9</span><span class="qtext">How does optimistic locking work? How is it different from pessimistic locking?</span><a class="anchor" href="#how-does-optimistic-locking-work-how-is-it-different-from-pessimistic" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p><strong>Optimistic locking</strong> assumes conflicts are rare. Add a version column:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Entity</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="op">{</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Id</span> <span class="bu">Long</span> id<span class="op">;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> stock<span class="op">;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Version</span> <span class="bu">Long</span> version<span class="op">;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Entity</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Product <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Id</span> <span class="bu">Long</span> id<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> stock<span class="op">;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Version</span> <span class="bu">Long</span> version<span class="op">;</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Every update runs <code>UPDATE ... SET stock=?, version=version+1 WHERE id=? AND version=?</code>. If another transaction changed the row first, no row matches and Spring throws <code>ObjectOptimisticLockingFailureException</code>. You then retry or return <code>409 Conflict</code>.</p>
 <p><strong>Pessimistic locking</strong> locks the row in the database while you work on it:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Lock</span><span class="op">(</span>LockModeType<span class="op">.</span><span class="fu">PESSIMISTIC_WRITE</span><span class="op">)</span>               <span class="co">// SELECT ... FOR UPDATE</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select p from Product p where p.id = :id&quot;</span><span class="op">)</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Optional<span class="op">&lt;</span>Product<span class="op">&gt;</span> <span class="fu">findForUpdate</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;id&quot;</span><span class="op">)</span> <span class="bu">Long</span> id<span class="op">);</span></span></code></pre></div>
-<p>Use optimistic locking for most web apps (no locks held, scales well). Use pessimistic locking when conflicts are frequent and retries would be expensive, such as decrementing a hot stock counter, but keep those transactions short.</p></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Lock</span><span class="op">(</span>LockModeType<span class="op">.</span><span class="fu">PESSIMISTIC_WRITE</span><span class="op">)</span>               <span class="co">// SELECT ... FOR UPDATE</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">@Query</span><span class="op">(</span><span class="st">&quot;select p from Product p where p.id = :id&quot;</span><span class="op">)</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>Optional<span class="op">&lt;</span>Product<span class="op">&gt;</span> <span class="fu">findForUpdate</span><span class="op">(</span><span class="at">@Param</span><span class="op">(</span><span class="st">&quot;id&quot;</span><span class="op">)</span> <span class="bu">Long</span> id<span class="op">);</span></span></code></pre></div>
+<p>Use optimistic locking for most web apps (no locks held, scales well). Use pessimistic locking when conflicts are frequent and retries would be expensive, such as decrementing a hot stock counter, but keep those transactions short.</p>
+<p><strong>In more depth:</strong></p>
+<p>Optimistic locking uses a version column annotated with @Version. An update includes the expected version; if another transaction changed the row first, no row matches and JPA raises an optimistic-lock exception. It works well when conflicts are rare and avoids holding database locks during user or network think time. The application should return a conflict, retry a bounded number of times when safe, or ask the user to refresh.</p>
+<p>Pessimistic locking asks the database to lock rows, commonly through @Lock(LockModeType.PESSIMISTIC_WRITE) or an entity-manager lock. It is appropriate for short, high-contention critical sections where serialization is required. It reduces concurrency and can create deadlocks, so use a consistent lock order and a timeout.</p>
+<p>Neither approach replaces domain invariants and database constraints. For counters, inventory, or balances, atomic SQL updates and carefully designed transactions may be better than loading and saving an entity.</p>
+<p><strong>Key concepts:</strong> @Version, @Lock, LockModeType.PESSIMISTIC_WRITE, optimistic conflict</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Never keep a pessimistic database lock while making a remote HTTP or broker call.</p>
+</blockquote></div>
 </details><details class="qa" id="how-do-you-enable-auditing-created-modified-dates-and-users" open>
   <summary><span class="qnum">Q10</span><span class="qtext">How do you enable auditing (created/modified dates and users)?</span><a class="anchor" href="#how-do-you-enable-auditing-created-modified-dates-and-users" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableJpaAuditing</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AuditConfig <span class="op">{</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    AuditorAware<span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">auditor</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">()</span> <span class="op">-&gt;</span> Optional<span class="op">.</span><span class="fu">ofNullable</span><span class="op">(</span>SecurityContextHolder<span class="op">.</span><span class="fu">getContext</span><span class="op">().</span><span class="fu">getAuthentication</span><span class="op">())</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                             <span class="op">.</span><span class="fu">map</span><span class="op">(</span>Authentication<span class="op">::</span>getName<span class="op">);</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="at">@MappedSuperclass</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="at">@EntityListeners</span><span class="op">(</span>AuditingEntityListener<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="kw">abstract</span> <span class="kw">class</span> Auditable <span class="op">{</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CreatedDate</span>      Instant createdAt<span class="op">;</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">@LastModifiedDate</span> Instant updatedAt<span class="op">;</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CreatedBy</span>        <span class="bu">String</span> createdBy<span class="op">;</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">@LastModifiedBy</span>   <span class="bu">String</span> updatedBy<span class="op">;</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+  <div class="answer"><div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableJpaAuditing</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AuditConfig <span class="op">{</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    AuditorAware<span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">auditor</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">()</span> <span class="op">-&gt;</span> Optional<span class="op">.</span><span class="fu">ofNullable</span><span class="op">(</span>SecurityContextHolder<span class="op">.</span><span class="fu">getContext</span><span class="op">().</span><span class="fu">getAuthentication</span><span class="op">())</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>                             <span class="op">.</span><span class="fu">map</span><span class="op">(</span>Authentication<span class="op">::</span>getName<span class="op">);</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="at">@MappedSuperclass</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="at">@EntityListeners</span><span class="op">(</span>AuditingEntityListener<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="kw">abstract</span> <span class="kw">class</span> Auditable <span class="op">{</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CreatedDate</span>      Instant createdAt<span class="op">;</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">@LastModifiedDate</span> Instant updatedAt<span class="op">;</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">@CreatedBy</span>        <span class="bu">String</span> createdBy<span class="op">;</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">@LastModifiedBy</span>   <span class="bu">String</span> updatedBy<span class="op">;</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="how-do-you-add-a-custom-method-implementation-to-a-spring-data-reposit" open>
   <summary><span class="qnum">Q11</span><span class="qtext">How do you add a custom method implementation to a Spring Data repository?</span><a class="anchor" href="#how-do-you-add-a-custom-method-implementation-to-a-spring-data-reposit" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Create a fragment interface and an implementation class named with the <code>Impl</code> suffix, then extend both:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderSearch <span class="op">{</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">search</span><span class="op">(</span>OrderFilter filter<span class="op">);</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderSearchImpl <span class="kw">implements</span> OrderSearch <span class="op">{</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PersistenceContext</span> <span class="kw">private</span> EntityManager em<span class="op">;</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">search</span><span class="op">(</span>OrderFilter filter<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="co">// build a Criteria query or dynamic JPQL here</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> em<span class="op">.</span><span class="fu">createQuery</span><span class="op">(</span><span class="st">&quot;select o from Order o&quot;</span><span class="op">,</span> Order<span class="op">.</span><span class="fu">class</span><span class="op">).</span><span class="fu">getResultList</span><span class="op">();</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;,</span> OrderSearch <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderSearch <span class="op">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">search</span><span class="op">(</span>OrderFilter filter<span class="op">);</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> OrderSearchImpl <span class="kw">implements</span> OrderSearch <span class="op">{</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">@PersistenceContext</span> <span class="kw">private</span> EntityManager em<span class="op">;</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> <span class="fu">search</span><span class="op">(</span>OrderFilter filter<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="co">// build a Criteria query or dynamic JPQL here</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> em<span class="op">.</span><span class="fu">createQuery</span><span class="op">(</span><span class="st">&quot;select o from Order o&quot;</span><span class="op">,</span> Order<span class="op">.</span><span class="fu">class</span><span class="op">).</span><span class="fu">getResultList</span><span class="op">();</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">interface</span> OrderRepository <span class="kw">extends</span> JpaRepository<span class="op">&lt;</span>Order<span class="op">,</span> <span class="bu">Long</span><span class="op">&gt;,</span> OrderSearch <span class="op">{</span> <span class="op">}</span></span></code></pre></div>
 <p>For dynamic filters you can also extend <code>JpaSpecificationExecutor&lt;Order&gt;</code> and combine <code>Specification</code>s, or use Querydsl.</p></div>
 </details><details class="qa" id="how-should-you-manage-database-schema-changes-in-spring-boot" open>
   <summary><span class="qnum">Q12</span><span class="qtext">How should you manage database schema changes in Spring Boot?</span><a class="anchor" href="#how-should-you-manage-database-schema-changes-in-spring-boot" aria-label="Link to this question" title="Copy link">#</a></summary>
@@ -275,6 +329,15 @@
 <li><strong>Liquibase</strong>: changelogs in XML/YAML/SQL with rollback support.</li>
 </ul>
 <p>Set <code>spring.jpa.hibernate.ddl-auto=validate</code> so Hibernate checks that entities match the schema without changing it. <code>create-drop</code> is fine for tests; <code>update</code> is risky because it never drops or renames safely.</p></div>
+</details><details class="qa" id="when-should-you-use-derived-queries-query-specifications-and-projectio" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">When should you use derived queries, @Query, specifications, and projections?</span><a class="anchor" href="#when-should-you-use-derived-queries-query-specifications-and-projectio" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Derived query methods are concise for simple, stable predicates such as findByStatusAndCreatedAtAfter. Use @Query when JPQL or native SQL is clearer, when fetching must be controlled, or when the method name becomes unreadable. Use JpaSpecificationExecutor or another criteria abstraction for composable dynamic filters. For complex reporting, consider a dedicated query repository, JDBC, jOOQ, or database-native SQL rather than forcing everything through an entity model.</p>
+<p>Interface, record, or DTO projections reduce selected columns and avoid serializing full entities. They are useful for read models, but verify generated SQL and avoid accidental N+1 access from projection methods. Native queries increase database coupling and require careful result mapping, yet they are appropriate when a database feature materially improves correctness or performance.</p>
+<p>A senior answer includes testability and indexing: inspect execution plans, bind parameters rather than concatenating SQL, paginate deterministic queries, and keep transaction boundaries in the service layer.</p>
+<p><strong>Key concepts:</strong> derived query, @Query, JpaSpecificationExecutor, projection, dedicated read repository</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A repository method name that encodes ten optional predicates is not maintainable. Use a composable query model.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="security.html"><small>Previous</small>Security</a><a class="next" href="transactions.html"><small>Next</small>Transactions &amp; Isolation Levels</a></nav>

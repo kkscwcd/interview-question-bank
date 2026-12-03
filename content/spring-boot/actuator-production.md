@@ -1,6 +1,6 @@
 ---
 title: Actuator, Caching, Async & Production
-order: 11
+order: 12
 ---
 
 ## What is Spring Boot Actuator? Which endpoints are most useful?
@@ -167,3 +167,153 @@ logging:
 ```
 
 For more control, add `logback-spring.xml` (use the `-spring` name to get `<springProfile>` support). Since Spring Boot 3.4, `logging.structured.format.console=ecs` (or `logstash`, `gelf`) prints JSON logs for log platforms. Put a correlation or trace ID in the MDC so every log line of a request can be linked.
+
+## How do @EnableAsync and @Async work, and what are the common failure modes?
+
+@EnableAsync activates asynchronous-method interception. Calling an @Async method through a Spring proxy submits the invocation to a TaskExecutor, so the caller can continue without running the work on its own thread. Return CompletableFuture\<T\> when the caller needs completion or failure; a void method has no normal channel for returning an exception and needs an AsyncUncaughtExceptionHandler plus monitoring.
+
+Proxy rules apply. Self-invocation does not switch threads, a manually created object is not intercepted, and method visibility/interceptability matters. Transaction and security context do not automatically become a safe new transaction or authorization decision on another thread. Put the async boundary in a separate Spring bean and start the required transaction inside the async method.
+
+Name the executor explicitly for critical workloads, for example @Async("emailExecutor"). Separate latency-sensitive work from bulk export or retry work so one queue cannot starve everything. Never use async merely to hide a slow dependency from an HTTP timeout.
+
+**Key concepts:** @EnableAsync, @Async, TaskExecutor, CompletableFuture, proxy, separate bean
+
+> **Interview trap:** An @Async method called through this.method() executes synchronously because the proxy is bypassed.
+
+## How do you size and configure a ThreadPoolTaskExecutor safely?
+
+Start with workload behavior and downstream capacity. CPU-bound work needs roughly the available cores, adjusted by measurement. I/O-bound work may use more concurrency because threads wait, but it must remain below database, HTTP, broker, and remote-service limits. Use arrival rate and service time to estimate required concurrency, then validate with load tests and tail latency.
+
+Use a bounded queue. An unbounded queue can absorb an outage until memory or latency becomes unacceptable and may prevent the pool from ever growing beyond core size. Define core size, maximum size, queue capacity, thread name, shutdown behavior, and a rejection policy. CallerRunsPolicy can create useful backpressure for some producers but can also block a Kafka listener or web request, so choose it intentionally.
+
+Propagate only required context through a TaskDecorator, such as trace/MDC and a carefully captured security context. Monitor active threads, pool size, queue depth, task duration, rejection count, and downstream saturation.
+
+**Key concepts:** core pool, max pool, bounded queue, rejection policy, TaskDecorator, downstream capacity
+
+> **Interview trap:** Increasing the executor to 200 threads while the database pool has 20 connections usually increases waiting and failure, not throughput.
+
+```java
+@Bean("salesExecutor")
+ThreadPoolTaskExecutor salesExecutor() {
+    ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+    executor.setCorePoolSize(8);
+    executor.setMaxPoolSize(24);
+    executor.setQueueCapacity(200);
+    executor.setThreadNamePrefix("sales-sync-");
+    executor.setWaitForTasksToCompleteOnShutdown(true);
+    executor.setAwaitTerminationSeconds(30);
+    executor.setRejectedExecutionHandler(new ThreadPoolExecutor.AbortPolicy());
+    executor.initialize();
+    return executor;
+}
+```
+
+## When would you use CompletableFuture, Reactor, or Java virtual threads?
+
+Use CompletableFuture for a bounded number of independent asynchronous computations and composition through thenCompose, allOf, timeout, and exception stages. Always supply or control the executor for server workloads instead of silently using the common fork-join pool. Avoid blocking inside a small computation pool.
+
+Use Reactor when the end-to-end stack is non-blocking and you need backpressure, streaming, cancellation, and rich asynchronous composition. A reactive controller does not make blocking JDBC or a blocking SDK non-blocking; isolate unavoidable blocking calls on an appropriate scheduler and limit concurrency.
+
+Virtual threads, available with modern Java, simplify high-concurrency blocking-style code. Current Spring Boot versions can enable virtual-thread-backed task execution with spring.threads.virtual.enabled=true on Java 21 or later. They reduce the cost of waiting threads but do not increase CPU, database connections, remote quotas, or broker partitions. Keep bulkheads and timeouts.
+
+**Key concepts:** CompletableFuture, Reactor, backpressure, virtual threads, Java 21+, controlled concurrency
+
+> **Interview trap:** Replacing platform threads with virtual threads without limiting downstream calls can make overload arrive faster.
+
+## How does @Scheduled behave in a cluster, and how do you prevent duplicate jobs?
+
+@EnableScheduling activates methods annotated with @Scheduled. fixedDelay measures from completion to the next start, while fixedRate targets a start cadence and can overlap depending on scheduler capacity and task duration. A cron expression should include an explicit time zone when business time matters. Keep scheduled methods observable and avoid long blocking work on a single-thread scheduler.
+
+Every application replica normally schedules the method, so a three-pod deployment can run the job three times. Choose one of three designs: make the operation idempotent and allow all replicas; acquire a database or distributed lock with expiry and fencing; or use a clustered scheduler such as Quartz or an external orchestrator. A lock without timeout can permanently block work after a crash; a lock without fencing can allow a stale owner to continue.
+
+For event-driven systems, a scheduled poller is sometimes best replaced with a durable queue or outbox publisher. Use scheduling for time-based intent, not as a substitute for reliable event delivery.
+
+**Key concepts:** @EnableScheduling, @Scheduled, fixed delay/rate, cron zone, cluster duplication, distributed lock
+
+> **Interview trap:** A distributed lock prevents concurrent starts; it does not make a non-idempotent job safe after a crash and restart.
+
+## How do you profile and diagnose a slow or unstable Spring Boot service in production?
+
+Start with the symptom and a time window: latency percentile, error rate, throughput, queue lag/age, CPU, memory, GC pauses, thread count, connection pools, or dependency latency. Correlate logs, metrics, and traces through stable request/event and trace identifiers. Spring Boot Actuator and Micrometer expose health, metrics, observations, traces through configured exporters, plus diagnostic endpoints such as thread dumps; secure all management endpoints and expose only what operations needs.
+
+For CPU or allocation problems, capture a bounded Java Flight Recorder profile and inspect it with Java Mission Control, or use an approved sampling profiler. For hangs, inspect thread dumps for blocked threads, deadlocks, pool starvation, or long socket/database waits. For memory growth, compare heap histograms or dumps, allocation rate, GC logs, cache/cardinality growth, and class-loader behavior. Heap dumps can contain secrets and personal data, so handle them as sensitive artifacts.
+
+Trace into database plans, N+1 queries, lock waits, HTTP connection acquisition, Kafka/SQS/Solace backlog, executor queues, and serialization. Reproduce with a representative load test before tuning. Change one bottleneck at a time and verify p95/p99, resource usage, and error budget, not only average latency.
+
+**Key concepts:** Actuator, Micrometer, logs/metrics/traces, JFR/JMC, thread dump, heap dump, p95/p99
+
+> **Interview trap:** Enabling verbose debug logging during a high-volume incident can add I/O pressure and leak payloads without identifying the bottleneck.
+
+## How do @Async and @Scheduled work, and how do you make them production safe?
+
+@Async submits the proxied method invocation to a configured executor. It has the same proxy and self-invocation considerations as @Transactional. I avoid void return values when the caller needs failure visibility; CompletableFuture or an explicit job record is easier to observe.
+
+@Scheduled triggers work on a schedule, but every service replica may execute it unless coordination is added. For singleton work I use a distributed lock, leader election, a database claim pattern, or an external scheduler. The job must be idempotent because failover can repeat execution.
+
+Both need named executors, bounded capacity, metrics, timeouts, trace context, and graceful shutdown. Long-running batch work should not share the request executor.
+
+```java
+@Configuration
+@EnableAsync
+class AsyncConfiguration {
+    @Bean("notificationExecutor")
+    ThreadPoolTaskExecutor notificationExecutor() {
+        ThreadPoolTaskExecutor e = new ThreadPoolTaskExecutor();
+        e.setCorePoolSize(4);
+        e.setMaxPoolSize(8);
+        e.setQueueCapacity(200);
+        e.setThreadNamePrefix("notification-");
+        e.setRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
+        e.initialize();
+        return e;
+    }
+}
+
+@Async("notificationExecutor")
+public CompletableFuture<Void> sendNotification(Notification command) {
+    notificationClient.send(command);
+    return CompletableFuture.completedFuture(null);
+}
+```
+
+**Likely follow-up questions:**
+
+- What happens to an exception from an @Async void method?
+- How do you prevent every Kubernetes replica from running the same scheduled job?
+- How does transaction context behave across an async boundary?
+
+> **Senior signal:** Call out the replica problem for scheduled jobs and the loss of thread-local transaction context across async work.
+
+## How do you use Actuator, metrics, logs, and traces in a production service?
+
+Actuator exposes operational endpoints and integrates with Micrometer observations. I expose only required endpoints, secure them, and separate liveness from readiness. Metrics describe rates, errors, latency, saturation, queue depth, retry count, duplicate events, dead-letter count, database-pool usage, and external dependency behavior.
+
+Logs are structured and include service, environment, trace ID, correlation ID, account ID where permitted, event ID, and error classification. Sensitive financial or authentication data is redacted. Distributed traces connect inbound requests or messages to database and outbound calls, but high-cardinality business identifiers should not become metric tags.
+
+A dashboard is not enough. Alerts must map to an action: elevated error ratio, growing consumer lag, exhausted connection pool, stale outbox, reconciliation mismatch, or SLO burn. I test monitors before relying on them during deployment.
+
+**Likely follow-up questions:**
+
+- What is the difference between a metric tag and a log field?
+- Why is account ID a dangerous metric tag?
+- Which endpoints should be exposed publicly?
+
+> **Senior signal:** Discuss the three pillars together and connect each signal to a decision or runbook.
+
+## How do graceful shutdown, liveness, readiness, and startup probes protect deployments?
+
+Liveness answers whether the process is stuck and should be restarted. Readiness answers whether it should receive traffic. Startup protects slow-starting applications from premature liveness failure. A database outage should often make an instance unready, but blindly failing liveness on every dependency can create a restart storm.
+
+During graceful shutdown, the platform first removes the instance from traffic, the application stops accepting new work, and in-flight requests or messages get a bounded completion window. Consumers stop polling before executors and connections are closed. Work that cannot finish must remain replayable through message redelivery or a persisted job state.
+
+For Kubernetes, I align terminationGracePeriodSeconds, Spring shutdown timeout, load-balancer drain time, and message visibility or acknowledgement behavior. I test shutdown during active traffic rather than assuming it works.
+
+**Likely follow-up questions:**
+
+- Should readiness fail when an optional dependency is down?
+- What happens to an SQS message during pod termination?
+- Why can an aggressive liveness probe make an outage worse?
+
+> **Senior signal:** Explain probe semantics and the full shutdown sequence. This demonstrates deployment awareness beyond application code.
+
+SECTION 04 \| QUESTIONS 27-36

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Exception Handling – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="63 Exception Handling interview questions with answers (Core Java).">
+<meta name="description" content="66 Exception Handling interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html" class="active" aria-current="page">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html" class="active" aria-current="page">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Exception Handling</nav>
 <div class="page-head">
-  <div><h1>Exception Handling</h1><p class="muted">63 questions · Core Java</p></div>
+  <div><h1>Exception Handling</h1><p class="muted">66 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -305,7 +332,16 @@ And the clean up code which needs to be executed no matter the exception occurs 
 </details><details class="qa" id="what-is-the-difference-between-checked-and-unchecked-exceptions-in-jav" open>
   <summary><span class="qnum">Q32</span><span class="qtext">What is the difference between checked and Unchecked Exceptions in Java?</span><a class="anchor" href="#what-is-the-difference-between-checked-and-unchecked-exceptions-in-jav" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>All predefined exceptions in Java are either a checked exception or an unchecked exception. Checked exceptions must be caught using try .. catch() block or we should throw the exception using throws clause. If you dont, compilation of program will fail.</p>
-<p><em><strong>Java Exception Hierarchy</strong></em> +--------+ | Object | +--------+ | | +-----------+ | Throwable | +-----------+ / \ / \ +-------+ +-----------+ | Error | | Exception | +-------+ +-----------+ / | \ / | \ \_______/ \_____/ \ +------------------+ unchecked checked | RuntimeException | +------------------+ / | | \ \________________/ unchecked</p></div>
+<p><em><strong>Java Exception Hierarchy</strong></em> +--------+ | Object | +--------+ | | +-----------+ | Throwable | +-----------+ / \ / \ +-------+ +-----------+ | Error | | Exception | +-------+ +-----------+ / | \ / | \ \_______/ \_____/ \ +------------------+ unchecked checked | RuntimeException | +------------------+ / | | \ \________________/ unchecked</p>
+<p><strong>In more depth:</strong></p>
+<p>Checked exceptions force callers to handle or declare a condition. They fit recoverable outcomes that a caller can reasonably distinguish and act on, especially at low-level boundaries. Unchecked exceptions fit programming errors, violated preconditions, invariant failures, and failures that most callers cannot recover from locally.</p>
+<p>Do not classify solely by whether an error is external. Translate low-level exceptions at architectural boundaries into domain or application exceptions that preserve the cause and useful context. Avoid a large throws surface that leaks vendor details through every layer.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain retryability, caller responsibility, API stability, and observability rather than saying checked is bad and unchecked is good.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Catching Exception and returning a default value, or wrapping every exception while discarding the original cause.</p>
+</blockquote></div>
 </details><details class="qa" id="what-is-the-catch-or-declare-rule-for-method-declarations" open>
   <summary><span class="qnum">Q33</span><span class="qtext">What is the catch or declare rule for method declarations?</span><a class="anchor" href="#what-is-the-catch-or-declare-rule-for-method-declarations" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If a checked exception may be thrown within the body of a method, the method must either catch the exception or declare it in its throws clause.</p></div>
@@ -417,6 +453,57 @@ Only one catch block, that is first applicable one, will be executed</p></div>
 </details><details class="qa" id="does-the-code-in-finally-block-get-executed-if-there-is-an-exception-a" open>
   <summary><span class="qnum">Q63</span><span class="qtext">Does the code in finally block get executed if there is an exception and a return statement in a catch block?</span><a class="anchor" href="#does-the-code-in-finally-block-get-executed-if-there-is-an-exception-a" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>If an exception occurs and there is a return statement in catch block, the finally block is still executed. The finally block will not be executed when the System.exit(1) statement is executed earlier or the system shut down earlier or the memory is used up earlier before the thread goes to finally block.</p></div>
+</details><details class="qa" id="how-do-you-design-exception-handling-in-a-backend-service" open>
+  <summary><span class="qnum">Q64</span><span class="qtext">How do you design exception handling in a backend service?</span><a class="anchor" href="#how-do-you-design-exception-handling-in-a-backend-service" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I use exceptions to preserve meaning across layers. Domain or application exceptions describe business outcomes such as AccountAlreadyClosed or VersionConflict. Infrastructure exceptions from JDBC, HTTP, or messaging are translated into stable application categories such as retryable dependency failure or permanent validation failure.</p>
+<p>At the API boundary, a centralized handler maps exceptions to a safe, consistent response with status, code, message, correlation ID, and field errors. I do not return stack traces or raw database messages. At an event boundary, the same classification controls retry, dead-letter, or acknowledge-as-permanent behavior.</p>
+<p>Checked exceptions can be useful when a caller can reasonably recover and the API should force handling, but many Spring services use unchecked exceptions with explicit contracts. The important point is not checked versus unchecked; it is classification, context, and avoiding swallowed failures.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Which exceptions should trigger a transaction rollback?</li>
+<li>How do you preserve the original cause?</li>
+<li>What exception should a duplicate event produce?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain how one error classification drives HTTP status, retry policy, alerting, and transaction behavior.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-try-with-resources-work-and-what-are-suppressed-exceptions" open>
+  <summary><span class="qnum">Q65</span><span class="qtext">How does try-with-resources work, and what are suppressed exceptions?</span><a class="anchor" href="#how-does-try-with-resources-work-and-what-are-suppressed-exceptions" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A resource implementing AutoCloseable can be declared in a try-with-resources statement. Resources close in reverse declaration order. If the body throws and close also throws, the body exception remains primary and close failures are attached as suppressed exceptions. If only close fails, that failure is thrown.</p>
+<p>This behavior preserves the root cause while retaining cleanup evidence. Logging only getMessage() can hide suppressed failures, so log the full exception. Design close methods to be idempotent when practical and do not mask an active failure.</p>
+<div class="sourceCode" id="cb33"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">(</span><span class="bu">Connection</span> c <span class="op">=</span> dataSource<span class="op">.</span><span class="fu">getConnection</span><span class="op">();</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">PreparedStatement</span> ps <span class="op">=</span> c<span class="op">.</span><span class="fu">prepareStatement</span><span class="op">(</span>sql<span class="op">);</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">ResultSet</span> rs <span class="op">=</span> ps<span class="op">.</span><span class="fu">executeQuery</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>rs<span class="op">.</span><span class="fu">next</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">consume</span><span class="op">(</span>rs<span class="op">);</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention reverse-order closing, suppressed exceptions, transaction ownership, and why a pooled connection close usually returns it to the pool.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Closing resources in finally with code that can overwrite the original exception.</p>
+</blockquote></div>
+</details><details class="qa" id="how-should-custom-exceptions-be-designed-and-translated-across-layers" open>
+  <summary><span class="qnum">Q66</span><span class="qtext">How should custom exceptions be designed and translated across layers?</span><a class="anchor" href="#how-should-custom-exceptions-be-designed-and-translated-across-layers" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Create exceptions around meaningful failure semantics, not one class per method. Include stable machine-readable context where useful, preserve the original cause, and avoid embedding secrets or full payloads. A repository may translate a vendor SQL exception into a persistence exception; an application layer may map that to a domain conflict; an HTTP adapter may map it to a status and safe problem response.</p>
+<p>Exception translation should happen once at a boundary that understands both sides. Retrying, alerting, and client responses should use explicit classification rather than brittle message matching.</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">final</span> <span class="kw">class</span> DuplicateEmailException <span class="kw">extends</span> <span class="bu">RuntimeException</span> <span class="op">{</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">String</span> emailHash<span class="op">;</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="fu">DuplicateEmailException</span><span class="op">(</span><span class="bu">String</span> emailHash<span class="op">,</span> <span class="bu">Throwable</span> cause<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">super</span><span class="op">(</span><span class="st">&quot;Email already registered&quot;</span><span class="op">,</span> cause<span class="op">);</span></span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">emailHash</span> <span class="op">=</span> emailHash<span class="op">;</span></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">String</span> <span class="fu">emailHash</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> emailHash<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate user-safe messages, logs, metrics, and retry classification; preserve causal chains and avoid PII.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Creating GenericApplicationException or exposing database error messages directly to clients.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
 <nav class="pager"><a class="prev" href="multithreading.html"><small>Previous</small>Multithreading</a><a class="next" href="serialization.html"><small>Next</small>Serialization</a></nav>

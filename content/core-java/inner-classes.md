@@ -1,6 +1,6 @@
 ---
 title: Inner Classes
-order: 8
+order: 9
 ---
 
 ## What is an inner class?

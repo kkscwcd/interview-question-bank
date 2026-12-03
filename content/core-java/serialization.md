@@ -1,6 +1,6 @@
 ---
 title: Serialization
-order: 7
+order: 8
 ---
 
 ## What happens if an object is serializable but it includes a reference to a non-serializable object?
@@ -303,3 +303,13 @@ This interface defines 2 methods: readExternal() and writeExternal() and you hav
 <!-- source: MyCoreJavaQuestion.doc -->
 
 De-serialization is the process of restoring the state of an object.
+
+## Why is native Java serialization risky, and what should replace it?
+
+Object serialization couples data to class structure, constructors are bypassed in parts of deserialization, object graphs can be large or malicious, and gadget chains can turn untrusted data into code execution. serialVersionUID controls compatibility checks but does not create a safe or evolvable wire contract.
+
+For external or persistent formats, prefer explicit schemas and constrained representations such as JSON, Avro, Protobuf, or database rows. Validate size and fields, authenticate data when needed, and use allow-list filters if legacy Java serialization cannot yet be removed. Keep transient secrets and infrastructure handles out of serialized state.
+
+> **Senior signal:** Discuss schema evolution, compatibility, trust boundaries, maximum object graph size, and migration away from legacy serialized blobs.
+
+> **Common trap:** Believing serialVersionUID solves security or semantic compatibility.

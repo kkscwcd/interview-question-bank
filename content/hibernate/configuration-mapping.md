@@ -130,3 +130,19 @@ The properties that are not mapped to a column, but calculated at runtime by eva
 <!-- source: Hibernate.docx -->
 
 By mapping the property with access="field" in Hibernate metadata. This forces hibernate to bypass the setter method and access the instance variable directly while initializing a newly loaded object.
+
+## How do you model JPA relationships, owning sides, cascade, and orphan removal?
+
+The owning side controls the foreign-key update. In a bidirectional one-to-many, the many side with @ManyToOne and @JoinColumn is normally the owner; mappedBy on the collection marks the inverse side. Helper methods update both sides in memory so the object graph remains consistent.
+
+Cascade means an entity operation propagates to related entities. I use it only when the child lifecycle is truly owned by the aggregate. CascadeType.ALL on every relationship can delete or persist far more than intended. orphanRemoval deletes a child removed from an owned collection; it is not the same as database ON DELETE CASCADE.
+
+For large collections, I avoid loading and mutating the entire graph. Explicit repository operations are clearer and perform better. I also avoid Lombok-generated toString, equals, and hashCode across lazy relationships because they can trigger queries or recursion.
+
+**Likely follow-up questions:**
+
+- Which side writes the foreign key?
+- What is the difference between cascade remove and orphanRemoval?
+- Why is CascadeType.ALL dangerous on many-to-many relationships?
+
+> **Senior signal:** Model aggregate ownership, not only table relationships. Cascade should reflect lifecycle ownership.

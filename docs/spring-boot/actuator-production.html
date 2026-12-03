@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuator, Caching, Async &amp; Production – Spring Boot · Java Interview Question Bank</title>
-<meta name="description" content="10 Actuator, Caching, Async &amp; Production interview questions with answers (Spring Boot).">
+<meta name="description" content="18 Actuator, Caching, Async &amp; Production interview questions with answers (Spring Boot).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html" class="active" aria-current="page">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html" class="active" aria-current="page">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Actuator, Caching, Async &amp; Production</nav>
 <div class="page-head">
-  <div><h1>Actuator, Caching, Async &amp; Production</h1><p class="muted">10 questions · Spring Boot</p></div>
+  <div><h1>Actuator, Caching, Async &amp; Production</h1><p class="muted">18 questions · Spring Boot</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -252,9 +279,131 @@
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">file</span><span class="kw">:</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">name</span><span class="kw">:</span><span class="at"> logs/order-service.log</span></span></code></pre></div>
 <p>For more control, add <code>logback-spring.xml</code> (use the <code>-spring</code> name to get <code>&lt;springProfile&gt;</code> support). Since Spring Boot 3.4, <code>logging.structured.format.console=ecs</code> (or <code>logstash</code>, <code>gelf</code>) prints JSON logs for log platforms. Put a correlation or trace ID in the MDC so every log line of a request can be linked.</p></div>
+</details><details class="qa" id="how-do-enableasync-and-async-work-and-what-are-the-common-failure-mode" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">How do @EnableAsync and @Async work, and what are the common failure modes?</span><a class="anchor" href="#how-do-enableasync-and-async-work-and-what-are-the-common-failure-mode" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>@EnableAsync activates asynchronous-method interception. Calling an @Async method through a Spring proxy submits the invocation to a TaskExecutor, so the caller can continue without running the work on its own thread. Return CompletableFuture&lt;T&gt; when the caller needs completion or failure; a void method has no normal channel for returning an exception and needs an AsyncUncaughtExceptionHandler plus monitoring.</p>
+<p>Proxy rules apply. Self-invocation does not switch threads, a manually created object is not intercepted, and method visibility/interceptability matters. Transaction and security context do not automatically become a safe new transaction or authorization decision on another thread. Put the async boundary in a separate Spring bean and start the required transaction inside the async method.</p>
+<p>Name the executor explicitly for critical workloads, for example @Async("emailExecutor"). Separate latency-sensitive work from bulk export or retry work so one queue cannot starve everything. Never use async merely to hide a slow dependency from an HTTP timeout.</p>
+<p><strong>Key concepts:</strong> @EnableAsync, @Async, TaskExecutor, CompletableFuture, proxy, separate bean</p>
+<blockquote>
+<p><strong>Interview trap:</strong> An @Async method called through this.method() executes synchronously because the proxy is bypassed.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-size-and-configure-a-threadpooltaskexecutor-safely" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How do you size and configure a ThreadPoolTaskExecutor safely?</span><a class="anchor" href="#how-do-you-size-and-configure-a-threadpooltaskexecutor-safely" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Start with workload behavior and downstream capacity. CPU-bound work needs roughly the available cores, adjusted by measurement. I/O-bound work may use more concurrency because threads wait, but it must remain below database, HTTP, broker, and remote-service limits. Use arrival rate and service time to estimate required concurrency, then validate with load tests and tail latency.</p>
+<p>Use a bounded queue. An unbounded queue can absorb an outage until memory or latency becomes unacceptable and may prevent the pool from ever growing beyond core size. Define core size, maximum size, queue capacity, thread name, shutdown behavior, and a rejection policy. CallerRunsPolicy can create useful backpressure for some producers but can also block a Kafka listener or web request, so choose it intentionally.</p>
+<p>Propagate only required context through a TaskDecorator, such as trace/MDC and a carefully captured security context. Monitor active threads, pool size, queue depth, task duration, rejection count, and downstream saturation.</p>
+<p><strong>Key concepts:</strong> core pool, max pool, bounded queue, rejection policy, TaskDecorator, downstream capacity</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Increasing the executor to 200 threads while the database pool has 20 connections usually increases waiting and failure, not throughput.</p>
+</blockquote>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span><span class="op">(</span><span class="st">&quot;salesExecutor&quot;</span><span class="op">)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>ThreadPoolTaskExecutor <span class="fu">salesExecutor</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    ThreadPoolTaskExecutor executor <span class="op">=</span> <span class="kw">new</span> <span class="fu">ThreadPoolTaskExecutor</span><span class="op">();</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setCorePoolSize</span><span class="op">(</span><span class="dv">8</span><span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setMaxPoolSize</span><span class="op">(</span><span class="dv">24</span><span class="op">);</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setQueueCapacity</span><span class="op">(</span><span class="dv">200</span><span class="op">);</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setThreadNamePrefix</span><span class="op">(</span><span class="st">&quot;sales-sync-&quot;</span><span class="op">);</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setWaitForTasksToCompleteOnShutdown</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setAwaitTerminationSeconds</span><span class="op">(</span><span class="dv">30</span><span class="op">);</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">setRejectedExecutionHandler</span><span class="op">(</span><span class="kw">new</span> <span class="bu">ThreadPoolExecutor</span><span class="op">.</span><span class="fu">AbortPolicy</span><span class="op">());</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    executor<span class="op">.</span><span class="fu">initialize</span><span class="op">();</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> executor<span class="op">;</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="when-would-you-use-completablefuture-reactor-or-java-virtual-threads" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">When would you use CompletableFuture, Reactor, or Java virtual threads?</span><a class="anchor" href="#when-would-you-use-completablefuture-reactor-or-java-virtual-threads" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use CompletableFuture for a bounded number of independent asynchronous computations and composition through thenCompose, allOf, timeout, and exception stages. Always supply or control the executor for server workloads instead of silently using the common fork-join pool. Avoid blocking inside a small computation pool.</p>
+<p>Use Reactor when the end-to-end stack is non-blocking and you need backpressure, streaming, cancellation, and rich asynchronous composition. A reactive controller does not make blocking JDBC or a blocking SDK non-blocking; isolate unavoidable blocking calls on an appropriate scheduler and limit concurrency.</p>
+<p>Virtual threads, available with modern Java, simplify high-concurrency blocking-style code. Current Spring Boot versions can enable virtual-thread-backed task execution with spring.threads.virtual.enabled=true on Java 21 or later. They reduce the cost of waiting threads but do not increase CPU, database connections, remote quotas, or broker partitions. Keep bulkheads and timeouts.</p>
+<p><strong>Key concepts:</strong> CompletableFuture, Reactor, backpressure, virtual threads, Java 21+, controlled concurrency</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Replacing platform threads with virtual threads without limiting downstream calls can make overload arrive faster.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-scheduled-behave-in-a-cluster-and-how-do-you-prevent-duplicat" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">How does @Scheduled behave in a cluster, and how do you prevent duplicate jobs?</span><a class="anchor" href="#how-does-scheduled-behave-in-a-cluster-and-how-do-you-prevent-duplicat" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>@EnableScheduling activates methods annotated with @Scheduled. fixedDelay measures from completion to the next start, while fixedRate targets a start cadence and can overlap depending on scheduler capacity and task duration. A cron expression should include an explicit time zone when business time matters. Keep scheduled methods observable and avoid long blocking work on a single-thread scheduler.</p>
+<p>Every application replica normally schedules the method, so a three-pod deployment can run the job three times. Choose one of three designs: make the operation idempotent and allow all replicas; acquire a database or distributed lock with expiry and fencing; or use a clustered scheduler such as Quartz or an external orchestrator. A lock without timeout can permanently block work after a crash; a lock without fencing can allow a stale owner to continue.</p>
+<p>For event-driven systems, a scheduled poller is sometimes best replaced with a durable queue or outbox publisher. Use scheduling for time-based intent, not as a substitute for reliable event delivery.</p>
+<p><strong>Key concepts:</strong> @EnableScheduling, @Scheduled, fixed delay/rate, cron zone, cluster duplication, distributed lock</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A distributed lock prevents concurrent starts; it does not make a non-idempotent job safe after a crash and restart.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-profile-and-diagnose-a-slow-or-unstable-spring-boot-service" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">How do you profile and diagnose a slow or unstable Spring Boot service in production?</span><a class="anchor" href="#how-do-you-profile-and-diagnose-a-slow-or-unstable-spring-boot-service" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Start with the symptom and a time window: latency percentile, error rate, throughput, queue lag/age, CPU, memory, GC pauses, thread count, connection pools, or dependency latency. Correlate logs, metrics, and traces through stable request/event and trace identifiers. Spring Boot Actuator and Micrometer expose health, metrics, observations, traces through configured exporters, plus diagnostic endpoints such as thread dumps; secure all management endpoints and expose only what operations needs.</p>
+<p>For CPU or allocation problems, capture a bounded Java Flight Recorder profile and inspect it with Java Mission Control, or use an approved sampling profiler. For hangs, inspect thread dumps for blocked threads, deadlocks, pool starvation, or long socket/database waits. For memory growth, compare heap histograms or dumps, allocation rate, GC logs, cache/cardinality growth, and class-loader behavior. Heap dumps can contain secrets and personal data, so handle them as sensitive artifacts.</p>
+<p>Trace into database plans, N+1 queries, lock waits, HTTP connection acquisition, Kafka/SQS/Solace backlog, executor queues, and serialization. Reproduce with a representative load test before tuning. Change one bottleneck at a time and verify p95/p99, resource usage, and error budget, not only average latency.</p>
+<p><strong>Key concepts:</strong> Actuator, Micrometer, logs/metrics/traces, JFR/JMC, thread dump, heap dump, p95/p99</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Enabling verbose debug logging during a high-volume incident can add I/O pressure and leak payloads without identifying the bottleneck.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-async-and-scheduled-work-and-how-do-you-make-them-production-sa" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">How do @Async and @Scheduled work, and how do you make them production safe?</span><a class="anchor" href="#how-do-async-and-scheduled-work-and-how-do-you-make-them-production-sa" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>@Async submits the proxied method invocation to a configured executor. It has the same proxy and self-invocation considerations as @Transactional. I avoid void return values when the caller needs failure visibility; CompletableFuture or an explicit job record is easier to observe.</p>
+<p>@Scheduled triggers work on a schedule, but every service replica may execute it unless coordination is added. For singleton work I use a distributed lock, leader election, a database claim pattern, or an external scheduler. The job must be idempotent because failover can repeat execution.</p>
+<p>Both need named executors, bounded capacity, metrics, timeouts, trace context, and graceful shutdown. Long-running batch work should not share the request executor.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Configuration</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="at">@EnableAsync</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> AsyncConfiguration <span class="op">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Bean</span><span class="op">(</span><span class="st">&quot;notificationExecutor&quot;</span><span class="op">)</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    ThreadPoolTaskExecutor <span class="fu">notificationExecutor</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        ThreadPoolTaskExecutor e <span class="op">=</span> <span class="kw">new</span> <span class="fu">ThreadPoolTaskExecutor</span><span class="op">();</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        e<span class="op">.</span><span class="fu">setCorePoolSize</span><span class="op">(</span><span class="dv">4</span><span class="op">);</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        e<span class="op">.</span><span class="fu">setMaxPoolSize</span><span class="op">(</span><span class="dv">8</span><span class="op">);</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        e<span class="op">.</span><span class="fu">setQueueCapacity</span><span class="op">(</span><span class="dv">200</span><span class="op">);</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>        e<span class="op">.</span><span class="fu">setThreadNamePrefix</span><span class="op">(</span><span class="st">&quot;notification-&quot;</span><span class="op">);</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        e<span class="op">.</span><span class="fu">setRejectedExecutionHandler</span><span class="op">(</span><span class="kw">new</span> <span class="bu">ThreadPoolExecutor</span><span class="op">.</span><span class="fu">CallerRunsPolicy</span><span class="op">());</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        e<span class="op">.</span><span class="fu">initialize</span><span class="op">();</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> e<span class="op">;</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="at">@Async</span><span class="op">(</span><span class="st">&quot;notificationExecutor&quot;</span><span class="op">)</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> CompletableFuture<span class="op">&lt;</span><span class="bu">Void</span><span class="op">&gt;</span> <span class="fu">sendNotification</span><span class="op">(</span><span class="bu">Notification</span> command<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    notificationClient<span class="op">.</span><span class="fu">send</span><span class="op">(</span>command<span class="op">);</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> CompletableFuture<span class="op">.</span><span class="fu">completedFuture</span><span class="op">(</span><span class="kw">null</span><span class="op">);</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What happens to an exception from an @Async void method?</li>
+<li>How do you prevent every Kubernetes replica from running the same scheduled job?</li>
+<li>How does transaction context behave across an async boundary?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Call out the replica problem for scheduled jobs and the loss of thread-local transaction context across async work.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-use-actuator-metrics-logs-and-traces-in-a-production-servic" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">How do you use Actuator, metrics, logs, and traces in a production service?</span><a class="anchor" href="#how-do-you-use-actuator-metrics-logs-and-traces-in-a-production-servic" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Actuator exposes operational endpoints and integrates with Micrometer observations. I expose only required endpoints, secure them, and separate liveness from readiness. Metrics describe rates, errors, latency, saturation, queue depth, retry count, duplicate events, dead-letter count, database-pool usage, and external dependency behavior.</p>
+<p>Logs are structured and include service, environment, trace ID, correlation ID, account ID where permitted, event ID, and error classification. Sensitive financial or authentication data is redacted. Distributed traces connect inbound requests or messages to database and outbound calls, but high-cardinality business identifiers should not become metric tags.</p>
+<p>A dashboard is not enough. Alerts must map to an action: elevated error ratio, growing consumer lag, exhausted connection pool, stale outbox, reconciliation mismatch, or SLO burn. I test monitors before relying on them during deployment.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between a metric tag and a log field?</li>
+<li>Why is account ID a dangerous metric tag?</li>
+<li>Which endpoints should be exposed publicly?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss the three pillars together and connect each signal to a decision or runbook.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-graceful-shutdown-liveness-readiness-and-startup-probes-protect" open>
+  <summary><span class="qnum">Q18</span><span class="qtext">How do graceful shutdown, liveness, readiness, and startup probes protect deployments?</span><a class="anchor" href="#how-do-graceful-shutdown-liveness-readiness-and-startup-probes-protect" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Liveness answers whether the process is stuck and should be restarted. Readiness answers whether it should receive traffic. Startup protects slow-starting applications from premature liveness failure. A database outage should often make an instance unready, but blindly failing liveness on every dependency can create a restart storm.</p>
+<p>During graceful shutdown, the platform first removes the instance from traffic, the application stops accepting new work, and in-flight requests or messages get a bounded completion window. Consumers stop polling before executors and connections are closed. Work that cannot finish must remain replayable through message redelivery or a persisted job state.</p>
+<p>For Kubernetes, I align terminationGracePeriodSeconds, Spring shutdown timeout, load-balancer drain time, and message visibility or acknowledgement behavior. I test shutdown during active traffic rather than assuming it works.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Should readiness fail when an optional dependency is down?</li>
+<li>What happens to an SQS message during pod termination?</li>
+<li>Why can an aggressive liveness probe make an outage worse?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain probe semantics and the full shutdown sequence. This demonstrates deployment awareness beyond application code.</p>
+</blockquote>
+<p>SECTION 04 | QUESTIONS 27-36</p></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
-<nav class="pager"><a class="prev" href="rest-clients.html"><small>Previous</small>RestTemplate, WebClient &amp; RestClient</a><a class="next" href="testing.html"><small>Next</small>Testing</a></nav>
+<nav class="pager"><a class="prev" href="graphql-grpc.html"><small>Previous</small>GraphQL &amp; gRPC</a><a class="next" href="spring-batch.html"><small>Next</small>Spring Batch</a></nav>
 </main>
 </div>
 <div class="scrim" id="scrim" hidden></div>

@@ -128,6 +128,16 @@ Adding new elements is pretty fast for either type of list. For the ArrayList, d
 
 Source : Read More - from java.sun
 
+**In more depth:**
+
+ArrayList stores references in a contiguous array. Random access is O(1), appending is amortized O(1), and insertion or removal in the middle shifts elements. Its locality and low per-element overhead usually make it faster for iteration and general-purpose lists.
+
+LinkedList stores a node per element with previous and next references. Index access is O(n), node allocation increases memory and GC pressure, and poor locality hurts CPU caches. It is useful mainly when code already has a list iterator positioned at the insertion point or needs deque operations; even then ArrayDeque is often better.
+
+> **Senior signal:** Discuss Big-O together with cache locality, allocation rate, and the actual access pattern measured by a benchmark.
+
+> **Common trap:** Choosing LinkedList because inserts are O(1) while ignoring the O(n) traversal needed to reach the position.
+
 ## Consider a scenario. If an ArrayList has to be iterate to read data only, what are the possible ways and which is the fastest?
 
 <!-- source: Collections .docx; Collections 2.docx -->
@@ -258,6 +268,31 @@ A hashtable-based Map implementation with weak keys. An entry in a WeakHashMap w
 <!-- source: Collections .docx; Immutable.docx -->
 
 Immutable class is a class which once created, it’s contents can not be changed. Immutable objects are the objects whose state can not be changed once constructed. e.g. String class
+
+**In more depth:**
+
+Make the class final or otherwise prevent unsafe subclassing, keep fields private and final, validate all invariants during construction, expose no mutators, and never leak a mutable internal object. Take defensive copies of mutable input and return immutable views or fresh copies. Ensure construction does not publish this before all final fields are assigned.
+
+Immutability is transitive only when referenced objects are also immutable or isolated. List.copyOf creates an unmodifiable snapshot of the list structure, but it does not deep-copy mutable elements. Decide and document whether the value object owns a deep graph or only its direct container.
+
+```java
+public final class CustomerSnapshot {
+    private final String id;
+    private final List<String> tags;
+
+    public CustomerSnapshot(String id, List<String> tags) {
+        this.id = Objects.requireNonNull(id);
+        this.tags = List.copyOf(tags);
+    }
+
+    public String id() { return id; }
+    public List<String> tags() { return tags; }
+}
+```
+
+> **Senior signal:** State the ownership policy for nested mutable values and explain why immutable objects simplify caching, sharing, and concurrency.
+
+> **Common trap:** Adding final to fields while returning a mutable list or Date reference directly.
 
 ## How to create an immutable class?
 
@@ -1155,3 +1190,182 @@ An advantage of this scheme is that it can run in small chunks of time closely l
 <!-- source: MyCoreJavaQuestion.doc -->
 
 A Set is a collection that has no duplicate elements.  A List is a collection that has an order associated with its elements.   A map is a way of storing key/value pairs. The way of storing a Map is similar to two-column table.
+
+## Comparable or Comparator: what contracts and production pitfalls matter?
+
+Comparable defines a type's natural ordering through compareTo. Comparator defines an external or alternative ordering and can be composed with comparing, thenComparing, nullsFirst, and reversed. Comparison should be antisymmetric, transitive, and consistent enough to define a stable ordering.
+
+Sorted sets and maps use comparison, not equals, to determine uniqueness. If compare returns zero for objects that are not equal, one entry may replace or suppress another. Choose all tie-breakers needed for deterministic ordering, especially for pagination and distributed processing.
+
+```java
+Comparator<Employee> bySalaryThenId =
+Comparator.comparing(Employee::salary)
+    .reversed()
+    .thenComparing(Employee::id);
+```
+
+> **Senior signal:** Mention consistency with equals, deterministic tie-breakers, null policy, and overflow-safe comparisons instead of subtracting integers.
+
+> **Common trap:** Implementing compare as a - b, which can overflow, or forgetting tie-breakers in TreeSet and pagination.
+
+## How does ArrayList grow, and how do capacity and size differ?
+
+Size is the number of logical elements. Capacity is the length of the backing array. When an addition exceeds capacity, ArrayList allocates a larger array and copies references. The growth factor is an implementation detail, so code should not depend on an exact multiplier.
+
+If a reliable upper bound is known, construct with an initial capacity or call ensureCapacity to reduce copying. Do not over-allocate very large lists by default because unused capacity still consumes memory. trimToSize can release excess backing storage but may cause churn if the list grows again.
+
+```java
+List<Order> batch = new ArrayList<>(expectedBatchSize);
+for (Order order : source) {
+    batch.add(order);
+}
+```
+
+> **Senior signal:** Relate resizing to latency spikes, temporary duplicate arrays, and memory headroom during large batch construction.
+
+> **Common trap:** Confusing capacity with size or assuming ensureCapacity changes the number of elements.
+
+## Explain HashMap internals at a senior level.
+
+HashMap uses an array of buckets. A spread hash selects a bucket, and entries in the bucket are compared by hash and equals. Capacity is normally a power of two, allowing an index mask. Resizing occurs when size crosses a threshold derived from capacity and load factor, then entries are redistributed into the new table.
+
+In modern JDKs, heavily collided buckets may become balanced tree bins when implementation thresholds and capacity conditions are met, improving worst-case lookup. Average operations are O(1) with a good hash distribution, but that is not a guarantee. HashMap permits one null key and null values and is not thread-safe.
+
+> **Senior signal:** Explain bucket selection, equality, resize cost, collision quality, and why implementation thresholds must not become application assumptions.
+
+> **Common trap:** Saying HashMap always provides O(1), or describing only hashCode without the equals check.
+
+## Why are mutable HashMap keys dangerous, and what makes a good key?
+
+A key must keep the fields used by hashCode and equals stable for the entire time it is stored. If those fields mutate, lookup uses a new hash while the entry remains in its original bucket. remove and containsKey may fail, creating a logically unreachable entry.
+
+A good key is immutable, compact, has a stable and well-distributed hash, and represents the intended identity. Records and dedicated identifier value objects are often suitable. Arrays are poor keys unless wrapped because their default equality is identity-based.
+
+```java
+record CacheKey(String tenantId, String customerId) {
+    CacheKey {
+        Objects.requireNonNull(tenantId);
+        Objects.requireNonNull(customerId);
+    }
+}
+```
+
+> **Senior signal:** Also mention denial-of-service concerns from adversarial collisions and the need to bound externally controlled maps.
+
+> **Common trap:** Using a mutable entity as a key and later changing fields that participate in equality.
+
+## How does ConcurrentHashMap differ from HashMap and Collections.synchronizedMap?
+
+ConcurrentHashMap supports high-concurrency reads and updates without one global monitor around every operation. Reads are generally non-blocking, updates coordinate at finer granularity, and its iterators are weakly consistent rather than fail-fast. It rejects null keys and values so null can represent absence unambiguously.
+
+A synchronizedMap serializes each individual operation on one lock. Compound actions such as check-then-act still require external synchronization on the map. ConcurrentHashMap offers atomic operations such as putIfAbsent, compute, merge, and replace, which should replace unsafe read-modify-write sequences.
+
+```java
+counts.merge(event.type(), 1L, Long::sum);
+
+Customer existing = customers.computeIfAbsent(
+    id, key -> loadCustomer(key));
+```
+
+> **Senior signal:** Warn that compute functions should be short, side-effect controlled, and must not recursively update incompatible keys in ways that deadlock or duplicate work.
+
+> **Common trap:** Using containsKey followed by put and assuming the pair is atomic because the map is concurrent.
+
+## When do you choose HashSet, LinkedHashSet, or TreeSet?
+
+HashSet provides expected O(1) membership with no iteration-order guarantee. LinkedHashSet maintains insertion order through additional links and is useful for stable deduplication. TreeSet maintains comparator order with O(log n) operations and uses comparison equality to decide uniqueness.
+
+Choose based on required semantics, not only speed. If deterministic output matters, relying on HashSet's incidental iteration order creates flaky tests and inconsistent APIs. For a dense enum domain, EnumSet is usually faster and more compact than all three.
+
+> **Senior signal:** Discuss ordering guarantees, memory overhead, comparator consistency, and deterministic behavior across runs.
+
+> **Common trap:** Assuming HashSet iteration order is random but stable enough to expose as an API contract.
+
+## What should you know about TreeMap and comparator consistency?
+
+TreeMap is a sorted map implemented with a balanced search tree. It provides O(log n) get, put, and remove and supports range views such as subMap, headMap, and tailMap. Key uniqueness is determined by compare returning zero, not by equals.
+
+The comparator must be stable and transitive. It must not depend on mutable key state or volatile external data. If comparison is inconsistent with equals, document that behavior because callers may lose entries they consider distinct.
+
+```java
+NavigableMap<Instant, Job> schedule = new TreeMap<>();
+Map.Entry<Instant, Job> next = schedule.ceilingEntry(Instant.now());
+```
+
+> **Senior signal:** Use NavigableMap operations for range and nearest-key queries instead of manually scanning sorted entries.
+
+> **Common trap:** Using a comparator that compares only a non-unique field and silently drops otherwise distinct keys.
+
+## Queue, Deque, PriorityQueue, or ArrayDeque: how do you choose?
+
+Queue models FIFO-style processing through offer, poll, and peek. Deque supports both ends and can implement a queue or stack; ArrayDeque is usually the preferred in-memory implementation because it avoids node allocations and disallows null. PriorityQueue returns the smallest element under its ordering, not insertion order, and iteration is not sorted.
+
+PriorityQueue operations are O(log n) for insertion and removal of the head, with O(1) peek. It is not thread-safe; use a concurrent or blocking alternative when coordination is required. A priority queue also needs a stable comparator and a strategy for starvation of low-priority work.
+
+> **Senior signal:** Discuss backpressure and bounded queues when the structure connects producers to slower consumers.
+
+> **Common trap:** Iterating a PriorityQueue and expecting sorted order, or using Stack instead of ArrayDeque.
+
+## When is CopyOnWriteArrayList the right choice?
+
+CopyOnWriteArrayList copies its entire backing array on every structural update. Iteration uses an immutable snapshot and therefore needs no iterator lock and does not throw ConcurrentModificationException. This is excellent for small collections that are read very frequently and changed rarely, such as listener registries or configuration snapshots.
+
+It is a poor choice for large lists or write-heavy workloads because each update allocates and copies O(n) references. Snapshot iterators do not observe later changes, which is a feature but must be understood.
+
+> **Senior signal:** Quantify read/write ratios and element count; compare against immutable snapshot publication through an AtomicReference.
+
+> **Common trap:** Using CopyOnWriteArrayList as a general concurrent list without considering write amplification and stale snapshots.
+
+## What are fail-fast, snapshot, and weakly consistent iterators?
+
+Many ordinary collection iterators are fail-fast: they make a best-effort check for unexpected structural modification and may throw ConcurrentModificationException. This is a bug detector, not a thread-safety guarantee, and concurrent modification may not always be detected.
+
+Copy-on-write collections provide snapshot iterators that view a fixed array. Concurrent collections often provide weakly consistent iterators that tolerate concurrent updates and may reflect some, all, or none of the changes while never exposing corrupt structure. Choose semantics based on whether a point-in-time view is required.
+
+> **Senior signal:** Explain that iteration consistency is an API contract separate from mutation safety and business-level snapshot consistency.
+
+> **Common trap:** Catching ConcurrentModificationException and retrying as a concurrency strategy.
+
+## What is the difference between an unmodifiable view and an immutable copy?
+
+Collections.unmodifiableList wraps a backing list and blocks mutation through the wrapper, but changes made through another reference are still visible. List.copyOf creates an unmodifiable snapshot of the list structure at that moment. Neither operation deep-copies mutable elements.
+
+For configuration or cache publication, prefer an immutable snapshot whose ownership is clear. For a live read-only view, the wrapper may be intentional, but callers must understand that values can change underneath them.
+
+```java
+List<String> source = new ArrayList<>(List.of("A"));
+List<String> view = Collections.unmodifiableList(source);
+List<String> snapshot = List.copyOf(source);
+source.add("B");
+// view sees B; snapshot does not
+```
+
+> **Senior signal:** Discuss structural versus deep immutability and safe publication of the snapshot reference.
+
+> **Common trap:** Calling an unmodifiable wrapper immutable while retaining and mutating the original collection.
+
+## How would you implement an LRU cache with LinkedHashMap, and what production concerns remain?
+
+LinkedHashMap can maintain access order and override removeEldestEntry to evict the least recently accessed entry after insertion. This is suitable for a small, single-process, single-threaded or externally synchronized cache.
+
+A production cache also needs thread safety, maximum weight rather than only entry count, expiration, load coalescing, negative-cache policy, metrics, and protection from unbounded key cardinality. Libraries such as Caffeine generally provide better algorithms and operational behavior than a hand-written cache.
+
+```java
+final class LruCache<K, V> extends LinkedHashMap<K, V> {
+    private final int maxEntries;
+
+    LruCache(int maxEntries) {
+        super(16, 0.75f, true); // access-order
+        this.maxEntries = maxEntries;
+    }
+
+    @Override
+    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+        return size() > maxEntries;
+    }
+}
+```
+
+> **Senior signal:** State that this example is not thread-safe and distinguish local cache correctness from distributed cache consistency.
+
+> **Common trap:** Presenting a ten-line LinkedHashMap as a complete production cache without eviction metrics or memory bounds.

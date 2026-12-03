@@ -21,7 +21,7 @@ Aspect-Oriented Programming separates **cross-cutting concerns** (logging, secur
 
 ## What types of advice are there? Give an example of each.
 
-Add `spring-boot-starter-aop` (it brings in the AspectJ weaver that Spring AOP uses to read `@Aspect` classes).
+Add `spring-boot-starter-aspectj` (named `spring-boot-starter-aop` before Spring Boot 4). It brings in the AspectJ weaver that Spring AOP uses to read `@Aspect` classes.
 
 ```java
 @Aspect
@@ -148,7 +148,7 @@ For example, Spring's transaction advice runs at the lowest precedence by defaul
 
 - Logging and auditing of service calls.
 - Measuring execution time and publishing metrics (Micrometer's `@Timed` uses an aspect).
-- Retries (`@Retryable` from Spring Retry) and circuit breakers (`@CircuitBreaker` from Resilience4j).
+- Retries (`@Retryable`, built into Spring Framework 7 / Boot 4; previously the separate Spring Retry project) and circuit breakers (`@CircuitBreaker` from Resilience4j).
 - Security checks (`@PreAuthorize`), transactions (`@Transactional`), caching (`@Cacheable`).
 - Multi-tenancy (setting a tenant filter before repository calls) and masking sensitive data in logs.
 
@@ -163,3 +163,31 @@ For example, Spring's transaction advice runs at the lowest precedence by defaul
 | Simpler, enough for most apps | More powerful and slightly faster at runtime |
 
 Spring AOP uses AspectJ's annotations (`@Aspect`, `@Before`) and pointcut language, but not its weaver.
+
+## Why can @Transactional, @Async, @Cacheable, or method-security annotations appear to be ignored?
+
+These features are commonly implemented with Spring AOP proxies. An external caller invokes the proxy, which applies interceptors before delegating to the target. A call from one method to another method on the same object uses this and bypasses the proxy, so the second method's advice may not run. This is the classic self-invocation problem.
+
+Proxy constraints also matter. JDK proxies expose interfaces; class-based proxies subclass the target. Private methods cannot be overridden, final methods cannot be advised by subclass proxies, and objects created outside the container are not proxied. The precise visibility support differs by framework version and proxy type, so public methods on concrete Spring beans remain the safest interview answer.
+
+Preferred fixes are to move the advised operation to a separate bean, place the annotation on the externally invoked boundary, or redesign the flow. Self-injecting the proxy or calling AopContext.currentProxy() tightly couples business code to AOP and should be exceptional. AspectJ weaving is another option when self-invocation interception is genuinely required.
+
+**Key concepts:** Spring AOP proxy, self-invocation, JDK proxy, class-based proxy, AspectJ
+
+> **Interview trap:** The annotation is metadata. Behavior occurs only when the call passes through configured infrastructure.
+
+## Why can @Transactional, @Async, or @Cacheable fail during self-invocation?
+
+These annotations are commonly implemented through a Spring proxy. A call from another bean enters the proxy, which applies the interceptor. A method in the same instance calling another annotated method through this bypasses the proxy, so the advice may not run. Private methods are also not suitable proxy interception points in the usual proxy model.
+
+The preferred fix is to place the transactional or asynchronous use case in a separate bean with a clear public boundary. Alternatives include using TransactionTemplate or calling through a properly injected proxy, but self-proxy patterns often hide poor design.
+
+I also verify proxy limitations such as final methods with class-based proxies and make sure retries create a new transaction per attempt where required.
+
+**Likely follow-up questions:**
+
+- How can you confirm whether a transaction is active?
+- What is the difference between JDK and class-based proxies?
+- Why is retrying an optimistic lock inside the same failed transaction unsafe?
+
+> **Senior signal:** State proxy boundary, self-invocation, method visibility, and the architectural fix. This is a frequent senior Spring trap.

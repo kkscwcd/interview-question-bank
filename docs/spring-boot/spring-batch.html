@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spring Batch – Spring Boot · Java Interview Question Bank</title>
+<meta name="description" content="4 Spring Batch interview questions with answers (Spring Boot).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html" class="active" aria-current="page">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Spring Boot</a><span>/</span>Spring Batch</nav>
+<div class="page-head">
+  <div><h1>Spring Batch</h1><p class="muted">4 questions · Spring Boot</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="explain-the-core-spring-batch-architecture-and-the-role-of-each-compon" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Explain the core Spring Batch architecture and the role of each component.</span><a class="anchor" href="#explain-the-core-spring-batch-architecture-and-the-role-of-each-compon" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A Job is the named batch workflow and contains one or more Step instances connected by flow rules. A Step is one independently tracked unit of work. The JobRepository persists metadata such as job instances, executions, step executions, status, counts, and execution context so operations and restart are possible. A job launcher or operator starts and manages executions using JobParameters.</p>
+<p>A JobInstance is identified by job name plus its identifying parameters. Each attempt is a JobExecution; each step attempt has a StepExecution. The ExecutionContext stores restart state, such as a reader position, but should contain small serializable metadata rather than business payloads.</p>
+<p>Configuration is usually expressed with @Bean methods that build jobs, steps, readers, processors, and writers. @StepScope and @JobScope create late-bound components that can read job parameters or execution context. Spring Boot can auto-configure much of the infrastructure; add @EnableBatchProcessing only when the chosen Boot/Batch setup requires the explicit customization.</p>
+<p><strong>Key concepts:</strong> Job, Step, JobRepository, JobInstance, JobExecution, StepExecution, ExecutionContext</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Running the same job name with a new timestamp parameter creates a new job instance rather than restarting the failed instance.</p>
+</blockquote></div>
+</details><details class="qa" id="compare-chunk-oriented-processing-and-a-tasklet-where-is-the-transacti" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">Compare chunk-oriented processing and a tasklet. Where is the transaction boundary?</span><a class="anchor" href="#compare-chunk-oriented-processing-and-a-tasklet-where-is-the-transacti" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Chunk processing repeatedly reads individual items, optionally transforms each item, writes a collection, and commits at the configured chunk or completion-policy boundary. ItemReader, ItemProcessor, and ItemWriter separate input, business transformation, and output. When a chunk fails, its transaction normally rolls back and the framework can retry or identify skippable items according to policy.</p>
+<p>Use a tasklet for a naturally single operation or custom loop, such as moving a file, invoking a stored procedure, deleting a partition, or waiting for an external condition. The tasklet executes within the step's repeat and transaction configuration and returns a completion status.</p>
+<p>Chunk size is a trade-off. Larger chunks reduce commit overhead and improve batch-write efficiency but increase rollback work, lock duration, memory, and recovery granularity. Match chunk size to database batch capabilities, item cost, failure rate, and transaction limits rather than using an arbitrary number.</p>
+<p><strong>Key concepts:</strong> chunk, ItemReader, ItemProcessor, ItemWriter, tasklet, commit interval, rollback granularity</p>
+<blockquote>
+<p><strong>Interview trap:</strong> An external HTTP call inside a database chunk transaction can hold locks while waiting and cannot be rolled back by the database if the later commit fails.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-design-a-restartable-and-fault-tolerant-spring-batch-job" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you design a restartable and fault-tolerant Spring Batch job?</span><a class="anchor" href="#how-do-you-design-a-restartable-and-fault-tolerant-spring-batch-job" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use stable identifying job parameters and persist checkpoints through restart-aware readers and writers, commonly ItemStream implementations. On restart, completed steps are normally not rerun unless configured, and a failed step resumes from stored state where its components support it. The input must have deterministic ordering and a stable view, or the checkpoint may refer to different records after data changes.</p>
+<p>Make writes idempotent with upsert, a process marker, a unique business key, or a staging-and-swap design. Classify errors: retry transient deadlocks, throttling, or network failures with a small limit and backoff; skip only approved record-level data problems; fail the job for invariants, widespread corruption, or a breached skip limit. Capture rejected records with reason and source position for remediation.</p>
+<p>Use @StepScope for a reader whose resource comes from a job parameter. Add job and step listeners for audit and notification, but do not hide failures by changing every exit status to COMPLETED. Test crash and restart at read, process, write, and commit boundaries.</p>
+<p><strong>Key concepts:</strong> checkpoint, ItemStream, @StepScope, deterministic ordering, retry, skip, idempotent writer</p>
+<blockquote>
+<p><strong>Interview trap:</strong> A retryable exception around a non-idempotent remote write can create duplicates unless the remote operation has an idempotency key.</p>
+</blockquote>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="at">@StepScope</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>FlatFileItemReader<span class="op">&lt;</span>UserRow<span class="op">&gt;</span> <span class="fu">userReader</span><span class="op">(</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Value</span><span class="op">(</span><span class="st">&quot;#{jobParameters[&#39;inputFile&#39;]}&quot;</span><span class="op">)</span> <span class="bu">Resource</span> inputFile<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> FlatFileItemReaderBuilder<span class="op">&lt;</span>UserRow<span class="op">&gt;()</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">name</span><span class="op">(</span><span class="st">&quot;userReader&quot;</span><span class="op">)</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">resource</span><span class="op">(</span>inputFile<span class="op">)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">delimited</span><span class="op">()</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">names</span><span class="op">(</span><span class="st">&quot;externalId&quot;</span><span class="op">,</span> <span class="st">&quot;name&quot;</span><span class="op">,</span> <span class="st">&quot;email&quot;</span><span class="op">)</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">targetType</span><span class="op">(</span>UserRow<span class="op">.</span><span class="fu">class</span><span class="op">)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">build</span><span class="op">();</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+</details><details class="qa" id="how-do-you-scale-spring-batch-and-how-can-kafka-solace-or-sqs-trigger" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How do you scale Spring Batch, and how can Kafka, Solace, or SQS trigger or distribute work?</span><a class="anchor" href="#how-do-you-scale-spring-batch-and-how-can-kafka-solace-or-sqs-trigger" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Measure a simple single-threaded job first. Then choose the narrowest scaling model that removes the measured bottleneck: parallel steps for independent flows; a multi-threaded step or local chunking for thread-safe local processing; partitioning when input can be divided into stable ranges; remote chunking when a manager reads and distributes chunks to remote workers; or remote step execution for independently executable partitions.</p>
+<p>Concurrency changes semantics. Readers, processors, and writers must meet the selected model's thread-safety rules; ordering may change; database and HTTP pools must match useful concurrency; and restart metadata must uniquely identify partitions. Remote chunking needs durable middleware and duplicate-safe workers. Partitioning divides input ownership, while remote chunking dynamically sends chunks of items - they are not the same pattern.</p>
+<p>A Kafka, Solace, or SQS listener can validate a command and launch a job, but the message ID and business date should map to stable job parameters so redelivery does not launch duplicate instances. Acknowledge the message only after the launch decision is durably recorded. For very small per-message work, a normal event consumer is usually simpler than starting a batch job for every event.</p>
+<p><strong>Key concepts:</strong> parallel steps, multi-threaded step, local chunking, partitioning, remote chunking, stable job parameters</p>
+<blockquote>
+<p><strong>Interview trap:</strong> Adding a TaskExecutor to a step without checking component thread safety and transaction behavior can corrupt output or make restarts unpredictable.</p>
+</blockquote></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="actuator-production.html"><small>Previous</small>Actuator, Caching, Async &amp; Production</a><a class="next" href="testing.html"><small>Next</small>Testing</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

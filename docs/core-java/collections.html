@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collections – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="112 Collections interview questions with answers (Core Java).">
+<meta name="description" content="124 Collections interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html" class="active" aria-current="page">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html" class="active" aria-current="page">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Collections</nav>
 <div class="page-head">
-  <div><h1>Collections</h1><p class="muted">112 questions · Core Java</p></div>
+  <div><h1>Collections</h1><p class="muted">124 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -161,7 +188,16 @@
 </details><details class="qa" id="when-to-use-arraylist-or-linkedlist" open>
   <summary><span class="qnum">Q9</span><span class="qtext">When to use ArrayList or LinkedList?</span><a class="anchor" href="#when-to-use-arraylist-or-linkedlist" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Adding new elements is pretty fast for either type of list. For the ArrayList, doing random lookup using "get" is fast, but for LinkedList, it's slow. It's slow because there's no efficient way to index into the middle of a linked list. When removing elements, using ArrayList is slow. This is because all remaining elements in the underlying array of Object instances must be shifted down for each remove operation. But here LinkedList is fast, because deletion can be done simply by changing a couple of links. So an ArrayList works best for cases where you're doing random access on the list, and a LinkedList works better if you're doing a lot of editing in the middle of the list.</p>
-<p>Source : Read More - from java.sun</p></div>
+<p>Source : Read More - from java.sun</p>
+<p><strong>In more depth:</strong></p>
+<p>ArrayList stores references in a contiguous array. Random access is O(1), appending is amortized O(1), and insertion or removal in the middle shifts elements. Its locality and low per-element overhead usually make it faster for iteration and general-purpose lists.</p>
+<p>LinkedList stores a node per element with previous and next references. Index access is O(n), node allocation increases memory and GC pressure, and poor locality hurts CPU caches. It is useful mainly when code already has a list iterator positioned at the insertion point or needs deque operations; even then ArrayDeque is often better.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss Big-O together with cache locality, allocation rate, and the actual access pattern measured by a benchmark.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Choosing LinkedList because inserts are O(1) while ignoring the O(n) traversal needed to reach the position.</p>
+</blockquote></div>
 </details><details class="qa" id="consider-a-scenario-if-an-arraylist-has-to-be-iterate-to-read-data-onl" open>
   <summary><span class="qnum">Q10</span><span class="qtext">Consider a scenario. If an ArrayList has to be iterate to read data only, what are the possible ways and which is the fastest?</span><a class="anchor" href="#consider-a-scenario-if-an-arraylist-has-to-be-iterate-to-read-data-onl" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>It can be done in two ways, using for loop or using iterator of ArrayList. The first option is faster than using iterator. Because value stored in arraylist is indexed access. So while accessing the value is accessed directly as per the index.</p></div>
@@ -231,7 +267,28 @@ HashSet is based on hashMap and can contain null element.</p></div>
   <div class="answer"><p>A hashtable-based Map implementation with weak keys. An entry in a WeakHashMap will automatically be removed when its key is no longer in ordinary use. More precisely, the presence of a mapping for a given key will not prevent the key from being discarded by the garbage collector, that is, made finalizable, finalized, and then reclaimed. When a key has been discarded its entry is effectively removed from the map, so this class behaves somewhat differently than other Map implementations.</p></div>
 </details><details class="qa" id="what-is-an-immutable-class" open>
   <summary><span class="qnum">Q26</span><span class="qtext">What is an immutable class?</span><a class="anchor" href="#what-is-an-immutable-class" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><p>Immutable class is a class which once created, it’s contents can not be changed. Immutable objects are the objects whose state can not be changed once constructed. e.g. String class</p></div>
+  <div class="answer"><p>Immutable class is a class which once created, it’s contents can not be changed. Immutable objects are the objects whose state can not be changed once constructed. e.g. String class</p>
+<p><strong>In more depth:</strong></p>
+<p>Make the class final or otherwise prevent unsafe subclassing, keep fields private and final, validate all invariants during construction, expose no mutators, and never leak a mutable internal object. Take defensive copies of mutable input and return immutable views or fresh copies. Ensure construction does not publish this before all final fields are assigned.</p>
+<p>Immutability is transitive only when referenced objects are also immutable or isolated. List.copyOf creates an unmodifiable snapshot of the list structure, but it does not deep-copy mutable elements. Decide and document whether the value object owns a deep graph or only its direct container.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">final</span> <span class="kw">class</span> CustomerSnapshot <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">String</span> id<span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> tags<span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="fu">CustomerSnapshot</span><span class="op">(</span><span class="bu">String</span> id<span class="op">,</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> tags<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">id</span> <span class="op">=</span> Objects<span class="op">.</span><span class="fu">requireNonNull</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">tags</span> <span class="op">=</span> <span class="bu">List</span><span class="op">.</span><span class="fu">copyOf</span><span class="op">(</span>tags<span class="op">);</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">String</span> <span class="fu">id</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> id<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">tags</span><span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> tags<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> State the ownership policy for nested mutable values and explain why immutable objects simplify caching, sharing, and concurrency.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Adding final to fields while returning a mutable list or Date reference directly.</p>
+</blockquote></div>
 </details><details class="qa" id="how-to-create-an-immutable-class" open>
   <summary><span class="qnum">Q27</span><span class="qtext">How to create an immutable class?</span><a class="anchor" href="#how-to-create-an-immutable-class" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>To create an immutable class following steps should be followed:</p>
@@ -247,21 +304,21 @@ HashSet is based on hashMap and can contain null element.</p></div>
 </ol></li>
 </ol>
 <p>E.g.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">final</span> <span class="kw">class</span> FinalPersonClass <span class="op">{</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>      <span class="kw">private</span> <span class="dt">final</span> <span class="bu">String</span> name<span class="op">;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>      <span class="kw">private</span> <span class="dt">final</span> <span class="dt">int</span> age<span class="op">;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="fu">FinalPersonClass</span><span class="op">(</span><span class="dt">final</span> <span class="bu">String</span> name<span class="op">,</span> <span class="dt">final</span> <span class="dt">int</span> age<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>            <span class="kw">super</span><span class="op">();</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>            <span class="kw">this</span><span class="op">.</span><span class="fu">name</span> <span class="op">=</span> name<span class="op">;</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>            <span class="kw">this</span><span class="op">.</span><span class="fu">age</span> <span class="op">=</span> age<span class="op">;</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="dt">int</span> <span class="fu">getAge</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> age<span class="op">;</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="bu">String</span> <span class="fu">getName</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> name<span class="op">;</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">final</span> <span class="kw">class</span> FinalPersonClass <span class="op">{</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>      <span class="kw">private</span> <span class="dt">final</span> <span class="bu">String</span> name<span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>      <span class="kw">private</span> <span class="dt">final</span> <span class="dt">int</span> age<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="fu">FinalPersonClass</span><span class="op">(</span><span class="dt">final</span> <span class="bu">String</span> name<span class="op">,</span> <span class="dt">final</span> <span class="dt">int</span> age<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>            <span class="kw">super</span><span class="op">();</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>            <span class="kw">this</span><span class="op">.</span><span class="fu">name</span> <span class="op">=</span> name<span class="op">;</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>            <span class="kw">this</span><span class="op">.</span><span class="fu">age</span> <span class="op">=</span> age<span class="op">;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="dt">int</span> <span class="fu">getAge</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> age<span class="op">;</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>      <span class="kw">public</span> <span class="bu">String</span> <span class="fu">getName</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> name<span class="op">;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="immutable-objects-are-automatically-thread-safe-true-false" open>
   <summary><span class="qnum">Q28</span><span class="qtext">Immutable objects are automatically thread-safe –true/false?</span><a class="anchor" href="#immutable-objects-are-automatically-thread-safe-true-false" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>True. Since the state of the immutable objects can not be changed once they are created they are automatically synchronized/thread-safe.</p></div>
@@ -281,17 +338,17 @@ String, Integer, Boolean, Character, Byte, Short, Long, Float, Double, BigDecima
 </details><details class="qa" id="what-is-association" open>
   <summary><span class="qnum">Q31</span><span class="qtext">What is Association?</span><a class="anchor" href="#what-is-association" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Association <strong>is a</strong> relationship between two classes. In this relationship the object of one instance perform an action on behalf of the other class. The typical behaviour can be invoking the method of other class and using the member of the other class.</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMainClass<span class="op">{</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">init</span><span class="op">(){</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> OtherClass<span class="op">.</span><span class="fu">init</span><span class="op">();</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMainClass<span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">init</span><span class="op">(){</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> OtherClass<span class="op">.</span><span class="fu">init</span><span class="op">();</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="what-is-aggregation" open>
   <summary><span class="qnum">Q32</span><span class="qtext">What is Aggregation?</span><a class="anchor" href="#what-is-aggregation" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Aggregation <strong>has a</strong> relationship between two classes. In this relationship the object of one class is a member of the other class. Aggregation always insists for a direction.</p>
-<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMainClass<span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>OtherClass otherClassObj <span class="op">=</span> <span class="kw">new</span> <span class="fu">OtherClass</span><span class="op">();</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> MyMainClass<span class="op">{</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>OtherClass otherClassObj <span class="op">=</span> <span class="kw">new</span> <span class="fu">OtherClass</span><span class="op">();</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="what-is-composition" open>
   <summary><span class="qnum">Q33</span><span class="qtext">What is Composition?</span><a class="anchor" href="#what-is-composition" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Composition is a special type of aggregation relationship with a difference that its the compulsion for the <strong>OtherClass</strong> object (in previous example) to exist for the existence of <strong>MyMainClass</strong>.</p></div>
@@ -325,7 +382,7 @@ So when the serilaize object is retrieved , the JVM first evaluates the <em>suid
 <p>So, if no suid is present , inspite of making compatible changes, jvm generates new <em>suid</em> thus resulting in an exception if prior release version object is used .<br />
 The only way to get rid of the exception is to recompile and deploy the application again.</p>
 <p>If we explicitly metion the suid using the statement:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">final</span> <span class="dt">static</span> <span class="dt">long</span> serialVersionUID <span class="op">=</span> <span class="op">&lt;</span>integer value<span class="op">&gt;</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">final</span> <span class="dt">static</span> <span class="dt">long</span> serialVersionUID <span class="op">=</span> <span class="op">&lt;</span>integer value<span class="op">&gt;</span></span></code></pre></div>
 <p>then if any of the metioned compatible changes are made the class need not to be recompiled. But for incompatible changes there is no other way than to compile again.</p></div>
 </details><details class="qa" id="what-is-the-need-of-serialization" open>
   <summary><span class="qnum">Q36</span><span class="qtext">What is the need of Serialization?</span><a class="anchor" href="#what-is-the-need-of-serialization" aria-label="Link to this question" title="Copy link">#</a></summary>
@@ -390,26 +447,26 @@ One process can have multiple threads, if the process is killed all the threads 
   <summary><span class="qnum">Q43</span><span class="qtext">What are the two ways of creating thread?</span><a class="anchor" href="#what-are-the-two-ways-of-creating-thread" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>There are two ways to create a new thread.</p>
 <p>1)<strong>Extend the Thread class</strong> and override the run() method in your class. Create an instance of the subclass and invoke the start() method on it, which will create a new thread of execution. e.g.</p>
-<div class="sourceCode" id="cb11"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> NewThread <span class="kw">extends</span> <span class="bu">Thread</span><span class="op">{</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(){</span></span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> NewThread <span class="kw">extends</span> <span class="bu">Thread</span><span class="op">{</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(){</span></span></code></pre></div>
 <p>// the code that has to be executed in a separate new thread goes here</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span> <span class="op">[]</span> args<span class="op">){</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>NewThread c <span class="op">=</span> <span class="kw">new</span> <span class="fu">NewThread</span><span class="op">();</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>c<span class="op">.</span><span class="fu">start</span><span class="op">();</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span> <span class="op">[]</span> args<span class="op">){</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>NewThread c <span class="op">=</span> <span class="kw">new</span> <span class="fu">NewThread</span><span class="op">();</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>c<span class="op">.</span><span class="fu">start</span><span class="op">();</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>2)**Implements the Runnable interface.**The class will have to implement the run() method in the Runnable interface. Create an instance of this class. Pass the reference of this instance to the Thread constructor a new thread of execution will be created. e.g. class</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> NewThread <span class="kw">implements</span> <span class="bu">Runnable</span><span class="op">{</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(){</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> NewThread <span class="kw">implements</span> <span class="bu">Runnable</span><span class="op">{</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">run</span><span class="op">(){</span></span></code></pre></div>
 <p>// the code that has to be executed in a separate new thread goes here</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span> <span class="op">[]</span> args<span class="op">){</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>NewThread c <span class="op">=</span> <span class="kw">new</span> <span class="fu">NewThread</span><span class="op">();</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">(</span>c<span class="op">);</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">start</span><span class="op">();</span></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">static</span> <span class="dt">void</span> <span class="fu">main</span><span class="op">(</span><span class="bu">String</span> <span class="op">[]</span> args<span class="op">){</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>NewThread c <span class="op">=</span> <span class="kw">new</span> <span class="fu">NewThread</span><span class="op">();</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">(</span>c<span class="op">);</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>t<span class="op">.</span><span class="fu">start</span><span class="op">();</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="what-are-the-different-states-of-a-thread-s-lifecycle" open>
   <summary><span class="qnum">Q44</span><span class="qtext">What are the different states of a thread&#x27;s lifecycle?</span><a class="anchor" href="#what-are-the-different-states-of-a-thread-s-lifecycle" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The different states of threads are as follows:</p>
@@ -422,12 +479,12 @@ One process can have multiple threads, if the process is killed all the threads 
 </details><details class="qa" id="what-is-use-of-synchronized-keyword" open>
   <summary><span class="qnum">Q45</span><span class="qtext">What is use of synchronized keyword?</span><a class="anchor" href="#what-is-use-of-synchronized-keyword" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>synchronized keyword can be applied to static/non-static methods or a block of code. Only one thread at a time can access synchronized methods and if there are multiple threads trying to access the same method then other threads have to wait for the execution of method by one thread. Synchronized keyword provides a lock on the object and thus prevents race condition. E.g.</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="kw">synchronized</span> <span class="fu">method</span><span class="op">(){}</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="kw">synchronized</span> <span class="fu">staticmethod</span><span class="op">(){}</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">myMethod</span><span class="op">(){</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>            <span class="kw">synchronized</span> <span class="op">(</span><span class="kw">this</span><span class="op">){</span>             <span class="co">// synchronized keyword on block of  code</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="kw">synchronized</span> <span class="fu">method</span><span class="op">(){}</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="kw">synchronized</span> <span class="fu">staticmethod</span><span class="op">(){}</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="dt">void</span> <span class="fu">myMethod</span><span class="op">(){</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>            <span class="kw">synchronized</span> <span class="op">(</span><span class="kw">this</span><span class="op">){</span>             <span class="co">// synchronized keyword on block of  code</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="what-is-the-difference-when-the-synchronized-keyword-is-applied-to-a-s" open>
   <summary><span class="qnum">Q46</span><span class="qtext">What is the difference when the synchronized keyword is applied to a static method or to a non static method?</span><a class="anchor" href="#what-is-the-difference-when-the-synchronized-keyword-is-applied-to-a-s" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>When a synch non static method is called a lock is obtained on the object. When a synch static method is called a lock is obtained on the class and not on the object. The lock on the object and the lock on the class don’t interfere with each other. It means, a thread accessing a synch non static method, then the other thread can access the synch static method at the same time but can’t access the synch non static method.</p></div>
@@ -466,10 +523,10 @@ highest priority thread will run first.</p></div>
 <p>Example of the Daemon thread is the Garbage Collector run by jvm to reclaim the unused memory by the application. The Garbage collector code runs in a Daemon thread which terminates as all the user threads are done with their execution.</p></div>
 </details><details class="qa" id="what-all-constructors-are-present-in-the-thread-class" open>
   <summary><span class="qnum">Q56</span><span class="qtext">What all constructors are present in the Thread class?</span><a class="anchor" href="#what-all-constructors-are-present-in-the-thread-class" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb16"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span><span class="op">()</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a> <span class="bu">Thread</span><span class="op">(</span><span class="bu">Runnable</span> target<span class="op">)</span></span></code></pre></div>
+  <div class="answer"><div class="sourceCode" id="cb17"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span><span class="op">()</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a> <span class="bu">Thread</span><span class="op">(</span><span class="bu">Runnable</span> target<span class="op">)</span></span></code></pre></div>
 <p>Thread(Runnable target, String name)</p>
-<div class="sourceCode" id="cb17"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span><span class="op">(</span><span class="bu">String</span> name<span class="op">)</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span><span class="op">(</span><span class="bu">String</span> name<span class="op">)</span></span></code></pre></div></div>
 </details><details class="qa" id="can-the-variables-or-classes-be-synchronized" open>
   <summary><span class="qnum">Q57</span><span class="qtext">Can the variables or classes be Synchronized?</span><a class="anchor" href="#can-the-variables-or-classes-be-synchronized" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>No. Only methods can be synchronized.</p></div>
@@ -558,13 +615,13 @@ highest priority thread will run first.</p></div>
 </ul></div>
 </details><details class="qa" id="list-the-methods-which-when-called-on-the-object-the-thread-releases-t" open>
   <summary><span class="qnum">Q75</span><span class="qtext">List the methods which when called on the object the thread releases the locks held on that object?</span><a class="anchor" href="#list-the-methods-which-when-called-on-the-object-the-thread-releases-t" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb18"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wait</span><span class="op">()</span></span></code></pre></div></div>
+  <div class="answer"><div class="sourceCode" id="cb19"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wait</span><span class="op">()</span></span></code></pre></div></div>
 </details><details class="qa" id="does-each-thread-has-its-own-thread-stack" open>
   <summary><span class="qnum">Q76</span><span class="qtext">Does each thread has its own thread stack?</span><a class="anchor" href="#does-each-thread-has-its-own-thread-stack" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Yes each thread has its own call stack. For eg</p>
-<div class="sourceCode" id="cb19"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t1 <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">();</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t2 <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">();</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t3 <span class="op">=</span> t1<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t1 <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">();</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t2 <span class="op">=</span> <span class="kw">new</span> <span class="bu">Thread</span><span class="op">();</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">Thread</span> t3 <span class="op">=</span> t1<span class="op">;</span></span></code></pre></div>
 <p>In the above example t1 and t3 will have the same stack and t2 will have its own independent stack.</p></div>
 </details><details class="qa" id="what-is-thread-starvation" open>
   <summary><span class="qnum">Q77</span><span class="qtext">What is thread starvation?</span><a class="anchor" href="#what-is-thread-starvation" aria-label="Link to this question" title="Copy link">#</a></summary>
@@ -573,23 +630,23 @@ highest priority thread will run first.</p></div>
   <summary><span class="qnum">Q78</span><span class="qtext">What is threadLocal variable?</span><a class="anchor" href="#what-is-threadlocal-variable" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>ThreadLocal is a class. If a variable is declared as threadLocal then each thread will have a its own copy of variable and would not interfere with the other's thread copy. Typical scenario to use this would be giving JDBc connection to each thread so that there is no conflict.</p>
 <p><strong>ThreadLocal class by JAVA API</strong></p>
-<div class="sourceCode" id="cb20"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> <span class="bu">ThreadLocal</span> <span class="op">{</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">get</span><span class="op">();</span></span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">void</span> <span class="fu">set</span><span class="op">(</span><span class="bu">Object</span> newValue<span class="op">);</span></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">initialValue</span><span class="op">();</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> <span class="bu">ThreadLocal</span> <span class="op">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">get</span><span class="op">();</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="dt">void</span> <span class="fu">set</span><span class="op">(</span><span class="bu">Object</span> newValue<span class="op">);</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">initialValue</span><span class="op">();</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p><strong>Implementation of ThreadLocal</strong></p>
-<div class="sourceCode" id="cb21"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ConnectionDispenser <span class="op">{</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">private</span> <span class="dt">static</span> <span class="kw">class</span> ThreadLocalConnection <span class="kw">extends</span> <span class="bu">ThreadLocal</span> <span class="op">{</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">initialValue</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="bu">DriverManager</span><span class="op">.</span><span class="fu">getConnection</span><span class="op">(</span>ConfigurationSingleton<span class="op">.</span><span class="fu">getDbUrl</span><span class="op">());</span></span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">private</span> <span class="dt">static</span> ThreadLocalConnection conn <span class="op">=</span> <span class="kw">new</span> <span class="fu">ThreadLocalConnection</span><span class="op">();</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="bu">Connection</span> <span class="fu">getConnection</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="op">(</span><span class="bu">Connection</span><span class="op">)</span> conn<span class="op">.</span><span class="fu">get</span><span class="op">();</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span></code></pre></div></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="kw">class</span> ConnectionDispenser <span class="op">{</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">private</span> <span class="dt">static</span> <span class="kw">class</span> ThreadLocalConnection <span class="kw">extends</span> <span class="bu">ThreadLocal</span> <span class="op">{</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="bu">Object</span> <span class="fu">initialValue</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="bu">DriverManager</span><span class="op">.</span><span class="fu">getConnection</span><span class="op">(</span>ConfigurationSingleton<span class="op">.</span><span class="fu">getDbUrl</span><span class="op">());</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">private</span> <span class="dt">static</span> ThreadLocalConnection conn <span class="op">=</span> <span class="kw">new</span> <span class="fu">ThreadLocalConnection</span><span class="op">();</span></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span> <span class="dt">static</span> <span class="bu">Connection</span> <span class="fu">getConnection</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="op">(</span><span class="bu">Connection</span><span class="op">)</span> conn<span class="op">.</span><span class="fu">get</span><span class="op">();</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span></code></pre></div></div>
 </details><details class="qa" id="what-is-the-difference-between-custom-jsp-tags-and-javabeans" open>
   <summary><span class="qnum">Q79</span><span class="qtext">What is the difference between custom JSP tags and JavaBeans?</span><a class="anchor" href="#what-is-the-difference-between-custom-jsp-tags-and-javabeans" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>In the context of a JSP page, both accomplish similar goals but the differences are:</p>
@@ -616,9 +673,9 @@ highest priority thread will run first.</p></div>
 </tbody>
 </table>
 <p>JavaBeans declaration and usage example:</p>
-<div class="sourceCode" id="cb22"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:useBean</span> <span class="ot">id=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">class=</span><span class="st">&quot;packageName.className&quot;</span>/&gt;</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:setProperty</span> <span class="ot">name=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">property=</span><span class="st">&quot;classField&quot;</span> <span class="ot">value=</span><span class="st">&quot;someValue&quot;</span> /&gt;</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:getProperty</span> <span class="ot">name=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">property=</span><span class="st">&quot;classField&quot;</span> /&gt;</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre class="sourceCode xml"><code class="sourceCode xml"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:useBean</span> <span class="ot">id=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">class=</span><span class="st">&quot;packageName.className&quot;</span>/&gt;</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:setProperty</span> <span class="ot">name=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">property=</span><span class="st">&quot;classField&quot;</span> <span class="ot">value=</span><span class="st">&quot;someValue&quot;</span> /&gt;</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>&lt;<span class="kw">jsp:getProperty</span> <span class="ot">name=</span><span class="st">&quot;identifier&quot;</span> <span class="ot">property=</span><span class="st">&quot;classField&quot;</span> /&gt;</span></code></pre></div>
 <p>&lt;%=identifier.getclassField() %&gt;</p></div>
 </details><details class="qa" id="what-is-a-expression" open>
   <summary><span class="qnum">Q80</span><span class="qtext">What is a Expression?</span><a class="anchor" href="#what-is-a-expression" aria-label="Link to this question" title="Copy link">#</a></summary>
@@ -645,7 +702,7 @@ exception</p></div>
   <summary><span class="qnum">Q83</span><span class="qtext">How do I prevent the output of my JSP or Servlet pages from being cached by the browser?</span><a class="anchor" href="#how-do-i-prevent-the-output-of-my-jsp-or-servlet-pages-from-being-cach" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>You will need to set the appropriate HTTP header attributes to prevent the dynamic content output by the JSP page from being cached by the browser. Just execute the following scriptlet at the beginning of your JSP pages to prevent them from being cached at the browser. You need both the statements to take care of some of the older browser versions.</p>
 <p>&lt;% response.setHeader("Cache-Control","no-store"); //HTTP 1.1</p>
-<div class="sourceCode" id="cb23"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>response<span class="op">.</span><span class="fu">setHeader</span><span class="op">(</span><span class="st">&quot;Pragma</span><span class="er">\,</span><span class="st">&quot;</span>no<span class="op">-</span>cache<span class="st">&quot;); //HTTP 1.0</span></span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>response<span class="op">.</span><span class="fu">setHeader</span><span class="op">(</span><span class="st">&quot;Pragma</span><span class="er">\,</span><span class="st">&quot;</span>no<span class="op">-</span>cache<span class="st">&quot;); //HTTP 1.0</span></span></code></pre></div>
 <p>response.setDateHeader ("Expires", 0); //prevents caching at the proxy server<br />
 %&gt;</p></div>
 </details><details class="qa" id="how-to-implement-a-thread-safe-jsp-page-what-are-the-advantages-and-di" open>
@@ -706,7 +763,7 @@ exception</p></div>
   <div class="answer"><p>The Iterator interface is used to step through the elements of a Collection.</p></div>
 </details><details class="qa" id="which-method-of-the-component-class-is-used-to-set-the-position-and-si" open>
   <summary><span class="qnum">Q98</span><span class="qtext">Which method of the Component class is used to set the position and size of a component?</span><a class="anchor" href="#which-method-of-the-component-class-is-used-to-set-the-position-and-si" aria-label="Link to this question" title="Copy link">#</a></summary>
-  <div class="answer"><div class="sourceCode" id="cb24"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setBounds</span><span class="op">()</span></span></code></pre></div></div>
+  <div class="answer"><div class="sourceCode" id="cb25"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setBounds</span><span class="op">()</span></span></code></pre></div></div>
 </details><details class="qa" id="does-garbage-collection-guarantee-that-a-program-will-not-run-out-of-m" open>
   <summary><span class="qnum">Q99</span><span class="qtext">Does garbage collection guarantee that a program will not run out of memory?</span><a class="anchor" href="#does-garbage-collection-guarantee-that-a-program-will-not-run-out-of-m" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>Garbage collection does not guarantee that a program will not run out of memory. It is possible for programs to use up memory resources faster than they are garbage collected. It is also possible for programs to create objects that are not subject to garbage collection</p></div>
@@ -823,9 +880,167 @@ A map supports searching on a key field, values of which must be unique</p></div
 </details><details class="qa" id="what-is-the-difference-between-list-set-and-map" open>
   <summary><span class="qnum">Q112</span><span class="qtext">What is the difference between List, Set and Map?</span><a class="anchor" href="#what-is-the-difference-between-list-set-and-map" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>A Set is a collection that has no duplicate elements. A List is a collection that has an order associated with its elements. A map is a way of storing key/value pairs. The way of storing a Map is similar to two-column table.</p></div>
+</details><details class="qa" id="comparable-or-comparator-what-contracts-and-production-pitfalls-matter" open>
+  <summary><span class="qnum">Q113</span><span class="qtext">Comparable or Comparator: what contracts and production pitfalls matter?</span><a class="anchor" href="#comparable-or-comparator-what-contracts-and-production-pitfalls-matter" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Comparable defines a type's natural ordering through compareTo. Comparator defines an external or alternative ordering and can be composed with comparing, thenComparing, nullsFirst, and reversed. Comparison should be antisymmetric, transitive, and consistent enough to define a stable ordering.</p>
+<p>Sorted sets and maps use comparison, not equals, to determine uniqueness. If compare returns zero for objects that are not equal, one entry may replace or suppress another. Choose all tie-breakers needed for deterministic ordering, especially for pagination and distributed processing.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">Comparator</span><span class="op">&lt;</span>Employee<span class="op">&gt;</span> bySalaryThenId <span class="op">=</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Comparator</span><span class="op">.</span><span class="fu">comparing</span><span class="op">(</span>Employee<span class="op">::</span>salary<span class="op">)</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">reversed</span><span class="op">()</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">thenComparing</span><span class="op">(</span>Employee<span class="op">::</span>id<span class="op">);</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention consistency with equals, deterministic tie-breakers, null policy, and overflow-safe comparisons instead of subtracting integers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Implementing compare as a - b, which can overflow, or forgetting tie-breakers in TreeSet and pagination.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-arraylist-grow-and-how-do-capacity-and-size-differ" open>
+  <summary><span class="qnum">Q114</span><span class="qtext">How does ArrayList grow, and how do capacity and size differ?</span><a class="anchor" href="#how-does-arraylist-grow-and-how-do-capacity-and-size-differ" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Size is the number of logical elements. Capacity is the length of the backing array. When an addition exceeds capacity, ArrayList allocates a larger array and copies references. The growth factor is an implementation detail, so code should not depend on an exact multiplier.</p>
+<p>If a reliable upper bound is known, construct with an initial capacity or call ensureCapacity to reduce copying. Do not over-allocate very large lists by default because unused capacity still consumes memory. trimToSize can release excess backing storage but may cause churn if the list grows again.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;</span> batch <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span>expectedBatchSize<span class="op">);</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span>Order order <span class="op">:</span> source<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    batch<span class="op">.</span><span class="fu">add</span><span class="op">(</span>order<span class="op">);</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Relate resizing to latency spikes, temporary duplicate arrays, and memory headroom during large batch construction.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Confusing capacity with size or assuming ensureCapacity changes the number of elements.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-hashmap-internals-at-a-senior-level" open>
+  <summary><span class="qnum">Q115</span><span class="qtext">Explain HashMap internals at a senior level.</span><a class="anchor" href="#explain-hashmap-internals-at-a-senior-level" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>HashMap uses an array of buckets. A spread hash selects a bucket, and entries in the bucket are compared by hash and equals. Capacity is normally a power of two, allowing an index mask. Resizing occurs when size crosses a threshold derived from capacity and load factor, then entries are redistributed into the new table.</p>
+<p>In modern JDKs, heavily collided buckets may become balanced tree bins when implementation thresholds and capacity conditions are met, improving worst-case lookup. Average operations are O(1) with a good hash distribution, but that is not a guarantee. HashMap permits one null key and null values and is not thread-safe.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain bucket selection, equality, resize cost, collision quality, and why implementation thresholds must not become application assumptions.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying HashMap always provides O(1), or describing only hashCode without the equals check.</p>
+</blockquote></div>
+</details><details class="qa" id="why-are-mutable-hashmap-keys-dangerous-and-what-makes-a-good-key" open>
+  <summary><span class="qnum">Q116</span><span class="qtext">Why are mutable HashMap keys dangerous, and what makes a good key?</span><a class="anchor" href="#why-are-mutable-hashmap-keys-dangerous-and-what-makes-a-good-key" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A key must keep the fields used by hashCode and equals stable for the entire time it is stored. If those fields mutate, lookup uses a new hash while the entry remains in its original bucket. remove and containsKey may fail, creating a logically unreachable entry.</p>
+<p>A good key is immutable, compact, has a stable and well-distributed hash, and represents the intended identity. Records and dedicated identifier value objects are often suitable. Arrays are poor keys unless wrapped because their default equality is identity-based.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">CacheKey</span><span class="op">(</span><span class="bu">String</span> tenantId<span class="op">,</span> <span class="bu">String</span> customerId<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    CacheKey <span class="op">{</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>        Objects<span class="op">.</span><span class="fu">requireNonNull</span><span class="op">(</span>tenantId<span class="op">);</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>        Objects<span class="op">.</span><span class="fu">requireNonNull</span><span class="op">(</span>customerId<span class="op">);</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Also mention denial-of-service concerns from adversarial collisions and the need to bound externally controlled maps.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using a mutable entity as a key and later changing fields that participate in equality.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-concurrenthashmap-differ-from-hashmap-and-collections-synchro" open>
+  <summary><span class="qnum">Q117</span><span class="qtext">How does ConcurrentHashMap differ from HashMap and Collections.synchronizedMap?</span><a class="anchor" href="#how-does-concurrenthashmap-differ-from-hashmap-and-collections-synchro" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>ConcurrentHashMap supports high-concurrency reads and updates without one global monitor around every operation. Reads are generally non-blocking, updates coordinate at finer granularity, and its iterators are weakly consistent rather than fail-fast. It rejects null keys and values so null can represent absence unambiguously.</p>
+<p>A synchronizedMap serializes each individual operation on one lock. Compound actions such as check-then-act still require external synchronization on the map. ConcurrentHashMap offers atomic operations such as putIfAbsent, compute, merge, and replace, which should replace unsafe read-modify-write sequences.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>counts<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>event<span class="op">.</span><span class="fu">type</span><span class="op">(),</span> <span class="dv">1L</span><span class="op">,</span> <span class="bu">Long</span><span class="op">::</span>sum<span class="op">);</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>Customer existing <span class="op">=</span> customers<span class="op">.</span><span class="fu">computeIfAbsent</span><span class="op">(</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    id<span class="op">,</span> key <span class="op">-&gt;</span> <span class="fu">loadCustomer</span><span class="op">(</span>key<span class="op">));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Warn that compute functions should be short, side-effect controlled, and must not recursively update incompatible keys in ways that deadlock or duplicate work.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using containsKey followed by put and assuming the pair is atomic because the map is concurrent.</p>
+</blockquote></div>
+</details><details class="qa" id="when-do-you-choose-hashset-linkedhashset-or-treeset" open>
+  <summary><span class="qnum">Q118</span><span class="qtext">When do you choose HashSet, LinkedHashSet, or TreeSet?</span><a class="anchor" href="#when-do-you-choose-hashset-linkedhashset-or-treeset" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>HashSet provides expected O(1) membership with no iteration-order guarantee. LinkedHashSet maintains insertion order through additional links and is useful for stable deduplication. TreeSet maintains comparator order with O(log n) operations and uses comparison equality to decide uniqueness.</p>
+<p>Choose based on required semantics, not only speed. If deterministic output matters, relying on HashSet's incidental iteration order creates flaky tests and inconsistent APIs. For a dense enum domain, EnumSet is usually faster and more compact than all three.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss ordering guarantees, memory overhead, comparator consistency, and deterministic behavior across runs.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Assuming HashSet iteration order is random but stable enough to expose as an API contract.</p>
+</blockquote></div>
+</details><details class="qa" id="what-should-you-know-about-treemap-and-comparator-consistency" open>
+  <summary><span class="qnum">Q119</span><span class="qtext">What should you know about TreeMap and comparator consistency?</span><a class="anchor" href="#what-should-you-know-about-treemap-and-comparator-consistency" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>TreeMap is a sorted map implemented with a balanced search tree. It provides O(log n) get, put, and remove and supports range views such as subMap, headMap, and tailMap. Key uniqueness is determined by compare returning zero, not by equals.</p>
+<p>The comparator must be stable and transitive. It must not depend on mutable key state or volatile external data. If comparison is inconsistent with equals, document that behavior because callers may lose entries they consider distinct.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">NavigableMap</span><span class="op">&lt;</span>Instant<span class="op">,</span> Job<span class="op">&gt;</span> schedule <span class="op">=</span> <span class="kw">new</span> <span class="bu">TreeMap</span><span class="op">&lt;&gt;();</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">&lt;</span>Instant<span class="op">,</span> Job<span class="op">&gt;</span> next <span class="op">=</span> schedule<span class="op">.</span><span class="fu">ceilingEntry</span><span class="op">(</span>Instant<span class="op">.</span><span class="fu">now</span><span class="op">());</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Use NavigableMap operations for range and nearest-key queries instead of manually scanning sorted entries.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using a comparator that compares only a non-unique field and silently drops otherwise distinct keys.</p>
+</blockquote></div>
+</details><details class="qa" id="queue-deque-priorityqueue-or-arraydeque-how-do-you-choose" open>
+  <summary><span class="qnum">Q120</span><span class="qtext">Queue, Deque, PriorityQueue, or ArrayDeque: how do you choose?</span><a class="anchor" href="#queue-deque-priorityqueue-or-arraydeque-how-do-you-choose" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Queue models FIFO-style processing through offer, poll, and peek. Deque supports both ends and can implement a queue or stack; ArrayDeque is usually the preferred in-memory implementation because it avoids node allocations and disallows null. PriorityQueue returns the smallest element under its ordering, not insertion order, and iteration is not sorted.</p>
+<p>PriorityQueue operations are O(log n) for insertion and removal of the head, with O(1) peek. It is not thread-safe; use a concurrent or blocking alternative when coordination is required. A priority queue also needs a stable comparator and a strategy for starvation of low-priority work.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss backpressure and bounded queues when the structure connects producers to slower consumers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Iterating a PriorityQueue and expecting sorted order, or using Stack instead of ArrayDeque.</p>
+</blockquote></div>
+</details><details class="qa" id="when-is-copyonwritearraylist-the-right-choice" open>
+  <summary><span class="qnum">Q121</span><span class="qtext">When is CopyOnWriteArrayList the right choice?</span><a class="anchor" href="#when-is-copyonwritearraylist-the-right-choice" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>CopyOnWriteArrayList copies its entire backing array on every structural update. Iteration uses an immutable snapshot and therefore needs no iterator lock and does not throw ConcurrentModificationException. This is excellent for small collections that are read very frequently and changed rarely, such as listener registries or configuration snapshots.</p>
+<p>It is a poor choice for large lists or write-heavy workloads because each update allocates and copies O(n) references. Snapshot iterators do not observe later changes, which is a feature but must be understood.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Quantify read/write ratios and element count; compare against immutable snapshot publication through an AtomicReference.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using CopyOnWriteArrayList as a general concurrent list without considering write amplification and stale snapshots.</p>
+</blockquote></div>
+</details><details class="qa" id="what-are-fail-fast-snapshot-and-weakly-consistent-iterators" open>
+  <summary><span class="qnum">Q122</span><span class="qtext">What are fail-fast, snapshot, and weakly consistent iterators?</span><a class="anchor" href="#what-are-fail-fast-snapshot-and-weakly-consistent-iterators" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Many ordinary collection iterators are fail-fast: they make a best-effort check for unexpected structural modification and may throw ConcurrentModificationException. This is a bug detector, not a thread-safety guarantee, and concurrent modification may not always be detected.</p>
+<p>Copy-on-write collections provide snapshot iterators that view a fixed array. Concurrent collections often provide weakly consistent iterators that tolerate concurrent updates and may reflect some, all, or none of the changes while never exposing corrupt structure. Choose semantics based on whether a point-in-time view is required.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain that iteration consistency is an API contract separate from mutation safety and business-level snapshot consistency.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Catching ConcurrentModificationException and retrying as a concurrency strategy.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-the-difference-between-an-unmodifiable-view-and-an-immutable-c" open>
+  <summary><span class="qnum">Q123</span><span class="qtext">What is the difference between an unmodifiable view and an immutable copy?</span><a class="anchor" href="#what-is-the-difference-between-an-unmodifiable-view-and-an-immutable-c" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Collections.unmodifiableList wraps a backing list and blocks mutation through the wrapper, but changes made through another reference are still visible. List.copyOf creates an unmodifiable snapshot of the list structure at that moment. Neither operation deep-copies mutable elements.</p>
+<p>For configuration or cache publication, prefer an immutable snapshot whose ownership is clear. For a live read-only view, the wrapper may be intentional, but callers must understand that values can change underneath them.</p>
+<div class="sourceCode" id="cb31"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> source <span class="op">=</span> <span class="kw">new</span> <span class="bu">ArrayList</span><span class="op">&lt;&gt;(</span><span class="bu">List</span><span class="op">.</span><span class="fu">of</span><span class="op">(</span><span class="st">&quot;A&quot;</span><span class="op">));</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> view <span class="op">=</span> <span class="bu">Collections</span><span class="op">.</span><span class="fu">unmodifiableList</span><span class="op">(</span>source<span class="op">);</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> snapshot <span class="op">=</span> <span class="bu">List</span><span class="op">.</span><span class="fu">copyOf</span><span class="op">(</span>source<span class="op">);</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>source<span class="op">.</span><span class="fu">add</span><span class="op">(</span><span class="st">&quot;B&quot;</span><span class="op">);</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="co">// view sees B; snapshot does not</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss structural versus deep immutability and safe publication of the snapshot reference.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling an unmodifiable wrapper immutable while retaining and mutating the original collection.</p>
+</blockquote></div>
+</details><details class="qa" id="how-would-you-implement-an-lru-cache-with-linkedhashmap-and-what-produ" open>
+  <summary><span class="qnum">Q124</span><span class="qtext">How would you implement an LRU cache with LinkedHashMap, and what production concerns remain?</span><a class="anchor" href="#how-would-you-implement-an-lru-cache-with-linkedhashmap-and-what-produ" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>LinkedHashMap can maintain access order and override removeEldestEntry to evict the least recently accessed entry after insertion. This is suitable for a small, single-process, single-threaded or externally synchronized cache.</p>
+<p>A production cache also needs thread safety, maximum weight rather than only entry count, expiration, load coalescing, negative-cache policy, metrics, and protection from unbounded key cardinality. Libraries such as Caffeine generally provide better algorithms and operational behavior than a hand-written cache.</p>
+<div class="sourceCode" id="cb32"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="dt">final</span> <span class="kw">class</span> LruCache<span class="op">&lt;</span>K<span class="op">,</span> V<span class="op">&gt;</span> <span class="kw">extends</span> <span class="bu">LinkedHashMap</span><span class="op">&lt;</span>K<span class="op">,</span> V<span class="op">&gt;</span> <span class="op">{</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="dt">int</span> maxEntries<span class="op">;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">LruCache</span><span class="op">(</span><span class="dt">int</span> maxEntries<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">super</span><span class="op">(</span><span class="dv">16</span><span class="op">,</span> <span class="fl">0.75f</span><span class="op">,</span> <span class="kw">true</span><span class="op">);</span> <span class="co">// access-order</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">this</span><span class="op">.</span><span class="fu">maxEntries</span> <span class="op">=</span> maxEntries<span class="op">;</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">@Override</span></span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">protected</span> <span class="dt">boolean</span> <span class="fu">removeEldestEntry</span><span class="op">(</span><span class="bu">Map</span><span class="op">.</span><span class="fu">Entry</span><span class="op">&lt;</span>K<span class="op">,</span> V<span class="op">&gt;</span> eldest<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="fu">size</span><span class="op">()</span> <span class="op">&gt;</span> maxEntries<span class="op">;</span></span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> State that this example is not thread-safe and distinguish local cache correctness from distributed cache consistency.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Presenting a ten-line LinkedHashMap as a complete production cache without eviction metrics or memory bounds.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
-<nav class="pager"><a class="prev" href="strings-immutability.html"><small>Previous</small>Strings &amp; Immutability</a><a class="next" href="multithreading.html"><small>Next</small>Multithreading</a></nav>
+<nav class="pager"><a class="prev" href="strings-immutability.html"><small>Previous</small>Strings &amp; Immutability</a><a class="next" href="modern-java.html"><small>Next</small>Lambdas, Streams &amp; Modern Java</a></nav>
 </main>
 </div>
 <div class="scrim" id="scrim" hidden></div>

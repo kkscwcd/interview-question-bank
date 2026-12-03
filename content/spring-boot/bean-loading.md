@@ -143,6 +143,18 @@ Fixes, best first:
 2. Inject one side lazily: `@Lazy` on a constructor parameter or `ObjectProvider<B>`.
 3. Last resort: `spring.main.allow-circular-references=true` (works only for setter/field injection).
 
+**In more depth:**
+
+A constructor cycle means the object graph is architecturally circular: service A requires B to exist, while B requires A. The best solution is to redesign the responsibilities. Extract the shared operation into a third service, introduce a domain interface, publish an internal event, or move orchestration to an application service that depends on both lower-level components.
+
+@Lazy or ObjectProvider can break initialization by injecting a proxy or deferred lookup, but they should be treated as deliberate exceptions rather than the standard fix. Setter injection can also make a cycle constructible, yet it leaves objects mutable and can mask poor boundaries. Enabling global circular-reference support is an operational workaround, not a design improvement.
+
+In an interview, draw the dependency graph and explain why the proposed extraction removes the cycle. This demonstrates architecture skill rather than knowledge of a single flag.
+
+**Key concepts:** constructor injection, @Lazy, ObjectProvider, dependency inversion
+
+> **Interview trap:** A circular dependency often signals mixed orchestration and domain responsibilities. Fix the boundary before changing container settings.
+
 ## How do you inject a prototype bean into a singleton bean?
 
 A singleton is created once, so a prototype injected into it is also created only once. To get a new instance each time:
@@ -164,6 +176,18 @@ class InvoiceService {
 
 Alternatives are a `@Lookup` method or a scoped proxy (`@Scope(value = "prototype", proxyMode = ScopedProxyMode.TARGET_CLASS)`).
 
+**In more depth:**
+
+The default scope is singleton per ApplicationContext, not one object for the entire JVM. Other scopes include prototype and web-aware scopes such as request, session, and application. A prototype bean is created each time the container is asked for it, but Spring does not manage its full destruction lifecycle after handing it to the caller.
+
+If a prototype is injected directly into a singleton constructor, that prototype is resolved once while the singleton is created. To obtain a fresh instance for each operation, inject ObjectProvider\<PrototypeType\> and call getObject(), use a scoped proxy, or use method injection with @Lookup. ObjectProvider is usually explicit and testable.
+
+Question whether prototype scope is needed at all. Most services should be stateless singletons. Per-request state belongs in method-local variables or explicit request-scoped objects, not mutable fields on shared beans.
+
+**Key concepts:** @Scope, ConfigurableBeanFactory.SCOPE_PROTOTYPE, ObjectProvider, @Lookup, scoped proxy
+
+> **Interview trap:** Singleton beans must be thread-safe. Never keep request-specific mutable state in singleton fields.
+
 ## How can you control the order in which beans are created or run?
 
 - **Dependencies** decide creation order automatically: if A needs B, B is created first.
@@ -178,3 +202,94 @@ Alternatives are a `@Lookup` method or a scoped proxy (`@Scope(value = "prototyp
 ## What are @Configuration proxyBeanMethods and "lite" mode?
 
 In a `@Configuration` class, Spring proxies the class with CGLIB so that calling one `@Bean` method from another returns the **same singleton** instead of creating a new object. With `@Configuration(proxyBeanMethods = false)` ("lite" mode) there is no proxy, so startup is faster, but inter-bean method calls create new instances. Spring Boot's own auto-configurations use `proxyBeanMethods = false` and pass dependencies as method parameters instead.
+
+## Explain @Component, @Service, @Repository, @Controller, and @RestController. Can they be interchanged?
+
+All are stereotypes used to register Spring-managed components, but they communicate different architectural intent. @Component is generic. @Service marks application or domain service logic. @Repository marks a persistence component and participates in Spring's persistence exception translation, converting supported provider exceptions into the DataAccessException hierarchy. @Controller marks an MVC controller. @RestController is effectively @Controller plus @ResponseBody, so return values are written to the HTTP response through message converters by default.
+
+They may be discovered by component scanning, but using them interchangeably is poor design. Layer-specific stereotypes improve readability, architecture tests, AOP pointcuts, and tooling. A repository class should not be labeled as a controller merely because both become beans.
+
+Also distinguish bean registration from behavior. Annotation presence alone may rely on framework infrastructure. For example, exception translation requires the relevant persistence post-processor, which Boot normally configures when the stack is present.
+
+**Key concepts:** @Component, @Service, @Repository, @Controller, @RestController, DataAccessException
+
+> **Interview trap:** @Controller does not automatically serialize every return value; use @ResponseBody or @RestController for response bodies.
+
+**In more depth:**
+
+They are stereotype annotations used for component scanning. @Service communicates application or domain-service intent. @Repository communicates persistence intent and participates in Spring persistence-exception translation. @Controller marks an MVC controller, while @RestController combines @Controller and @ResponseBody so return values are written through HTTP message converters.
+
+They are technically related through @Component, but I do not use them interchangeably because semantics matter to maintainers, tooling, pointcuts, and framework behavior. A controller should remain thin, a service owns a use-case transaction, and a repository abstracts persistence access.
+
+I also avoid placing business logic in a controller or returning JPA entities directly, because that couples the API contract to persistence and can trigger lazy-loading or data-exposure problems.
+
+**Likely follow-up questions:**
+
+- What exception translation does @Repository provide?
+- What is the difference between @Controller and @RestController?
+- Why should a controller not be the transaction boundary?
+
+> **Senior signal:** Answer the exact annotation question first, then explain architectural boundaries.
+
+## What is the difference between @Configuration, @Bean, and component scanning? What does proxyBeanMethods change?
+
+Component scanning discovers annotated classes such as @Service and creates bean definitions automatically. @Bean is used on a factory method when you want explicit construction, need to configure a third-party class, or want precise control over the bean name and dependencies. @Configuration declares a class containing bean definitions and is itself a component stereotype.
+
+With @Configuration(proxyBeanMethods = true), Spring can proxy the configuration class so a direct Java call from one @Bean method to another returns the container-managed bean rather than constructing a second object. With proxyBeanMethods = false, the class uses "lite" configuration semantics: direct method calls are normal Java calls. This avoids proxy overhead and is appropriate when bean methods receive dependencies as parameters and do not call one another.
+
+The senior design preference is explicit constructor or method-parameter dependency injection rather than inter-bean method calls. That makes proxyBeanMethods = false safe, easier to understand, and friendly to ahead-of-time processing.
+
+**Key concepts:** @Configuration, @Bean, proxyBeanMethods, component scanning
+
+> **Interview trap:** Calling a @Bean method directly in lite mode can create an unmanaged extra instance.
+
+```java
+@Configuration(proxyBeanMethods = false)
+class ClientConfiguration {
+    @Bean
+    RestClient salesRestClient(RestClient.Builder builder,
+        SalesClientProperties properties) {
+        return builder.baseUrl(properties.baseUrl()).build();
+    }
+}
+```
+
+## What is the preferred dependency injection style, and when do @Autowired, @Qualifier, and @Primary matter?
+
+Prefer constructor injection for mandatory dependencies. It makes dependencies visible, supports immutability, enables simple unit tests, and prevents partially initialized objects. If a Spring bean has one constructor, @Autowired is normally unnecessary. Field injection hides dependencies and makes testing and object construction harder, so it should not be the default in production code.
+
+When multiple beans implement the same type, use @Qualifier at the injection point for an explicit selection or @Primary on the common default. Injecting a collection such as List\<NotificationSender\> is useful for strategy patterns. Optional dependencies can use ObjectProvider\<T\> or an optional constructor parameter, but optionality should be deliberate.
+
+@Resource primarily resolves by name and jakarta.inject.Inject is a standard alternative, but Spring's constructor injection plus qualifiers is usually clearer. Avoid resolving dependencies manually from ApplicationContext; that turns the container into a service locator and obscures design.
+
+**Key concepts:** constructor injection, @Autowired, @Qualifier, @Primary, ObjectProvider
+
+> **Interview trap:** Adding @Primary everywhere hides ambiguity. Qualify infrastructure clients explicitly when several brokers or data sources exist.
+
+## Describe the Spring bean lifecycle and the roles of @PostConstruct, @PreDestroy, and bean post-processors.
+
+After a bean definition is selected, Spring instantiates the object, populates dependencies, invokes awareness callbacks, and applies BeanPostProcessor callbacks before and after initialization. Initialization mechanisms include @PostConstruct, InitializingBean, and a configured init method. Before context shutdown, singleton destruction callbacks include @PreDestroy, DisposableBean, and configured destroy methods.
+
+Many Spring features are implemented by post-processors. Annotation injection, validation, configuration class handling, persistence exception translation, and AOP proxy creation all depend on container infrastructure. This is why manually constructing an annotated class with new bypasses Spring behavior.
+
+Avoid long network calls in @PostConstruct; they can block startup and make failure behavior hard to control. Prefer lifecycle components, readiness checks, application runners, or explicit initialization services. @PreDestroy is best effort during graceful shutdown and is not guaranteed after a hard kill.
+
+**Key concepts:** @PostConstruct, @PreDestroy, BeanPostProcessor, SmartLifecycle, graceful shutdown
+
+> **Interview trap:** Calling an AOP-annotated method from @PostConstruct can occur before the proxy is usable as expected.
+
+## Why prefer constructor injection, and how do Spring bean scopes affect thread safety?
+
+Constructor injection makes required dependencies explicit, supports immutability, fails fast, and allows unit tests to instantiate the class without Spring. Field injection hides dependencies and makes the class harder to construct and reason about.
+
+A singleton bean is one instance per application context, not one per JVM or cluster. It is shared by many request threads, so it should normally be stateless or protect mutable state correctly. Prototype scope creates a new instance when requested from the container, but injecting it directly into a singleton resolves it only during singleton construction. For a fresh instance each time, use ObjectProvider, a scoped proxy, or redesign the state as a local object.
+
+Request and session scopes are web-context concepts and should not be used to hide business state in a horizontally scaled service.
+
+**Likely follow-up questions:**
+
+- How do you resolve a circular constructor dependency?
+- Why is a singleton service with a mutable HashMap dangerous?
+- How do you obtain a new prototype instance from a singleton?
+
+> **Senior signal:** Connect bean scope to concurrency and horizontal scaling, not only dependency-injection syntax.

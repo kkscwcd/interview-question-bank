@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions, Indexing &amp; Performance – SQL · Java Interview Question Bank</title>
+<meta name="description" content="19 Transactions, Indexing &amp; Performance interview questions with answers (SQL).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html" class="active" aria-current="page">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">SQL</a><span>/</span>Transactions, Indexing &amp; Performance</nav>
+<div class="page-head">
+  <div><h1>Transactions, Indexing &amp; Performance</h1><p class="muted">19 questions · SQL</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="explain-transaction-isolation-and-mvcc-for-mysql-or-postgresql" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Explain transaction isolation and MVCC for MySQL or PostgreSQL.</span><a class="anchor" href="#explain-transaction-isolation-and-mvcc-for-mysql-or-postgresql" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Isolation controls which concurrent changes a transaction can observe and which anomalies are prevented. Read committed prevents dirty reads but allows a later statement to see newly committed data. Repeatable read provides a stable snapshot for repeated reads, though exact locking and phantom behavior differs by database. Serializable gives the strongest behavior but can reduce concurrency and requires retries for serialization failures.</p>
+<p>MVCC lets readers see a snapshot without blocking ordinary writers by keeping row versions. It does not mean all races disappear. Read-modify-write still needs optimistic versioning, a locking statement, an atomic SQL update, or serializable logic.</p>
+<p>I choose isolation for the invariant rather than globally selecting the strongest level. I keep transactions short, avoid user or network waits, and retry recognized deadlock or serialization failures at a well-defined boundary.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What anomalies are possible at read committed?</li>
+<li>How does MySQL repeatable read differ from PostgreSQL repeatable read?</li>
+<li>Why can MVCC still allow a lost update?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> A good answer acknowledges vendor differences and explains the exact invariant that needs protection.</p>
+</blockquote></div>
+</details><details class="qa" id="why-is-keyset-pagination-better-than-large-offset-pagination" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">Why is keyset pagination better than large OFFSET pagination?</span><a class="anchor" href="#why-is-keyset-pagination-better-than-large-offset-pagination" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>OFFSET pagination asks the database to locate and discard all preceding rows, so performance degrades as the offset grows. Concurrent inserts and deletes can also cause duplicates or skipped rows between pages.</p>
+<p>Keyset pagination uses the last seen sort values in a WHERE condition, for example created_at &lt; ? or the lexicographic pair (created_at, id). With a matching composite index, the database can seek directly to the next rows. The ordering must be stable and unique, so I add the primary key as a tie-breaker.</p>
+<p>OFFSET remains convenient for small admin lists or random page access. Keyset is better for feeds, batch processing, reconciliation, and large operational tables.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">id</span>, account_id, created_at, status</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> account_event</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> (created_at, <span class="kw">id</span>) <span class="op">&lt;</span> (<span class="ch">:last_created_at</span>, <span class="ch">:last_id</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> created_at <span class="kw">DESC</span>, <span class="kw">id</span> <span class="kw">DESC</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="ch">:page_size</span>;</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">-- Supporting index</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_event_created_id</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> account_event (created_at <span class="kw">DESC</span>, <span class="kw">id</span> <span class="kw">DESC</span>);</span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why must the ordering include a unique tie-breaker?</li>
+<li>Can keyset pagination jump directly to page 500?</li>
+<li>What happens when a sort column is nullable?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Connect the predicate to a matching composite index and stable ordering.</p>
+</blockquote>
+<p><strong>In more depth:</strong></p>
+<p>OFFSET/FETCH is simple and supports jumping to an arbitrary page, but the database may still scan or sort all skipped rows. As the offset grows, latency and work often increase. Concurrent inserts or deletes can also create duplicates or gaps between pages.</p>
+<p>Keyset pagination uses the last seen ordered key as the next-page boundary. With a matching index it performs stable range scans and scales better for deep navigation, but it requires a deterministic unique ordering and does not naturally jump to page 500. Encode all order columns, including direction and tie-breaker, in the cursor.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> order_id, created_at, total_amount</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> orders</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> (created_at, order_id) <span class="op">&lt;</span> (?, ?)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> created_at <span class="kw">DESC</span>, order_id <span class="kw">DESC</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>FETCH <span class="fu">FIRST</span> <span class="dv">50</span> <span class="kw">ROWS</span> <span class="kw">ONLY</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain cursor stability, nullable sort columns, changing filters, authorization, and opaque signed cursor design.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using created_at alone as a cursor when many rows share the same timestamp.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-design-indexes-and-read-an-execution-plan" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How do you design indexes and read an execution plan?</span><a class="anchor" href="#how-do-you-design-indexes-and-read-an-execution-plan" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I design an index from the query: equality predicates first, then range or ordering columns, while considering selectivity and the leftmost-prefix behavior. A composite index should support the actual WHERE, JOIN, and ORDER BY pattern; several single-column indexes are not always equivalent.</p>
+<p>I use EXPLAIN and, where safe, EXPLAIN ANALYZE to inspect access method, estimated versus actual rows, join order, sort or temporary work, and index usage. Bad estimates can indicate stale statistics or correlated columns. I measure total query latency and rows examined, not just whether an index appears in the plan.</p>
+<p>Every index has a write, storage, cache, and maintenance cost. I remove redundant indexes carefully and verify production-like data distributions because a plan on a tiny development table is misleading.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why may an index not be used for a low-selectivity column?</li>
+<li>What is a covering index?</li>
+<li>How does column order affect a composite index?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Start from the query and data distribution. Do not recommend indexing every filter column.</p>
+</blockquote>
+<p><strong>In more depth:</strong></p>
+<p>Start from the operators that produce rows and follow data flow through scans, joins, sorts, aggregates, and limits. Compare estimated rows with actual rows when an execution-capable explain is safe. Large estimate errors can cause poor join order or algorithm choices. Inspect loops, rows removed by filters, memory, spills, buffer reads, temporary I/O, and time spent at each node.</p>
+<p>The highest estimated cost is not always the runtime bottleneck, and inclusive timing can double-count child work. Parameter values, cache state, concurrency, statistics, and prepared-plan behavior affect results. Capture the query, schema, indexes, statistics, bind values or distributions, and database version for reproducible diagnosis.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Locate the first major cardinality error or unexpected data expansion, then fix the model, predicate, statistics, or index that causes it.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Reading only the final cost number or running EXPLAIN ANALYZE on a destructive statement without protection.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-database-deadlocks-happen-and-how-do-you-handle-them" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">How do database deadlocks happen, and how do you handle them?</span><a class="anchor" href="#how-do-database-deadlocks-happen-and-how-do-you-handle-them" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A deadlock occurs when transactions hold resources and wait on each other in a cycle. A common cause is updating the same account rows in different orders. The database detects the cycle and aborts one transaction.</p>
+<p>I prevent deadlocks by accessing rows in a consistent order, keeping transactions short, using appropriate indexes so fewer rows are locked, avoiding remote calls inside transactions, and reducing unnecessary lock scope. I collect database deadlock details and application traces to identify the statements and order.</p>
+<p>The aborted transaction can be retried if the entire use case is idempotent and the retry starts a new transaction. The retry is bounded and uses jitter. A deadlock is not fixed by simply increasing a timeout.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between deadlock and lock timeout?</li>
+<li>Which transaction should be retried?</li>
+<li>How can a missing index increase deadlock risk?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Include consistent ordering, short transactions, plan quality, database evidence, and safe full-transaction retry.</p>
+</blockquote></div>
+</details><details class="qa" id="what-production-differences-matter-among-mysql-aurora-mysql-and-postgr" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What production differences matter among MySQL, Aurora MySQL, and PostgreSQL, and how do you size the connection pool?</span><a class="anchor" href="#what-production-differences-matter-among-mysql-aurora-mysql-and-postgr" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Aurora MySQL is MySQL-compatible but has managed cluster endpoints, failover behavior, distributed storage, reader replicas, and operational characteristics that must be tested. Applications should use the correct writer or reader endpoint, tolerate connection breaks during failover, avoid assuming read-after-write from a lagging reader, and validate supported engine features and DDL behavior.</p>
+<p>PostgreSQL and MySQL differ in default isolation, SQL syntax, locking details, index types, JSON capabilities, and execution plans. I never claim a query is portable without testing the target engine.</p>
+<p>The connection pool is a scarce-capacity control. I size it from database capacity, service replica count, transaction duration, and expected concurrency. One hundred pods with fifty connections each can overwhelm the database even if each service looks reasonable. I set acquisition timeout, leak detection or diagnostics, max lifetime below infrastructure limits, and monitor active, idle, wait, and timeout metrics.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Can an Aurora reader immediately return a write made to the writer?</li>
+<li>What happens to pooled connections during failover?</li>
+<li>Why is a larger pool sometimes slower?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss topology, consistency, failover, vendor behavior, and fleet-wide connection math.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-execute-a-zero-or-low-downtime-schema-migration" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">How do you execute a zero- or low-downtime schema migration?</span><a class="anchor" href="#how-do-you-execute-a-zero-or-low-downtime-schema-migration" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I use an expand-migrate-contract sequence. First, expand with a backward-compatible change such as a nullable column, new table, or new index. Deploy code that can read old and new forms and, where necessary, dual-write. Backfill existing data in small restartable batches with throttling and metrics. Validate counts, nulls, constraints, and business reconciliation. Then switch reads, enforce the new constraint, stop old writes, and remove old structures in a later release.</p>
+<p>I review lock behavior and table size before DDL, use the database's online capabilities where supported, and avoid adding a populated non-null column with a risky full-table rewrite in one production step. Every migration has prechecks, expected duration, monitoring, abort criteria, and rollback or forward-fix plan.</p>
+<p>Flyway or Liquibase versions the migration, but the tool does not make unsafe SQL safe. Entity code and schema are deployed in a compatible order across rolling instances.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Release 1: expand</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> billing_account <span class="kw">ADD</span> <span class="kw">COLUMN</span> external_status <span class="dt">VARCHAR</span>(<span class="dv">32</span>) <span class="kw">NULL</span>;</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_billing_account_external_status</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> billing_account (external_status);</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">-- Backfill in bounded key ranges from an application or migration job</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> billing_account</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> external_status <span class="op">=</span> <span class="cf">CASE</span> <span class="cf">WHEN</span> active <span class="op">=</span> <span class="dv">1</span> <span class="cf">THEN</span> <span class="st">&#39;ACTIVE&#39;</span> <span class="cf">ELSE</span> <span class="st">&#39;INACTIVE&#39;</span> <span class="cf">END</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">id</span> <span class="op">&gt;</span> <span class="ch">:last_id</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> <span class="kw">id</span> <span class="op">&lt;=</span> <span class="ch">:next_id</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> external_status <span class="kw">IS</span> <span class="kw">NULL</span>;</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">-- Later release after validation and compatible rollout</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">TABLE</span> billing_account</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">MODIFY</span> external_status <span class="dt">VARCHAR</span>(<span class="dv">32</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>;</span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why should destructive cleanup be in a later release?</li>
+<li>How do you backfill without creating replication lag or lock pressure?</li>
+<li>What should happen if old and new application versions run together?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Say expand, compatible code, restartable backfill, validation, contract, and rollback. This exact sequence is expected in senior interviews.</p>
+</blockquote>
+<p>SECTION 07 | QUESTIONS 63-77</p></div>
+</details><details class="qa" id="explain-acid-using-a-money-transfer-example" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">Explain ACID using a money-transfer example.</span><a class="anchor" href="#explain-acid-using-a-money-transfer-example" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Atomicity means debit and credit commit together or neither becomes visible. Consistency means declared constraints and business invariants hold before and after the transaction. Isolation defines which intermediate or concurrent effects other transactions can observe. Durability means a committed outcome survives the failures covered by the database's configured persistence guarantees.</p>
+<p>ACID does not automatically enforce every business rule. The transaction must issue correct statements, lock or validate the relevant data, and use constraints. Durability also depends on replication, fsync, storage, and acknowledgement configuration; a commit response is interpreted according to the chosen database and topology guarantees.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Name the exact invariant - for example, total balance conservation and no account below its limit - and show how the database serializes or validates competing transfers.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Defining consistency as all replicas immediately having the same value or assuming a transaction makes incorrect business logic correct.</p>
+</blockquote></div>
+</details><details class="qa" id="what-anomalies-do-transaction-isolation-levels-address" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What anomalies do transaction isolation levels address?</span><a class="anchor" href="#what-anomalies-do-transaction-isolation-levels-address" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The SQL model commonly discusses dirty reads, non-repeatable reads, phantom reads, and serialization anomalies. Read Uncommitted offers the weakest guarantees, though some databases implement it as Read Committed. Read Committed typically gives each statement a committed snapshot. Repeatable Read gives a stable transaction view in many engines, but exact phantom and write-skew behavior varies. Serializable aims to produce an outcome equivalent to some serial execution and may block or abort transactions.</p>
+<p>Higher isolation is not free. It can increase locking, version retention, conflict detection, retries, and latency. Select the lowest level that preserves the specific invariant, then handle deadlock or serialization retries with bounded backoff and idempotent operations.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Describe a concrete anomaly such as write skew and explain whether the target database prevents it at each level.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Memorizing a generic isolation table and assuming every database implements each row identically.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-mvcc-and-why-can-reads-and-writes-proceed-concurrently" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">What is MVCC, and why can reads and writes proceed concurrently?</span><a class="anchor" href="#what-is-mvcc-and-why-can-reads-and-writes-proceed-concurrently" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Multi-Version Concurrency Control stores or reconstructs multiple row versions so a statement or transaction can read a consistent snapshot while other transactions create newer versions. Readers usually do not block ordinary writers, and writers do not overwrite data still needed by active snapshots. Visibility is determined from transaction metadata and the snapshot rules.</p>
+<p>Old versions must eventually be reclaimed, so long-running transactions can delay cleanup, increase storage, and degrade index or table efficiency. MVCC does not eliminate write-write conflicts, explicit locks, or serialization anomalies. Monitor transaction age, vacuum or purge health, version-store pressure, and replica lag according to the engine.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain snapshot creation, row-version cleanup, and why a long idle transaction can become an operational incident.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saying MVCC means no locks or that every query always sees the latest committed row.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-row-locks-table-locks-predicate-locks-and-database-deadlocks-ar" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">How do row locks, table locks, predicate locks, and database deadlocks arise?</span><a class="anchor" href="#how-do-row-locks-table-locks-predicate-locks-and-database-deadlocks-ar" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Databases acquire locks or equivalent conflict markers to protect rows, keys, tables, schemas, and predicates. SELECT FOR UPDATE commonly locks selected rows for an upcoming change. Foreign-key checks, index changes, DDL, and range protection can create less obvious lock dependencies. A deadlock occurs when transactions wait in a cycle; the database detects it and aborts a victim.</p>
+<p>Prevent deadlocks with a consistent access order, short transactions, appropriate indexes so fewer rows are touched, and no user interaction or remote calls while locks are held. Treat deadlock errors as expected transient failures and retry the entire transaction only when the operation is safe and bounded.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Lock accounts in deterministic order before changing balances.</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> account_id, balance</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> <span class="kw">account</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> account_id <span class="kw">IN</span> (?, ?)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> account_id</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">FOR</span> <span class="kw">UPDATE</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Use lock-wait graphs, blocked-session views, transaction text, and access order to diagnose the full cycle.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Retrying only the failed statement instead of the whole rolled-back transaction, or assuming row locks cannot deadlock.</p>
+</blockquote></div>
+</details><details class="qa" id="optimistic-versus-pessimistic-locking-when-do-you-use-each" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">Optimistic versus pessimistic locking: when do you use each?</span><a class="anchor" href="#optimistic-versus-pessimistic-locking-when-do-you-use-each" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Optimistic locking reads a version and updates only if that version is unchanged. It works well when conflicts are rare and transactions should not hold locks during user think time or remote work. On conflict, the application reloads, rejects, merges, or retries according to business semantics.</p>
+<p>Pessimistic locking acquires a database lock before modification. It is appropriate when conflicts are frequent, the critical section is short, and the database transaction can hold all required resources. It reduces retries but increases blocking and deadlock risk.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> customer</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> credit_limit <span class="op">=</span> ?, version <span class="op">=</span> version <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_id <span class="op">=</span> ?</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> version <span class="op">=</span> ?;</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">-- Affected row count of 0 means the version changed or row disappeared.</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Define conflict frequency, retry cost, lock duration, user experience, and whether automatic merge would violate an invariant.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Retrying an optimistic conflict indefinitely or holding a pessimistic lock across an HTTP call.</p>
+</blockquote></div>
+</details><details class="qa" id="how-does-a-b-tree-index-work-and-what-are-its-read-and-write-trade-off" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">How does a B-tree index work, and what are its read and write trade-offs?</span><a class="anchor" href="#how-does-a-b-tree-index-work-and-what-are-its-read-and-write-trade-off" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A B-tree-style index stores ordered keys in balanced pages and maps them to rows or row identifiers. It supports equality, range predicates, ordered scans, prefix matching under suitable collation rules, and sometimes index-only access. Tree height is small, so lookup is logarithmic in index entries with page and cache effects dominating in practice.</p>
+<p>Indexes consume storage and memory, slow inserts, updates, and deletes, and add maintenance work such as page splits, vacuuming, or reorganization. Indexing every column can reduce write throughput and confuse planning. Design indexes from important query shapes, selectivity, ordering, join keys, and workload frequency.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss clustered versus secondary layout, cache residency, leaf-page scans, and the write amplification of additional indexes.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Claiming an index always makes a query faster or ignoring the cost paid by every write.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-composite-indexes-and-the-leftmost-prefix-principle-affect-quer" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">How do composite indexes and the leftmost-prefix principle affect query design?</span><a class="anchor" href="#how-do-composite-indexes-and-the-leftmost-prefix-principle-affect-quer" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A composite index is ordered lexicographically by its key columns. Predicates on leading columns usually provide the strongest ability to seek a narrow range; after an unconstrained range column, later columns may help filtering or covering but often cannot further narrow the initial range in the same way. Modern optimizers may use skip scans or other strategies, so inspect the actual plan.</p>
+<p>Choose column order from equality predicates, range predicates, ordering, selectivity, and common query families - not simply most selective first. One index on (tenant_id, status, created_at) is not automatically equivalent to separate indexes or every permutation.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> ix_orders_tenant_status_created</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> orders (tenant_id, status, created_at <span class="kw">DESC</span>, order_id <span class="kw">DESC</span>);</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> order_id, created_at</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> orders</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> tenant_id <span class="op">=</span> ?</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> status <span class="op">=</span> ?</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> created_at <span class="op">&lt;</span> ?</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> created_at <span class="kw">DESC</span>, order_id <span class="kw">DESC</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>FETCH <span class="fu">FIRST</span> <span class="dv">50</span> <span class="kw">ROWS</span> <span class="kw">ONLY</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Map each key column to equality, range, order, join, or covering purpose and verify write cost and plan stability.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Creating one very wide index for every possible predicate or applying leftmost-prefix rules as an absolute across all engines.</p>
+</blockquote></div>
+</details><details class="qa" id="what-are-covering-included-column-partial-filtered-and-expression-inde" open>
+  <summary><span class="qnum">Q14</span><span class="qtext">What are covering, included-column, partial, filtered, and expression indexes?</span><a class="anchor" href="#what-are-covering-included-column-partial-filtered-and-expression-inde" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A covering index contains all columns needed for a query so the engine may avoid fetching the base row, subject to visibility and storage rules. Some databases distinguish key columns from included non-key columns. A partial or filtered index stores only rows matching a predicate. An expression or function-based index stores a computed value such as lower(email).</p>
+<p>These features are database-specific and improve targeted workloads at the cost of additional storage, writes, and operational complexity. Query predicates must match the indexed expression or filter closely enough for the optimizer to prove applicability. Keep business uniqueness in a true constraint where possible.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- Syntax and support vary by database.</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> ix_active_customer_email</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> customer (<span class="fu">LOWER</span>(email))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> status <span class="op">=</span> <span class="st">&#39;ACTIVE&#39;</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain why the index is selective, how the query matches it, and how data outside the filter is validated.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Assuming a function on a column can use the ordinary column index or that included columns are free.</p>
+</blockquote></div>
+</details><details class="qa" id="why-might-the-optimizer-choose-a-full-scan-even-when-an-index-exists" open>
+  <summary><span class="qnum">Q15</span><span class="qtext">Why might the optimizer choose a full scan even when an index exists?</span><a class="anchor" href="#why-might-the-optimizer-choose-a-full-scan-even-when-an-index-exists" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A full scan may be cheaper when a predicate returns a large portion of the table, the table is small, data is well cached, the index is poorly clustered, or random row lookups would cost more than sequential reading. Other causes include stale statistics, implicit casts, functions on indexed columns, leading wildcard patterns, incompatible collation, missing leading composite keys, parameter-sensitive plans, and inaccurate cardinality estimates.</p>
+<p>Do not force an index before understanding the estimate and actual row counts. Refresh statistics, correct data types and predicates, simplify expressions, create an appropriate index, or restructure the query. Hints are a last resort with a plan for data growth and version changes.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Compare estimated versus actual cardinality and identify whether the problem is access path, join order, memory, or stale statistics.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Treating a sequential scan as inherently bad or adding an index without measuring selectivity and lookup cost.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-prepared-statements-prevent-sql-injection-and-what-can-still-go" open>
+  <summary><span class="qnum">Q16</span><span class="qtext">How do prepared statements prevent SQL injection, and what can still go wrong?</span><a class="anchor" href="#how-do-prepared-statements-prevent-sql-injection-and-what-can-still-go" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Prepared statements separate SQL structure from parameter values, so user input is bound as data rather than parsed as executable SQL. They are the primary defense for values and also improve type handling. Stored procedures are safe only when they avoid dynamic string concatenation or correctly parameterize it.</p>
+<p>Placeholders cannot usually represent identifiers or arbitrary ORDER BY fragments. For dynamic columns, directions, or table choices, map a trusted application enum to a small allow-listed SQL fragment. Least-privilege database accounts, validation, logging controls, and secret handling provide additional defense.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Java/JDBC</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> sql <span class="op">=</span> <span class="st">&quot;SELECT customer_id, name FROM customer WHERE email = ?&quot;</span><span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">(</span><span class="bu">PreparedStatement</span> ps <span class="op">=</span> connection<span class="op">.</span><span class="fu">prepareStatement</span><span class="op">(</span>sql<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    ps<span class="op">.</span><span class="fu">setString</span><span class="op">(</span><span class="dv">1</span><span class="op">,</span> email<span class="op">);</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span> <span class="op">(</span><span class="bu">ResultSet</span> rs <span class="op">=</span> ps<span class="op">.</span><span class="fu">executeQuery</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="co">// map rows</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Separate value parameters from SQL identifiers and discuss least privilege, error leakage, and safe dynamic-query builders.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Escaping quotes manually or concatenating a user-provided sort column into SQL.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-connection-pools-jdbc-batching-fetch-size-and-the-n-1-problem-a" open>
+  <summary><span class="qnum">Q17</span><span class="qtext">How do connection pools, JDBC batching, fetch size, and the N+1 problem affect backend performance?</span><a class="anchor" href="#how-do-connection-pools-jdbc-batching-fetch-size-and-the-n-1-problem-a" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A connection pool amortizes connection setup and limits concurrent database work. Pool size should reflect database capacity, query latency, application instances, and transaction duration; a larger pool can increase queueing and lock contention. Always close connections promptly so they return to the pool, set acquisition and statement timeouts, and monitor active, idle, wait, and leak metrics.</p>
+<p>Batching reduces round trips for repeated statements, but transaction size, generated keys, error handling, and driver behavior matter. Fetch size controls how rows are transferred and can prevent loading huge results at once. N+1 occurs when one query loads parents and then one query per parent loads children; solve it with an appropriate join, batch fetch, projection, or second query, while avoiding Cartesian explosion.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Balance application concurrency with database service time and prove query count, row count, payload, and pool wait under load.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Setting pool size equal to request threads or replacing N+1 with one enormous join that duplicates megabytes of parent data.</p>
+</blockquote></div>
+</details><details class="qa" id="partitioning-replication-and-sharding-what-problem-does-each-solve" open>
+  <summary><span class="qnum">Q18</span><span class="qtext">Partitioning, replication, and sharding: what problem does each solve?</span><a class="anchor" href="#partitioning-replication-and-sharding-what-problem-does-each-solve" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Partitioning divides one logical table inside a database by range, list, hash, or another rule. It can improve pruning, lifecycle operations, and maintenance but does not automatically speed every query. Replication copies data to other nodes for availability, read scaling, or recovery, introducing lag and failover semantics. Sharding distributes different data subsets across independent database nodes and changes transaction, query, and operational complexity.</p>
+<p>Choose a partition or shard key from access locality, growth, tenant isolation, and hotspot risk. Design global uniqueness, cross-shard queries, rebalancing, backups, schema changes, and failure handling before adopting distribution. Read replicas require an explicit consistency policy for read-after-write behavior.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain the operational problem being solved and the new consistency, routing, migration, and observability obligations.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using sharding as the first response to a slow query or sending correctness-sensitive reads to a lagging replica.</p>
+</blockquote></div>
+</details><details class="qa" id="design-an-idempotent-order-creation-transaction-that-must-also-publish" open>
+  <summary><span class="qnum">Q19</span><span class="qtext">Design an idempotent order-creation transaction that must also publish an event.</span><a class="anchor" href="#design-an-idempotent-order-creation-transaction-that-must-also-publish" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Accept a stable idempotency key scoped to the caller and operation. Inside one database transaction, insert an idempotency or command record under a unique constraint, validate inventory or credit with locking or version checks, create the order, and insert an outbox row containing the event payload and stable event identifier. If the key already exists, return the stored result rather than repeating side effects.</p>
+<p>A separate publisher reads committed outbox rows and sends them to the broker, then marks progress. Publication is at least once, so consumers deduplicate by event identifier or use an inbox constraint. The database transaction protects local state plus the publication intent; it does not make the database and broker one atomic resource. Monitor outbox age, retry count, poison events, and reconciliation.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="cf">BEGIN</span>;</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> idempotency_key(<span class="kw">key</span>, operation, status)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (?, <span class="st">&#39;CREATE_ORDER&#39;</span>, <span class="st">&#39;STARTED&#39;</span>); <span class="co">-- unique key</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> orders(order_id, customer_id, status, total_amount)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (?, ?, <span class="st">&#39;CREATED&#39;</span>, ?);</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> outbox(event_id, aggregate_id, event_type, payload, created_at)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (?, ?, <span class="st">&#39;OrderCreated&#39;</span>, ?, <span class="fu">CURRENT_TIMESTAMP</span>);</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="kw">UPDATE</span> idempotency_key</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> status <span class="op">=</span> <span class="st">&#39;COMPLETED&#39;</span>, resource_id <span class="op">=</span> ?</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">key</span> <span class="op">=</span> ?;</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="kw">COMMIT</span>;</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Cover unique constraints, concurrent duplicate requests, event ordering, consumer idempotency, retention, replay, and reconciliation.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Saving the order, publishing directly to a broker, and assuming a method-level transaction makes both systems atomic.</p>
+</blockquote></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="prev" href="querying-analytics.html"><small>Previous</small>Querying, Joins &amp; Data Modeling</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

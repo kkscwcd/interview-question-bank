@@ -40,6 +40,31 @@ public class GlobalExceptionHandler {
 
 The most specific handler wins: `OrderNotFoundException` is handled by its own method, and anything else falls through to `Exception`.
 
+**In more depth:**
+
+Use @RestControllerAdvice for centralized REST exception mapping and @ExceptionHandler methods for domain, validation, security-adjacent, and integration failures. Map known exceptions to stable status codes and machine-readable error identifiers. Modern Spring supports ProblemDetail, which aligns with the problem-details HTTP format and can carry custom properties such as traceId and validation errors.
+
+Do not expose ex.getMessage() from an unknown exception to clients; it can leak SQL, hostnames, file paths, or internal identifiers. Log the exception once at the right boundary with contextual fields, then return a generic 500 response. Preserve causes when wrapping exceptions.
+
+Some exceptions are handled before a controller advice is reached, especially within the security filter chain. Configure AuthenticationEntryPoint and AccessDeniedHandler for consistent 401 and 403 responses. For outbound failures, translate vendor-specific exceptions into application-level exceptions before they reach controllers.
+
+**Key concepts:** @RestControllerAdvice, @ExceptionHandler, ProblemDetail, AuthenticationEntryPoint, AccessDeniedHandler
+
+> **Interview trap:** Catching Exception in every controller destroys consistent mapping and often causes duplicate logging.
+
+```java
+@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    ResponseEntity<ProblemDetail> handleConflict(UserAlreadyExistsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        problem.setTitle("User already exists");
+        problem.setProperty("code", "USER_EMAIL_CONFLICT");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(problem);
+    }
+}
+```
+
 ## What is the difference between @ControllerAdvice and @RestControllerAdvice?
 
 `@RestControllerAdvice` = `@ControllerAdvice` + `@ResponseBody`, so handler return values are written as the response body (JSON). Use `@ControllerAdvice` in MVC apps that return views. Both can be limited to some controllers with `basePackages`, `assignableTypes` or `annotations`, e.g. `@RestControllerAdvice(basePackages = "com.acme.api")`.
@@ -141,3 +166,42 @@ class AsyncConfig implements AsyncConfigurer {
 ```
 
 For `@Async` methods returning `CompletableFuture`, the caller handles errors with `exceptionally()` or `handle()`. For `@Scheduled` methods, wrap the body in try/catch or set an `ErrorHandler` on the `TaskScheduler`; otherwise the error is only logged.
+
+## How do you implement validation and consistent API errors with ProblemDetail?
+
+I validate transport constraints on request DTOs with Jakarta Validation and @Valid, then validate business rules in the application or domain service. The controller delegates to the use case and does not contain persistence logic.
+
+A @RestControllerAdvice maps known exceptions to stable error codes and Spring ProblemDetail responses. The payload contains a safe title, status, application code, correlation ID, and field violations. I do not expose stack traces, SQL, or third-party secrets. Logging includes the full internal exception once with the same correlation ID.
+
+Validation failures are not retried. Version conflicts normally map to 409 Conflict, missing resources to 404, authentication failures to 401, authorization failures to 403, and dependency failures to a carefully selected 5xx response.
+
+```java
+@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    ResponseEntity<ProblemDetail> versionConflict(Exception ex) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.CONFLICT);
+        pd.setTitle("Concurrent update detected");
+        pd.setProperty("code", "ACCOUNT_VERSION_CONFLICT");
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(pd);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    ResponseEntity<ProblemDetail> invalid(MethodArgumentNotValidException ex) {
+        ProblemDetail pd = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+        pd.setTitle("Request validation failed");
+        pd.setProperty("violations", ex.getFieldErrors().stream()
+                .map(e -> Map.of("field", e.getField(), "message", e.getDefaultMessage()))
+                .toList());
+        return ResponseEntity.badRequest().body(pd);
+    }
+}
+```
+
+**Likely follow-up questions:**
+
+- Where should cross-field validation live?
+- Why should JPA entities not be used directly as request DTOs?
+- How do you keep error codes backward compatible?
+
+> **Senior signal:** Separate transport validation, business validation, internal logging, and public error contracts.

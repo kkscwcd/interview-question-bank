@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Basics – Git · Java Interview Question Bank</title>
+<meta name="description" content="13 Git Basics interview questions with answers (Git).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html" class="active" aria-current="page">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Git</a><span>/</span>Git Basics</nav>
+<div class="page-head">
+  <div><h1>Git Basics</h1><p class="muted">13 questions · Git</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="what-is-git-and-how-does-a-distributed-version-control-system-differ-f" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">What is Git, and how does a distributed version control system differ from a centralized one?</span><a class="anchor" href="#what-is-git-and-how-does-a-distributed-version-control-system-differ-f" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>Git</strong> is a distributed version control system (VCS) that records snapshots of a project over time, so you can see history, branch, merge and roll back.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Centralized (SVN, Perforce)</th>
+<th>Distributed (Git, Mercurial)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repository</td>
+<td>One central server holds the history</td>
+<td>Every clone holds the <strong>full history</strong></td>
+</tr>
+<tr>
+<td>Offline work</td>
+<td>Most operations need the server</td>
+<td>Commit, branch, diff, log all work offline</td>
+</tr>
+<tr>
+<td>Speed</td>
+<td>Network round trip for history operations</td>
+<td>Local, so very fast</td>
+</tr>
+<tr>
+<td>Single point of failure</td>
+<td>Server loss can mean history loss</td>
+<td>Any clone can restore the repository</td>
+</tr>
+<tr>
+<td>Branching</td>
+<td>Often heavyweight (directory copies)</td>
+<td>Cheap: a branch is just a pointer</td>
+</tr>
+</tbody>
+</table>
+<p>In practice teams still agree on a "central" remote (GitHub, GitLab, Bitbucket) for collaboration, but that is a convention, not a technical requirement.</p></div>
+</details><details class="qa" id="explain-the-working-tree-the-staging-area-index-and-the-repository" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">Explain the working tree, the staging area (index) and the repository.</span><a class="anchor" href="#explain-the-working-tree-the-staging-area-index-and-the-repository" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Git has three main areas a change moves through:</p>
+<ul>
+<li><strong>Working tree</strong>: the files you see and edit on disk, checked out from one commit.</li>
+<li><strong>Staging area / index</strong> (<code>.git/index</code>): the proposed content of the <strong>next commit</strong>. You choose exactly what goes in with <code>git add</code>.</li>
+<li><strong>Repository</strong> (<code>.git/</code> directory): the object database (commits, trees, blobs, tags) plus refs such as branches and tags.</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># edit file  -&gt;  working tree changed</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add app.py         <span class="co"># working tree -&gt; index</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Fix X&quot;</span>  <span class="co"># index -&gt; new commit in the repository</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore <span class="at">--staged</span> app.py   <span class="co"># index -&gt; back to HEAD version (unstage)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> restore app.py            <span class="co"># working tree -&gt; back to index version (discard edit)</span></span></code></pre></div>
+<p>The index lets you craft focused commits: stage only some files, or only some hunks with <code>git add -p</code>.</p></div>
+</details><details class="qa" id="what-is-a-commit-and-what-is-the-sha" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">What is a commit, and what is the SHA?</span><a class="anchor" href="#what-is-a-commit-and-what-is-the-sha" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>commit</strong> is an immutable snapshot of the whole project plus metadata. It stores:</p>
+<ul>
+<li>a pointer to a <strong>tree</strong> (the root directory snapshot)</li>
+<li>zero or more <strong>parent</strong> commits (zero for the first commit, two or more for a merge)</li>
+<li><strong>author</strong> and <strong>committer</strong> (name, email, timestamp)</li>
+<li>the commit <strong>message</strong></li>
+</ul>
+<p>The <strong>SHA</strong> (object ID) is a hash of that content: SHA-1 by default (40 hex characters), with SHA-256 repositories available via <code>git init --object-format=sha256</code>. Because the hash covers the parent IDs, changing any commit changes its ID and the ID of every descendant. That is why history rewriting (amend, rebase) produces <strong>new</strong> commits.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rev-parse HEAD          <span class="co"># full ID of the current commit</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-1</span> <span class="at">--format</span><span class="op">=</span>%h      <span class="co"># abbreviated ID, e.g. 3f9c2ab</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cat-file <span class="at">-p</span> HEAD        <span class="co"># raw commit: tree, parent, author, committer, message</span></span></code></pre></div></div>
+</details><details class="qa" id="what-are-git-s-object-types-blob-tree-commit-tag" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">What are Git&#x27;s object types (blob, tree, commit, tag)?</span><a class="anchor" href="#what-are-git-s-object-types-blob-tree-commit-tag" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Git is a content-addressed object store with four object types:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Stores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>blob</strong></td>
+<td>File contents only (no name, no permissions)</td>
+</tr>
+<tr>
+<td><strong>tree</strong></td>
+<td>A directory listing: names, modes and IDs of blobs and sub-trees</td>
+</tr>
+<tr>
+<td><strong>commit</strong></td>
+<td>A root tree ID, parent IDs, author, committer and message</td>
+</tr>
+<tr>
+<td><strong>tag</strong></td>
+<td>An <strong>annotated</strong> tag: target object ID, tagger, date, message, optional signature</td>
+</tr>
+</tbody>
+</table>
+<p>Identical file contents are stored once as a single blob, no matter how many commits or paths use them. Objects are stored loose under <code>.git/objects/</code> and compressed into <strong>packfiles</strong> (with delta compression) by <code>git gc</code> / <code>git maintenance</code>.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cat-file <span class="at">-t</span> 3f9c2ab     <span class="co"># type: commit</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> cat-file <span class="at">-p</span> HEAD^{tree} <span class="co"># list the root tree</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> ls-tree <span class="at">-r</span> HEAD         <span class="co"># every blob in the current commit</span></span></code></pre></div></div>
+</details><details class="qa" id="what-is-head-what-is-a-detached-head-and-how-do-you-get-out-of-it" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">What is HEAD? What is a detached HEAD, and how do you get out of it?</span><a class="anchor" href="#what-is-head-what-is-a-detached-head-and-how-do-you-get-out-of-it" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><strong>HEAD</strong> is a pointer to what you currently have checked out. Normally it is a <strong>symbolic ref</strong> to a branch (<code>.git/HEAD</code> contains <code>ref: refs/heads/main</code>), so a new commit moves that branch forward.</p>
+<p>A <strong>detached HEAD</strong> means HEAD points directly at a commit instead of a branch. It happens when you check out a tag, a commit ID or a remote-tracking branch:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">--detach</span> v1.4.0   <span class="co"># explicit</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 3f9c2ab         <span class="co"># older syntax, detaches implicitly</span></span></code></pre></div>
+<p>You can look around and even commit, but new commits belong to no branch and become unreachable (and eventually garbage-collected) once you switch away.</p>
+<p>To keep the work, create a branch where you are:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> switch <span class="at">-c</span> fix/from-tag   <span class="co"># or: git checkout -b fix/from-tag</span></span></code></pre></div>
+<p>If you already switched away, find the commit in <code>git reflog</code> and run <code>git branch rescue &lt;sha&gt;</code>. To simply leave without keeping anything: <code>git switch main</code>.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-git-init-and-git-clone" open>
+  <summary><span class="qnum">Q6</span><span class="qtext">What is the difference between git init and git clone?</span><a class="anchor" href="#what-is-the-difference-between-git-init-and-git-clone" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>git init</code></th>
+<th><code>git clone &lt;url&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Start a new, empty repository</td>
+<td>Copy an existing repository</td>
+</tr>
+<tr>
+<td>History</td>
+<td>None</td>
+<td>Full history (unless shallow)</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>None configured</td>
+<td><code>origin</code> pointing at the URL</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td>Unborn default branch</td>
+<td>Remote-tracking branches (<code>origin/*</code>) plus the default branch checked out and tracking <code>origin/&lt;default&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> init <span class="at">-b</span> main my-app                      <span class="co"># new repo with &quot;main&quot; as initial branch</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> init.defaultBranch main  <span class="co"># make that the default</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone git@github.com:acme/shop.git       <span class="co"># into ./shop</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/acme/shop.git shop-v2 <span class="at">--branch</span> release/2.0</span></code></pre></div></div>
+</details><details class="qa" id="walk-through-the-basic-add-commit-and-status-workflow-what-is-the-diff" open>
+  <summary><span class="qnum">Q7</span><span class="qtext">Walk through the basic add, commit and status workflow. What is the difference between git add ., git add -A and git add -u?</span><a class="anchor" href="#walk-through-the-basic-add-commit-and-status-workflow-what-is-the-diff" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status            <span class="co"># what is modified, staged, untracked</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> status <span class="at">-s</span>         <span class="co"># short form: &quot;M &quot; staged, &quot; M&quot; unstaged, &quot;??&quot; untracked</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add src/Order.java</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add <span class="at">-p</span>            <span class="co"># interactively stage individual hunks</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Validate order quantity&quot;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-am</span> <span class="st">&quot;Quick fix&quot;</span>   <span class="co"># stage all TRACKED modified files and commit (skips untracked)</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>New (untracked) files</th>
+<th>Modified</th>
+<th>Deleted</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git add .</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Current directory and below</td>
+</tr>
+<tr>
+<td><code>git add -A</code></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Whole working tree</td>
+</tr>
+<tr>
+<td><code>git add -u</code></td>
+<td><strong>No</strong></td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Tracked files only</td>
+</tr>
+</tbody>
+</table>
+<p>Good practice: review with <code>git status</code> and <code>git diff --staged</code> before committing, and keep each commit to one logical change.</p></div>
+</details><details class="qa" id="what-is-the-difference-between-git-diff-and-git-diff-staged" open>
+  <summary><span class="qnum">Q8</span><span class="qtext">What is the difference between git diff and git diff --staged?</span><a class="anchor" href="#what-is-the-difference-between-git-diff-and-git-diff-staged" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Compares</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git diff</code></td>
+<td>Index vs working tree</td>
+<td><strong>Unstaged</strong> changes</td>
+</tr>
+<tr>
+<td><code>git diff --staged</code> (alias <code>--cached</code>)</td>
+<td>HEAD vs index</td>
+<td><strong>Staged</strong> changes, i.e. what will be committed</td>
+</tr>
+<tr>
+<td><code>git diff HEAD</code></td>
+<td>HEAD vs working tree</td>
+<td>All uncommitted changes</td>
+</tr>
+<tr>
+<td><code>git diff main..feature</code></td>
+<td>Two commits</td>
+<td>Difference between the branch tips</td>
+</tr>
+<tr>
+<td><code>git diff main...feature</code></td>
+<td>Merge base vs <code>feature</code></td>
+<td>What <code>feature</code> changed since it branched off</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--stat</span>              <span class="co"># summary of files and lines changed</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">--name-only</span> HEAD~3  <span class="co"># files changed in the last 3 commits</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff <span class="at">-w</span>                  <span class="co"># ignore whitespace</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> diff main <span class="at">--</span> src/api/    <span class="co"># limit to a path</span></span></code></pre></div></div>
+</details><details class="qa" id="how-does-gitignore-work-and-how-do-you-stop-tracking-a-file-that-is-al" open>
+  <summary><span class="qnum">Q9</span><span class="qtext">How does .gitignore work, and how do you stop tracking a file that is already committed?</span><a class="anchor" href="#how-does-gitignore-work-and-how-do-you-stop-tracking-a-file-that-is-al" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>.gitignore</code> lists patterns of <strong>untracked</strong> files Git should not show or add:</p>
+<pre class="text"><code># build output
+target/
+*.log
+.env
+# negation: do track this one
+!.env.example
+# leading slash: only at the repo root
+/config.local</code></pre>
+<p>Comments must be on their own line: a trailing <code># ...</code> would become part of the pattern.</p>
+<p>Ignore rules come from <code>.gitignore</code> files (per directory, committed), <code>.git/info/exclude</code> (local, not shared) and a global file (<code>core.excludesFile</code>, e.g. for <code>.DS_Store</code> or IDE folders).</p>
+<p><code>.gitignore</code> has <strong>no effect on files that are already tracked</strong>. To stop tracking one while keeping it on disk:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">&quot;.env&quot;</span> <span class="op">&gt;&gt;</span> .gitignore</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> rm <span class="at">--cached</span> .env          <span class="co"># use -r for a directory</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">&quot;Stop tracking .env&quot;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> check-ignore <span class="at">-v</span> .env      <span class="co"># shows which rule ignores it</span></span></code></pre></div>
+<p>The file is still in older commits; if it contained secrets, rotate them and purge history. For local-only edits to a tracked file you do not want to commit, <code>git update-index --skip-worktree &lt;file&gt;</code> is an option, but a template file (<code>config.example</code>) is usually cleaner.</p></div>
+</details><details class="qa" id="which-git-log-options-do-you-use-most" open>
+  <summary><span class="qnum">Q10</span><span class="qtext">Which git log options do you use most?</span><a class="anchor" href="#which-git-log-options-do-you-use-most" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><div class="sourceCode" id="cb11"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span>                       <span class="co"># one line per commit</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--oneline</span> <span class="at">--graph</span> <span class="at">--all</span>         <span class="co"># ASCII graph of all branches</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-n</span> 5 <span class="at">-p</span>                         <span class="co"># last 5 commits with patches</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--stat</span>                          <span class="co"># files changed per commit</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--author</span><span class="op">=</span><span class="st">&quot;alice&quot;</span> <span class="at">--since</span><span class="op">=</span><span class="st">&quot;2 weeks ago&quot;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--grep</span><span class="op">=</span><span class="st">&quot;JIRA-123&quot;</span>               <span class="co"># search commit messages</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">-S</span> <span class="st">&quot;calculateTax&quot;</span>               <span class="co"># commits that added/removed this string (pickaxe)</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--follow</span> <span class="at">--</span> src/Billing.java    <span class="co"># history of a file, across renames</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log main..feature                   <span class="co"># commits on feature not yet on main</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> log <span class="at">--format</span><span class="op">=</span><span class="st">&quot;%h %an %ar %s&quot;</span>        <span class="co"># custom format</span></span></code></pre></div>
+<p>A popular alias: <code>git config --global alias.lg "log --oneline --graph --decorate --all"</code>.</p></div>
+</details><details class="qa" id="what-does-git-show-do" open>
+  <summary><span class="qnum">Q11</span><span class="qtext">What does git show do?</span><a class="anchor" href="#what-does-git-show-do" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p><code>git show</code> displays an object. For a commit it prints the metadata, message and the <strong>patch</strong> it introduced.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show                      <span class="co"># the HEAD commit</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show 3f9c2ab <span class="at">--stat</span>       <span class="co"># files changed in a commit</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show v1.4.0               <span class="co"># tag info (annotated) plus the tagged commit</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show HEAD~2:src/App.java  <span class="co"># a file&#39;s content as of a given commit</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> show main:README.md <span class="op">&gt;</span> /tmp/old-readme.md</span></code></pre></div></div>
+</details><details class="qa" id="what-is-the-difference-between-lightweight-and-annotated-tags" open>
+  <summary><span class="qnum">Q12</span><span class="qtext">What is the difference between lightweight and annotated tags?</span><a class="anchor" href="#what-is-the-difference-between-lightweight-and-annotated-tags" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A <strong>tag</strong> is a named, normally immutable pointer to a commit, used to mark releases.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lightweight</th>
+<th>Annotated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>Just a ref to a commit</td>
+<td>A full <strong>tag object</strong></td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>None</td>
+<td>Tagger, date, message</td>
+</tr>
+<tr>
+<td>Signable</td>
+<td>No</td>
+<td>Yes (<code>git tag -s</code>)</td>
+</tr>
+<tr>
+<td>Used by <code>git describe</code> by default</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Private, temporary markers</td>
+<td><strong>Releases</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb13"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag wip-experiment                         <span class="co"># lightweight</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.4.0 <span class="at">-m</span> <span class="st">&quot;Release 1.4.0&quot;</span>           <span class="co"># annotated</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-a</span> v1.3.1 9fceb02 <span class="at">-m</span> <span class="st">&quot;Hotfix&quot;</span>          <span class="co"># tag an older commit</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-l</span> <span class="st">&quot;v1.4.*&quot;</span>                            <span class="co"># list</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push origin v1.4.0                         <span class="co"># tags are not pushed by default</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> push <span class="at">--follow-tags</span>                         <span class="co"># push annotated tags reachable from pushed commits</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> tag <span class="at">-d</span> v1.4.0 <span class="kw">&amp;&amp;</span> <span class="fu">git</span> push origin <span class="at">--delete</span> v1.4.0   <span class="co"># delete locally and remotely</span></span></code></pre></div>
+<p>Avoid moving or deleting a tag others have already fetched: create a new version instead.</p></div>
+</details><details class="qa" id="what-are-the-git-configuration-levels" open>
+  <summary><span class="qnum">Q13</span><span class="qtext">What are the Git configuration levels?</span><a class="anchor" href="#what-are-the-git-configuration-levels" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Flag</th>
+<th>Location</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System</td>
+<td><code>--system</code></td>
+<td><code>/etc/gitconfig</code> (or under the install prefix)</td>
+<td>All users on the machine</td>
+</tr>
+<tr>
+<td>Global</td>
+<td><code>--global</code></td>
+<td><code>~/.gitconfig</code> or <code>~/.config/git/config</code></td>
+<td>Current user</td>
+</tr>
+<tr>
+<td>Local</td>
+<td><code>--local</code> (default when writing)</td>
+<td><code>.git/config</code></td>
+<td>One repository</td>
+</tr>
+<tr>
+<td>Worktree</td>
+<td><code>--worktree</code></td>
+<td><code>.git/config.worktree</code></td>
+<td>One worktree (needs <code>extensions.worktreeConfig</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>More specific levels override broader ones.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.name <span class="st">&quot;Alice Doe&quot;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--global</span> user.email <span class="st">&quot;alice@example.com&quot;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config user.email <span class="st">&quot;alice@work.example&quot;</span>     <span class="co"># this repo only</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--list</span> <span class="at">--show-origin</span>                <span class="co"># every value and the file it came from</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> config <span class="at">--get</span> pull.rebase</span></code></pre></div>
+<p>Use <code>includeIf</code> in <code>~/.gitconfig</code> to apply a work email to every repo under a directory:</p>
+<pre class="text"><code>[includeIf &quot;gitdir:~/work/&quot;]
+    path = ~/.gitconfig-work</code></pre></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="next" href="branching-merging.html"><small>Next</small>Branching &amp; Merging</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

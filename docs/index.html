@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Java Interview Question Bank</title>
-<meta name="description" content="Core Java, Spring, Spring Boot, Kafka/RabbitMQ/Solace messaging and Hibernate interview questions with answers.">
+<meta name="description" content="Core Java, Spring Boot 3 &amp; 4, Kafka/RabbitMQ/ActiveMQ/SQS/Solace messaging, Hibernate, SQL and Git interview questions with answers.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat"><summary><a href="core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="core-java/multithreading.html">Multithreading<span class="count">56</span></a></li>
-<li><a href="core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat"><summary><a href="core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,46 +50,72 @@
 <li><a href="spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <section class="hero">
   <h1>Java Interview Question Bank</h1>
-  <p class="lead">Core Java, Spring, Spring Boot, Kafka/RabbitMQ/Solace messaging and Hibernate interview questions with answers. Answers are shown as you scroll; use <b>Hide all answers</b> on any topic to test yourself first.</p>
-  <div class="stats"><div><b>815</b><span>questions</span></div><div><b>38</b><span>topics</span></div><div><b>5</b><span>categories</span></div></div>
+  <p class="lead">Core Java, Spring Boot 3 &amp; 4, Kafka/RabbitMQ/ActiveMQ/SQS/Solace messaging, Hibernate, SQL and Git interview questions with answers. Answers are shown as you scroll; use <b>Hide all answers</b> on any topic to test yourself first.</p>
+  <div class="stats"><div><b>1277</b><span>questions</span></div><div><b>59</b><span>topics</span></div><div><b>8</b><span>categories</span></div></div>
 </section>
 <div class="cards"><section class="card">
   <h2><a href="core-java/index.html">Core Java</a></h2>
   <p class="muted">Language fundamentals, OOP, collections, multithreading, exceptions, JVM and more.</p>
-  <p class="card-meta">531 questions · 12 topics</p>
-  <div class="chips"><a class="chip" href="core-java/java-basics.html">Java Basics <b>114</b></a><a class="chip" href="core-java/oop-concepts.html">OOP Concepts <b>94</b></a><a class="chip" href="core-java/strings-immutability.html">Strings &amp; Immutability <b>10</b></a><a class="chip" href="core-java/collections.html">Collections <b>112</b></a><a class="chip" href="core-java/multithreading.html">Multithreading <b>56</b></a><a class="chip" href="core-java/exception-handling.html">Exception Handling <b>63</b></a><a class="chip" href="core-java/serialization.html">Serialization <b>15</b></a><a class="chip" href="core-java/inner-classes.html">Inner Classes <b>34</b></a><a class="chip" href="core-java/jvm-memory.html">JVM, Class Loading &amp; Memory <b>13</b></a><a class="chip" href="core-java/io.html">Java I/O <b>13</b></a><a class="chip" href="core-java/jdbc.html">JDBC <b>1</b></a><a class="chip" href="core-java/gui-applets.html">AWT, Swing &amp; Applets <b>6</b></a></div>
+  <p class="card-meta">613 questions · 13 topics</p>
+  <div class="chips"><a class="chip" href="core-java/java-basics.html">Java Basics <b>124</b></a><a class="chip" href="core-java/oop-concepts.html">OOP Concepts <b>99</b></a><a class="chip" href="core-java/strings-immutability.html">Strings &amp; Immutability <b>12</b></a><a class="chip" href="core-java/collections.html">Collections <b>124</b></a><a class="chip" href="core-java/modern-java.html">Lambdas, Streams &amp; Modern Java <b>14</b></a><a class="chip" href="core-java/multithreading.html">Multithreading <b>75</b></a><a class="chip" href="core-java/exception-handling.html">Exception Handling <b>66</b></a><a class="chip" href="core-java/serialization.html">Serialization <b>16</b></a><a class="chip" href="core-java/inner-classes.html">Inner Classes <b>34</b></a><a class="chip" href="core-java/jvm-memory.html">JVM, Class Loading &amp; Memory <b>28</b></a><a class="chip" href="core-java/io.html">Java I/O <b>14</b></a><a class="chip" href="core-java/jdbc.html">JDBC <b>1</b></a><a class="chip" href="core-java/gui-applets.html">AWT, Swing &amp; Applets <b>6</b></a></div>
 </section><section class="card">
   <h2><a href="spring/index.html">Spring</a></h2>
   <p class="muted">Spring Framework: IoC container, beans, AOP, data access and web.</p>
@@ -96,19 +123,34 @@
   <div class="chips"><a class="chip" href="spring/spring-basics.html">Spring Basics &amp; Modules <b>6</b></a><a class="chip" href="spring/ioc-beans.html">IoC Container &amp; Beans <b>24</b></a><a class="chip" href="spring/aop.html">Aspect-Oriented Programming (AOP) <b>12</b></a><a class="chip" href="spring/data-access.html">Data Access &amp; JDBC Template <b>13</b></a></div>
 </section><section class="card">
   <h2><a href="spring-boot/index.html">Spring Boot</a></h2>
-  <p class="muted">Spring Boot 3: auto-configuration, bean loading, security, data, transactions, exception handling, AOP and REST clients.</p>
-  <p class="card-meta">118 questions · 12 topics</p>
-  <div class="chips"><a class="chip" href="spring-boot/auto-configuration.html">Auto-configuration &amp; Starters <b>11</b></a><a class="chip" href="spring-boot/configuration-profiles.html">Configuration &amp; Profiles <b>7</b></a><a class="chip" href="spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle <b>13</b></a><a class="chip" href="spring-boot/rest-controllers.html">REST APIs &amp; Validation <b>7</b></a><a class="chip" href="spring-boot/exception-handling.html">Exception Handling <b>8</b></a><a class="chip" href="spring-boot/security.html">Security <b>12</b></a><a class="chip" href="spring-boot/data-repositories.html">Spring Data Repositories <b>12</b></a><a class="chip" href="spring-boot/transactions.html">Transactions &amp; Isolation Levels <b>14</b></a><a class="chip" href="spring-boot/aop.html">AOP: Aspects &amp; Advice <b>9</b></a><a class="chip" href="spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient <b>9</b></a><a class="chip" href="spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production <b>10</b></a><a class="chip" href="spring-boot/testing.html">Testing <b>6</b></a></div>
+  <p class="muted">Spring Boot 3.x and 4.x: what&#x27;s new in Boot 4, auto-configuration, bean loading, security, data, transactions, exception handling, AOP and REST clients.</p>
+  <p class="card-meta">192 questions · 15 topics</p>
+  <div class="chips"><a class="chip" href="spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4 <b>12</b></a><a class="chip" href="spring-boot/auto-configuration.html">Auto-configuration &amp; Starters <b>10</b></a><a class="chip" href="spring-boot/configuration-profiles.html">Configuration &amp; Profiles <b>10</b></a><a class="chip" href="spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle <b>18</b></a><a class="chip" href="spring-boot/rest-controllers.html">REST APIs &amp; Validation <b>14</b></a><a class="chip" href="spring-boot/exception-handling.html">Exception Handling <b>9</b></a><a class="chip" href="spring-boot/security.html">Security <b>26</b></a><a class="chip" href="spring-boot/data-repositories.html">Spring Data Repositories <b>13</b></a><a class="chip" href="spring-boot/transactions.html">Transactions &amp; Isolation Levels <b>18</b></a><a class="chip" href="spring-boot/aop.html">AOP: Aspects &amp; Advice <b>11</b></a><a class="chip" href="spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient <b>11</b></a><a class="chip" href="spring-boot/graphql-grpc.html">GraphQL &amp; gRPC <b>5</b></a><a class="chip" href="spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production <b>18</b></a><a class="chip" href="spring-boot/spring-batch.html">Spring Batch <b>4</b></a><a class="chip" href="spring-boot/testing.html">Testing <b>13</b></a></div>
 </section><section class="card">
   <h2><a href="event-driven/index.html">Event-Driven &amp; Messaging</a></h2>
-  <p class="muted">Event-driven architecture with Kafka, RabbitMQ and Solace: listeners, partitions, ordering, retries and idempotent consumers.</p>
-  <p class="card-meta">60 questions · 5 topics</p>
-  <div class="chips"><a class="chip" href="event-driven/fundamentals.html">Event-Driven Fundamentals <b>10</b></a><a class="chip" href="event-driven/kafka.html">Apache Kafka with Spring <b>19</b></a><a class="chip" href="event-driven/rabbitmq.html">RabbitMQ with Spring AMQP <b>11</b></a><a class="chip" href="event-driven/solace.html">Solace PubSub+ <b>10</b></a><a class="chip" href="event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability <b>10</b></a></div>
+  <p class="muted">Kafka, RabbitMQ, ActiveMQ, AWS SQS and Solace with Spring Boot: listeners, partitions, ordering, retries, idempotent consumers and runtime troubleshooting.</p>
+  <p class="card-meta">144 questions · 9 topics</p>
+  <div class="chips"><a class="chip" href="event-driven/fundamentals.html">Event-Driven Fundamentals <b>19</b></a><a class="chip" href="event-driven/kafka.html">Apache Kafka with Spring <b>40</b></a><a class="chip" href="event-driven/rabbitmq.html">RabbitMQ with Spring AMQP <b>12</b></a><a class="chip" href="event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS <b>12</b></a><a class="chip" href="event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS <b>8</b></a><a class="chip" href="event-driven/solace.html">Solace PubSub+ <b>17</b></a><a class="chip" href="event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison <b>7</b></a><a class="chip" href="event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability <b>14</b></a><a class="chip" href="event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting <b>15</b></a></div>
 </section><section class="card">
-  <h2><a href="hibernate/index.html">Hibernate</a></h2>
+  <h2><a href="hibernate/index.html">Hibernate &amp; JPA</a></h2>
   <p class="muted">ORM with Hibernate: mapping, sessions, HQL and caching.</p>
-  <p class="card-meta">51 questions · 5 topics</p>
-  <div class="chips"><a class="chip" href="hibernate/hibernate-basics.html">Hibernate Basics <b>21</b></a><a class="chip" href="hibernate/configuration-mapping.html">Configuration &amp; Mapping <b>10</b></a><a class="chip" href="hibernate/session-states.html">Session, Transactions &amp; Object States <b>13</b></a><a class="chip" href="hibernate/hql-criteria.html">HQL &amp; Criteria Queries <b>5</b></a><a class="chip" href="hibernate/caching-performance.html">Caching &amp; Performance <b>2</b></a></div>
+  <p class="card-meta">59 questions · 5 topics</p>
+  <div class="chips"><a class="chip" href="hibernate/hibernate-basics.html">Hibernate Basics <b>21</b></a><a class="chip" href="hibernate/configuration-mapping.html">Configuration &amp; Mapping <b>11</b></a><a class="chip" href="hibernate/session-states.html">Session, Transactions &amp; Object States <b>18</b></a><a class="chip" href="hibernate/hql-criteria.html">HQL &amp; Criteria Queries <b>5</b></a><a class="chip" href="hibernate/caching-performance.html">Caching &amp; Performance <b>4</b></a></div>
+</section><section class="card">
+  <h2><a href="sql/index.html">SQL</a></h2>
+  <p class="muted">SQL theory and the practical queries interviewers ask: joins, Nth highest salary, duplicates, window functions, indexes and transactions.</p>
+  <p class="card-meta">113 questions · 4 topics</p>
+  <div class="chips"><a class="chip" href="sql/sql-basics.html">SQL Basics &amp; Theory <b>29</b></a><a class="chip" href="sql/practical-queries.html">Practical SQL Queries <b>48</b></a><a class="chip" href="sql/querying-analytics.html">Querying, Joins &amp; Data Modeling <b>17</b></a><a class="chip" href="sql/transactions-indexing.html">Transactions, Indexing &amp; Performance <b>19</b></a></div>
+</section><section class="card">
+  <h2><a href="git/index.html">Git</a></h2>
+  <p class="muted">Common Git interview questions: basics, branching, merge vs rebase, undoing changes, remotes, workflows and troubleshooting.</p>
+  <p class="card-meta">69 questions · 5 topics</p>
+  <div class="chips"><a class="chip" href="git/git-basics.html">Git Basics <b>13</b></a><a class="chip" href="git/branching-merging.html">Branching &amp; Merging <b>14</b></a><a class="chip" href="git/undo-history.html">Undoing Changes &amp; History <b>14</b></a><a class="chip" href="git/remotes-collaboration.html">Remotes &amp; Collaboration <b>14</b></a><a class="chip" href="git/workflows-best-practices.html">Workflows &amp; Best Practices <b>14</b></a></div>
+</section><section class="card">
+  <h2><a href="senior-backend/index.html">Senior Backend &amp; System Design</a></h2>
+  <p class="muted">Production ownership, data consistency across systems, CI/CD, Kubernetes, observability and whiteboard design scenarios.</p>
+  <p class="card-meta">32 questions · 4 topics</p>
+  <div class="chips"><a class="chip" href="senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural <b>5</b></a><a class="chip" href="senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency <b>8</b></a><a class="chip" href="senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability <b>8</b></a><a class="chip" href="senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios <b>11</b></a></div>
 </section></div>
 </main>
 </div>

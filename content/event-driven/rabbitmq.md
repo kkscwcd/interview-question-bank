@@ -236,3 +236,19 @@ Many organisations use both: Kafka as the event backbone and RabbitMQ for task d
 | `Channel.basicAck` / `basicNack` / `basicReject` | Manual acknowledgment |
 | `AmqpRejectAndDontRequeueException` | Reject without requeue (to the DLX) |
 | `RabbitListenerEndpointRegistry` | Start/stop listener containers at runtime |
+
+## Explain RabbitMQ exchanges, queues, acknowledgements, publisher confirms, and prefetch.
+
+Producers publish to an exchange, which routes messages to queues through bindings. Direct, topic, fanout, and headers exchanges support different routing rules. Consumers receive from queues and acknowledge only after successful processing. Negative acknowledgement can requeue or reject, but unlimited requeue creates a hot loop.
+
+Publisher confirms tell the producer whether the broker accepted the publication; they are different from consumer acknowledgements. Durable queues and persistent messages improve survivability, subject to broker configuration. Prefetch limits the number of unacknowledged messages per consumer and is a key backpressure control.
+
+I use dead-letter exchanges or queues for exhausted retries, track unacked count and message age, and keep consumers idempotent because redelivery can occur after connection failure.
+
+**Likely follow-up questions:**
+
+- What is the difference between publisher confirm and consumer ack?
+- How does prefetch affect throughput and fairness?
+- Why is requeue=true dangerous for a poison message?
+
+> **Senior signal:** Cover both publisher and consumer guarantees. They protect different sides of the workflow.

@@ -4,11 +4,14 @@ A static website of Java interview questions and answers, organised by category 
 
 | Category | Topics |
 |---|---|
-| **Core Java** | Java Basics, OOP Concepts, Strings & Immutability, Collections, Multithreading, Exception Handling, Serialization, Inner Classes, JVM/Class Loading & Memory, Java I/O, JDBC, AWT/Swing & Applets |
+| **Core Java** | Java Basics, OOP Concepts, Strings & Immutability, Collections, Lambdas/Streams & Modern Java, Multithreading, Exception Handling, Serialization, Inner Classes, JVM/Class Loading & Memory, Java I/O, JDBC, AWT/Swing & Applets |
 | **Spring** | Spring Basics & Modules, IoC Container & Beans, AOP, Data Access & JDBC Template |
-| **Spring Boot** | Auto-configuration & Starters, Configuration & Profiles, Bean Loading & Lifecycle, REST APIs & Validation, Exception Handling, Security, Spring Data Repositories, Transactions & Isolation Levels, AOP (Aspects & Advice), RestTemplate/WebClient/RestClient, Actuator/Caching/Async & Production, Testing |
-| **Event-Driven & Messaging** | Fundamentals, Apache Kafka, RabbitMQ, Solace PubSub+, Idempotency/Retries & Reliability |
-| **Hibernate** | Hibernate Basics, Configuration & Mapping, Session/Transactions & Object States, HQL & Criteria, Caching & Performance |
+| **Spring Boot** | What's New in Spring Boot 3 & 4, Auto-configuration & Starters, Configuration & Profiles, Bean Loading & Lifecycle, REST APIs & Validation, Exception Handling, Security, Spring Data Repositories, Transactions & Isolation Levels, AOP, RestTemplate/WebClient/RestClient, GraphQL & gRPC, Actuator & Production, Spring Batch, Testing |
+| **Event-Driven & Messaging** | Fundamentals, Apache Kafka, RabbitMQ, ActiveMQ, AWS SQS, Solace PubSub+, Consuming in Spring Boot (comparison), Idempotency/Retries & Reliability, Runtime Challenges & Troubleshooting |
+| **Hibernate & JPA** | Hibernate Basics, Configuration & Mapping, Session/Transactions & Object States, HQL & Criteria, Caching & Performance |
+| **SQL** | SQL Basics & Theory, Practical SQL Queries (Nth highest salary, joins, duplicates, window functions), Querying/Joins & Data Modeling, Transactions/Indexing & Performance |
+| **Git** | Git Basics, Branching & Merging, Undoing Changes & History, Remotes & Collaboration, Workflows & Best Practices |
+| **Senior Backend & System Design** | Ownership & Behavioural, Billing Correctness & Data Consistency, CI/CD/Kubernetes & Observability, Whiteboard Scenarios |
 
 The site has full-text search (press `/`), a filter on each topic page, show/hide answers for self-testing, a random-question button, links to individual questions, dark mode and a phone layout. There is no framework and nothing to install for visitors: it's plain HTML, CSS and JS.
 
@@ -116,7 +119,7 @@ All of these hosts support custom domains. Add the domain in the host's settings
 
 ## Re-importing from the Word documents
 
-The Core Java, Spring and Hibernate questions were imported from the original `.doc`/`.docx` files (the `Collections` folder plus `My solution/javagiant/MyCoreJavaQuestion.doc`):
+The original Core Java, Spring and Hibernate questions were imported from the `.doc`/`.docx` files in the `Collections` folder plus `My solution/javagiant/MyCoreJavaQuestion.doc`:
 
 ```bash
 python3 tools/import_word.py "/path/to/Interview question"
@@ -124,4 +127,6 @@ python3 tools/import_word.py "/path/to/Interview question"
 
 The importer splits each document into questions, puts code samples in code blocks, merges duplicate questions (see `tools/merge-log.txt`) and files each question under a topic. To import another document, add it to `SOURCES` in the script.
 
-**Re-running it overwrites the imported topic files** in `content/core-java`, `content/spring` and `content/hibernate`, so only do that before you edit those by hand. The hand-written `content/spring-boot` and `content/event-driven` folders are never touched by the importer.
+**Re-running it overwrites the imported topic files** in `content/core-java`, `content/spring` and `content/hibernate`, including the senior playbook questions merged into them later, so only do that before you edit those by hand.
+
+The three "Senior ... Interview" playbooks (`Interview Prepration` folder) were added with a one-off two-step import: `tools/import_playbooks.py` converts them to JSON, and `tools/merge_playbooks.py` appends the questions to their topics and merges duplicates under **In more depth**. Don't run the merge step again: it would append everything a second time.

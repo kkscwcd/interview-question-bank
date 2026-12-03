@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ownership &amp; Behavioural – Senior Backend &amp; System Design · Java Interview Question Bank</title>
+<meta name="description" content="5 Ownership &amp; Behavioural interview questions with answers (Senior Backend &amp; System Design).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-root="../">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open topics" aria-controls="sidebar" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="../index.html"><span class="logo">Q</span><span class="brand-text">Java Interview Question Bank</span></a>
+  <div class="search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="searchInput" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions" aria-controls="searchResults">
+    <div class="search-results" id="searchResults" role="listbox" hidden></div>
+  </div>
+  <button class="icon-btn" id="randomBtn" title="Random question" aria-label="Random question">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="icon-btn" id="themeBtn" title="Toggle dark mode" aria-label="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
+<details class="nav-cat"><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
+<li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
+<li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
+<li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring/index.html" class="">Spring</a><span class="count">55</span></summary><ul>
+<li><a href="../spring/spring-basics.html">Spring Basics &amp; Modules<span class="count">6</span></a></li>
+<li><a href="../spring/ioc-beans.html">IoC Container &amp; Beans<span class="count">24</span></a></li>
+<li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
+<li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
+<li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
+<li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat" open><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html" class="active" aria-current="page">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
+</ul></details>
+</div></nav>
+<main class="content" id="main">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Senior Backend &amp; System Design</a><span>/</span>Ownership &amp; Behavioural</nav>
+<div class="page-head">
+  <div><h1>Ownership &amp; Behavioural</h1><p class="muted">5 questions · Senior Backend &amp; System Design</p></div>
+  <div class="toolbar">
+    <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
+    <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
+  </div>
+</div>
+<div class="qas" id="qas"><details class="qa" id="tell-me-about-yourself-for-this-senior-backend-java-role" open>
+  <summary><span class="qnum">Q1</span><span class="qtext">Tell me about yourself for this Senior Backend Java role.</span><a class="anchor" href="#tell-me-about-yourself-for-this-senior-backend-java-role" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I am a backend Java engineer focused on Spring Boot services, integration workflows, and reliable data movement between enterprise systems. My strongest experience is in building APIs and event-driven connectors where upstream platforms publish business data, the Spring service validates and transforms it, persists the required state, and delivers it to downstream systems.</p>
+<p>For this role, I would emphasize three strengths. First, I think about correctness and failure handling, not only the happy path: idempotency, transaction boundaries, retry limits, dead-letter handling, reconciliation, and auditability. Second, I am comfortable moving between application code and production concerns such as logs, metrics, thread usage, database behavior, and deployment safety. Third, I take ownership across design, implementation, testing, release, and support.</p>
+<p>A concise closing line is: I am looking for a role where I can apply hands-on Java and Spring skills to correctness-critical distributed services and be accountable for their production behavior.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Which production service did you personally own, and what decisions were yours?</li>
+<li>What was the highest-risk failure mode in your integration?</li>
+<li>Which parts of this job description are new to you, and how are you closing those gaps?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Keep the answer under 90 seconds. Mention one real system, one reliability problem, and one measurable improvement. Avoid listing every technology you have ever used.</p>
+</blockquote></div>
+</details><details class="qa" id="what-does-end-to-end-ownership-of-a-production-microservice-mean" open>
+  <summary><span class="qnum">Q2</span><span class="qtext">What does end-to-end ownership of a production microservice mean?</span><a class="anchor" href="#what-does-end-to-end-ownership-of-a-production-microservice-mean" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>End-to-end ownership means I am accountable for the service contract, implementation, data model, deployment, monitoring, incident response, and safe evolution. I do not treat coding as the finish line.</p>
+<p>Before development, I clarify the source of truth, invariants, API or event contracts, expected load, security boundary, and failure semantics. During implementation, I add validation, idempotency, transaction boundaries, timeouts, bounded retries, and tests. Before release, I verify schema compatibility, dashboards, alerts, runbooks, canary criteria, and rollback. After release, I monitor service-level indicators, investigate failures, reconcile data, and improve the design based on incidents.</p>
+<p>For a billing-account service, ownership also includes proving that state cannot be silently lost or duplicated. That normally requires database constraints, audit history, correlation identifiers, reconciliation jobs, and an explicit recovery path.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>How do you decide which alerts are actionable?</li>
+<li>What information must be in a runbook?</li>
+<li>How do you demonstrate that a deployment is safe to promote?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Use the words contract, invariants, source of truth, recovery, and measurable service indicators. These show responsibility beyond feature delivery.</p>
+</blockquote></div>
+</details><details class="qa" id="how-would-you-protect-correctness-in-a-billing-account-service" open>
+  <summary><span class="qnum">Q3</span><span class="qtext">How would you protect correctness in a billing-account service?</span><a class="anchor" href="#how-would-you-protect-correctness-in-a-billing-account-service" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I start by defining business invariants in executable terms. Examples are: an external account ID is unique, a state transition is legal only from specific prior states, money has an explicit currency and rounding rule, and an event may change the account only once.</p>
+<p>I enforce those invariants at multiple layers. The API validates syntax and authorization; the domain layer validates business transitions; the database enforces uniqueness, foreign keys, checks, and optimistic versions; the event handler uses an idempotency key; and the integration layer records external request and response identifiers. A transaction commits the local business state and outbox record together. External delivery is retried independently and reconciled later.</p>
+<p>I also design for evidence. Every change carries actor, timestamp, correlation ID, source event, old state, and new state. Dashboards track failed transitions, duplicate events, reconciliation mismatches, and stale outbox items. Correctness is not a claim; it is enforced and observable.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Which invariant belongs in application code and which belongs in the database?</li>
+<li>How would you recover if the database committed but the external billing call timed out?</li>
+<li>How do you prevent an operator replay from creating a second charge?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> A strong answer separates local atomicity from cross-system consistency. Do not promise a distributed ACID transaction across unrelated services.</p>
+</blockquote></div>
+</details><details class="qa" id="describe-how-you-would-answer-an-incident-or-reliability-improvement-q" open>
+  <summary><span class="qnum">Q4</span><span class="qtext">Describe how you would answer an incident or reliability-improvement question.</span><a class="anchor" href="#describe-how-you-would-answer-an-incident-or-reliability-improvement-q" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Use a compact production story: context, failure mode, diagnosis, fix, validation, and prevention. For example: an event connector occasionally delivered the same business update twice after a consumer restart. Logs showed the same event identifier processed by two attempts. The service had retried correctly, but the business operation was not idempotent.</p>
+<p>The fix was to add an inbox record keyed by event ID with a unique database constraint, perform the inbox insert and business update in one transaction, and acknowledge the message only after commit. Duplicate-key detection converted repeated deliveries into a successful no-op. We added metrics for duplicate count, processing latency, retries, and dead-letter messages, plus a replay runbook.</p>
+<p>When speaking, include evidence such as reduced duplicate side effects, lower support tickets, or a verified failure-injection test. Never invent a metric; say what you actually measured or state that the outcome was validated functionally.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why is checking then inserting unsafe without a unique constraint?</li>
+<li>What happens if the process crashes after commit but before acknowledgement?</li>
+<li>How do you replay a dead-letter message without bypassing idempotency?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Interviewers care more about your reasoning and ownership than a dramatic outage. A small incident explained precisely is better than a vague large one.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-work-effectively-across-an-enterprise-team-and-multiple-tim" open>
+  <summary><span class="qnum">Q5</span><span class="qtext">How do you work effectively across an enterprise team and multiple time zones?</span><a class="anchor" href="#how-do-you-work-effectively-across-an-enterprise-team-and-multiple-tim" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I reduce coordination risk through written decisions and small, reviewable changes. For a design that affects several services, I document the contract, ownership, failure modes, rollout sequence, and unresolved questions. I use short decision records rather than relying on meeting memory.</p>
+<p>I make asynchronous work easy for others: clear merge-request descriptions, test evidence, migration and rollback notes, dashboards, and explicit handoff messages. I raise risks early, especially when a schema, event, or third-party dependency can block another team. When a decision is reversible, I avoid unnecessary delay; when it affects financial correctness or compatibility, I seek review from the relevant owners.</p>
+<p>Taking responsibility does not mean acting alone. It means making the problem visible, proposing a path, obtaining the right review, and following the change through production.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Give an example of a technical disagreement and how you resolved it.</li>
+<li>How do you prevent a cross-team API change from surprising consumers?</li>
+<li>When do you stop and escalate instead of continuing independently?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Link collaboration to engineering artifacts: contracts, decision records, merge requests, runbooks, and rollout plans.</p>
+</blockquote>
+<p>SECTION 02 | QUESTIONS 6-15</p></div>
+</details></div>
+<p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
+<nav class="pager"><a class="next" href="billing-consistency.html"><small>Next</small>Billing Correctness &amp; Data Consistency</a></nav>
+</main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Multithreading – Core Java · Java Interview Question Bank</title>
-<meta name="description" content="56 Multithreading interview questions with answers (Core Java).">
+<meta name="description" content="75 Multithreading interview questions with answers (Core Java).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3EQ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../assets/style.css">
 <script>try{var t=localStorage.getItem('qb-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
@@ -29,17 +29,18 @@
 </header>
 <div class="layout">
 <nav class="sidebar" id="sidebar" aria-label="Topics"><div class="sidebar-inner">
-<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">531</span></summary><ul>
-<li><a href="../core-java/java-basics.html">Java Basics<span class="count">114</span></a></li>
-<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">94</span></a></li>
-<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">10</span></a></li>
-<li><a href="../core-java/collections.html">Collections<span class="count">112</span></a></li>
-<li><a href="../core-java/multithreading.html" class="active" aria-current="page">Multithreading<span class="count">56</span></a></li>
-<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">63</span></a></li>
-<li><a href="../core-java/serialization.html">Serialization<span class="count">15</span></a></li>
+<details class="nav-cat" open><summary><a href="../core-java/index.html" class="">Core Java</a><span class="count">613</span></summary><ul>
+<li><a href="../core-java/java-basics.html">Java Basics<span class="count">124</span></a></li>
+<li><a href="../core-java/oop-concepts.html">OOP Concepts<span class="count">99</span></a></li>
+<li><a href="../core-java/strings-immutability.html">Strings &amp; Immutability<span class="count">12</span></a></li>
+<li><a href="../core-java/collections.html">Collections<span class="count">124</span></a></li>
+<li><a href="../core-java/modern-java.html">Lambdas, Streams &amp; Modern Java<span class="count">14</span></a></li>
+<li><a href="../core-java/multithreading.html" class="active" aria-current="page">Multithreading<span class="count">75</span></a></li>
+<li><a href="../core-java/exception-handling.html">Exception Handling<span class="count">66</span></a></li>
+<li><a href="../core-java/serialization.html">Serialization<span class="count">16</span></a></li>
 <li><a href="../core-java/inner-classes.html">Inner Classes<span class="count">34</span></a></li>
-<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">13</span></a></li>
-<li><a href="../core-java/io.html">Java I/O<span class="count">13</span></a></li>
+<li><a href="../core-java/jvm-memory.html">JVM, Class Loading &amp; Memory<span class="count">28</span></a></li>
+<li><a href="../core-java/io.html">Java I/O<span class="count">14</span></a></li>
 <li><a href="../core-java/jdbc.html">JDBC<span class="count">1</span></a></li>
 <li><a href="../core-java/gui-applets.html">AWT, Swing &amp; Applets<span class="count">6</span></a></li>
 </ul></details>
@@ -49,39 +50,65 @@
 <li><a href="../spring/aop.html">Aspect-Oriented Programming (AOP)<span class="count">12</span></a></li>
 <li><a href="../spring/data-access.html">Data Access &amp; JDBC Template<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">118</span></summary><ul>
-<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">11</span></a></li>
-<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">7</span></a></li>
-<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">13</span></a></li>
-<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">7</span></a></li>
-<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">8</span></a></li>
-<li><a href="../spring-boot/security.html">Security<span class="count">12</span></a></li>
-<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">12</span></a></li>
-<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">14</span></a></li>
-<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">9</span></a></li>
-<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">9</span></a></li>
-<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">10</span></a></li>
-<li><a href="../spring-boot/testing.html">Testing<span class="count">6</span></a></li>
+<details class="nav-cat"><summary><a href="../spring-boot/index.html" class="">Spring Boot</a><span class="count">192</span></summary><ul>
+<li><a href="../spring-boot/whats-new.html">What&#x27;s New in Spring Boot 3 &amp; 4<span class="count">12</span></a></li>
+<li><a href="../spring-boot/auto-configuration.html">Auto-configuration &amp; Starters<span class="count">10</span></a></li>
+<li><a href="../spring-boot/configuration-profiles.html">Configuration &amp; Profiles<span class="count">10</span></a></li>
+<li><a href="../spring-boot/bean-loading.html">Bean Loading &amp; Lifecycle<span class="count">18</span></a></li>
+<li><a href="../spring-boot/rest-controllers.html">REST APIs &amp; Validation<span class="count">14</span></a></li>
+<li><a href="../spring-boot/exception-handling.html">Exception Handling<span class="count">9</span></a></li>
+<li><a href="../spring-boot/security.html">Security<span class="count">26</span></a></li>
+<li><a href="../spring-boot/data-repositories.html">Spring Data Repositories<span class="count">13</span></a></li>
+<li><a href="../spring-boot/transactions.html">Transactions &amp; Isolation Levels<span class="count">18</span></a></li>
+<li><a href="../spring-boot/aop.html">AOP: Aspects &amp; Advice<span class="count">11</span></a></li>
+<li><a href="../spring-boot/rest-clients.html">RestTemplate, WebClient &amp; RestClient<span class="count">11</span></a></li>
+<li><a href="../spring-boot/graphql-grpc.html">GraphQL &amp; gRPC<span class="count">5</span></a></li>
+<li><a href="../spring-boot/actuator-production.html">Actuator, Caching, Async &amp; Production<span class="count">18</span></a></li>
+<li><a href="../spring-boot/spring-batch.html">Spring Batch<span class="count">4</span></a></li>
+<li><a href="../spring-boot/testing.html">Testing<span class="count">13</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">60</span></summary><ul>
-<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">10</span></a></li>
-<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">19</span></a></li>
-<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">11</span></a></li>
-<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">10</span></a></li>
-<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">10</span></a></li>
+<details class="nav-cat"><summary><a href="../event-driven/index.html" class="">Event-Driven &amp; Messaging</a><span class="count">144</span></summary><ul>
+<li><a href="../event-driven/fundamentals.html">Event-Driven Fundamentals<span class="count">19</span></a></li>
+<li><a href="../event-driven/kafka.html">Apache Kafka with Spring<span class="count">40</span></a></li>
+<li><a href="../event-driven/rabbitmq.html">RabbitMQ with Spring AMQP<span class="count">12</span></a></li>
+<li><a href="../event-driven/activemq.html">ActiveMQ (Classic &amp; Artemis) with Spring JMS<span class="count">12</span></a></li>
+<li><a href="../event-driven/aws-sqs.html">AWS SQS with Spring Cloud AWS<span class="count">8</span></a></li>
+<li><a href="../event-driven/solace.html">Solace PubSub+<span class="count">17</span></a></li>
+<li><a href="../event-driven/spring-boot-consumers.html">Consuming in Spring Boot: Comparison<span class="count">7</span></a></li>
+<li><a href="../event-driven/idempotency-reliability.html">Idempotency, Retries &amp; Reliability<span class="count">14</span></a></li>
+<li><a href="../event-driven/runtime-challenges.html">Runtime Challenges &amp; Troubleshooting<span class="count">15</span></a></li>
 </ul></details>
-<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate</a><span class="count">51</span></summary><ul>
+<details class="nav-cat"><summary><a href="../hibernate/index.html" class="">Hibernate &amp; JPA</a><span class="count">59</span></summary><ul>
 <li><a href="../hibernate/hibernate-basics.html">Hibernate Basics<span class="count">21</span></a></li>
-<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">10</span></a></li>
-<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">13</span></a></li>
+<li><a href="../hibernate/configuration-mapping.html">Configuration &amp; Mapping<span class="count">11</span></a></li>
+<li><a href="../hibernate/session-states.html">Session, Transactions &amp; Object States<span class="count">18</span></a></li>
 <li><a href="../hibernate/hql-criteria.html">HQL &amp; Criteria Queries<span class="count">5</span></a></li>
-<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">2</span></a></li>
+<li><a href="../hibernate/caching-performance.html">Caching &amp; Performance<span class="count">4</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../sql/index.html" class="">SQL</a><span class="count">113</span></summary><ul>
+<li><a href="../sql/sql-basics.html">SQL Basics &amp; Theory<span class="count">29</span></a></li>
+<li><a href="../sql/practical-queries.html">Practical SQL Queries<span class="count">48</span></a></li>
+<li><a href="../sql/querying-analytics.html">Querying, Joins &amp; Data Modeling<span class="count">17</span></a></li>
+<li><a href="../sql/transactions-indexing.html">Transactions, Indexing &amp; Performance<span class="count">19</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../git/index.html" class="">Git</a><span class="count">69</span></summary><ul>
+<li><a href="../git/git-basics.html">Git Basics<span class="count">13</span></a></li>
+<li><a href="../git/branching-merging.html">Branching &amp; Merging<span class="count">14</span></a></li>
+<li><a href="../git/undo-history.html">Undoing Changes &amp; History<span class="count">14</span></a></li>
+<li><a href="../git/remotes-collaboration.html">Remotes &amp; Collaboration<span class="count">14</span></a></li>
+<li><a href="../git/workflows-best-practices.html">Workflows &amp; Best Practices<span class="count">14</span></a></li>
+</ul></details>
+<details class="nav-cat"><summary><a href="../senior-backend/index.html" class="">Senior Backend &amp; System Design</a><span class="count">32</span></summary><ul>
+<li><a href="../senior-backend/ownership-behavioural.html">Ownership &amp; Behavioural<span class="count">5</span></a></li>
+<li><a href="../senior-backend/billing-consistency.html">Billing Correctness &amp; Data Consistency<span class="count">8</span></a></li>
+<li><a href="../senior-backend/delivery-operations.html">CI/CD, Kubernetes &amp; Observability<span class="count">8</span></a></li>
+<li><a href="../senior-backend/whiteboard-scenarios.html">Whiteboard Scenarios<span class="count">11</span></a></li>
 </ul></details>
 </div></nav>
 <main class="content" id="main">
 <nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="index.html">Core Java</a><span>/</span>Multithreading</nav>
 <div class="page-head">
-  <div><h1>Multithreading</h1><p class="muted">56 questions · Core Java</p></div>
+  <div><h1>Multithreading</h1><p class="muted">75 questions · Core Java</p></div>
   <div class="toolbar">
     <input class="filter" id="filterInput" type="search" placeholder="Filter this page" aria-label="Filter questions on this page">
     <button class="btn" id="toggleAll" aria-pressed="true">Hide all answers</button>
@@ -365,9 +392,334 @@ The thread that was notified ust reacquire the monitors locl before it can proce
 </details><details class="qa" id="how-would-you-implement-a-thread-pool" open>
   <summary><span class="qnum">Q56</span><span class="qtext">How would you implement a thread pool?</span><a class="anchor" href="#how-would-you-implement-a-thread-pool" aria-label="Link to this question" title="Copy link">#</a></summary>
   <div class="answer"><p>The ThreadPool class is a generic implementation of a thread pool, which takes the following input Size of the pool to be constructed and name of the class which implements Runnable (which has a visible default constructor) and constructs a thread pool with active threads that are waiting for activation. once the threads have finished processing they come back and wait once again in the pool.</p></div>
+</details><details class="qa" id="explain-the-java-memory-model-happens-before-volatile-synchronized-and" open>
+  <summary><span class="qnum">Q57</span><span class="qtext">Explain the Java Memory Model, happens-before, volatile, synchronized, and atomics.</span><a class="anchor" href="#explain-the-java-memory-model-happens-before-volatile-synchronized-and" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>The Java Memory Model defines when writes by one thread are guaranteed to be visible to another and what reorderings are allowed. A happens-before relationship provides that guarantee. Examples include releasing and later acquiring the same monitor, writing and later reading the same volatile variable, thread start, and successful thread join.</p>
+<p>volatile provides visibility and ordering for reads and writes of that variable, but a compound operation such as count++ is still not atomic. synchronized provides mutual exclusion plus visibility. Atomic classes provide lock-free atomic operations such as compare-and-set for specific state transitions.</p>
+<p>I choose the simplest mechanism that protects the invariant. A volatile boolean is suitable for a stop flag. AtomicLong works for an independent counter. Multiple fields that must change together usually need a lock, immutable state swapped atomically, or confinement to one thread. Database concurrency is separate; Java locks do not protect data across service instances.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>Why is double-checked locking safe only with volatile?</li>
+<li>What is the ABA problem?</li>
+<li>Can ConcurrentHashMap make a multi-step read-modify-write atomic?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> State the invariant first, then choose the primitive. Interviewers often reject answers that choose volatile without explaining atomicity.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-size-executors-and-prevent-thread-pool-overload" open>
+  <summary><span class="qnum">Q58</span><span class="qtext">How do you size executors and prevent thread-pool overload?</span><a class="anchor" href="#how-do-you-size-executors-and-prevent-thread-pool-overload" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>For CPU-bound work, the useful parallelism is near the available cores. For blocking I/O, more concurrency can help, but the limit must respect downstream capacity, memory, database connections, and latency objectives. I measure instead of relying on one formula.</p>
+<p>Every executor needs an explicit queue policy, rejection policy, naming, metrics, and shutdown behavior. An unbounded queue hides overload until latency and memory grow. A bounded queue plus rejection or caller-runs behavior creates backpressure. Separate pools are useful when one dependency must not starve unrelated work.</p>
+<p>I monitor active threads, queue depth, rejection count, task latency, and downstream saturation. Increasing threads is not a fix when the database pool has 20 connections or an external API allows 50 requests per second.</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Bean</span><span class="op">(</span>destroyMethod <span class="op">=</span> <span class="st">&quot;shutdown&quot;</span><span class="op">)</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">ExecutorService</span> <span class="fu">salesExecutor</span><span class="op">(</span>MeterRegistry registry<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">ThreadPoolExecutor</span> executor <span class="op">=</span> <span class="kw">new</span> <span class="bu">ThreadPoolExecutor</span><span class="op">(</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>        <span class="dv">8</span><span class="op">,</span> <span class="dv">16</span><span class="op">,</span> <span class="dv">60</span><span class="op">,</span> <span class="bu">TimeUnit</span><span class="op">.</span><span class="fu">SECONDS</span><span class="op">,</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">new</span> <span class="bu">ArrayBlockingQueue</span><span class="op">&lt;&gt;(</span><span class="dv">500</span><span class="op">),</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">new</span> <span class="fu">ThreadFactoryBuilder</span><span class="op">().</span><span class="fu">setNameFormat</span><span class="op">(</span><span class="st">&quot;sales-call-%d&quot;</span><span class="op">).</span><span class="fu">build</span><span class="op">(),</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        <span class="kw">new</span> <span class="bu">ThreadPoolExecutor</span><span class="op">.</span><span class="fu">CallerRunsPolicy</span><span class="op">());</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    ExecutorServiceMetrics<span class="op">.</span><span class="fu">monitor</span><span class="op">(</span>registry<span class="op">,</span> executor<span class="op">,</span> <span class="st">&quot;sales.executor&quot;</span><span class="op">);</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> executor<span class="op">;</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What happens with an unbounded LinkedBlockingQueue?</li>
+<li>When is CallerRunsPolicy useful and when is it dangerous?</li>
+<li>How should executor size relate to the JDBC connection pool?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Thread pools are capacity controls, not merely performance knobs. Discuss queues, rejection, metrics, and dependent resources.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-compose-asynchronous-work-with-completablefuture-safely" open>
+  <summary><span class="qnum">Q59</span><span class="qtext">How do you compose asynchronous work with CompletableFuture safely?</span><a class="anchor" href="#how-do-you-compose-asynchronous-work-with-completablefuture-safely" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>I use thenCompose for dependent asynchronous stages, thenCombine for independent stages, and exceptionally or handle for deliberate error mapping. I pass an explicit executor for production work rather than silently using the common pool.</p>
+<p>Each remote stage needs a timeout, and cancellation or deadline information should propagate where possible. I preserve the original exception and distinguish a business failure from an infrastructure timeout. I also avoid blocking with join inside request threads unless that is an intentional boundary, because it can defeat the asynchronous design.</p>
+<p>CompletableFuture does not automatically make a workflow transactional. If two stages update different systems, I use a state machine, outbox, compensation, or reconciliation rather than pretending the futures form one atomic unit.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span>Account<span class="op">&gt;</span> accountFuture <span class="op">=</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">.</span><span class="fu">supplyAsync</span><span class="op">(()</span> <span class="op">-&gt;</span> accountClient<span class="op">.</span><span class="fu">load</span><span class="op">(</span>accountId<span class="op">),</span> ioExecutor<span class="op">)</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">orTimeout</span><span class="op">(</span><span class="dv">800</span><span class="op">,</span> <span class="bu">TimeUnit</span><span class="op">.</span><span class="fu">MILLISECONDS</span><span class="op">);</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span>CreditProfile<span class="op">&gt;</span> creditFuture <span class="op">=</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">.</span><span class="fu">supplyAsync</span><span class="op">(()</span> <span class="op">-&gt;</span> creditClient<span class="op">.</span><span class="fu">load</span><span class="op">(</span>customerId<span class="op">),</span> ioExecutor<span class="op">)</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">orTimeout</span><span class="op">(</span><span class="dv">800</span><span class="op">,</span> <span class="bu">TimeUnit</span><span class="op">.</span><span class="fu">MILLISECONDS</span><span class="op">);</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> accountFuture<span class="op">.</span><span class="fu">thenCombine</span><span class="op">(</span>creditFuture<span class="op">,</span> BillingView<span class="op">::</span><span class="kw">new</span><span class="op">)</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">handle</span><span class="op">((</span>view<span class="op">,</span> error<span class="op">)</span> <span class="op">-&gt;</span> <span class="op">{</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>error <span class="op">!=</span> <span class="kw">null</span><span class="op">)</span> <span class="cf">throw</span> <span class="fu">mapDependencyFailure</span><span class="op">(</span>error<span class="op">);</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> view<span class="op">;</span></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a><span class="op">});</span></span></code></pre></div>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is the difference between thenApply and thenCompose?</li>
+<li>Does cancelling a CompletableFuture always stop the underlying I/O?</li>
+<li>How do you carry MDC or security context to another executor?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Mention explicit executors, timeouts, context propagation, cancellation limitations, and cross-system consistency.</p>
+</blockquote></div>
+</details><details class="qa" id="when-would-you-use-virtual-threads-and-what-problems-do-they-not-solve" open>
+  <summary><span class="qnum">Q60</span><span class="qtext">When would you use virtual threads, and what problems do they not solve?</span><a class="anchor" href="#when-would-you-use-virtual-threads-and-what-problems-do-they-not-solve" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Virtual threads are useful for high-throughput workloads that spend most of their time waiting on blocking I/O. They let code keep the straightforward thread-per-request style without allocating one operating-system thread per task.</p>
+<p>They do not make CPU work faster and do not create unlimited downstream capacity. I still bound database connections, external calls, queue consumers, and memory. I avoid using ThreadLocal as an unbounded per-thread cache because a system can create many virtual threads. I monitor pinning caused by long or frequent blocking while holding a monitor or entering native code, and I test the libraries used by the service.</p>
+<p>For deadlock prevention, virtual and platform threads follow the same principles: consistent lock order, minimal lock scope, time-bounded lock acquisition where appropriate, no remote calls while holding locks, and thread-dump analysis. For cancellation, I preserve interruption and do not swallow InterruptedException.</p>
+<p><strong>Likely follow-up questions:</strong></p>
+<ul>
+<li>What is virtual-thread pinning?</li>
+<li>Should a virtual-thread executor have a fixed pool size?</li>
+<li>Why must JDBC pool size still be bounded?</li>
+</ul>
+<blockquote>
+<p><strong>Senior signal:</strong> Say that virtual threads improve scalability of blocking code, not the capacity of scarce dependencies.</p>
+</blockquote>
+<p>SECTION 03 | QUESTIONS 16-26</p>
+<p><strong>In more depth:</strong></p>
+<p>Virtual threads are lightweight Java threads scheduled by the runtime. They make thread-per-task or thread-per-request code scale to much higher concurrency when tasks spend most of their time blocked on supported I/O. They improve throughput and code simplicity; they do not make CPU-bound work execute faster.</p>
+<p>Do not pool virtual threads to limit concurrency. Create one per task and use semaphores or downstream bulkheads to protect scarce resources. Watch for long CPU-bound tasks, native calls, and pinning situations that can hold a carrier thread. ThreadLocal-heavy designs may also become expensive when thread counts are very high.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">(</span><span class="bu">ExecutorService</span> executor <span class="op">=</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Executors</span><span class="op">.</span><span class="fu">newVirtualThreadPerTaskExecutor</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">List</span><span class="op">&lt;</span><span class="bu">Future</span><span class="op">&lt;</span><span class="bu">Response</span><span class="op">&gt;&gt;</span> futures <span class="op">=</span> requests<span class="op">.</span><span class="fu">stream</span><span class="op">()</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">map</span><span class="op">(</span>req <span class="op">-&gt;</span> executor<span class="op">.</span><span class="fu">submit</span><span class="op">(()</span> <span class="op">-&gt;</span> client<span class="op">.</span><span class="fu">call</span><span class="op">(</span>req<span class="op">)))</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">toList</span><span class="op">();</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain resource limits independently from thread limits and monitor carrier pinning, downstream concurrency, latency, and memory.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Claiming virtual threads remove the need for timeouts, connection pools, backpressure, or synchronization.</p>
+</blockquote></div>
+</details><details class="qa" id="thread-runnable-or-callable-what-is-the-correct-abstraction-for-applic" open>
+  <summary><span class="qnum">Q61</span><span class="qtext">Thread, Runnable, or Callable: what is the correct abstraction for application work?</span><a class="anchor" href="#thread-runnable-or-callable-what-is-the-correct-abstraction-for-applic" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Thread is the execution mechanism. Runnable represents work with no return value and no checked exception in its signature. Callable&lt;V&gt; returns a value and may throw an exception. Application code should normally submit tasks to an ExecutorService rather than construct and manage platform threads directly.</p>
+<p>Separating tasks from threads lets the executor control queueing, concurrency, naming, lifecycle, instrumentation, and rejection. A Thread instance can be started only once. Calling run() directly is an ordinary method call and does not start concurrent execution.</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">(</span><span class="bu">ExecutorService</span> pool <span class="op">=</span> <span class="bu">Executors</span><span class="op">.</span><span class="fu">newFixedThreadPool</span><span class="op">(</span><span class="dv">8</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Future</span><span class="op">&lt;</span>Report<span class="op">&gt;</span> future <span class="op">=</span> pool<span class="op">.</span><span class="fu">submit</span><span class="op">(()</span> <span class="op">-&gt;</span> reportService<span class="op">.</span><span class="fu">generate</span><span class="op">(</span>id<span class="op">));</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    Report report <span class="op">=</span> future<span class="op">.</span><span class="fu">get</span><span class="op">(</span><span class="dv">2</span><span class="op">,</span> <span class="bu">TimeUnit</span><span class="op">.</span><span class="fu">SECONDS</span><span class="op">);</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss task ownership, executor lifecycle, thread naming, uncaught failures, and why framework-managed pools should not be shut down by arbitrary components.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Extending Thread for every task or calling run() and believing a new thread was created.</p>
+</blockquote></div>
+</details><details class="qa" id="how-should-interruption-and-cooperative-cancellation-be-handled" open>
+  <summary><span class="qnum">Q62</span><span class="qtext">How should interruption and cooperative cancellation be handled?</span><a class="anchor" href="#how-should-interruption-and-cooperative-cancellation-be-handled" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Interrupting a thread sets its interrupt status and causes certain blocking operations to throw InterruptedException. It is a cooperative request, not a forced kill. A task should stop at safe points, clean up owned resources, and either propagate InterruptedException or restore the flag with Thread.currentThread().interrupt() when it cannot rethrow.</p>
+<p>Cancellation must be part of the API contract. Define what happens to partial work, transactions, locks, and downstream calls. Some operations are not interruptible, so also use timeouts, bounded I/O, and idempotent compensation where needed.</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(!</span><span class="bu">Thread</span><span class="op">.</span><span class="fu">currentThread</span><span class="op">().</span><span class="fu">isInterrupted</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="fu">process</span><span class="op">(</span>queue<span class="op">.</span><span class="fu">take</span><span class="op">());</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">catch</span> <span class="op">(</span><span class="bu">InterruptedException</span> ex<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">Thread</span><span class="op">.</span><span class="fu">currentThread</span><span class="op">().</span><span class="fu">interrupt</span><span class="op">();</span></span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// exit after cleanup</span></span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain who owns cancellation, how partial effects are contained, and why swallowing InterruptedException can prevent graceful shutdown.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Catching InterruptedException and continuing without restoring the interrupt status.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-size-and-configure-an-executorservice-for-cpu-bound-and-i-o" open>
+  <summary><span class="qnum">Q63</span><span class="qtext">How do you size and configure an ExecutorService for CPU-bound and I/O-bound tasks?</span><a class="anchor" href="#how-do-you-size-and-configure-an-executorservice-for-cpu-bound-and-i-o" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>CPU-bound pools are usually near the number of available processors, adjusted for runtime contention. I/O-bound workloads may use more concurrent tasks because many wait, but the real limits are downstream capacity, memory per task, connection pools, and latency objectives. A sizing formula is only a starting hypothesis that must be load-tested.</p>
+<p>Prefer a bounded queue and an explicit rejection policy. An unbounded queue can hide overload until latency and memory explode; an unbounded thread count can exhaust native memory and downstream systems. Expose active count, queue depth, task latency, rejection count, and saturation metrics.</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">ThreadPoolExecutor</span> executor <span class="op">=</span> <span class="kw">new</span> <span class="bu">ThreadPoolExecutor</span><span class="op">(</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="dv">8</span><span class="op">,</span> <span class="dv">16</span><span class="op">,</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="dv">30</span><span class="op">,</span> <span class="bu">TimeUnit</span><span class="op">.</span><span class="fu">SECONDS</span><span class="op">,</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="bu">ArrayBlockingQueue</span><span class="op">&lt;&gt;(</span><span class="dv">500</span><span class="op">),</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="fu">NamedThreadFactory</span><span class="op">(</span><span class="st">&quot;pricing&quot;</span><span class="op">),</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">new</span> <span class="bu">ThreadPoolExecutor</span><span class="op">.</span><span class="fu">CallerRunsPolicy</span><span class="op">());</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Tie pool size to downstream bulkheads and Little's Law; describe what CallerRunsPolicy means for request latency and backpressure.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using Executors.newCachedThreadPool for unbounded external work or copying a CPU-count formula without measuring wait time.</p>
+</blockquote></div>
+</details><details class="qa" id="future-versus-completablefuture-what-changes" open>
+  <summary><span class="qnum">Q64</span><span class="qtext">Future versus CompletableFuture: what changes?</span><a class="anchor" href="#future-versus-completablefuture-what-changes" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Future represents a pending result that can be queried, cancelled, or waited for, but composition usually requires blocking. CompletableFuture is both a Future and a CompletionStage; it supports dependent stages, combining results, asynchronous execution, explicit completion, and structured error handling.</p>
+<p>Non-Async continuation methods may execute on the thread that completes the previous stage. Async variants use the common pool unless an executor is supplied. For backend services, pass an owned executor so blocking work, CPU work, and request context are controlled.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain execution-thread selection and distinguish non-blocking composition from simply moving a blocking call into another pool.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling join immediately after creating each CompletableFuture, which serializes the workflow.</p>
+</blockquote></div>
+</details><details class="qa" id="explain-thenapply-thencompose-thencombine-allof-and-anyof" open>
+  <summary><span class="qnum">Q65</span><span class="qtext">Explain thenApply, thenCompose, thenCombine, allOf, and anyOf.</span><a class="anchor" href="#explain-thenapply-thencompose-thencombine-allof-and-anyof" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>thenApply transforms one completed value. thenCompose flattens an asynchronous function returning another CompletionStage, analogous to flatMap. thenCombine joins two independent stages and combines their values. allOf completes when all supplied stages complete but returns Void, so results must be gathered from the original stages. anyOf completes with the first completed result, including exceptional completion.</p>
+<p>Start independent operations before combining them. Preserve deadlines across the entire graph rather than giving each call a full fresh timeout. Also decide whether one failure should cancel siblings or whether partial results are valid.</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span>Customer<span class="op">&gt;</span> customer <span class="op">=</span> <span class="fu">loadCustomer</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span><span class="bu">List</span><span class="op">&lt;</span>Order<span class="op">&gt;&gt;</span> orders <span class="op">=</span> <span class="fu">loadOrders</span><span class="op">(</span>id<span class="op">);</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span>CustomerSummary<span class="op">&gt;</span> summary <span class="op">=</span> customer<span class="op">.</span><span class="fu">thenCombine</span><span class="op">(</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    orders<span class="op">,</span> CustomerSummary<span class="op">::</span><span class="kw">new</span><span class="op">);</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>CompletableFuture<span class="op">&lt;</span>Receipt<span class="op">&gt;</span> receipt <span class="op">=</span> summary<span class="op">.</span><span class="fu">thenCompose</span><span class="op">(</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    paymentService<span class="op">::</span>chargeAsync<span class="op">);</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Draw the dependency graph, identify which calls can run in parallel, and define cancellation and partial-failure semantics.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using thenApply when the function already returns CompletableFuture, creating nested futures.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-handle-exceptions-timeouts-and-cancellation-in-completablef" open>
+  <summary><span class="qnum">Q66</span><span class="qtext">How do you handle exceptions, timeouts, and cancellation in CompletableFuture pipelines?</span><a class="anchor" href="#how-do-you-handle-exceptions-timeouts-and-cancellation-in-completablef" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>exceptionally recovers from failure with another value, handle observes success or failure and returns a new value, and whenComplete performs a side effect while preserving the original outcome unless it throws. CompletionException often wraps the underlying cause. orTimeout completes exceptionally after a duration; completeOnTimeout supplies a fallback value.</p>
+<p>Timeout completion does not guarantee that the underlying remote operation stops. Propagate a real deadline to clients, configure connect/read timeouts, and cancel or abandon work safely. Avoid default fallbacks that turn dependency failure into silent stale or incorrect data.</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> service<span class="op">.</span><span class="fu">callAsync</span><span class="op">(</span>request<span class="op">)</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">orTimeout</span><span class="op">(</span><span class="dv">800</span><span class="op">,</span> <span class="bu">TimeUnit</span><span class="op">.</span><span class="fu">MILLISECONDS</span><span class="op">)</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">whenComplete</span><span class="op">((</span>value<span class="op">,</span> error<span class="op">)</span> <span class="op">-&gt;</span> metrics<span class="op">.</span><span class="fu">record</span><span class="op">(</span>error<span class="op">))</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">exceptionally</span><span class="op">(</span>error <span class="op">-&gt;</span> <span class="fu">fallbackFor</span><span class="op">(</span><span class="fu">classify</span><span class="op">(</span>error<span class="op">)));</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Distinguish observation from recovery, preserve root causes, and explain whether the fallback is semantically safe and measurable.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using exceptionally to return null for every failure or assuming a timeout kills the remote request.</p>
+</blockquote></div>
+</details><details class="qa" id="what-guarantees-does-synchronized-provide" open>
+  <summary><span class="qnum">Q67</span><span class="qtext">What guarantees does synchronized provide?</span><a class="anchor" href="#what-guarantees-does-synchronized-provide" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>synchronized provides mutual exclusion for a monitor and establishes memory-visibility guarantees. Entering a monitor happens after the previous successful exit of the same monitor, so writes before unlock become visible to the next lock holder. Instance synchronized methods lock this; static synchronized methods lock the Class object.</p>
+<p>Locks are reentrant, meaning a thread holding a monitor can acquire it again. Keep critical sections small but complete, protect every access to the invariant with the same lock, and avoid calling slow or untrusted external code while holding it.</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">final</span> <span class="kw">class</span> Inventory <span class="op">{</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">final</span> <span class="bu">Object</span> lock <span class="op">=</span> <span class="kw">new</span> <span class="bu">Object</span><span class="op">();</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">private</span> <span class="dt">int</span> available<span class="op">;</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> <span class="fu">reserve</span><span class="op">(</span><span class="dt">int</span> units<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>        <span class="kw">synchronized</span> <span class="op">(</span>lock<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="op">(</span>available <span class="op">&lt;</span> units<span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>            available <span class="op">-=</span> units<span class="op">;</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Name the protected invariant and lock object; discuss contention, lock scope, safe publication, and visibility.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Synchronizing writes but reading the same state without the lock or volatile semantics.</p>
+</blockquote></div>
+</details><details class="qa" id="when-do-reentrantlock-readwritelock-or-stampedlock-improve-on-synchron" open>
+  <summary><span class="qnum">Q68</span><span class="qtext">When do ReentrantLock, ReadWriteLock, or StampedLock improve on synchronized?</span><a class="anchor" href="#when-do-reentrantlock-readwritelock-or-stampedlock-improve-on-synchron" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>ReentrantLock adds timed and interruptible acquisition, fairness options, multiple Condition objects, and explicit lock polling. It requires unlock in finally. ReadWriteLock can allow multiple readers, but it helps only when reads are long and frequent enough to offset coordination overhead and write contention.</p>
+<p>StampedLock provides write, read, and optimistic-read modes but is not reentrant and is easier to misuse. Optimistic reads must be validated and may need to fall back to a read lock. Use these tools for demonstrated requirements, not as automatic performance upgrades.</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">lock</span>.lockInterruptibly();</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  try {</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>updateInvariant();</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  } finally {</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">lock</span>.<span class="kw">unlock</span>();</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  }</span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain fairness trade-offs, interruptibility, lock upgrade problems, and benchmark under the real read/write mix.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Forgetting unlock in finally or assuming a read-write lock is faster for tiny critical sections.</p>
+</blockquote></div>
+</details><details class="qa" id="what-does-volatile-guarantee-and-what-does-it-not-guarantee" open>
+  <summary><span class="qnum">Q69</span><span class="qtext">What does volatile guarantee, and what does it not guarantee?</span><a class="anchor" href="#what-does-volatile-guarantee-and-what-does-it-not-guarantee" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A write to a volatile variable happens-before a subsequent read of that same variable. Volatile provides visibility and ordering around the access; reads and writes of the variable are atomic. It is suitable for status flags, immutable snapshot references, and some single-writer state machines.</p>
+<p>Volatile does not make compound actions such as count++ atomic because that is a read-modify-write sequence. It also does not protect invariants spanning multiple variables unless a protocol establishes one atomic publication point.</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="kw">volatile</span> Config current <span class="op">=</span> Config<span class="op">.</span><span class="fu">empty</span><span class="op">();</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> <span class="fu">reload</span><span class="op">(</span>Config next<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    current <span class="op">=</span> next<span class="op">;</span> <span class="co">// safely publishes an immutable snapshot</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>Config <span class="fu">currentConfig</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> current<span class="op">;</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> State the exact invariant and whether one volatile reference publishes a complete immutable state transition.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Declaring every shared field volatile or using volatile int with ++ and expecting atomic increments.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-cas-atomic-classes-longadder-and-the-aba-problem-relate" open>
+  <summary><span class="qnum">Q70</span><span class="qtext">How do CAS, atomic classes, LongAdder, and the ABA problem relate?</span><a class="anchor" href="#how-do-cas-atomic-classes-longadder-and-the-aba-problem-relate" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Compare-and-set updates a value only if it still equals an expected value, enabling lock-free algorithms and atomic classes. AtomicInteger and AtomicReference support individual atomic state transitions. LongAdder spreads contention across cells and is excellent for high-update metrics, but sum is not an atomic snapshot and it is not a replacement for a transactional counter.</p>
+<p>ABA means a value changes from A to B and back to A, so a CAS sees A and cannot detect the intervening change. Versioned references, AtomicStampedReference, or a different algorithm can address it when the transition history matters.</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">AtomicReference</span><span class="op">&lt;</span><span class="bu">State</span><span class="op">&gt;</span> state <span class="op">=</span> <span class="kw">new</span> <span class="bu">AtomicReference</span><span class="op">&lt;&gt;(</span><span class="bu">State</span><span class="op">.</span><span class="fu">NEW</span><span class="op">);</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="dt">boolean</span> started <span class="op">=</span> state<span class="op">.</span><span class="fu">compareAndSet</span><span class="op">(</span><span class="bu">State</span><span class="op">.</span><span class="fu">NEW</span><span class="op">,</span> <span class="bu">State</span><span class="op">.</span><span class="fu">RUNNING</span><span class="op">);</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>LongAdder requests <span class="op">=</span> <span class="kw">new</span> <span class="fu">LongAdder</span><span class="op">();</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>requests<span class="op">.</span><span class="fu">increment</span><span class="op">();</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain progress guarantees, contention, retries, and why lock-free does not mean wait-free or automatically faster.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using LongAdder where an exact read-modify-write business balance is required.</p>
+</blockquote></div>
+</details><details class="qa" id="what-is-happens-before-and-which-relationships-should-you-remember" open>
+  <summary><span class="qnum">Q71</span><span class="qtext">What is happens-before, and which relationships should you remember?</span><a class="anchor" href="#what-is-happens-before-and-which-relationships-should-you-remember" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Happens-before is the ordering relation that guarantees visibility and constrains legal observations between actions. Program order applies within one thread. A monitor unlock happens-before a later lock of the same monitor. A volatile write happens-before a later read of that variable. Thread.start publishes prior actions to the started thread, and successful Thread.join makes the terminated thread's actions visible to the joining thread.</p>
+<p>Executor submission, Future completion, concurrent collection operations, and other library contracts also define visibility. Without a happens-before path, a data race permits stale or surprising observations even if the code seems to work in testing.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Build a concrete visibility chain from producer writes to consumer reads rather than saying the CPU cache will eventually synchronize.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Equating happens-before with wall-clock order or assuming sleep creates a memory barrier.</p>
+</blockquote></div>
+</details><details class="qa" id="differentiate-race-condition-data-race-deadlock-livelock-and-starvatio" open>
+  <summary><span class="qnum">Q72</span><span class="qtext">Differentiate race condition, data race, deadlock, livelock, and starvation.</span><a class="anchor" href="#differentiate-race-condition-data-race-deadlock-livelock-and-starvatio" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>A race condition is any outcome that depends incorrectly on timing. A data race is concurrent conflicting access to the same variable without an ordering guarantee, with at least one write. Deadlock is a cycle of threads waiting permanently for resources. Livelock means threads keep reacting and changing state but make no progress. Starvation means a thread waits indefinitely because resources or scheduling repeatedly favor others.</p>
+<p>The remedies differ: atomic protocols for data races, global lock ordering for deadlocks, randomized backoff or reduced politeness for livelock, and fairness or work partitioning for starvation. Thread dumps help diagnose blocked states, but application-level progress metrics are needed for livelock and starvation.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Name the progress property violated and show how the monitoring signal differs for blocked versus spinning systems.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Calling every concurrency bug a deadlock or expecting volatile to fix a multi-variable race.</p>
+</blockquote></div>
+</details><details class="qa" id="how-do-you-prevent-and-diagnose-deadlocks" open>
+  <summary><span class="qnum">Q73</span><span class="qtext">How do you prevent and diagnose deadlocks?</span><a class="anchor" href="#how-do-you-prevent-and-diagnose-deadlocks" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>Prevent deadlocks by enforcing a global lock acquisition order, avoiding nested locks, keeping lock scope narrow, using tryLock with bounded waiting when appropriate, and avoiding callbacks or remote calls under locks. Design ownership so one component controls each mutable resource.</p>
+<p>For diagnosis, capture multiple thread dumps with jcmd Thread.print -l or equivalent tools. Look for a cycle of blocked threads and monitor owners, correlate it with lock-order paths in code, and inspect whether pool starvation or database locks create a distributed form of deadlock.</p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> <span class="fu">transfer</span><span class="op">(</span>Account a<span class="op">,</span> Account b<span class="op">,</span> Money amount<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    Account first <span class="op">=</span> a<span class="op">.</span><span class="fu">id</span><span class="op">().</span><span class="fu">compareTo</span><span class="op">(</span>b<span class="op">.</span><span class="fu">id</span><span class="op">())</span> <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> a <span class="op">:</span> b<span class="op">;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    Account second <span class="op">=</span> first <span class="op">==</span> a <span class="op">?</span> b <span class="op">:</span> a<span class="op">;</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">synchronized</span> <span class="op">(</span>first<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>        <span class="kw">synchronized</span> <span class="op">(</span>second<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>            a<span class="op">.</span><span class="fu">debit</span><span class="op">(</span>amount<span class="op">);</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>            b<span class="op">.</span><span class="fu">credit</span><span class="op">(</span>amount<span class="op">);</span></span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Include database, connection-pool, and executor dependencies in the resource graph, not only Java monitors.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Fixing one observed lock order without establishing and documenting a system-wide rule.</p>
+</blockquote></div>
+</details><details class="qa" id="what-are-threadlocal-and-inheritablethreadlocal-risks-in-pooled-or-asy" open>
+  <summary><span class="qnum">Q74</span><span class="qtext">What are ThreadLocal and InheritableThreadLocal risks in pooled or asynchronous systems?</span><a class="anchor" href="#what-are-threadlocal-and-inheritablethreadlocal-risks-in-pooled-or-asy" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>ThreadLocal associates a value with a thread and can simplify request context or reusable buffers, but thread-pool workers outlive requests. Failing to remove a value can leak memory, credentials, tenant context, or trace data into later tasks. Always scope and clean up in finally, preferably behind framework-managed context propagation.</p>
+<p>InheritableThreadLocal copies values only when a child thread is created, which does not match pooled thread reuse. CompletableFuture and reactive pipelines may execute on different threads, so implicit context can disappear or become incorrect. Pass explicit context or use supported propagation mechanisms.</p>
+<div class="sourceCode" id="cb30"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    RequestContextHolder<span class="op">.</span><span class="fu">set</span><span class="op">(</span>context<span class="op">);</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">handle</span><span class="op">(</span>request<span class="op">);</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">finally</span> <span class="op">{</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    RequestContextHolder<span class="op">.</span><span class="fu">clear</span><span class="op">();</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<blockquote>
+<p><strong>Senior signal:</strong> Discuss class-loader retention through ThreadLocal values and how context behaves across executors and virtual threads.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Storing security context in a ThreadLocal without guaranteed cleanup or assuming it automatically follows async stages.</p>
+</blockquote></div>
+</details><details class="qa" id="when-do-you-use-countdownlatch-cyclicbarrier-phaser-semaphore-and-bloc" open>
+  <summary><span class="qnum">Q75</span><span class="qtext">When do you use CountDownLatch, CyclicBarrier, Phaser, Semaphore, and BlockingQueue?</span><a class="anchor" href="#when-do-you-use-countdownlatch-cyclicbarrier-phaser-semaphore-and-bloc" aria-label="Link to this question" title="Copy link">#</a></summary>
+  <div class="answer"><p>CountDownLatch lets threads wait for a one-time count to reach zero. CyclicBarrier lets a fixed set meet repeatedly at phases. Phaser supports dynamic registration and multiple phases. Semaphore limits concurrent access to a resource. BlockingQueue coordinates producers and consumers with blocking put/take and can impose a capacity boundary.</p>
+<p>Select the primitive that directly represents the coordination rule. A bounded BlockingQueue is both a data channel and a backpressure mechanism. Ensure shutdown is designed with interruption, poison messages, queue draining, or executor termination rather than leaving consumers blocked forever.</p>
+<p>At the monitor level, wait releases the owned monitor and must always be used in a while loop that rechecks the condition predicate; notify or notifyAll only signals waiters and does not itself transfer state. Prefer the higher-level primitive when it directly models the workflow.</p>
+<blockquote>
+<p><strong>Senior signal:</strong> Explain capacity, timeout, fairness, cancellation, and what happens during partial failure or shutdown.</p>
+</blockquote>
+<blockquote>
+<p><strong>Common trap:</strong> Using sleep-based polling or an unbounded queue because it avoids rejection handling.</p>
+</blockquote></div>
 </details></div>
 <p class="no-match" id="noMatch" hidden>No questions on this page match your filter.</p>
-<nav class="pager"><a class="prev" href="collections.html"><small>Previous</small>Collections</a><a class="next" href="exception-handling.html"><small>Next</small>Exception Handling</a></nav>
+<nav class="pager"><a class="prev" href="modern-java.html"><small>Previous</small>Lambdas, Streams &amp; Modern Java</a><a class="next" href="exception-handling.html"><small>Next</small>Exception Handling</a></nav>
 </main>
 </div>
 <div class="scrim" id="scrim" hidden></div>
